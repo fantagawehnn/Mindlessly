@@ -861,7 +861,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  const card=b.closest('[data-czmixcard]');
  card.querySelectorAll('[data-czmix]').forEach(x=>{x.disabled=true;if(+x.dataset.choice===q.answer)x.classList.add('on')});
  card.querySelector('.fb').textContent=(ok?'Richtig! ':'Richtige Antwort: ')+q.options[q.answer];
- const summary=card.parentElement.querySelector('p');if(summary){const done=state.order.filter(id=>state.answers[id]).length,correct=state.order.filter(id=>state.answers[id]?.ok).length;summary.innerHTML='<b>'+done+' von '+state.order.length+' beantwortet · '+correct+' richtig</b>'}
+ const summary=card.parentElement.querySelector('[data-czmixsummary]');if(summary){const done=state.order.filter(id=>state.answers[id]).length,correct=state.order.filter(id=>state.answers[id]?.ok).length;summary.innerHTML='<b>'+done+' von '+state.order.length+' beantwortet · '+correct+' richtig</b>'}
  save();
  });
  // ---- Persönlicher Tschechisch-Wortschatz ----
@@ -937,7 +937,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  <button type="button" data-czmix-start>Neue gemischte Runde starten</button>
  ${S.czMixed?.order?.length?(()=>{
  const ids=S.czMixed.order,done=ids.filter(id=>S.czMixed.answers?.[id]).length,correct=ids.filter(id=>S.czMixed.answers?.[id]?.ok).length;
- return `<p><b>${done} von ${ids.length} beantwortet · ${correct} richtig</b></p>`+ids.map(id=>{const q=czGrammarQuestions.find(x=>x.id===id),a=S.czMixed.answers?.[id];return `<div class="hero" style="display:block;padding:12px;margin:12px 0" data-czmixcard="${id}"><small>${q.topic}</small><h3>${q.prompt}</h3>${q.options.map((o,i)=>`<button type="button" data-czmix="${id}" data-choice="${i}" ${a?'disabled':''}>${o}</button>`).join('')}<p class="fb">${a?(a.ok?'Richtig! ':'Richtige Antwort: ')+q.options[q.answer]:''}</p></div>`}).join('')+(done===ids.length?'<p>Runde abgeschlossen. Starte eine neue Runde, um andere Aufgaben zu üben.</p>':'')
+ return `<p data-czmixsummary><b>${done} von ${ids.length} beantwortet · ${correct} richtig</b></p>`+ids.map(id=>{const q=czGrammarQuestions.find(x=>x.id===id),a=S.czMixed.answers?.[id];return `<div class="hero" style="display:block;padding:12px;margin:12px 0" data-czmixcard="${id}"><small>${q.topic}</small><h3>${q.prompt}</h3>${q.options.map((o,i)=>`<button type="button" data-czmix="${id}" data-choice="${i}" ${a?'disabled':''}>${o}</button>`).join('')}<p class="fb">${a?(a.ok?'Richtig! ':'Richtige Antwort: ')+q.options[q.answer]:''}</p></div>`}).join('')+(done===ids.length?'<p>Runde abgeschlossen. Starte eine neue Runde, um andere Aufgaben zu üben.</p>':'')
  })():''}
  </div>
  ${czGrammarQuestions.map(q=>{const a=S.czGrammar?.answers?.[q.id];return `<div class="hero" style="display:block;padding:16px;margin:12px 0" data-czgcard="${q.id}">
