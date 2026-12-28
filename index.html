@@ -241,7 +241,7 @@ if(u==='new'){const n=$('pn').value.trim();if(!n)return;P=uid();Y.projects.push(
 else if(u==='open'){P=v;busy=''}else if(u==='home')P=null
 else if(u==='ok')c.ok=true;else if(u==='okall')Y.cards.forEach(x=>{if(x.p===P&&!x.flag)x.ok=true})
 else if(u==='del'){if(!b.dataset.c){b.dataset.c=1;b.textContent='Wirklich löschen';return}Y.cards=Y.cards.filter(x=>x.id!==v)}
-else if(u==='drop'){if(!b.dataset.c){b.dataset.c=1;b.textContent='Wirklich alles löschen';return}Y.projects=Y.projects.filter(x=>x.id!==v);Y.cards=Y.cards.filter(x=>x.p!==v);P=null}
+else if(u==='drop'){if(!b.dataset.c){b.dataset.c=1;b.textContent='Wirklich alles löschen';return}Y.projects=Y.projects.filter(x=>x.id!==v);Y.cards=Y.cards.filter(x=>x.p!==v);const keys=await tx('readonly',s=>s.getAllKeys()),stale=keys.filter(k=>String(k).startsWith(v+'/')||String(k).startsWith('img/'+v+'/'));if(stale.length)await tx('readwrite',s=>{stale.forEach(k=>s.delete(k));return s.getAllKeys()});P=null}
 else if(u==='mode')start(v);else if(u==='end')R=null;else if(u==='show')R.show=true;else if(u==='next')step()
 else if(u==='pick'){const k=R.list[R.i],ok=R.o[v][1];rate(k,ok?2:0,false);R.log.push([k.ch,+ok]);R.show=true;R.fb=ok?'Richtig.':'Noch nicht.'}
 else if(u==='g'){const k=R.list[R.i];rate(k,+v,true);R.log.push([k.ch,+(v>0)]);step()}
