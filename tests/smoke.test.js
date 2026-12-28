@@ -58,6 +58,9 @@ test("offline persistence and backup entry points remain present", () => {
   assert.ok(html.includes('data-w="${esc(w)}">'));
   assert.ok(html.includes('data-say="${esc(d.w)}. ${esc(o.s)}"'));
   assert.ok(html.includes("stale=keys.filter"));
+  assert.ok(html.includes("const btn=(u,v,l)=>`<button data-u=\"${esc(u)}\" data-v=\"${esc(v)}\">"));
+  assert.ok(html.includes("<h2>${esc(c.h)}</h2>"));
+  assert.ok(html.includes("return out+esc(source.slice(last))"));
 });
 
 test("learning areas and Czech mixed practice remain wired", () => {
