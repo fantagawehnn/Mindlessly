@@ -87,6 +87,10 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Entdecken"}).waitFor();
       await page.locator('[data-interest="Sport"]').click();
       assert.equal(await page.locator('[data-interest="Sport"]').getAttribute("aria-pressed"),"true");
+      await page.locator("[data-personal-feed]").click();
+      await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
+      await page.getByRole("heading",{name:"Training adaptation and recovery"}).waitFor();
+      await page.getByText(/passende Beiträge aus 1 Themenbereichen gefunden/).waitFor();
       await page.locator('[data-search]').fill("Superkompensation");
       await page.locator('[data-search-go]').click();
       await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
