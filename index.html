@@ -1648,6 +1648,7 @@ show=function(v,options={}){
 document.addEventListener('input',e=>{
  if(e.target.id==='library-search')renderUnifiedLibraryLists();
 });
+document.addEventListener('click',e=>{if(e.target.closest('[data-library-learn]'))show('Čeština')});
 document.addEventListener('change',e=>{if(e.target.id==='library-filter')renderUnifiedLibraryLists()});
 document.addEventListener('click',e=>{
  const edit=e.target.closest('[data-kedit]');
