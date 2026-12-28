@@ -98,6 +98,13 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Neugier in Bewegung."}).waitFor();
       assert.equal(await page.locator(".czech-bridge").count(),0,"Discover should not repeat the separate Czech learning bridge; Czech practice is integrated into the feed");
       await page.locator(".language-feed-card").waitFor();
+      const mixedFeedOrder=await page.locator(".discover-feed").evaluate(el=>{
+        const children=[...el.children];
+        const languageIndex=children.findIndex(node=>node.matches(".language-feed-card"));
+        const knowledge=[...el.querySelectorAll(":scope > section[data-c]")];
+        return {languageIndex,fifthKnowledgeIndex:knowledge[4]?children.indexOf(knowledge[4]):-1};
+      });
+      assert.ok(mixedFeedOrder.languageIndex>=0&&mixedFeedOrder.fifthKnowledgeIndex>mixedFeedOrder.languageIndex,"Czech content should appear between knowledge cards, not only at the end of the feed");
       await page.locator('[data-feed-filter="Sport"]').evaluate(el=>el.click());
       const sportCards=page.locator(".discover-feed section[data-c]");
       assert.ok(await sportCards.count()>0,"Sport filter should show matching knowledge cards");
