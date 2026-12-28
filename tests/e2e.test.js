@@ -83,6 +83,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.getByRole("heading",{name:"Bibliothek"}).waitFor();
       await page.locator("#library-search").waitFor();
+      assert.equal(await page.locator(".library-stats").count(),0,"The archive should not repeat counts already shown by the result summary");
       assert.equal(await page.locator(".library-language-bridge").count(),0,"The library is a personal archive, not a second language dashboard");
       await page.locator("#library-add details.library-optional-fields").waitFor({state:"attached"});
       await page.locator("#library-add > summary").click();
@@ -290,6 +291,18 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Warum Wiederholung allein nicht genügt"}).waitFor();
       assert.match(await page.locator('#library-knowledge-list').textContent(),/Beim Lernen ist es hilfreich/);
       await page.getByRole("heading",{name:"Die 1%-Methode"}).waitFor();
+      const feedNote=page.locator("#library-feed-list .library-entry-tools").first();
+      await feedNote.waitFor();
+      assert.equal(await feedNote.locator("textarea[data-note]").isVisible(),false,"Feed notes should stay hidden until requested");
+      await feedNote.locator("summary").click();
+      await feedNote.locator("textarea[data-note]").fill("Merke ich mir");
+      await feedNote.locator("input[data-tag]").fill("Lernen");
+      await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
+      await page.locator("#nav button[data-route=\"Sammlung\"]").click();
+      const reopenedNote=page.locator("#library-feed-list .library-entry-tools").first();
+      await reopenedNote.locator("summary").click();
+      assert.equal(await reopenedNote.locator("textarea[data-note]").inputValue(),"Merke ich mir","Notes must persist after reload");
+      assert.equal(await reopenedNote.locator("input[data-tag]").inputValue(),"Lernen","Tags must persist after reload");
     });
     await t.test("study project creation and deletion",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
