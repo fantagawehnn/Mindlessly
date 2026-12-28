@@ -90,6 +90,10 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#globalSearch").fill("Superkompensation");
       await page.locator("#globalSearchResults").getByRole("button",{name:/Superkompensation/}).waitFor();
       await page.locator('#nav button[data-route="Entdecken"]').click();
+      await page.getByRole("heading",{name:"Neugier in Bewegung."}).waitFor();
+      await page.locator(".language-feed-card").waitFor();
+      await page.locator('[data-discover-mode="archive"]').evaluate(el=>el.click());
+      await page.locator('#discover-root [data-tab="Magazin"]').waitFor();
       await page.getByRole("heading",{name:"Entdecken"}).waitFor();
       await page.locator('[data-interest="Sport"]').click();
       assert.equal(await page.locator('[data-interest="Sport"]').getAttribute("aria-pressed"),"true");
@@ -146,7 +150,12 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#globalSearch").fill("Genitiv");
       await page.getByRole("button",{name:/Genitiv/}).first().waitFor();
       await page.locator('#nav button[data-route="Entdecken"]').click();
-      await page.locator(".czech-bridge").waitFor();
+      const feedMode=page.locator('[data-discover-mode="feed"]');
+      if(await feedMode.count())await feedMode.evaluate(el=>el.click());
+      await page.locator(".discover-feed").waitFor();
+      await page.locator(".language-feed-card").waitFor();
+      await page.locator('[data-discover-mode="archive"]').evaluate(el=>el.click());
+      await page.locator("#discover-root").waitFor();
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('.subnav button[data-subview="Studium"]').click();
       await page.locator(".czech-bridge").waitFor();
@@ -158,23 +167,29 @@ test("Mindlessly browser end-to-end",async t=>{
     await t.test("Czech vocabulary create, persist and delete",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('.subnav button[data-subview="Čeština"]').click();
+      await page.locator('#cz-words > summary').click();
       await page.locator("#czword").fill("zkouška");await page.locator("#czmeaning").fill("Prüfung");
       await page.locator("#czpron").fill("skouschka");await page.locator("#czexample").fill("Zkouška je zítra.");
       await page.locator("#czadd button[type=submit]").click();
+      await page.locator('#cz-words > summary').click();
       await page.locator("[data-czdel=\"zkouška\"]").waitFor();
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('.subnav button[data-subview="Čeština"]').click();
+      await page.locator('#cz-words > summary').click();
       await page.locator("[data-czdel=\"zkouška\"]").waitFor();
       page.once("dialog",dialog=>dialog.accept());await page.locator('[data-czdel="zkouška"]').click();
+      await page.locator('#cz-words > summary').click();
       await page.getByText("Du hast noch keine eigenen Wörter hinzugefügt.").waitFor();
     });
     await t.test("Czech grammar answer is stored",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator('#cz-practice > summary').click();
       await page.locator('[data-czg="byt1"][data-choice="0"]').click();
       assert.match(await page.locator('[data-czgcard="byt1"] .fb').textContent(),/Richtig/);
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
       await page.locator('.subnav button[data-subview="Čeština"]').click();
+      await page.locator('#cz-practice > summary').click();
       assert.match(await page.locator('[data-czgcard="byt1"] .fb').textContent(),/Richtig/);
     });
     await t.test("knowledge library create, search, edit and delete",async()=>{
@@ -192,6 +207,7 @@ test("Mindlessly browser end-to-end",async t=>{
     });
     await t.test("discover saved content is added to the personal knowledge library",async()=>{
       await page.locator('#nav button[data-route="Entdecken"]').click();
+      await page.locator('[data-discover-mode="archive"]').evaluate(el=>el.click());
       await page.locator('#discover-root [data-tab="Magazin"]').click();
       const psychology=page.locator('#discover-root [data-interest="Psychologie"]');if(await psychology.getAttribute("aria-pressed")!=="true")await psychology.click();
       await page.locator('#discover-root [data-tab="Impulse"]').click();

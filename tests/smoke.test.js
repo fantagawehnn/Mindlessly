@@ -74,6 +74,25 @@ test("offline persistence and backup entry points remain present", () => {
   assert.ok(html.includes(String.raw`source.matchAll(/\{(.+?)\}/g)`));
 });
 
+test("Entdecken combines knowledge, Czech practice and quizzes in one feed while retaining the magazine archive", () => {
+  assert.match(html, /function renderUnifiedDiscoverFeed\(\)/);
+  assert.match(html, /data-discover-mode="feed"/);
+  assert.match(html, /data-discover-mode="archive"/);
+  assert.match(html, /function discoverFeedWordQuestion\(word\)/);
+  assert.match(html, /function discoverFeedGrammarQuestion\(q\)/);
+  assert.match(html, /data-feed-filter=/);
+  assert.match(html, /const showBeforeDiscoverFeed=show/);
+});
+
+test("Czech learning is organized as a compact hub with expandable vocabulary, grammar and practice sections", () => {
+  assert.match(html, /function renderCzechLearningHub\(\)/);
+  assert.match(html, /id="cz-words"/);
+  assert.match(html, /id="cz-theory"/);
+  assert.match(html, /id="cz-practice"/);
+  assert.match(html, /data-cz-open=/);
+  assert.match(html, /Czech learning hub: compact overview/);
+});
+
 test("learning areas and Czech mixed practice remain wired", () => {
   assert.match(html, /views\.Studium/);
   assert.match(html, /views\.Wissen/);
