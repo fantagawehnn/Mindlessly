@@ -394,6 +394,10 @@ main.discover-mode .discover-feed section[data-c] .cover{min-height:190px}
 .library-media-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .library-media-actions button{margin:0;min-height:38px;padding:7px 12px;font-size:.78rem}
 @media(max-width:600px){#library-knowledge-list{grid-template-columns:1fr}.library-cover{height:205px}}
+</style><style>.cz-hub-achievements{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:13px;margin-top:14px}
+.cz-hub-achievements>small{width:100%;font-size:.66rem;font-weight:800;letter-spacing:.1em;color:var(--mute)}
+.cz-hub-achievements>span{display:inline-flex;align-items:center;border-radius:999px;padding:7px 11px;background:var(--lime);color:#24232D;font-size:.74rem;font-weight:700}
+.cz-hub-achievements>p{font-size:.8rem;color:var(--mute);margin:0}
 </style></head><body>
 <header id="hd"></header><main id="m"></main><div id="pop" hidden></div><nav id="nav"></nav><div id="boot" role="status">Deine Daten werden geladen …</div>
 <script>
@@ -1575,7 +1579,7 @@ dashboard=function(){
   : '';
  return '<div class="social-home">'+
  '<div class="social-greeting"><div><div class="social-eyebrow">'+new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})+'</div><h2>Was inspiriert dich heute?</h2><p>Ein Gedanke, eine neue Perspektive oder fünf Minuten Lernen – du entscheidest.</p></div></div>'+
- '<article class="social-feature"><div class="social-label">DEIN IMPULS · HEUTE</div><div><h3>'+(impulse?esc(impulse.h):'Wissen beginnt mit Neugier.')+'</h3><p>'+(impulse?esc(plain(impulse.x)):'Entdecke neue Themen, sammle Ideen und lerne in deinem eigenen Tempo.')+'</p><div class="social-feature-meta"><span>'+(impulse?esc(impulse.t)+' · '+esc(impulse.k):'MINDLESSLY')+'</span><span>·</span><span>Täglicher Wissensimpuls</span></div></div><div><button type="button" data-open="'+(impulse?impulse.i:0)+'">Beitrag entdecken ↗</button></div></article>'+
+ '<article class="social-feature"><div class="social-label">NEUER IMPULS</div><div><h3>'+(impulse?esc(impulse.h):'Wissen beginnt mit Neugier.')+'</h3><p>'+(impulse?esc(plain(impulse.x)):'Entdecke neue Themen, sammle Ideen und lerne in deinem eigenen Tempo.')+'</p><div class="social-feature-meta"><span>'+(impulse?esc(impulse.t)+' · '+esc(impulse.k):'MINDLESSLY')+'</span><span>·</span><span>Neue Empfehlung</span></div></div><div><button type="button" data-open="'+(impulse?impulse.i:0)+'">Beitrag entdecken ↗</button></div></article>'+
  '<div class="social-row-head"><h3>Dein nächster Lernmoment</h3></div><div class="social-quick-grid"><article class="social-quick word"><span class="social-label">ČEŠTINA · WORT DES TAGES</span><div><h3 lang="cs">'+esc(word||'Ahoj')+'</h3><p>'+esc(entry.d||'Hallo')+' · '+esc(entry.a||'')+'</p></div><button type="button" data-go-view="Čeština">Wortschatz öffnen</button></article>'+nextAction+'</div>'+
  activity+
  '<div class="social-search"><input id="globalSearch" placeholder="Alles durchsuchen – Themen, Bücher, Wörter …" aria-label="Mindlessly durchsuchen"><div id="globalSearchResults" class="search-results" hidden></div></div>'+
@@ -1694,16 +1698,24 @@ function renderCzechLearningHub(){
  const answered=Object.keys(S.czGrammar?.answers||{}).length;
  const review=(wquiz().replace('<section','<div').replace('</section>','</div>'))||'<p>Für heute ist keine Wortwiederholung fällig. Du kannst im Wortschatz neue Wörter entdecken.</p>';
  const grammarTotal=czGrammarQuestions.length;
- const grammarAnswered=Object.keys(S.czGrammar?.answers||{}).length;
- const grammarRight=S.czGrammar?.right||0;
- const grammarWrong=S.czGrammar?.wrong||0;
- const grammarAccuracy=grammarRight+grammarWrong?Math.round(grammarRight/(grammarRight+grammarWrong)*100):0;
+ const grammarAnswers=Object.values(S.czGrammar?.answers||{});
+ const grammarAnswered=grammarAnswers.length;
+ const grammarRight=grammarAnswers.filter(answer=>answer?.ok).length;
+ const grammarWrong=grammarAnswered-grammarRight;
+ const grammarAccuracy=grammarAnswered?Math.round(grammarRight/grammarAnswered*100):0;
  const wordsPracticed=Object.keys(S.w).filter(w=>W[w]&&(S.w[w].box||0)>0).length;
  const wordProgress=Math.round(known/Math.max(1,total)*100);
+ const hasLearningProgress=wordsPracticed>0||grammarAnswered>0;
+ const achievements=[
+  wordsPracticed>=1?'Erste Wörter geübt':'',
+  known>=5?'5 Wörter gefestigt':'',
+  grammarRight>=1?'Erste Grammatikfrage richtig':'',
+  grammarAnswered>=10?'10 Grammatikfragen beantwortet':''
+ ].filter(Boolean);
  return '<div class="cz-hub">'+
- '<div class="cz-hub-hero"><div class="eyebrow">MINDLESSLY · LERNEN</div><h1>Tschechisch, Schritt für Schritt.</h1><p>Ein klarer Lernort für deinen Wortschatz, Grammatik und kurze Übungseinheiten. Öffne immer nur den Bereich, an dem du gerade arbeiten möchtest.</p></header>'+
+ '<div class="cz-hub-hero"><div class="eyebrow">MINDLESSLY · LERNEN</div><h1>Tschechisch, Schritt für Schritt.</h1><p>Ein klarer Lernort für deinen Wortschatz, Grammatik und kurze Übungseinheiten. Öffne immer nur den Bereich, an dem du gerade arbeiten möchtest.</p></div>'+
  '<div class="cz-hub-stats"><div class="cz-hub-stat"><b>'+total+'</b><span>Wörter verfügbar</span></div><div class="cz-hub-stat"><b>'+known+'</b><span>Wörter gefestigt</span></div><div class="cz-hub-stat"><b>'+due+'</b><span>Wiederholungen fällig</span></div></div>'+
- '<div class="cz-hub-progress"><div class="cz-hub-progress-head"><div><small>DEIN LERNFORTSCHRITT</small><h2>Du machst Fortschritte.</h2></div><span>'+wordProgress+' % Wortschatz gefestigt</span></div><div class="cz-hub-progress-track"><i style="width:'+wordProgress+'%"></i></div><div class="cz-hub-progress-grid"><div><b>'+wordsPracticed+'</b><span>Wörter aktiv geübt</span></div><div><b>'+known+'</b><span>Wörter gefestigt</span></div><div><b>'+grammarAnswered+' / '+grammarTotal+'</b><span>Grammatikfragen beantwortet</span></div><div><b>'+grammarAccuracy+' %</b><span>Grammatik-Trefferquote · '+grammarRight+' richtig, '+grammarWrong+' falsch</span></div></div></div>'+
+ '<div class="cz-hub-progress"><div class="cz-hub-progress-head"><div><small>DEIN LERNFORTSCHRITT</small><h2>'+(hasLearningProgress?'Du machst Fortschritte.':'Dein Lernstart.')+'</h2></div><span>'+wordProgress+' % Wortschatz gefestigt</span></div><div class="cz-hub-progress-track"><i style="width:'+wordProgress+'%"></i></div><div class="cz-hub-progress-grid"><div><b>'+wordsPracticed+'</b><span>Wörter aktiv geübt</span></div><div><b>'+known+'</b><span>Wörter gefestigt</span></div><div><b>'+grammarAnswered+' / '+grammarTotal+'</b><span>Grammatikfragen beantwortet</span></div><div><b>'+grammarAccuracy+' %</b><span>Grammatik-Trefferquote · '+grammarRight+' richtig, '+grammarWrong+' falsch</span></div></div><div class="cz-hub-achievements"><small>DEINE ERFOLGE</small>'+(achievements.length?achievements.map(item=>'<span>'+esc(item)+'</span>').join(''):'<p>Deine ersten Erfolge erscheinen hier, sobald du Wörter übst oder Grammatikfragen beantwortest.</p>')+'</div></div>'+
  '<div class="cz-hub-shortcuts"><button type="button" data-cz-open="words"><b>Wortschatz</b><small>Wörter ansehen & ergänzen</small></button><button type="button" data-cz-open="theory"><b>Grammatik</b><small>Regeln verständlich erklärt</small></button><button type="button" data-cz-open="practice"><b>Üben</b><small>'+answered+' Aufgaben beantwortet</small></button></div>'+
  '<div class="cz-hub-review"><small>DEINE NÄCHSTE KLEINE EINHEIT</small><h2>Wiederholen statt nur lesen.</h2>'+review+'</div>'+
  '<details class="cz-hub-section" id="cz-words"><summary>Wortschatz & eigene Wörter</summary><div class="cz-hub-section-body">'+vocabulary+ownWords+'</div></details>'+
