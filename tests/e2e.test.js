@@ -116,8 +116,8 @@ test("Mindlessly browser end-to-end",async t=>{
       const other=await browser.newContext(),restorePage=await other.newPage();
       await restorePage.goto(origin,{waitUntil:"domcontentloaded"});await restorePage.locator("#boot").waitFor({state:"hidden"});
       await restorePage.locator("nav button").filter({hasText:"Ich"}).click();
-      await restorePage.evaluate(()=>{window.__impChangeCount=0;document.querySelector("#imp").addEventListener("change",()=>window.__impChangeCount++)});
-      await restorePage.locator("#imp").setInputFiles({name:"mindlessly-test-backup.json",mimeType:"application/json",buffer:Buffer.from(backup)});
+      await restorePage.evaluate(()=>{window.__impChangeCount=0;document.addEventListener("change",event=>{if(event.target.id==="imp")window.__impChangeCount++})});
+      await restorePage.locator("#imp").setInputFiles({name:"mindlessly-test-backup.json",mimeType:"application/json",buffer:Buffer.from(backup)});\n      await restorePage.locator("#imp").dispatchEvent("change");
       await restorePage.waitForTimeout(1000);
       const restoreDiagnostics=await restorePage.evaluate(()=>({changes:window.__impChangeCount,files:document.querySelector("#imp")?.files?.length,inputId:document.querySelector("#imp")?.id,status:document.querySelector("#sync")?.textContent}));
       assert.match(restoreDiagnostics.status||"",/Sicherung eingelesen/,"Backup restore diagnostics: "+JSON.stringify(restoreDiagnostics));
