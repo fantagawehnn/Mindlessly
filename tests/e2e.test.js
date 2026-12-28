@@ -63,6 +63,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("nav button").filter({hasText:"Čeština"}).click();
       await page.locator("#czword").fill("zkouška");await page.locator("#czmeaning").fill("Prüfung");
       await page.locator("#czpron").fill("skouschka");await page.locator("#czexample").fill("Zkouška je zítra.");
+      await page.locator("#czadd button[type=submit]").click();
       await page.locator("[data-czdel=\"zkouška\"]").waitFor();
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
       await page.locator("[data-czdel=\"zkouška\"]").waitFor();
@@ -115,7 +116,9 @@ test("Mindlessly browser end-to-end",async t=>{
       await restorePage.goto(origin,{waitUntil:"domcontentloaded"});await restorePage.locator("#boot").waitFor({state:"hidden"});
       await restorePage.locator("nav button").filter({hasText:"Ich"}).click();
       await restorePage.locator("#imp").setInputFiles({name:"mindlessly-test-backup.json",mimeType:"application/json",buffer:Buffer.from(backup)});
-      await restorePage.waitForFunction(()=>document.querySelector("#sync")?.textContent.includes("Sicherung eingelesen"),null,{timeout:10000});
+      await restorePage.waitForTimeout(1000);
+      const restoreStatus=await restorePage.locator("#sync").textContent();
+      assert.match(restoreStatus||"",/Sicherung eingelesen/,"Backup restore status: "+restoreStatus);
       await restorePage.locator("nav button").filter({hasText:"Wissen"}).click();
       await restorePage.getByRole("heading",{name:"Sicherungs-Testeintrag"}).waitFor();await other.close();
     });
