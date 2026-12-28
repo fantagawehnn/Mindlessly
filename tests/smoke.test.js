@@ -39,7 +39,7 @@ test("all locally referenced library assets exist", () => {
   refs.add("lib/pdf.min.mjs");
   refs.add("lib/pdf.worker.min.mjs");
   assert.ok(html.includes("from './lib/pdf.min.mjs'"));
-  assert.ok(html.includes("workerSrc='lib/pdf.worker.min.mjs'"));
+  assert.match(html, /GlobalWorkerOptions\\.workerSrc=new URL\\('\\.\\/lib\\/pdf\\.worker\\.min\\.mjs',import\\.meta\\.url\\)/);
   assert.ok(refs.size > 0, "expected local library references");
   for (const ref of refs) assert.ok(existsSync(join(root, ref)), `Missing local asset: ${ref}`);
 });
@@ -74,4 +74,19 @@ test("backup restore includes personal learning areas and OCR is connected", () 
   for (const key of ["czCustom","czGrammar","czMixed","knowledge","learn","model","orig","ui"]) assert.ok(html.includes("'" + key + "'"), `Backup preview should recognize ${key}`);
   assert.match(html, /fetch\('ocr\?lang=deu&psm=11'/);
   assert.match(html, /Import fehlgeschlagen:/);
+});
+
+
+test("local storage handles unavailable databases and aborted transactions", () => {
+  assert.match(html, /indexedDB\\.open\\('mindlessly',1\\)/);
+  assert.match(html, /q\\.onerror=\\(\\)=>reject/);
+  assert.match(html, /transaction\\.onabort=\\(\\)=>reject/);
+  assert.match(html, /idbSaveChain/);
+  assert.match(html, /addEventListener\\('pagehide'/);
+  assert.match(html, /store-status/);
+});
+
+test("PDF import waits for the local PDF module before reading files", () => {
+  assert.match(html, /window\\.pdfReady=import\\('\\.\\/lib\\/pdf\\.min\\.mjs'\\)/);
+  assert.match(html, /await window\\.pdfReady;const d=await pdfjsLib\\.getDocument/);
 });
