@@ -71,7 +71,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('.subnav button[data-subview="Studium"]').click();
       assert.equal(await page.locator('.subnav button[aria-current="page"]').textContent(),"Lernprojekte");
       await page.locator('#nav button[data-route="Sammlung"]').click();
-      await page.getByRole("heading",{name:"Deine Bibliothek."}).waitFor();
+      await page.getByRole("heading",{name:"Bibliothek"}).waitFor();
       await page.locator("#library-search").waitFor();
       assert.equal(await page.locator(".library-language-bridge").count(),0,"The library is a personal archive, not a second language dashboard");
       await page.locator("#library-add details.library-optional-fields").waitFor({state:"attached"});
@@ -83,12 +83,12 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(await page.locator(".library-media-card.book h3").textContent(),"Test Book Cover","Books should appear as cover-led library cards");
       await page.locator('#nav button[data-route="Profil"]').click();
       await page.locator(".profile-hero").waitFor();
-      assert.ok(await page.locator(".profile-hero").evaluate(el=>el.getBoundingClientRect().height>100),"Profile hero must not inherit the 64px app-header height");
+      assert.ok(await page.locator(".profile-hero").evaluate(el=>el.getBoundingClientRect().height<80),"Profile heading should stay compact");
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('.subnav button[data-subview="Čeština"]').click();
       await page.locator(".cz-hub-progress").waitFor();
       assert.ok(await page.locator(".cz-hub-progress").evaluate(el=>el.getBoundingClientRect().height>100),"Learning progress should be visible as a real section");
-      assert.equal(await page.locator(".cz-hub-hero").evaluate(el=>el.tagName),"DIV","The learning hero must use valid, unambiguous layout markup");
+      assert.equal(await page.locator(".cz-hub-hero").count(),0,"Learning should start with the actual learning controls, not an explanatory hero");
       await page.locator(".cz-hub-achievements").waitFor();
       await page.goBack();
       await page.goBack();
@@ -103,13 +103,13 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.route("https://openlibrary.org/search.json**",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({docs:[{key:"/works/OL123W",title:"Test Book",author_name:["Test Author"],first_publish_year:2020,subject:["Psychology"]}]})}));
       await page.route("https://api.crossref.org/works**",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({message:{items:[{DOI:"10.1000/test-doi",title:["Training adaptation and recovery"],author:[{given:"Alex",family:"Example"}],published:{"date-parts":[[2025]]}, "container-title":["Journal of Sport Science"],URL:"https://doi.org/10.1000/test-doi"}]}})}));
       await page.locator('#nav button[data-route="Feed"]').click();
-      await page.getByRole("heading",{name:"Was inspiriert dich heute?"}).waitFor();
+      await page.locator(".social-greeting").waitFor();
       assert.equal(await page.locator(".header-progress-track").count(),0,"The unexplained colored header bar should be removed");
       assert.match(await page.locator("#hd").textContent(),/Tagesziel/,"Header progress must be labelled in plain language");
       const firstImpulse=(await page.locator(".social-feature h3").textContent())?.trim();
       await page.reload({waitUntil:"domcontentloaded"});
       await page.locator("#boot").waitFor({state:"hidden",timeout:10000});
-      await page.getByRole("heading",{name:"Was inspiriert dich heute?"}).waitFor();
+      await page.locator(".social-greeting").waitFor();
       const nextImpulse=(await page.locator(".social-feature h3").textContent())?.trim();
       assert.notEqual(nextImpulse,firstImpulse,"A fresh app session should rotate the home recommendation");
       assert.equal(await page.locator(".social-topics").count(),0,"Start should not show topic chips that all lead to the same destination");
@@ -120,7 +120,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#globalSearch").fill("Superkompensation");
       await page.locator("#globalSearchResults").getByRole("button",{name:/Superkompensation/}).waitFor();
       await page.locator('#nav button[data-route="Entdecken"]').click();
-      await page.getByRole("heading",{name:"Neugier in Bewegung."}).waitFor();
+      await page.locator(".discover-feed").waitFor();
+      assert.equal(await page.locator(".feed-intro,.discover-feed-head,.feed-source-note").count(),0,"Discover should not add explanatory copy around the learning content");
       assert.equal(await page.locator(".czech-bridge").count(),0,"Discover should not repeat the separate Czech learning bridge; Czech practice is integrated into the feed");
       assert.equal(await page.locator(".language-feed-card").count(),0,"The daily Czech word should not be duplicated in Discover");
       assert.equal(await page.locator(".discover-feed").getByText("WORT DES TAGES").count(),0,"Discover should not repeat the Start daily word label");
@@ -131,7 +132,7 @@ test("Mindlessly browser end-to-end",async t=>{
       const feedScroll=await page.locator("#m").evaluate(el=>({scrollHeight:el.scrollHeight,clientHeight:el.clientHeight,overflowY:getComputedStyle(el).overflowY}));
       assert.ok(feedScroll.scrollHeight>feedScroll.clientHeight,"Discover feed should have a scrollable full document");
       assert.equal(feedScroll.overflowY,"auto","Discover must scroll in the main content area");
-      await page.locator(".feed-source-note").scrollIntoViewIfNeeded();
+      await page.locator(".discover-feed section[data-c]").last().scrollIntoViewIfNeeded();
       assert.ok(await page.locator("#m").evaluate(el=>el.scrollTop>0),"The bottom of Discover must be reachable by scrolling");
       await page.locator('[data-feed-filter="Alle"]').evaluate(el=>el.click());
       await page.locator('[data-discover-mode="archive"]').evaluate(el=>el.click());
@@ -180,7 +181,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByText("Superkompensation beschreibt eine Anpassungsreaktion").first().waitFor();
       await context.setOffline(false);
       await page.locator('#nav button[data-route="Sammlung"]').click();
-      await page.getByRole("heading",{name:"Deine Bibliothek."}).waitFor();
+      await page.getByRole("heading",{name:"Bibliothek"}).waitFor();
       await page.locator("#library-search").waitFor();
       await page.locator('#nav button[data-route="Profil"]').click();
       await page.getByRole("heading",{name:"Dein Profil."}).waitFor();
