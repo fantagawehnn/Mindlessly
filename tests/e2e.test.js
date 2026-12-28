@@ -68,6 +68,12 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('.subnav button[data-subview="Čeština"]').click();
       assert.equal(await page.locator('.subnav button[aria-current="page"]').textContent(),"Tschechisch");
+      await page.getByRole("heading",{name:"Tschechisch, Schritt für Schritt."}).waitFor();
+      assert.equal(await page.locator(".cz-hub-stats,.cz-hub-shortcuts").count(),0,"The Czech hub should not repeat progress tiles and navigation shortcuts");
+      await page.locator("#cz-words").waitFor();
+      await page.locator("#cz-theory").waitFor();
+      await page.locator("#cz-practice").waitFor();
+      assert.match(await page.locator("#cz-practice summary").textContent(),/\\d+\\s*\\/\\s*\\d+/);
       await page.locator('.subnav button[data-subview="Studium"]').click();
       assert.equal(await page.locator('.subnav button[aria-current="page"]').textContent(),"Lernprojekte");
       await page.locator('#nav button[data-route="Sammlung"]').click();
