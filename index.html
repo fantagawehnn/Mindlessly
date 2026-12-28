@@ -138,6 +138,7 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;m
 @media(max-width:460px){.library-stats{gap:7px}.library-stat{padding:10px}.library-stat b{font-size:1.45rem}.library-tools{align-items:stretch;flex-direction:column}.library-tools select{max-width:none;width:100%}.library-section>summary{padding:15px}}
 
 /* Library archive refinement: focus on saved knowledge, not language progress */
+.library-entry-tools{margin-top:7px}.library-entry-tools>summary{display:inline-grid;place-items:center;list-style:none;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;cursor:pointer;color:var(--mute)}.library-entry-tools>summary::-webkit-details-marker{display:none}.library-entry-tool-fields{padding-top:7px}.library-entry-details{border-top:1px solid var(--line);margin:9px 0;padding-top:8px}.library-entry-details>summary{font-size:.78rem;color:var(--mute);cursor:pointer}.library-entry-details p{font-size:.82rem;line-height:1.45}.library-entry-details a{color:var(--buoy);text-decoration:none}.library-feed-title{margin:0;text-align:left;width:100%;font-weight:700}.library-media-actions button{width:36px;height:36px;min-height:36px;padding:0;display:grid;place-items:center;border-radius:50%;font-size:1rem}
 .library-entry-list>article{border:1px solid var(--line);border-radius:18px;padding:15px;margin:10px 0;background:var(--surface)}
 .library-entry-list>article>button{margin:0 0 7px;text-align:left;width:100%;font-weight:700}
 .library-entry-meta{display:flex;gap:7px;flex-wrap:wrap;color:var(--mute);font-size:.76rem;margin:0 0 9px}
@@ -1256,22 +1257,24 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  const kCard=x=>{
   const link=kSafe(x.url),cover=kSafe(x.cover);
   const kind=x.type==='book'?'book':x.type==='article'?'article':'impulse';
-  const label=kind==='book'?'BUCH':kind==='article'?'MAGAZIN · ARTIKEL':'WISSENSIMPULS';
+  const label=kind==='book'?'BUCH':kind==='article'?'ARTIKEL':'IMPULS';
   const artwork=cover
    ? '<div class="library-cover '+kind+'"><img src="'+esc(cover)+'" alt="Cover: '+esc(x.title)+'" loading="lazy"></div>'
-   : '<div class="library-cover '+kind+'"><span>'+label+'</span><strong>'+esc(x.title)+'</strong><small>'+esc(x.author||x.sourceLabel||'MINDLESSLY')+'</small></div>';
-  return '<article class="library-media-card '+kind+'">'+artwork+'<div class="library-media-content">'+
-   '<div class="library-entry-meta"><span>'+label+'</span><span>·</span><span>'+esc(x.year||'Jahr nicht angegeben')+'</span></div>'+
-   '<h3>'+esc(x.title)+'</h3><p class="library-author">'+esc(x.author||'Autor/in nicht angegeben')+'</p>'+
-   (x.origin?'<p class="library-entry-origin">Aus Entdecken · '+esc(x.sourceLabel||'')+'</p>':'')+
+   : '<div class="library-cover '+kind+'"><span>'+label+'</span><small>'+esc(x.author||x.sourceLabel||'MINDLESSLY')+'</small></div>';
+  const detailContent=
    (x.summary?'<p>'+esc(x.summary)+'</p>':'')+
    (x.central?'<p><b>Kernaussage</b><br>'+esc(x.central)+'</p>':'')+
    (x.method?'<p><b>Methodik / Aufbau</b><br>'+esc(x.method)+'</p>':'')+
    (x.results?'<p><b>Erkenntnisse</b><br>'+esc(x.results)+'</p>':'')+
-   (x.limits?'<p><b>Limitationen / kritische Einordnung</b><br>'+esc(x.limits)+'</p>':'')+
+   (x.limits?'<p><b>Limitationen</b><br>'+esc(x.limits)+'</p>':'')+
    (x.notes?'<p><b>Meine Notizen</b><br>'+esc(x.notes)+'</p>':'')+
-   '<p><small>'+ (link?'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Originalquelle öffnen ↗</a>':'Keine Quellen-URL hinterlegt')+'</small></p>'+
-   '<div class="library-media-actions"><button type="button" data-kedit="'+esc(x.id)+'">Bearbeiten</button><button type="button" data-kdel="'+esc(x.id)+'" aria-label="Eintrag löschen">Eintrag löschen</button></div>'+
+   (link?'<p><a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Originalquelle öffnen ↗</a></p>':'');
+  return '<article class="library-media-card '+kind+'">'+artwork+'<div class="library-media-content">'+
+   '<div class="library-entry-meta"><span>'+label+'</span><span>·</span><span>'+esc(x.year||'')+'</span></div>'+
+   '<h3>'+esc(x.title)+'</h3><p class="library-author">'+esc(x.author||'Autor/in nicht angegeben')+'</p>'+
+   (x.origin?'<p class="library-entry-origin">Aus Entdecken · '+esc(x.sourceLabel||'')+'</p>':'')+
+   (detailContent?'<details class="library-entry-details"><summary>Inhalt & Notizen</summary>'+detailContent+'</details>':'')+
+   '<div class="library-media-actions"><button type="button" data-kedit="'+esc(x.id)+'" aria-label="Bearbeiten" title="Bearbeiten">✎</button><button type="button" data-kdel="'+esc(x.id)+'" aria-label="Eintrag löschen" title="Eintrag löschen">×</button></div>'+
    '</div></article>';
  };
  function knowledgeView(){
@@ -1864,37 +1867,36 @@ function renderUnifiedLibraryLists(){
  if(clear)clear.hidden=!searching;
  const noResults=!matched;
  if(empty){empty.hidden=!noResults;empty.textContent=searching?'Keine passenden Einträge gefunden. Prüfe Suchbegriff oder Filter.':'Deine Bibliothek ist noch leer. Speichere Beiträge im Feed oder übernimm Inhalte aus Entdecken.';}
- if($('library-feed-list'))$('library-feed-list').innerHTML=feedItems.map(c=>'<article><div class="library-entry-meta"><span>'+esc(c.t)+'</span><span>·</span><span>'+esc(c.k)+'</span></div><button type="button" data-open="'+esc(c.i)+'">'+esc(c.h)+'</button><textarea data-note="'+esc(c.i)+'" aria-label="Notiz zu '+esc(c.h)+'" placeholder="Eigene Notiz zum Beitrag">'+esc(S.note[c.i]||'')+'</textarea><input data-tag="'+esc(c.i)+'" aria-label="Tags zu '+esc(c.h)+'" placeholder="Tags, z. B. Training, Ideen" value="'+esc(S.tags?.[c.i]||'')+'"></article>').join('');
+ if($('library-feed-list'))$('library-feed-list').innerHTML=feedItems.map(c=>'<article class="library-feed-card"><div class="library-entry-meta"><span>'+esc(c.t)+'</span><span>·</span><span>'+esc(c.k)+'</span></div><button type="button" class="library-feed-title" data-open="'+esc(c.i)+'">'+esc(c.h)+'</button><details class="library-entry-tools"><summary aria-label="Notiz und Tags" title="Notiz und Tags">✎</summary><div class="library-entry-tool-fields"><textarea data-note="'+esc(c.i)+'" aria-label="Notiz zu '+esc(c.h)+'" placeholder="Eigene Notiz">'+esc(S.note[c.i]||'')+'</textarea><input data-tag="'+esc(c.i)+'" aria-label="Tags zu '+esc(c.h)+'" placeholder="Tags" value="'+esc(S.tags?.[c.i]||'')+'"></div></details></article>').join('');
  if($('library-knowledge-list'))$('library-knowledge-list').innerHTML=knowledgeItems.slice().reverse().map(kCard).join('');
 }
 
 function unifiedLibraryView(){
  S.tags??={};S.note??={};
- const feedCount=C.filter(c=>S.save[c.i]).length,items=kItems(),notes=Object.keys(S.note||{}).filter(i=>S.save[i]&&String(S.note[i]).trim()).length+items.filter(x=>String(x.notes||'').trim()).length;
+ const feedCount=C.filter(c=>S.save[c.i]).length,items=kItems();
  const books=items.filter(x=>x.type==='book').length,papers=items.filter(x=>x.type==='article').length,impulses=items.filter(x=>x.type==='impulse').length;
  const hasFeed=feedCount>0,hasKnowledge=items.length>0;
  return '<div class="library-page">'+
  '<header class="library-hero"><h2>Bibliothek</h2></header>'+
- '<div class="library-stats"><div class="library-stat"><b>'+(feedCount+items.length)+'</b><span>Gespeicherte Einträge</span></div><div class="library-stat"><b>'+feedCount+'</b><span>Feed-Beiträge</span></div><div class="library-stat"><b>'+notes+'</b><span>Eigene Notizen</span></div></div>'+
  '<div class="library-tools"><input id="library-search" placeholder="Suchen" aria-label="Bibliothek durchsuchen"><select id="library-filter" aria-label="Bibliothek nach Inhalt filtern"><option value="all">Alle Inhalte</option><option value="feed">Feed-Beiträge</option><option value="book">Bücher ('+books+')</option><option value="article">Artikel ('+papers+')</option><option value="impulse">Impulse ('+impulses+')</option></select></div><div class="library-search-meta"><span id="library-results-summary" role="status" aria-live="polite"></span><label class="library-notes-toggle"><input type="checkbox" id="library-notes-only"> Nur Einträge mit Notizen</label><button type="button" id="library-clear" data-library-clear hidden>Zurücksetzen</button></div><div id="library-topics" class="library-topics" hidden></div>'+
  '<p id="library-filter-empty" class="library-empty library-filter-empty" hidden>Für diesen Filter sind noch keine Einträge vorhanden.</p>'+
- (hasFeed?'<details class="library-section" id="library-feed-section" open><summary>Gespeicherte Feed-Beiträge · '+feedCount+'</summary><div class="library-section-body library-entry-list"><div id="library-feed-list"></div></div></details>':'')+
- (hasKnowledge?'<details class="library-section" id="library-knowledge-section" '+(hasFeed?'':'open')+'><summary>Bücher, Artikel & Impulse · '+items.length+'</summary><div class="library-section-body"><div id="library-knowledge-list"></div></div></details>':'')+
+ (hasFeed?'<details class="library-section" id="library-feed-section" open><summary>Feed · '+feedCount+'</summary><div class="library-section-body library-entry-list"><div id="library-feed-list"></div></div></details>':'')+
+ (hasKnowledge?'<details class="library-section" id="library-knowledge-section" '+(hasFeed?'':'open')+'><summary>Wissen · '+items.length+'</summary><div class="library-section-body"><div id="library-knowledge-list"></div></div></details>':'')+
  (!hasFeed&&!hasKnowledge?'<div class="library-empty">Noch keine Einträge</div>':'')+
- '<details class="library-section library-add" id="library-add"><summary aria-label="Eintrag hinzufügen">＋</summary><div class="library-add-form"><form id="kform">'+
+ '<details class="library-section library-add" id="library-add"><summary aria-label="Eintrag hinzufügen" title="Eintrag hinzufügen">＋</summary><div class="library-add-form"><form id="kform">'+
  '<label>Art des Inhalts<select id="ktype"><option value="book">Buch</option><option value="article">Wissenschaftlicher Artikel</option><option value="impulse">Wissensimpuls</option></select></label>'+
  '<label>Titel<input id="ktitle" required maxlength="240" placeholder="Titel des Buchs oder Artikels"></label>'+
  '<label>Autor/in<input id="kauthor" maxlength="180" placeholder="Autorinnen und Autoren"></label>'+
  '<label>Jahr<input id="kyear" maxlength="20" placeholder="Erscheinungsjahr"></label>'+
  '<label>Quelle, DOI oder URL<input id="kurl" type="url" placeholder="https://doi.org/..."></label>'+
  '<label>Kurze Zusammenfassung<textarea id="ksummary" rows="3" placeholder="Worum geht es?"></textarea></label>'+
- '<details class="library-optional-fields"><summary>Weitere Details ergänzen (optional)</summary><div class="fields">'+
- '<label>Kernaussage / wichtigste Idee<textarea id="kcentral" rows="2"></textarea></label>'+
- '<label>Methodik / Aufbau<textarea id="kmeth" rows="2" placeholder="Bei Artikeln: Studiendesign, Stichprobe und Methode."></textarea></label>'+
- '<label>Erkenntnisse / zentrale Inhalte<textarea id="kresults" rows="2"></textarea></label>'+
- '<label>Limitationen / kritische Einordnung<textarea id="klimits" rows="2"></textarea></label></div></details>'+
+ '<details class="library-optional-fields"><summary>Weitere Details (optional)</summary><div class="fields">'+
+ '<label>Kernaussage<textarea id="kcentral" rows="2"></textarea></label>'+
+ '<label>Methodik<textarea id="kmeth" rows="2"></textarea></label>'+
+ '<label>Erkenntnisse<textarea id="kresults" rows="2"></textarea></label>'+
+ '<label>Limitationen<textarea id="klimits" rows="2"></textarea></label></div></details>'+
  '<label>Meine Notizen<textarea id="knotes" rows="2"></textarea></label>'+
- '<button type="submit">In Bibliothek speichern</button></form></div></details>'+
+ '<button type="submit">Speichern</button></form></div></details>'+
  '</div>';
 }
 views.Gemerkt=unifiedLibraryView;
