@@ -125,9 +125,9 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(await page.locator(".czech-bridge").count(),0,"Discover should not repeat the separate Czech learning bridge; Czech practice is integrated into the feed");
       assert.equal(await page.locator(".language-feed-card").count(),0,"The daily Czech word should not be duplicated in Discover");
       assert.equal(await page.locator(".discover-feed").getByText("WORT DES TAGES").count(),0,"Discover should not repeat the Start daily word label");
-      await page.locator('[data-feed-filter="Wissen"]').evaluate(el=>el.click());
+      await page.locator('[data-feed-filter="Wissen"]').first().evaluate(el=>el.click());
       assert.ok(await page.locator(".discover-feed section[data-c]").count()>0,"The Wissen filter should show knowledge cards");
-      await page.locator('[data-feed-filter="Sport"]').evaluate(el=>el.click());
+      await page.locator('[data-feed-filter="Sport"]').first().evaluate(el=>el.click());
       const sportCards=page.locator(".discover-feed section[data-c]");
       assert.ok(await sportCards.count()>0,"Sport filter should show matching knowledge cards");
       assert.equal(await sportCards.evaluateAll(nodes=>nodes.every(node=>node.dataset.topic==="Sport")),true,"Sport filter must not include other topics");
