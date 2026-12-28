@@ -181,6 +181,7 @@ test("Start is a continuous mixed feed and Discover opens separate topic worlds"
   assert.match(html, /discoverFeedWordQuestion/);
   assert.match(html, /S\.discoverMode\?\?='archive'/);
   assert.match(html, /data-topic=/);
-  assert.match(html, /md-topic-grid/);
-  assert.match(html, /md-topic-header/);
+  const discover = readFileSync(join(root, "lib/discover.js"), "utf8");
+  assert.match(discover, /md-topic-grid/);
+  assert.match(discover, /md-topic-header/);
 });
