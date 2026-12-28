@@ -190,6 +190,15 @@ test("Mindlessly browser end-to-end",async t=>{
       page.once("dialog",dialog=>dialog.accept());await page.locator('[data-kdel]').click();
       await page.getByText("Noch keine Einträge. Füge oben dein erstes Buch oder deinen ersten Artikel hinzu.").waitFor();
     });
+    await t.test("discover saved content is added to the personal knowledge library",async()=>{
+      await page.locator('#nav button[data-route="Entdecken"]').click();
+      await page.locator('#discover-root [data-tab="Impulse"]').click();
+      await page.locator('#discover-root [data-save="imp-01"]').click();
+      await page.locator('#nav button[data-route="Sammlung"]').click();
+      await page.locator('.subnav button[data-subview="Wissen"]').click();
+      await page.getByRole("heading",{name:"Warum Wiederholung allein nicht genügt"}).waitFor();
+      assert.match(await page.locator('#klist').textContent(),/Entdecken|WISSENSIMPULS/);
+    });
     await t.test("study project creation and deletion",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('.subnav button[data-subview="Studium"]').click();await page.locator("#pn").fill("Browser-Testprojekt");
