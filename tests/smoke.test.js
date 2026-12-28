@@ -84,6 +84,15 @@ test("Entdecken combines knowledge, Czech practice and quizzes in one feed while
   assert.match(html, /const showBeforeDiscoverFeed=show/);
 });
 
+test("Czech learning is organized into progressive vocabulary and grammar modules", () => {
+  assert.match(html, /data-cz-module="vocab"/);
+  assert.match(html, /data-cz-module="basics"/);
+  assert.match(html, /data-cz-module="cases"/);
+  assert.match(html, /data-cz-module="practice"/);
+  assert.match(html, /Heute üben/);
+  assert.match(html, /Eigene Wörter hinzufügen/);
+});
+
 test("learning areas and Czech mixed practice remain wired", () => {
   assert.match(html, /views\.Studium/);
   assert.match(html, /views\.Wissen/);
