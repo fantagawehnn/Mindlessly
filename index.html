@@ -787,6 +787,40 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  <div id="klist">${items.slice().reverse().map(kCard).join('')||'<p>Noch keine Einträge. Füge oben dein erstes Buch oder deinen ersten Artikel hinzu.</p>'}</div>`;
  }
  views.Wissen=knowledgeView;
+
+ // ---- Persönlicher Tschechisch-Wortschatz ----
+ S.czCustom??={};Object.assign(W,S.czCustom);
+ const czBase=views.Čeština;
+ views.Čeština=()=>czBase()+`
+ <h3 style="margin-top:24px">Eigene Wörter hinzufügen</h3>
+ <p>Ergänze Wörter aus deinem Alltag, Unterricht oder Gesprächen. Sie werden in deinen persönlichen Wiederholungswortschatz aufgenommen.</p>
+ <form id="czadd">
+ <label>Tschechisches Wort<input id="czword" required maxlength="60" placeholder="např. voda"></label>
+ <label>Deutsche Bedeutung<input id="czmeaning" required maxlength="120" placeholder="z. B. Wasser"></label>
+ <label>Aussprachehilfe (optional)<input id="czpron" maxlength="100" placeholder="z. B. wo-da"></label>
+ <label>Beispielsatz (optional)<textarea id="czexample" rows="2" maxlength="300" placeholder="Voda je studená."></textarea></label>
+ <button type="submit">Wort zum Lernwortschatz hinzufügen</button>
+ </form>
+ <h3>Meine eigenen Wörter (${Object.keys(S.czCustom).length})</h3>
+ ${Object.keys(S.czCustom).length?Object.entries(S.czCustom).map(([w,o])=>`<p style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>${esc(w)}</b> – ${esc(o.d)} <button type="button" data-czdel="${esc(w)}">Entfernen</button></p>`).join(''):'<small>Du hast noch keine eigenen Wörter hinzugefügt.</small>'}
+ `;
+ document.addEventListener('submit',e=>{
+ if(e.target.id!=='czadd')return;e.preventDefault();
+ const word=$('czword').value.trim(),meaning=$('czmeaning').value.trim();
+ if(!word||!meaning)return;
+ if(W[word]&&!S.czCustom[word]){alert('Dieses Wort ist bereits im Grundwortschatz vorhanden.');return}
+ const item={d:meaning,a:$('czpron').value.trim()||word,s:$('czexample').value.trim()||word+' – '+meaning};
+ S.czCustom[word]=item;W[word]=item;
+ S.w[word]??={box:0,due:Date.now()};
+ save();show('Čeština');
+ });
+ document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-czdel]');if(!b)return;
+ const word=b.dataset.czdel;
+ if(!confirm('Eigenes Wort aus dem Wortschatz entfernen?'))return;
+ delete S.czCustom[word];delete W[word];delete S.w[word];save();show('Čeština');
+ });
+
  document.addEventListener('submit',e=>{
  if(e.target.id!=='kform')return;
  e.preventDefault();
