@@ -2,12 +2,11 @@
 
 ## Produktentscheidung
 
-Der Bereich Entdecken kombiniert drei Formate: ein redaktionelles Magazin mit externen Fundstellen, kurze Wissensimpulse und einen durchsuchbaren Buchkatalog. Interessen steuern die Auswahl. Nutzerinnen und Nutzer müssen keine Magazintexte selbst anlegen.
+Entdecken hat einen gemeinsamen, einspaltigen Feed aus redaktionellen Wissensimpulsen und externen Fundstellen. Themenfilter, Suche und Sortierung steuern denselben Strom; getrennte Magazin- und Impulsbereiche entfallen. Bücher und Merkliste bleiben als fokussierte Nebenbereiche erreichbar. Der separate Entdecken-Feed der App führt außerdem Wissen, Quiz und Tschechisch-Übungen zusammen.
 
 ## Datenquellen
 
-- **Magazin:** Wikimedia/Wikipedia-Suche und verlinkte Originalseiten. Suchtreffer werden mit Titel, Snippet, Themenzuordnung, Seiten-ID und kanonischem Link gespeichert. Die App zeigt die Quelle und öffnet den Originalbeitrag.
-- **Impulse:** kurze, eigenständig formulierte Lern- und Denkimpulse; externe Artikel können als Einstieg und Quelle verknüpft werden. Ein Impuls ist keine wörtliche Kopie eines geschützten Artikels.
+- **Feed:** kurze, eigenständig formulierte Lernimpulse sowie Wikimedia/Wikipedia-Fundstellen und Crossref-Metadaten. Externe Beiträge werden mit Quelle und Original-Link angezeigt; geschützte Volltexte werden nicht kopiert.
 - **Bücher:** Open Library Search API für den externen Katalog. Ein kleiner, integrierter Startbestand macht bekannte Werke auch offline sichtbar. Katalogmetadaten und Cover-IDs werden lokal zwischengespeichert. Inhaltszusammenfassungen sind nur dann vorhanden, wenn sie separat erstellt und als solche gekennzeichnet wurden.
 
 ## Offline-first
