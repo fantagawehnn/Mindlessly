@@ -52,8 +52,12 @@ test("offline persistence and backup entry points remain present", () => {
   assert.ok(html.includes("navigator.serviceWorker.register('./sw.js'"));
   assert.ok(sw.includes("lib/pdf.worker.min.mjs"));
   assert.ok(sw.includes("lib/pdf.min.mjs"));
+  assert.ok(sw.includes('caches.open("ocr")'));
   assert.ok(html.includes("pdfjsLib.getDocument"));
   assert.ok(!html.includes("cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174"));
+  assert.ok(html.includes('data-w="${esc(w)}">'));
+  assert.ok(html.includes('data-say="${esc(d.w)}. ${esc(o.s)}"'));
+  assert.ok(html.includes("stale=keys.filter"));
 });
 
 test("learning areas and Czech mixed practice remain wired", () => {
