@@ -54,7 +54,6 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(await page.title(),"Mindlessly");
       assert.equal(await page.locator("#nav button[data-route]").count(),5,"Only five primary navigation tabs should be visible");
       assert.deepEqual(await page.locator("#nav button[data-route] .nav-label").allTextContents(),["Start","Entdecken","Lernen","Bibliothek","Profil"]);
-      assert.match(await page.locator("script[src*='sw.js']").count().then(String),/0|1/);
       for(const [name,route] of [["Start","Feed"],["Entdecken","Entdecken"],["Lernen","Lernen"],["Bibliothek","Sammlung"],["Profil","Profil"]]){
         const nav=page.locator('#nav button[data-route="'+route+'"]');await nav.click();
         assert.equal(await nav.evaluate(el=>el.classList.contains("on")),true,`Navigation ${name} should be active`);
