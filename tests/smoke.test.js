@@ -36,7 +36,10 @@ test("all locally referenced library assets exist", () => {
   const refs = new Set();
   for (const match of html.matchAll(/(?:src|href)=["'](lib\/[^"']+)["']/g)) refs.add(match[1]);
   for (const match of html.matchAll(/url\(["']?(lib\/[^'")]+)["']?\)/g)) refs.add(match[1]);
-  for (const match of html.matchAll(/(?:from\\s+|workerSrc\\s*=\\s*)["']\\.?\\/?(lib\\/[^"']+)["']/g)) refs.add(match[1]);
+  refs.add("lib/pdf.min.mjs");
+  refs.add("lib/pdf.worker.min.mjs");
+  assert.ok(html.includes("from './lib/pdf.min.mjs'"));
+  assert.ok(html.includes("workerSrc='lib/pdf.worker.min.mjs'"));
   assert.ok(refs.size > 0, "expected local library references");
   for (const ref of refs) assert.ok(existsSync(join(root, ref)), `Missing local asset: ${ref}`);
 });
