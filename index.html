@@ -989,6 +989,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  document.addEventListener('input',e=>{if(e.target.id==='ksearch')renderKnowledgeList()});
  document.addEventListener('change',e=>{if(e.target.id==='kfilter')renderKnowledgeList()});
 
+I.Start=I.Feed;
 $('nav').setAttribute('aria-label','Hauptnavigation');
 $('nav').innerHTML=[['Start','Feed'],['Entdecken','Entdecken'],['Lernen','Lernen'],['Sammlung','Sammlung'],['Profil','Profil']].map(([label,route])=>'<button type="button" data-route="'+route+'" aria-label="'+label+'">'+ic(route)+label+'</button>').join('');
 $('nav').onclick=e=>{const b=e.target.closest('[data-route]');if(b)show(b.dataset.route)};
@@ -1012,5 +1013,5 @@ function lib(){const q=($('lq')?.value||'').toLowerCase(),k=$('lk')?.value||'';c
 return a.map(c=>`<p><button data-open="${c.i}">${c.h}</button><small>${c.t}, ${c.k}</small><textarea data-note="${c.i}" aria-label="Notiz" placeholder="Deine Notiz">${esc(S.note[c.i]||'')}</textarea><input data-tag="${c.i}" aria-label="Sammlungen" placeholder="Sammlungen, z. B. Klausur, Bachelorarbeit" value="${esc(S.tags?.[c.i]||'')}"></p>`).join('')||'<p>Keine Treffer. Speichere Karten im Feed.</p>'}
 views.Gemerkt=()=>`<h2>Deine Bibliothek</h2><input id="lq" placeholder="Suchen" aria-label="Suchen"><select id="lk" aria-label="Thema"><option value="">Alle Themen</option>${T.map(t=>`<option>${t}</option>`).join('')}</select><p>${[...new Set(Object.values(S.tags||{}).join(',').split(',').map(x=>x.replace(/["<&]/g,'').trim()).filter(Boolean))].map(t=>`<button data-coll="${esc(t)}">${esc(t)}</button>`).join('')}</p><div id="lib">${lib()}</div>`;
 document.addEventListener('input',e=>{const n=e.target.dataset.note;if(n!=null){S.note[n]=e.target.value;save()}if(['lq','lk'].includes(e.target.id))$('lib').innerHTML=lib()});
-hd();show('Feed',{replace:true});
+hd();let initialView='Feed';try{const candidate=decodeURIComponent(location.hash.slice(1));if(views[candidate])initialView=candidate}catch{}show(initialView,{replace:true});
 </script></body></html>
