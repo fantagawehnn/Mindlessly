@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import vm from "node:vm";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
@@ -18,7 +19,7 @@ function mainInlineScript(source) {
 }
 
 test("main application JavaScript parses", () => {
-  assert.doesNotThrow(() => new Function(mainInlineScript(html)));
+  try { new vm.Script(mainInlineScript(html), {filename:"index-inline.js"}); } catch (error) { throw new Error(error.stack || error.message); }
 });
 
 test("service worker JavaScript parses", () => {
@@ -30,7 +31,7 @@ test("social editorial design is active and installed PWAs receive a fresh app s
   assert.match(html, /class="social-feature"/);
   assert.match(html, /--coral:#FF735F/);
   assert.match(html, /\.md-card:nth-child\(5n\+1\)/);
-  assert.match(sw, /mindlessly-v18-quiet-visual/);
+  assert.match(sw, /mindlessly-v19-discover-feed/);
   assert.match(html, /navigator\.serviceWorker\.register\('\.\/sw\.js'.*\.then\(reg=>reg\.update\(\)\)/);
   assert.match(html, /controllerchange/);
 });
