@@ -1760,7 +1760,7 @@ function renderUnifiedDiscoverFeed(){
  }else{
   blocks.push(...knowledge,...language);
  }
- const topicButtons=['Alle','Wissen','Tschechisch','Quiz',...T].map(t=>'<button type="button" data-feed-filter="'+esc(t)+'" class="'+(filter===t?'active':'')+'" aria-pressed="'+(filter===t?'true':'false')+'">'+(t==='Alle'?'⌂':t==='Wissen'?'◈':t==='Tschechisch'?'Č':t==='Quiz'?'?':esc(t))+'</button>').join('');
+ const topicButtons=[...new Set(['Alle','Wissen','Tschechisch','Quiz',...T])].map(t=>'<button type="button" data-feed-filter="'+esc(t)+'" class="'+(filter===t?'active':'')+'" aria-pressed="'+(filter===t?'true':'false')+'">'+(t==='Alle'?'⌂':t==='Wissen'?'◈':t==='Tschechisch'?'Č':t==='Quiz'?'?':esc(t))+'</button>').join('');
  return '<div class="discover-feed">'+discoverModeSwitch()+
  '<div class="discover-feed-filters" aria-label="Feed filtern">'+topicButtons+'</div>'+
  (blocks.length?blocks.join(''):'<div class="discover-empty">Keine Inhalte</div>')+'</div>';
