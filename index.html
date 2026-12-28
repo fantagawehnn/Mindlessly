@@ -1609,7 +1609,7 @@ function renderCzechLearningHub(){
  const ownParts=legacy.split(ownMarker);
  const grammarParts=(ownParts[1]||'').split(grammarMarker);
  const practiceParts=(grammarParts[1]||'').split(practiceMarker);
- const vocabulary=(ownParts[0]||'').replace('<h2>Dein Wortschatz</h2>','').replace(/<section data-wq="[\\s\\S]*?<\\/section>/,'');
+ const vocabulary=(ownParts[0]||'').replace('<h2>Dein Wortschatz</h2>','').replace(/<section data-wq="[\s\S]*?<\/section>/,'');
  const ownWords=ownMarker+(grammarParts[0]||'');
  const grammarTheory=practiceParts[0]||'';
  const grammarPractice=practiceMarker+(practiceParts[1]||'');
