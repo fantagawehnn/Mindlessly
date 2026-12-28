@@ -1054,7 +1054,7 @@ function czechBridge(){
   ['Akkusativ maskulin belebt','Bei vielen maskulinen belebten Substantiven entspricht der Akkusativ dem Genitiv.','student → studenta · vidím studenta']
  ];
  const g=grammar[Math.floor(Date.now()/DAY)%grammar.length];
- return '<aside class="czech-bridge"><div class="czech-bridge-head"><small>TScheCHISCH · DEIN TÄGLICHER SPRACHIMPULS</small><span>'+due+' fällig</span></div><div class="czech-bridge-grid"><div><small>WORT DES TAGES</small><h3 lang="cs">'+esc(word||'')+'</h3><details><summary>Bedeutung und Beispiel aufdecken</summary><p><b>'+esc(entry.d||'')+'</b> · '+esc(entry.a||'')+'</p><p lang="cs">'+esc(entry.s||'')+'</p></details></div><div><small>GRAMMATIK IN 30 SEKUNDEN</small><h3>'+g[0]+'</h3><p>'+g[1]+'</p><p lang="cs">'+g[2]+'</p></div></div><div class="czech-bridge-foot"><span>'+known+' Wörter sicher · '+words.length+' im Grundwortschatz</span><button type="button" data-go-view="Čeština">Weiter Tschechisch lernen ↗</button></div></aside>';
+ return '<aside class="czech-bridge"><div class="czech-bridge-head"><small>TSCHECHISCH · DEIN TÄGLICHER SPRACHIMPULS</small><span>'+due+' fällig</span></div><div class="czech-bridge-grid"><div><small>WORT DES TAGES</small><h3 lang="cs">'+esc(word||'')+'</h3><details><summary>Bedeutung und Beispiel aufdecken</summary><p><b>'+esc(entry.d||'')+'</b> · '+esc(entry.a||'')+'</p><p lang="cs">'+esc(entry.s||'')+'</p></details></div><div><small>GRAMMATIK IN 30 SEKUNDEN</small><h3>'+g[0]+'</h3><p>'+g[1]+'</p><p lang="cs">'+g[2]+'</p></div></div><div class="czech-bridge-foot"><span>'+known+' Wörter sicher · '+words.length+' im Grundwortschatz</span><button type="button" data-go-view="Čeština">Weiter Tschechisch lernen ↗</button></div></aside>';
 }
 function dashboard(){
  roll();
@@ -1109,8 +1109,8 @@ function globalSearchRender(value){
  let html='';
  if(cards.length)html+='<small>WISSENSKARTEN</small>'+cards.map(c=>'<p><button type="button" data-open="'+c.i+'">'+esc(c.h)+' <small>'+esc(c.t)+'</small></button></p>').join('');
  if(books.length)html+='<small>BÜCHER UND ARTIKEL</small>'+books.map(x=>'<p><button type="button" data-go-view="Wissen">'+esc(x.title)+' <small>'+(x.type==='book'?'Buch':'Artikel')+'</small></button></p>').join('');
- if(words.length)html+='<small>TScheCHISCH</small>'+words.map(w=>'<p><button type="button" data-go-view="Čeština">'+esc(w)+' – '+esc(W[w].d)+'</button></p>').join('');
-  if(grammar.length)html+='<small>TScheCHISCHE GRAMMATIK</small>'+grammar.map(g=>'<p><button type="button" data-go-view="Čeština">'+esc(g.topic)+' · '+esc(g.prompt)+'</button></p>').join('');
+ if(words.length)html+='<small>TSCHECHISCH</small>'+words.map(w=>'<p><button type="button" data-go-view="Čeština">'+esc(w)+' – '+esc(W[w].d)+'</button></p>').join('');
+  if(grammar.length)html+='<small>TSCHECHISCHE GRAMMATIK</small>'+grammar.map(g=>'<p><button type="button" data-go-view="Čeština">'+esc(g.topic)+' · '+esc(g.prompt)+'</button></p>').join('');
  if(projects.length)html+='<small>LERNPROJEKTE</small>'+projects.map(p=>'<p><button type="button" data-open-project="'+esc(p.id)+'">'+esc(p.name)+'</button></p>').join('');
  host.innerHTML=html||'<p class="muted-note">Keine Treffer in deinen Inhalten gefunden.</p>';host.hidden=false;
 }
