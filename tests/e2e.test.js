@@ -92,7 +92,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await page.getByRole("heading",{name:"Neugier in Bewegung."}).waitFor();
       await page.locator(".language-feed-card").waitFor();
-      await page.locator('[data-discover-mode="archive"]').evaluate(el=>el.click());
+      await page.locator('[data-discover-mode="archive"]').click();
+      await page.locator('#discover-root [data-tab="Magazin"]').waitFor();
       await page.getByRole("heading",{name:"Entdecken"}).waitFor();
       await page.locator('[data-interest="Sport"]').click();
       assert.equal(await page.locator('[data-interest="Sport"]').getAttribute("aria-pressed"),"true");
