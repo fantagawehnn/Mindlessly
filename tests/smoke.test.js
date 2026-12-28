@@ -25,6 +25,15 @@ test("service worker JavaScript parses", () => {
   assert.doesNotThrow(() => new Function(sw));
 });
 
+test("social editorial design is active and installed PWAs receive a fresh app shell", () => {
+  assert.match(html, /class="social-home"/);
+  assert.match(html, /class="social-feature"/);
+  assert.match(html, /--coral:#FF735F/);
+  assert.match(html, /\.md-card:nth-child\(5n\+1\)/);
+  assert.match(sw, /mindlessly-v14-editorial/);
+  assert.match(html, /navigator\.serviceWorker\.register\('\.\/sw\.js'.*\.then\(reg=>reg\.update\(\)\)/);
+});
+
 test("PWA manifest is valid and scoped to the app directory", () => {
   assert.equal(manifest.name, "Mindlessly");
   assert.equal(manifest.start_url, "./index.html");
