@@ -9,8 +9,8 @@ box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-b
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:inherit}[hidden]{display:none!important}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--fg);font:1.0625rem/1.6 Figtree,system-ui,sans-serif;display:flex;flex-direction:column}
 h2,h3,.big,.brand{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.12;margin:0 0 8px}h2{font-size:2rem}p{margin:0 0 16px}a{color:inherit}small{display:block;font-size:.875rem;color:var(--mute)}
-header{display:flex;justify-content:space-between;align-items:center;padding:10px 24px;font-size:.875rem;position:relative}.brand{font-size:1.25rem;margin:0}
-header i{position:absolute;left:0;bottom:0;height:3px;background:var(--buoy);transition:width .5s}
+#hd{display:flex;justify-content:space-between;align-items:center;padding:10px 24px;font-size:.875rem;position:relative}.brand{font-size:1.25rem;margin:0}
+#hd i{position:absolute;left:0;bottom:0;height:3px;background:var(--buoy);transition:width .5s}
 main{flex:1;min-height:0;overflow:hidden auto}main.feed{scroll-snap-type:y mandatory}
 section{height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;padding:32px 24px;max-width:600px;margin:auto}
 .pad{max-width:600px;margin:auto;padding:24px;animation:in .25s}@keyframes in{from{opacity:0;transform:translateY(8px)}}@keyframes pop{50%{transform:scale(1.3)}}
@@ -31,7 +31,7 @@ section[data-c]{padding:0}.body{padding:24px}.lead{font-size:1.25rem;line-height
 svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}.more{animation:in .3s;border-top:1px solid var(--line);padding-top:16px}
 .cz{all:unset;cursor:pointer;color:var(--buoy);font-style:italic;border-bottom:2px dotted}.cs{font:italic 1.125rem 'Young Serif';color:var(--buoy)}
 section[data-q] button,section[data-wq] button{display:block;width:100%;text-align:left;margin-bottom:12px}section[data-q],section[data-wq]{display:flex;flex-direction:column;justify-content:safe center}.fb:not(:empty){animation:in .3s}
-#nav{display:flex;gap:4px;width:100%;box-sizing:border-box;padding:4px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);z-index:5}#nav button{flex:1 1 0;min-width:0;margin:0;border:0;background:none;padding:7px 1px;font-size:.7rem;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border-radius:12px;white-space:nowrap}#nav button.on{background:color-mix(in srgb,var(--buoy) 12%,transparent);color:var(--buoy);font-weight:600}#nav .ic{width:21px;height:21px;flex:none}#nav .nav-label{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px;padding:0;border:0;background:none}.subnav button{margin:0;padding:8px 14px;min-height:40px;border-radius:24px;font-size:.9rem}.subnav button.on{background:var(--fg);color:var(--bg)}@media(min-width:900px){body{display:block}header{margin-left:196px;height:68px}main{height:calc(100dvh - 124px);margin-left:196px}#nav{position:fixed;left:0;top:0;bottom:0;width:180px;flex-direction:column;justify-content:flex-start;gap:8px;padding:28px 12px;border-top:0;border-right:1px solid var(--line)}#nav button{flex:0 0 auto;min-height:52px;flex-direction:row;justify-content:flex-start;gap:12px;padding:10px 14px;font-size:.92rem}#nav button .ic{width:20px;height:20px}#nav .nav-label{font-size:.92rem}section{max-width:760px}.pad{max-width:900px}}
+#nav{display:flex;gap:4px;width:100%;box-sizing:border-box;padding:4px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);z-index:5}#nav button{flex:1 1 0;min-width:0;margin:0;border:0;background:none;padding:7px 1px;font-size:.7rem;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border-radius:12px;white-space:nowrap}#nav button.on{background:color-mix(in srgb,var(--buoy) 12%,transparent);color:var(--buoy);font-weight:600}#nav .ic{width:21px;height:21px;flex:none}#nav .nav-label{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px;padding:0;border:0;background:none}.subnav button{margin:0;padding:8px 14px;min-height:40px;border-radius:24px;font-size:.9rem}.subnav button.on{background:var(--fg);color:var(--bg)}@media(min-width:900px){body{display:block}#hd{margin-left:196px;height:68px}main{height:calc(100dvh - 124px);margin-left:196px}#nav{position:fixed;left:0;top:0;bottom:0;width:180px;flex-direction:column;justify-content:flex-start;gap:8px;padding:28px 12px;border-top:0;border-right:1px solid var(--line)}#nav button{flex:0 0 auto;min-height:52px;flex-direction:row;justify-content:flex-start;gap:12px;padding:10px 14px;font-size:.92rem}#nav button .ic{width:20px;height:20px}#nav .nav-label{font-size:.92rem}section{max-width:760px}.pad{max-width:900px}}
 #pop{position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom,0px));max-width:560px;margin:auto;background:var(--fg);color:var(--bg);border-radius:24px;padding:24px;animation:in .25s}#pop small{color:inherit}#pop b{font:2rem 'Young Serif'}#pop button{color:var(--fg)}
 .meter{height:10px;border-radius:9px;background:var(--line);margin:4px 0 16px}.meter i{display:block;height:100%;border-radius:9px;background:var(--buoy)}
 .hero{display:flex;gap:24px;margin:16px 0 32px}.hero b{display:block;font:2.5rem 'Young Serif'}
@@ -204,10 +204,10 @@ body{background:var(--bg);color:var(--fg);font-size:16px;line-height:1.55;letter
 h2,h3,.big,.brand{letter-spacing:-.035em}
 h2{font-size:clamp(1.9rem,6vw,2.7rem)}
 p{line-height:1.58}
-header{height:64px;padding:10px clamp(16px,3vw,32px);background:var(--bg);z-index:6}
+#hd{height:64px;padding:10px clamp(16px,3vw,32px);background:var(--bg);z-index:6}
 .brand-lockup{display:flex;align-items:baseline;gap:10px}.brand{font-size:1.35rem;letter-spacing:-.06em}.brand-tag{font-size:.68rem;letter-spacing:.11em;text-transform:uppercase;color:var(--mute)}
 .header-progress{display:flex;align-items:center;gap:10px;font-size:.75rem;color:var(--mute)}.header-progress-track{width:74px;height:5px;border-radius:9px;background:var(--line);overflow:hidden}.header-progress-track i{display:block;height:100%;border-radius:9px;background:var(--coral)}
-header>i{display:none}
+#hd>i{display:none}
 main{background:var(--bg)}
 .pad{max-width:1080px;padding:clamp(18px,3vw,34px);animation:in .24s ease-out}
 button,input,select,textarea{border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);box-shadow:none}
@@ -322,7 +322,7 @@ section[data-c]{max-width:none;padding:0;scroll-snap-align:start}
 .hero{border-radius:var(--radius-lg)}
 #pop{box-shadow:var(--shadow-soft)}
 @media(max-width:600px){
- header{height:58px;padding:8px 16px}.brand-tag{display:none}
+ #hd{height:58px;padding:8px 16px}.brand-tag{display:none}
  .header-progress-track{width:42px}
  .social-greeting{display:block}.social-greeting h2{font-size:2.55rem}
  .social-feature{min-height:255px;border-radius:26px}
@@ -343,7 +343,7 @@ section[data-c]{max-width:none;padding:0;scroll-snap-align:start}
  section[data-c] .cover{min-height:42%;border-radius:0 0 28px 28px}
 }
 @media(min-width:900px){
- body{display:block}header{margin-left:196px;height:68px}
+ body{display:block}#hd{margin-left:196px;height:68px}
  main{height:calc(100dvh - 124px);margin-left:196px}
  #nav{width:180px;padding:28px 12px}
  .social-home{padding:12px 8px 48px}
@@ -355,6 +355,49 @@ section[data-c]{max-width:none;padding:0;scroll-snap-align:start}
 .social-home-activity{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px;padding-top:14px;border-top:1px solid var(--line)}
 .social-home-activity span{font-size:.76rem;color:var(--mute);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 11px}
 @media(max-width:520px){.social-quick-grid{grid-template-columns:1fr}.social-quick{min-height:132px}}
+</style><style>/* Quality repair: isolate the app header from editorial page headers and make
+   the mixed discovery stream a single, fully scrollable document. */
+#hd{display:flex;justify-content:space-between;align-items:center;gap:12px;height:64px;padding:10px clamp(16px,3vw,32px);font-size:.875rem;position:relative;flex:none}
+#hd .brand{margin:0}
+.header-progress-label{font-size:.76rem;color:var(--mute);white-space:nowrap}
+main.discover-mode{overflow-x:hidden;overflow-y:auto;scroll-snap-type:none;overscroll-behavior:contain}
+main.discover-mode .discover-feed{overflow:visible;min-height:0;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+main.discover-mode .discover-feed section{height:auto;min-height:0;max-height:none;overflow:visible;scroll-snap-align:none;scroll-snap-stop:normal}
+main.discover-mode .discover-feed section[data-c] .cover{min-height:190px}
+@media(min-width:900px){main.discover-mode .discover-feed section[data-c],main.discover-mode .discover-feed section[data-q],main.discover-mode .discover-feed section[data-wq],main.discover-mode .discover-feed section[data-czgcard]{min-height:0}}
+.cz-hub-progress{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin:12px 0 20px}
+.cz-hub-progress-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.cz-hub-progress-head small{font-size:.68rem;letter-spacing:.1em;color:var(--mute);font-weight:700}
+.cz-hub-progress-head h2{font-size:1.45rem;margin:5px 0}
+.cz-hub-progress-head>span{font-size:.78rem;color:var(--mute)}
+.cz-hub-progress-track{height:9px;border-radius:20px;background:var(--line);overflow:hidden;margin:12px 0 16px}
+.cz-hub-progress-track i{display:block;height:100%;border-radius:20px;background:var(--coral)}
+.cz-hub-progress-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cz-hub-progress-grid>div{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:11px}
+.cz-hub-progress-grid b{display:block;font:1.45rem 'Young Serif';line-height:1.15;margin-bottom:5px;overflow-wrap:anywhere}
+.cz-hub-progress-grid span{display:block;font-size:.72rem;color:var(--mute);line-height:1.35}
+@media(max-width:520px){.cz-hub-progress{padding:14px}.cz-hub-progress-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#library-knowledge-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.library-entry-list>article.library-media-card{display:flex;flex-direction:column;overflow:hidden;padding:0;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;min-width:0}
+.library-cover{height:190px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:17px;color:#24232D;overflow:hidden;background:linear-gradient(145deg,var(--lavender),var(--rose))}
+.library-cover.book{background:linear-gradient(145deg,#b8a7f5,#f2b6c5)}
+.library-cover.article{background:linear-gradient(145deg,#8dc9ed,#c8e879)}
+.library-cover.impulse{background:linear-gradient(145deg,#f4d77c,#ff735f)}
+.library-cover>span{font-size:.62rem;font-weight:800;letter-spacing:.13em}
+.library-cover>strong{font:1.35rem/1.12 'Young Serif';max-width:95%;overflow-wrap:anywhere}
+.library-cover>small{font-size:.7rem;color:#24232D}
+.library-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.library-media-content{padding:15px;min-width:0}
+.library-media-content h3{font:1.25rem/1.2 'Young Serif';margin:7px 0}
+.library-media-content>p{font-size:.88rem;line-height:1.5}
+.library-media-content .library-author,.library-media-content .library-entry-origin{font-size:.76rem;color:var(--mute);margin:0 0 9px}
+.library-media-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.library-media-actions button{margin:0;min-height:38px;padding:7px 12px;font-size:.78rem}
+@media(max-width:600px){#library-knowledge-list{grid-template-columns:1fr}.library-cover{height:205px}}
+</style><style>.cz-hub-achievements{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:13px;margin-top:14px}
+.cz-hub-achievements>small{width:100%;font-size:.66rem;font-weight:800;letter-spacing:.1em;color:var(--mute)}
+.cz-hub-achievements>span{display:inline-flex;align-items:center;border-radius:999px;padding:7px 11px;background:var(--lime);color:#24232D;font-size:.74rem;font-weight:700}
+.cz-hub-achievements>p{font-size:.8rem;color:var(--mute);margin:0}
 </style></head><body>
 <header id="hd"></header><main id="m"></main><div id="pop" hidden></div><nav id="nav"></nav><div id="boot" role="status">Deine Daten werden geladen …</div>
 <script>
@@ -457,7 +500,7 @@ const $=id=>document.getElementById(id),m=$('m'),DAY=864e5,IV=[0,1,3,7,21];
 const level=()=>1+Math.floor(Math.sqrt(S.pts/50));
 function streak(){let n=0,d=new Date();if(!S.days.includes(today()))d.setDate(d.getDate()-1);while(S.days.includes(d.toLocaleDateString('sv'))){n++;d.setDate(d.getDate()-1)}return n}
 function roll(){if(S.day!==today()){S.day=today();S.n=0}}
-function hd(){roll();$('hd').innerHTML=`<span class="brand">mindlessly</span><span>${S.n} von ${S.goal} heute</span><i style="width:${Math.min(100,S.n/S.goal*100)}%"></i>`;document.documentElement.dataset.theme=S.theme}
+function hd(){roll();$('hd').innerHTML=`<span class="brand">mindlessly</span><span class="header-progress-label">Tagesziel · ${S.n} von ${S.goal}</span>`;document.documentElement.dataset.theme=S.theme}
 // Tschechisch: je nach Stufe 1-3 Wörter pro Karte
 function cz(text,c){const source=String(text??'');let out='',last=0;for(const m of source.matchAll(/\{(.+?)\}/g)){out+=esc(source.slice(last,m.index));const w=m[1],o=W[w],b=S.w[w]?.box||0;if(!o)out+=esc(m[0]);else if(c.used>=S.cz)out+=esc(o.d);else{c.used++;out+=`<button class="cz" data-w="${esc(w)}">${esc(w)}</button>${b<2?` <small style="display:inline">(${esc(o.d)})</small>`:''}`}last=m.index+m[0].length}return out+esc(source.slice(last))}
 const I={like:'M12 20S3 14.5 3 8.5C3 4 9 3 12 7c3-4 9-3 9 1.500C21 14.500 12 20 12 20Z',save:'M6 3h12v18l-6-4-6 4Z',share:'M12 15V3M8 7l4-4 4 4M5 12v9h14v-9',Feed:'M4 4h16v7H4zM4 15h16v5H4z',Entdecken:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14m5 12 5 5',Gemerkt:'M6 3h12v18l-6-4-6 4Z','Čeština':'M4 4h16v12H10l-6 4Z',Ich:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c1-8 15-8 16 0',Lernen:'M4 5h16v14H4zM8 9h8M8 13h5',Sammlung:'M5 4h14v16H5zM8 8h8M8 12h8',Profil:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c1-8 15-8 16 0'};
@@ -1106,17 +1149,27 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  I.Wissen='M4 4h16v16H4zM8 8h8M8 12h8M8 16h5';
  const kSafe=u=>{try{const x=new URL(u);return ['http:','https:'].includes(x.protocol)?x.href:''}catch{return''}};
  const kItems=()=>S.knowledge.items||[];
- const kCard=x=>{const link=kSafe(x.url);return `<article class="hero" style="display:block;margin:12px 0;padding:16px;border:1px solid var(--line);border-radius:16px">
- <small>${x.type==='book'?'BUCH':x.type==='impulse'?'WISSENSIMPULS':'WISSENSCHAFTLICHER ARTIKEL'} · ${esc(x.year||'Jahr nicht angegeben')}</small>
- <h3 style="margin-top:6px">${esc(x.title)}</h3><p><small>${esc(x.author||'Autor/in nicht angegeben')}</small></p>${x.origin?'<p><small>Aus Entdecken · '+esc(x.sourceLabel||'')+'</small></p>':''}
- ${x.summary?'<p>'+esc(x.summary)+'</p>':''}
- ${x.central?'<p><b>Kernaussage</b><br>'+esc(x.central)+'</p>':''}
- ${x.method?'<p><b>Methodik / Aufbau</b><br>'+esc(x.method)+'</p>':''}
- ${x.results?'<p><b>Erkenntnisse</b><br>'+esc(x.results)+'</p>':''}
- ${x.limits?'<p><b>Limitationen / kritische Einordnung</b><br>'+esc(x.limits)+'</p>':''}
- ${x.notes?'<p><b>Meine Notizen</b><br>'+esc(x.notes)+'</p>':''}
- <p><small>${link?'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Originalquelle öffnen ↗</a>':'Keine Quellen-URL hinterlegt'}</small></p>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-kedit="${esc(x.id)}">Bearbeiten</button><button type="button" data-kdel="${esc(x.id)}" aria-label="Eintrag löschen">Eintrag löschen</button></div></article>`};
+ const kCard=x=>{
+  const link=kSafe(x.url),cover=kSafe(x.cover);
+  const kind=x.type==='book'?'book':x.type==='article'?'article':'impulse';
+  const label=kind==='book'?'BUCH':kind==='article'?'MAGAZIN · ARTIKEL':'WISSENSIMPULS';
+  const artwork=cover
+   ? '<div class="library-cover '+kind+'"><img src="'+esc(cover)+'" alt="Cover: '+esc(x.title)+'" loading="lazy"></div>'
+   : '<div class="library-cover '+kind+'"><span>'+label+'</span><strong>'+esc(x.title)+'</strong><small>'+esc(x.author||x.sourceLabel||'MINDLESSLY')+'</small></div>';
+  return '<article class="library-media-card '+kind+'">'+artwork+'<div class="library-media-content">'+
+   '<div class="library-entry-meta"><span>'+label+'</span><span>·</span><span>'+esc(x.year||'Jahr nicht angegeben')+'</span></div>'+
+   '<h3>'+esc(x.title)+'</h3><p class="library-author">'+esc(x.author||'Autor/in nicht angegeben')+'</p>'+
+   (x.origin?'<p class="library-entry-origin">Aus Entdecken · '+esc(x.sourceLabel||'')+'</p>':'')+
+   (x.summary?'<p>'+esc(x.summary)+'</p>':'')+
+   (x.central?'<p><b>Kernaussage</b><br>'+esc(x.central)+'</p>':'')+
+   (x.method?'<p><b>Methodik / Aufbau</b><br>'+esc(x.method)+'</p>':'')+
+   (x.results?'<p><b>Erkenntnisse</b><br>'+esc(x.results)+'</p>':'')+
+   (x.limits?'<p><b>Limitationen / kritische Einordnung</b><br>'+esc(x.limits)+'</p>':'')+
+   (x.notes?'<p><b>Meine Notizen</b><br>'+esc(x.notes)+'</p>':'')+
+   '<p><small>'+ (link?'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Originalquelle öffnen ↗</a>':'Keine Quellen-URL hinterlegt')+'</small></p>'+
+   '<div class="library-media-actions"><button type="button" data-kedit="'+esc(x.id)+'">Bearbeiten</button><button type="button" data-kdel="'+esc(x.id)+'" aria-label="Eintrag löschen">Eintrag löschen</button></div>'+
+   '</div></article>';
+ };
  function knowledgeView(){
  const items=kItems(),books=items.filter(x=>x.type==='book'),papers=items.filter(x=>x.type==='article');
  return `<h2>Wissenswelt</h2><p>Deine persönliche Sammlung aus Büchern, Forschung und eigenen Gedanken. Alles wird zunächst auf diesem Gerät gespeichert.</p>
@@ -1153,6 +1206,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
    author:String(item.author||'').slice(0,180),
    sourceLabel:String(item.sourceLabel||item.source||(isBook?'Buchkatalog':'Wissensimpuls')).slice(0,180),
    year:item.year||'',
+   cover:kSafe(item.cover||''),
    url:kSafe(item.url||''),
    summary:String(item.summary||item.body||item.excerpt||item.description||'').slice(0,12000),
    central:Array.isArray(item.keyIdeas)?item.keyIdeas.join(' · '):String(item.detail||'').slice(0,3000),
@@ -1193,7 +1247,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  const card=b.closest('[data-czgcard]');
  card.querySelectorAll('[data-czg]').forEach(x=>{x.disabled=true;if(+x.dataset.choice===q.answer)x.classList.add('on')});
  card.querySelector('.fb').textContent=(ok?'Richtig! ':'Noch nicht. Richtig ist: ')+q.options[q.answer];
- save();
+ save();refreshCzechProgress();
  });
 
  document.addEventListener('click',e=>{
@@ -1207,7 +1261,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  card.querySelectorAll('[data-czmix]').forEach(x=>{x.disabled=true;if(+x.dataset.choice===q.answer)x.classList.add('on')});
  card.querySelector('.fb').textContent=(ok?'Richtig! ':'Richtige Antwort: ')+q.options[q.answer];
  const summary=card.parentElement.querySelector('p');if(summary){const done=state.order.filter(id=>state.answers[id]).length,correct=state.order.filter(id=>state.answers[id]?.ok).length;summary.innerHTML='<b>'+done+' von '+state.order.length+' beantwortet · '+correct+' richtig</b>'}
- save();
+ save();refreshCzechProgress();
  });
  // ---- Persönlicher Tschechisch-Wortschatz ----
  S.czCustom??={};Object.assign(W,S.czCustom);
@@ -1350,7 +1404,7 @@ if(d.w){const o=W[d.w];S.w[d.w]??={box:0,due:Date.now()+DAY};$('pop').innerHTML=
 else if(d.say)say(d.say);else if(d.x)$('pop').hidden=true;
 else if(d.open){show('Feed');feed(+d.open)}
 else if(d.ans){const ok=d.ans==='1',w=sec.dataset?.wq,store=w?S.w:S.q,id=w||sec.dataset.q,old=store[id]?.box||0,box=ok?Math.min(4,old+1):0;store[id]={box,due:Date.now()+IV[box]*DAY};S.asked++;if(ok){S.right++;S.pts+=10}
-sec.querySelectorAll('[data-ans]').forEach(x=>{x.disabled=true;if(x.dataset.ans==='1')x.classList.add('on')});sec.querySelector('.fb').textContent=(ok?'Richtig. ':'Noch nicht. Richtig ist die markierte Antwort. ')+(w?W[w].s:C[id].x.replace(/\{(.+?)\}/g,(_,k)=>W[k].d));save()}
+sec.querySelectorAll('[data-ans]').forEach(x=>{x.disabled=true;if(x.dataset.ans==='1')x.classList.add('on')});sec.querySelector('.fb').textContent=(ok?'Richtig. ':'Noch nicht. Richtig ist die markierte Antwort. ')+(w?W[w].s:C[id].x.replace(/\{(.+?)\}/g,(_,k)=>W[k].d));save();refreshCzechProgress()}
 else if(d.a==='extra'){extra=true;feed()}
 else if(d.a){const i=sec.dataset.c;if(d.a==='share'){const t=C[i].h+': '+plain(C[i].x),f=()=>{$('pop').innerHTML='<small>Text markieren und kopieren</small><textarea rows="4" readonly></textarea><button data-x="1">Schließen</button>';$('pop').querySelector('textarea').value=t;$('pop').hidden=false};navigator.share?navigator.share({text:t}).catch(f):f();return}if(d.a==='less'){S.weight[C[i].t]=0.3;b.classList.add('on');save();return}if(d.a==='more')sec.querySelector('.more').hidden^=1;else if(d.a==='quiz'){if(!sec.nextElementSibling?.matches(`[data-q="${i}"]`))sec.insertAdjacentHTML('afterend',quiz(C[i]));sec.nextElementSibling.scrollIntoView({behavior:'smooth'})}
 else if(d.a==='mark'){S.weight[C[i].t]=2;b.classList.add('on');save()}else{const k=S[d.a];k[i]?delete k[i]:k[i]=1;b.classList.toggle('on');save();if(d.a==='no'&&k[i])sec.nextElementSibling?.scrollIntoView({behavior:'smooth'})}}};
@@ -1490,10 +1544,10 @@ show=function(v,options={}){
 /* Mindlessly Social Editorial Home */
 hd=function(){
  roll();
- const pct=Math.min(100,Math.round(S.n/Math.max(1,S.goal)*100));
- $('hd').innerHTML='<div class="brand-lockup"><span class="brand">mindlessly</span><span class="brand-tag">curiosity, in motion</span></div><div class="header-progress"><span>'+S.n+' / '+S.goal+' heute</span><span class="header-progress-track"><i style="width:'+pct+'%"></i></span></div>';
+ $('hd').innerHTML='<div class="brand-lockup"><span class="brand">mindlessly</span><span class="brand-tag">curiosity, in motion</span></div><div class="header-progress"><span class="header-progress-label">Tagesziel · '+S.n+' von '+S.goal+'</span></div>';
  document.documentElement.dataset.theme=S.theme;
 };
+const homeRecommendationSession=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
 dashboard=function(){
  roll();
  const dueWords=Object.keys(S.w).filter(w=>W[w]&&S.w[w].due<=Date.now()).length;
@@ -1502,8 +1556,16 @@ dashboard=function(){
  const read=Object.keys(S.read).length;
  const saved=savedCards+savedKnowledge;
  const streakDays=streak();
- const todayIndex=Math.floor(Date.now()/DAY)%Math.max(1,C.length);
- const impulse=C[todayIndex];
+ if(S.homeRecommendationSession!==homeRecommendationSession){
+  const history=Array.isArray(S.homeRecommendationHistory)?S.homeRecommendationHistory:[];
+  const fresh=C.filter(c=>!history.includes(c.i));
+  const selected=mix(fresh.length?fresh:C)[0];
+  S.homeRecommendation=selected?.i??null;
+  S.homeRecommendationHistory=[...(selected?[selected.i]:[]),...history].slice(0,8);
+  S.homeRecommendationSession=homeRecommendationSession;
+  save();
+ }
+ const impulse=C.find(c=>c.i===S.homeRecommendation)||C[0];
  const wordIndex=Math.floor(Date.now()/DAY)%Math.max(1,Object.keys(W).length);
  const word=Object.keys(W).sort()[wordIndex],entry=W[word]||{};
  const lastRead=C.filter(c=>S.read[c.i]).sort((a,b)=>String(S.read[b.i]).localeCompare(String(S.read[a.i])))[0];
@@ -1517,7 +1579,7 @@ dashboard=function(){
   : '';
  return '<div class="social-home">'+
  '<div class="social-greeting"><div><div class="social-eyebrow">'+new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})+'</div><h2>Was inspiriert dich heute?</h2><p>Ein Gedanke, eine neue Perspektive oder fünf Minuten Lernen – du entscheidest.</p></div></div>'+
- '<article class="social-feature"><div class="social-label">DEIN IMPULS · HEUTE</div><div><h3>'+(impulse?esc(impulse.h):'Wissen beginnt mit Neugier.')+'</h3><p>'+(impulse?esc(plain(impulse.x)):'Entdecke neue Themen, sammle Ideen und lerne in deinem eigenen Tempo.')+'</p><div class="social-feature-meta"><span>'+(impulse?esc(impulse.t)+' · '+esc(impulse.k):'MINDLESSLY')+'</span><span>·</span><span>Täglicher Wissensimpuls</span></div></div><div><button type="button" data-open="'+(impulse?impulse.i:0)+'">Beitrag entdecken ↗</button></div></article>'+
+ '<article class="social-feature"><div class="social-label">NEUER IMPULS</div><div><h3>'+(impulse?esc(impulse.h):'Wissen beginnt mit Neugier.')+'</h3><p>'+(impulse?esc(plain(impulse.x)):'Entdecke neue Themen, sammle Ideen und lerne in deinem eigenen Tempo.')+'</p><div class="social-feature-meta"><span>'+(impulse?esc(impulse.t)+' · '+esc(impulse.k):'MINDLESSLY')+'</span><span>·</span><span>Neue Empfehlung</span></div></div><div><button type="button" data-open="'+(impulse?impulse.i:0)+'">Beitrag entdecken ↗</button></div></article>'+
  '<div class="social-row-head"><h3>Dein nächster Lernmoment</h3></div><div class="social-quick-grid"><article class="social-quick word"><span class="social-label">ČEŠTINA · WORT DES TAGES</span><div><h3 lang="cs">'+esc(word||'Ahoj')+'</h3><p>'+esc(entry.d||'Hallo')+' · '+esc(entry.a||'')+'</p></div><button type="button" data-go-view="Čeština">Wortschatz öffnen</button></article>'+nextAction+'</div>'+
  activity+
  '<div class="social-search"><input id="globalSearch" placeholder="Alles durchsuchen – Themen, Bücher, Wörter …" aria-label="Mindlessly durchsuchen"><div id="globalSearchResults" class="search-results" hidden></div></div>'+
@@ -1564,10 +1626,8 @@ function renderUnifiedDiscoverFeed(){
   const words=Object.keys(W).filter(w=>W[w]).sort();
   const day=Math.floor(Date.now()/DAY);
   const word=words.length?words[day%words.length]:null;
-  if(word&&filter!=='Quiz'){
-   const entry=W[word];
-   language.push('<article class="language-feed-card"><small>ČEŠTINA · WORT DES TAGES</small><h2 lang="cs">'+esc(word)+'</h2><p>'+esc(entry.d)+' · '+esc(entry.a||'')+'</p><p lang="cs">'+esc(entry.s||'')+'</p><button type="button" data-w="'+esc(word)+'">Wort anhören und ansehen</button></article>');
-  }
+  // Das Wort des Tages bleibt auf Start. Entdecken zeigt stattdessen Übungsfragen,
+  // damit derselbe Sprachimpuls nicht in mehreren Tabs doppelt auftaucht.
   const quizWord=words.length>1?words[(day+1)%words.length]:null;
   if(quizWord)language.push(discoverFeedWordQuestion(quizWord));
   const pending=czGrammarQuestions.filter(q=>!S.czGrammar?.answers?.[q.id]);
@@ -1602,7 +1662,7 @@ function showUnifiedDiscover(options={}){
  $('pop').hidden=true;obs?.disconnect();activeView='Entdecken';
  [...$('nav').querySelectorAll('[data-route]')].forEach(b=>{const on=b.dataset.route==='Entdecken';b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  if(S.discoverMode==='archive'){m.className='';m.innerHTML=renderUnifiedDiscoverArchive();}
- else{m.className='feed';m.innerHTML=renderUnifiedDiscoverFeed();m.scrollTop=0;}
+ else{m.className='discover-mode';m.innerHTML=renderUnifiedDiscoverFeed();m.scrollTop=0;}
  const hash='#Entdecken';if(options.replace)history.replaceState({mindlesslyView:'Entdecken'},'',hash);else if(options.pop!==true&&history.state?.mindlesslyView!=='Entdecken')history.pushState({mindlesslyView:'Entdecken'},'',hash);
 }
 const showBeforeDiscoverFeed=show;
@@ -1635,17 +1695,68 @@ function renderCzechLearningHub(){
  const due=Object.keys(S.w).filter(w=>S.w[w].due<=Date.now()&&W[w]).length;
  const known=Object.keys(S.w).filter(w=>(S.w[w].box||0)>=3).length;
  const total=Object.keys(W).length;
- const answered=Object.keys(S.czGrammar?.answers||{}).length;
- const review=wquiz()||'<p>Für heute ist keine Wortwiederholung fällig. Du kannst im Wortschatz neue Wörter entdecken.</p>';
+ const answered=Object.keys({...S.czGrammar?.answers,...S.czMixed?.answers}).length;
+ const review=(wquiz().replace('<section','<div').replace('</section>','</div>'))||'<p>Für heute ist keine Wortwiederholung fällig. Du kannst im Wortschatz neue Wörter entdecken.</p>';
+ const grammarTotal=czGrammarQuestions.length;
+ const grammarAnswers=Object.values({...S.czGrammar?.answers,...S.czMixed?.answers});
+ const grammarAnswered=grammarAnswers.length;
+ const grammarRight=grammarAnswers.filter(answer=>answer?.ok).length;
+ const grammarWrong=grammarAnswered-grammarRight;
+ const grammarAccuracy=grammarAnswered?Math.round(grammarRight/grammarAnswered*100):0;
+ const wordsPracticed=Object.keys(S.w).filter(w=>W[w]&&(S.w[w].box||0)>0).length;
+ const wordProgress=Math.round(known/Math.max(1,total)*100);
+ const hasLearningProgress=wordsPracticed>0||grammarAnswered>0;
+ const achievements=[
+  wordsPracticed>=1?'Erste Wörter geübt':'',
+  known>=5?'5 Wörter gefestigt':'',
+  grammarRight>=1?'Erste Grammatikfrage richtig':'',
+  grammarAnswered>=10?'10 Grammatikfragen beantwortet':''
+ ].filter(Boolean);
  return '<div class="cz-hub">'+
- '<header class="cz-hub-hero"><div class="eyebrow">MINDLESSLY · LERNEN</div><h1>Tschechisch, Schritt für Schritt.</h1><p>Ein klarer Lernort für deinen Wortschatz, Grammatik und kurze Übungseinheiten. Öffne immer nur den Bereich, an dem du gerade arbeiten möchtest.</p></header>'+
- '<div class="cz-hub-stats"><div class="cz-hub-stat"><b>'+total+'</b><span>Wörter verfügbar</span></div><div class="cz-hub-stat"><b>'+known+'</b><span>Wörter sicher</span></div><div class="cz-hub-stat"><b>'+due+'</b><span>Wiederholungen fällig</span></div></div>'+
+ '<div class="cz-hub-hero"><div class="eyebrow">MINDLESSLY · LERNEN</div><h1>Tschechisch, Schritt für Schritt.</h1><p>Ein klarer Lernort für deinen Wortschatz, Grammatik und kurze Übungseinheiten. Öffne immer nur den Bereich, an dem du gerade arbeiten möchtest.</p></div>'+
+ '<div class="cz-hub-stats"><div class="cz-hub-stat"><b>'+total+'</b><span>Wörter verfügbar</span></div><div class="cz-hub-stat"><b>'+known+'</b><span>Wörter gefestigt</span></div><div class="cz-hub-stat"><b>'+due+'</b><span>Wiederholungen fällig</span></div></div>'+
+ '<div class="cz-hub-progress"><div class="cz-hub-progress-head"><div><small>DEIN LERNFORTSCHRITT</small><h2>'+(hasLearningProgress?'Du machst Fortschritte.':'Dein Lernstart.')+'</h2></div><span>'+wordProgress+' % Wortschatz gefestigt</span></div><div class="cz-hub-progress-track"><i style="width:'+wordProgress+'%"></i></div><div class="cz-hub-progress-grid"><div><b>'+wordsPracticed+'</b><span>Wörter aktiv geübt</span></div><div><b>'+known+'</b><span>Wörter gefestigt</span></div><div><b>'+grammarAnswered+' / '+grammarTotal+'</b><span>Grammatikfragen beantwortet</span></div><div><b>'+grammarAccuracy+' %</b><span>Grammatik-Trefferquote · '+grammarRight+' richtig, '+grammarWrong+' falsch</span></div></div><div class="cz-hub-achievements"><small>DEINE ERFOLGE</small>'+(achievements.length?achievements.map(item=>'<span>'+esc(item)+'</span>').join(''):'<p>Deine ersten Erfolge erscheinen hier, sobald du Wörter übst oder Grammatikfragen beantwortest.</p>')+'</div></div>'+
  '<div class="cz-hub-shortcuts"><button type="button" data-cz-open="words"><b>Wortschatz</b><small>Wörter ansehen & ergänzen</small></button><button type="button" data-cz-open="theory"><b>Grammatik</b><small>Regeln verständlich erklärt</small></button><button type="button" data-cz-open="practice"><b>Üben</b><small>'+answered+' Aufgaben beantwortet</small></button></div>'+
- '<section class="cz-hub-review"><small>DEINE NÄCHSTE KLEINE EINHEIT</small><h2>Wiederholen statt nur lesen.</h2>'+review+'</section>'+
+ '<div class="cz-hub-review"><small>DEINE NÄCHSTE KLEINE EINHEIT</small><h2>Wiederholen statt nur lesen.</h2>'+review+'</div>'+
  '<details class="cz-hub-section" id="cz-words"><summary>Wortschatz & eigene Wörter</summary><div class="cz-hub-section-body">'+vocabulary+ownWords+'</div></details>'+
  '<details class="cz-hub-section" id="cz-theory"><summary>Grammatik verstehen</summary><div class="cz-hub-section-body">'+grammarTheory+'</div></details>'+
  '<details class="cz-hub-section" id="cz-practice"><summary>Grammatik trainieren</summary><div class="cz-hub-section-body">'+grammarPractice+'</div></details>'+
  '</div>';
+}
+function refreshCzechProgress(){
+ const panel=document.querySelector('.cz-hub-progress');if(!panel)return;
+ const total=Object.keys(W).length;
+ const known=Object.keys(S.w).filter(w=>(S.w[w].box||0)>=3).length;
+ const due=Object.keys(S.w).filter(w=>W[w]&&S.w[w].due<=Date.now()).length;
+ const practiced=Object.keys(S.w).filter(w=>W[w]&&(S.w[w].box||0)>0).length;
+ const answers=Object.values({...S.czGrammar?.answers,...S.czMixed?.answers});
+ const right=answers.filter(answer=>answer?.ok).length;
+ const wrong=answers.length-right;
+ const accuracy=answers.length?Math.round(right/answers.length*100):0;
+ const pct=Math.round(known/Math.max(1,total)*100);
+ const hasProgress=practiced>0||answers.length>0;
+ const metrics=panel.querySelectorAll('.cz-hub-progress-grid b');
+ [practiced,known,answers.length+'/'+czGrammarQuestions.length,accuracy+' %'].forEach((value,index)=>{if(metrics[index])metrics[index].textContent=value});
+ const heading=panel.querySelector('.cz-hub-progress-head h2');
+ if(heading)heading.textContent=hasProgress?'Du machst Fortschritte.':'Dein Lernstart.';
+ const percent=panel.querySelector('.cz-hub-progress-head>span');
+ if(percent)percent.textContent=pct+' % Wortschatz gefestigt';
+ const bar=panel.querySelector('.cz-hub-progress-track i');if(bar)bar.style.width=pct+'%';
+ const detail=metrics[3]?.nextElementSibling;
+ if(detail)detail.textContent='Grammatik-Trefferquote · '+right+' richtig, '+wrong+' falsch';
+ const achievements=[
+  practiced>=1?'Erste Wörter geübt':'',
+  known>=5?'5 Wörter gefestigt':'',
+  right>=1?'Erste Grammatikfrage richtig':'',
+  answers.length>=10?'10 Grammatikfragen beantwortet':''
+ ].filter(Boolean);
+ const achievementHost=panel.querySelector('.cz-hub-achievements');
+ if(achievementHost)achievementHost.innerHTML='<small>DEINE ERFOLGE</small>'+(achievements.length?achievements.map(item=>'<span>'+esc(item)+'</span>').join(''):'<p>Deine ersten Erfolge erscheinen hier, sobald du Wörter übst oder Grammatikfragen beantwortest.</p>');
+ const topStats=document.querySelectorAll('.cz-hub-stats .cz-hub-stat');
+ if(topStats[1])topStats[1].querySelector('b').textContent=known;
+ if(topStats[2])topStats[2].querySelector('b').textContent=due;
+ const practice=document.querySelector('[data-cz-open="practice"] small');
+ if(practice)practice.textContent=answers.length+' Aufgaben beantwortet';
 }
 views.Čeština=renderCzechLearningHub;
 document.addEventListener('click',e=>{
