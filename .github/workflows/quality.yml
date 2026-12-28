@@ -2,9 +2,9 @@ name: Mindlessly quality checks
 
 on:
   push:
-    branches: [mindlessly-development]
+    branches: [mindlessly-development, mindlessly-e2e-tests]
   pull_request:
-    branches: [main, mindlessly-development]
+    branches: [main, mindlessly-development, mindlessly-e2e-tests]
 
 jobs:
   smoke-tests:
@@ -16,5 +16,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run static smoke tests
-        run: npm test
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Run static and browser tests
+        run: npm run test:all
