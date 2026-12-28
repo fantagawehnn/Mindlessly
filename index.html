@@ -792,7 +792,11 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  {id:'byt1',topic:'Být · Präsens',prompt:'Já ___ studentka.',options:['jsem','jsi','je'],answer:0},
  {id:'byt2',topic:'Být · Präsens',prompt:'Ty ___ doma.',options:['jsme','jsi','jsou'],answer:1},
  {id:'acc1',topic:'Akkusativ · feminin auf -a',prompt:'Vidím ___ (žena).',options:['žena','ženu','ženě'],answer:1},
- {id:'acc2',topic:'Akkusativ · feminin auf -a',prompt:'Mám ___ (kniha).',options:['knihu','kniha','knize'],answer:0}
+ {id:'acc2',topic:'Akkusativ · feminin auf -a',prompt:'Mám ___ (kniha).',options:['knihu','kniha','knize'],answer:0},
+ {id:'gen1',topic:'Genitiv · Zugehörigkeit',prompt:'To je dům ___ (otec).',options:['otec','otce','otcem'],answer:1},
+ {id:'loc1',topic:'Lokativ · Ortsangabe',prompt:'Bydlím ___ Praze.',options:['v','do','na'],answer:0},
+ {id:'acc3',topic:'Akkusativ · maskulin belebt',prompt:'Vidím ___ (student).',options:['student','studenta','studentovi'],answer:1},
+ {id:'ins1',topic:'Instrumental · mit s',prompt:'Jdu s ___ (kamarád).',options:['kamarád','kamaráda','kamarádem'],answer:2}
  ];
  S.czGrammar??={right:0,wrong:0,answers:{}};
  document.addEventListener('click',e=>{
@@ -823,7 +827,10 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  <h3>Meine eigenen Wörter (${Object.keys(S.czCustom).length})</h3>
  ${Object.keys(S.czCustom).length?Object.entries(S.czCustom).map(([w,o])=>`<p style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>${esc(w)}</b> – ${esc(o.d)} <button type="button" data-czdel="${esc(w)}">Entfernen</button></p>`).join(''):'<small>Du hast noch keine eigenen Wörter hinzugefügt.</small>'}
  <h3 style="margin-top:28px">Grammatik trainieren</h3>
- <p>Starte mit zwei wichtigen Grundlagen: dem Verb <i>být</i> (sein) und dem Akkusativ als Objektform.</p>
+ <p>Die Fälle zeigen, welche Funktion ein Wort im Satz hat. Endungen hängen unter anderem von Genus, Belebtheit und Deklinationstyp ab. Die Beispiele sind Einstiege, keine vollständigen Deklinationstabellen.</p>
+ <div class="hero" style="display:block;padding:16px;margin:12px 0"><b>Die sieben Fälle</b>
+ <ol><li><b>Nominativ:</b> Wer oder was? – žena</li><li><b>Genitiv:</b> Wessen? – bez otce</li><li><b>Dativ:</b> Wem? – ženě</li><li><b>Akkusativ:</b> Wen oder was? – ženu / studenta</li><li><b>Vokativ:</b> Anrede – Jano!</li><li><b>Lokativ:</b> Wo? – v Praze</li><li><b>Instrumental:</b> Mit wem/womit? – s kamarádem</li></ol></div>
+ <div class="hero" style="display:block;padding:16px;margin:12px 0"><b>Merke dir diese Muster</b><p>Maskulin belebt im Akkusativ: student → studenta.</p><p>Instrumental nach „s“: kamarád → s kamarádem.</p><p>Lokativ nach „v“ bei Ortsangaben: v Praze.</p><p>Genitiv: dům otce – das Haus des Vaters.</p></div>
  <div class="hero" style="display:block;padding:16px;margin:12px 0">
  <b>Das Verb být – sein</b>
  <p>já jsem · ty jsi · on/ona/ono je · my jsme · vy jste · oni/ony jsou</p>
