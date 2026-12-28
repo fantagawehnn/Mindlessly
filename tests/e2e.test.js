@@ -161,10 +161,10 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByText("Forschung · Crossref").waitFor();
       await page.locator('[data-save="crossref-10-1000-test-doi"]').first().click();
       await page.locator('[data-tab="Impulse"]').click();
-      await page.getByRole("heading",{name:"Wissen für zwischendurch."}).waitFor();
+      await page.locator(".md-impulse-list .md-impulse").first().waitFor();
       await page.locator('[data-save="imp-03"]').first().click();
       await page.locator('[data-tab="Bücher"]').click();
-      await page.getByRole("heading",{name:"Ideen, die bleiben."}).waitFor();
+      await page.locator(".md-book-list .md-book").first().waitFor();
       await page.getByText("Wissenswerte Zusammenfassung lesen").first().click();
       await page.getByText("James Clear beschreibt Gewohnheiten als wiederkehrende Verhaltensmuster").waitFor();
       await page.locator('[data-book-search]').fill("Test Book");
@@ -172,7 +172,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Test Book"}).waitFor();
       await page.locator('[data-save="ol--works-OL123W"]').first().click();
       await page.locator('[data-tab="Gespeichert"]').click();
-      await page.getByRole("heading",{name:"Deine Merkliste"}).waitFor();
+      await page.locator("#discover-root .md-section").waitFor();
       await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
       await page.getByRole("heading",{name:"Test Book"}).waitFor();
       await page.getByRole("heading",{name:"Anpassung entsteht in der Erholung"}).waitFor();
@@ -186,7 +186,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Bibliothek"}).waitFor();
       await page.locator("#library-search").waitFor();
       await page.locator('#nav button[data-route="Profil"]').click();
-      await page.getByRole("heading",{name:"Dein Profil."}).waitFor();
+      await page.getByRole("heading",{name:"Profil"}).waitFor();
     });
     await t.test("Czech daily learning appears across the app",async()=>{
       await page.locator('#nav button[data-route="Feed"]').click();
@@ -207,9 +207,9 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Sammlung"]').click();
       assert.equal(await page.locator(".czech-bridge").count(),0,"The library must not repeat Czech learning progress");
       await page.locator('#nav button[data-route="Profil"]').click();
-      await page.getByRole("heading",{name:"Dein Profil."}).waitFor();
+      await page.getByRole("heading",{name:"Profil"}).waitFor();
       assert.equal(await page.locator(".czech-bridge").count(),0,"Profile should not repeat the Czech learning bridge");
-      await page.locator(".profile-section").filter({hasText:"Lern-Einstellungen"}).waitFor();
+      await page.locator(".profile-section").filter({hasText:"Einstellungen"}).waitFor();
     });
     await t.test("Czech vocabulary create, persist and delete",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
