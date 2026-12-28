@@ -292,27 +292,7 @@ obs=new IntersectionObserver(es=>es.forEach(e=>{const i=e.target.dataset.c;clear
 m.innerHTML='<section id="end"></section>';if(start!=null)add([C[start]]);m.scrollTop=0;
 io=new IntersectionObserver(es=>es.some(e=>e.isIntersecting)&&more(),{root:m,rootMargin:'0px 0px 150% 0px'});io.observe($('end'))};
 const ich=views.Ich;views.Ich=()=>ich()+`<p>Studienkarten im Feed <select data-set="share">${[[0,'keine'],[6,'wenige'],[3,'mittel'],[2,'viele']].map(([v,l])=>`<option value="${v}" ${S.share==v?'selected':''}>${l}</option>`).join('')}</select></p><h3>Sicherung</h3><p id="sync" role="status">${esc(state)}</p>${btn('exp','','Sicherung herunterladen')}<label>Sicherung einlesen<input type="file" id="imp" accept=".json"></label>`;
-document.addEventListener('click',async e=>{const u=e.target.closest('[data-u]')?.dataset.u;if(u==='reload'||u==='gen'){lastGen=0;more()}if(u==='exp'){try{if(!DL)throw 0;await DL.save({filename:`mindlessly-${today()}.json`,data:JSON.stringify(S)})}catch(x){$('sync').textContent='Download nicht möglich oder abgebrochen.'}}});
-document.addEventListener('change',async e=>{
- if(e.target.id!=='imp')return;
- const file=e.target.files?.[0],status=$('sync');if(!file)return;
- try{
-  const backup=JSON.parse(await file.text());
-  if(!backup||typeof backup!=='object'||!backup.study||typeof backup.study!=='object')throw Error('Keine gültige Mindlessly-Sicherung.');
-  const entries=Array.isArray(backup._files)?backup._files:[];
-  const restored=[];
-  for(const entry of entries){
-   if(!Array.isArray(entry)||entry.length!==2||typeof entry[0]!=='string'||typeof entry[1]!=='string'||!entry[1].startsWith('data:'))throw Error('Eine eingebettete Datei ist beschädigt.');
-   const response=await fetch(entry[1]);if(!response.ok)throw Error('Eine eingebettete Datei konnte nicht gelesen werden.');
-   restored.push([entry[0],await response.blob()]);
-  }
-  for(const[name,blob]of restored)await tx('readwrite',s=>s.put(blob,name));
-  delete backup._files;
-  merge(backup,true);save();
-  if(status)status.textContent='Sicherung eingelesen. '+restored.length+' Dateien wiederhergestellt.';
- }catch(x){if(status)status.textContent='Import fehlgeschlagen: '+(x.message||'Datei konnte nicht gelesen werden.')}
- finally{e.target.value=''}
-});
+document.addEventListener('click',async e=>{const u=e.target.closest('[data-u]')?.dataset.u;if(u==='reload'||u==='gen'){lastGen=0;more()}if(u==='exp'){try{if(!DL)throw 0;const backup={...S,study:Y,_files:await window.allFiles()};await DL.save({filename:`mindlessly-${today()}.json`,data:JSON.stringify(backup)})}catch(x){$('sync').textContent='Download nicht möglich oder abgebrochen.'}}});
 // ---- Study Guide ----
 const NONE='Nicht zugeordnet',proj=()=>Y.projects.find(x=>x.id===P),hash=t=>{let h=0;for(let i=0;i<t.length;i++)h=h*31+t.charCodeAt(i)|0;return h};
 let queue=Promise.resolve();
