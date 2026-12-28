@@ -1202,6 +1202,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
    author:String(item.author||'').slice(0,180),
    sourceLabel:String(item.sourceLabel||item.source||(isBook?'Buchkatalog':'Wissensimpuls')).slice(0,180),
    year:item.year||'',
+   cover:kSafe(item.cover||''),
    url:kSafe(item.url||''),
    summary:String(item.summary||item.body||item.excerpt||item.description||'').slice(0,12000),
    central:Array.isArray(item.keyIdeas)?item.keyIdeas.join(' · '):String(item.detail||'').slice(0,3000),
@@ -1702,7 +1703,7 @@ function renderCzechLearningHub(){
  return '<div class="cz-hub">'+
  '<div class="cz-hub-hero"><div class="eyebrow">MINDLESSLY · LERNEN</div><h1>Tschechisch, Schritt für Schritt.</h1><p>Ein klarer Lernort für deinen Wortschatz, Grammatik und kurze Übungseinheiten. Öffne immer nur den Bereich, an dem du gerade arbeiten möchtest.</p></header>'+
  '<div class="cz-hub-stats"><div class="cz-hub-stat"><b>'+total+'</b><span>Wörter verfügbar</span></div><div class="cz-hub-stat"><b>'+known+'</b><span>Wörter gefestigt</span></div><div class="cz-hub-stat"><b>'+due+'</b><span>Wiederholungen fällig</span></div></div>'+
- '<section class="cz-hub-progress"><div class="cz-hub-progress-head"><div><small>DEIN LERNFORTSCHRITT</small><h2>Du machst Fortschritte.</h2></div><span>'+wordProgress+' % Wortschatz gefestigt</span></div><div class="cz-hub-progress-track"><i style="width:'+wordProgress+'%"></i></div><div class="cz-hub-progress-grid"><div><b>'+wordsPracticed+'</b><span>Wörter aktiv geübt</span></div><div><b>'+known+'</b><span>Wörter gefestigt</span></div><div><b>'+grammarAnswered+' / '+grammarTotal+'</b><span>Grammatikfragen beantwortet</span></div><div><b>'+grammarAccuracy+' %</b><span>Grammatik-Trefferquote · '+grammarRight+' richtig, '+grammarWrong+' falsch</span></div></div></section>'+
+ '<div class="cz-hub-progress"><div class="cz-hub-progress-head"><div><small>DEIN LERNFORTSCHRITT</small><h2>Du machst Fortschritte.</h2></div><span>'+wordProgress+' % Wortschatz gefestigt</span></div><div class="cz-hub-progress-track"><i style="width:'+wordProgress+'%"></i></div><div class="cz-hub-progress-grid"><div><b>'+wordsPracticed+'</b><span>Wörter aktiv geübt</span></div><div><b>'+known+'</b><span>Wörter gefestigt</span></div><div><b>'+grammarAnswered+' / '+grammarTotal+'</b><span>Grammatikfragen beantwortet</span></div><div><b>'+grammarAccuracy+' %</b><span>Grammatik-Trefferquote · '+grammarRight+' richtig, '+grammarWrong+' falsch</span></div></div></div>'+
  '<div class="cz-hub-shortcuts"><button type="button" data-cz-open="words"><b>Wortschatz</b><small>Wörter ansehen & ergänzen</small></button><button type="button" data-cz-open="theory"><b>Grammatik</b><small>Regeln verständlich erklärt</small></button><button type="button" data-cz-open="practice"><b>Üben</b><small>'+answered+' Aufgaben beantwortet</small></button></div>'+
  '<div class="cz-hub-review"><small>DEINE NÄCHSTE KLEINE EINHEIT</small><h2>Wiederholen statt nur lesen.</h2>'+review+'</div>'+
  '<details class="cz-hub-section" id="cz-words"><summary>Wortschatz & eigene Wörter</summary><div class="cz-hub-section-body">'+vocabulary+ownWords+'</div></details>'+
