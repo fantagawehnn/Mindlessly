@@ -1729,7 +1729,7 @@ function discoverFeedGrammarQuestion(q){
 function renderUnifiedDiscoverFeed(){
  const filter=S.unifiedFeedFilter||'Alle';
  const items=order().filter(c=>!S.save[c.i]&&S.weight[c.t]!==0);
- const visible=items.filter(c=>filter==='Alle'||filter==='Quiz'||filter===c.t);
+ const visible=items.filter(c=>filter==='Alle'||filter==='Wissen'||filter==='Quiz'||filter===c.t);
  const knowledge=[];
  if(filter!=='Tschechisch'){
   const picked=visible.slice(0,filter==='Quiz'?8:12);
