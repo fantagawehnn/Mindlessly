@@ -140,6 +140,8 @@ test("Mindlessly browser end-to-end",async t=>{
     await t.test("Czech daily learning appears across the app",async()=>{
       await page.locator('#nav button[data-route="Feed"]').click();
       await page.locator(".czech-bridge").waitFor();
+      await page.locator("#globalSearch").fill("Genitiv");
+      await page.getByRole("button",{name:/Genitiv/}).waitFor();
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await page.locator(".czech-bridge").waitFor();
       await page.locator('#nav button[data-route="Lernen"]').click();
