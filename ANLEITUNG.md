@@ -1,22 +1,49 @@
-# Mindlessly v8
+# Mindlessly – Anleitung für die aktuelle Entwicklungsfassung
 
-## Lokale KI am Computer einrichten (Windows)
-1. Ollama von https://ollama.com/download installieren.
-2. Eingabeaufforderung: `ollama pull gemma4:12b` (Download rund 8 GB). Aktualisieren: denselben Befehl erneut ausführen. Ollama selbst über seine Updatefunktion.
-3. Speicherbedarf beim Rechnen schätzungsweise 10–12 GB; 32 GB reichen. Ohne passende Grafikkarte dauert eine Vorlesung lange, eher Stunde als Minuten sind möglich.
-4. In `app`: `py start.py`, http://localhost:8765 in Chrome. Tesseract bleibt für die Grundverarbeitung nützlich.
+## Lokal starten
 
-## Vorlesung aufbereiten
-„Studium“, Projekt, Dateien hochladen. Dann „Ollama suchen“, „1. KI-Karten erstellen“, „2. Study Guide erstellen“, „3. Deutsch und Tschechisch“. App und Rechner angeschaltet lassen. Nach einem Abbruch denselben Knopf erneut drücken. Karten danach stichprobenweise mit den Folien vergleichen. Zuletzt „Projekt exportieren“.
+Voraussetzungen: Python 3 und ein aktueller Browser.
 
-## Handy
-Installation wie bei v6/v7 (Inhalt von `app` in das GitHub-Pages-Repository; vorher am Handy sichern). Exportdatei aufs Handy kopieren, „Ich“, „Sicherung einlesen“, „Importieren“ ohne Häkchen. Die Datei nicht öffentlich hochladen: Sie enthält deine Vorlesung.
-Neue Karten und Übersetzungen werden ergänzt, vorhandene Karten und Lernstände bleiben. Geänderte Texte vorhandener Karten kommen nur mit Häkchen an; das ersetzt dann auch Einstellungen. Es gibt keinen Rückweg-Abgleich außer per Sicherung.
+1. Das Repository herunterladen oder klonen.
+2. Im **Repository-Hauptordner** das Startprogramm ausführen:
+   - Windows: `py start.py`
+   - macOS/Linux: `python3 start.py`
+3. Im Browser `http://localhost:8765` öffnen.
 
-## Testbericht
-Echt getestet (Linux, Chromium): Import PDF und PPTX, Projekt-Export, Import in leeres Profil, zweiter Import ohne Dubletten mit erhaltenem Fortschritt, Offline-Neustart ohne Server, Sprachwechsel, Lernmodi-Start (außer „Schwächen“ ohne Fehler), Sicherung.
-Simuliert: Ollama und das Modell (Platzhalter-Server). Damit sind KI-Karten, Study Guide und Übersetzung nur technisch geprüft, nicht inhaltlich.
-Nicht getestet: echtes gemma4:12b, Qualität, Dauer, Windows, echtes Android, Flugmodus, Installation.
+Die App speichert Lernstände und persönliche Inhalte im Browser. Vor dem Löschen von Browserdaten unter „Ich“ eine Sicherung herunterladen.
 
-## Grenzen
-Vollständigkeit und Richtigkeit sind nicht garantiert; die Prüfung macht dasselbe Modell. Richtig/Falsch und Multiple Choice nutzen KI-erzeugte falsche Antworten, die nicht eigens belegt werden. Feed-Karten bleiben deutsch.
+## Handy / PWA
+
+Die App ist eine Web-App, kein natives Android-APK. Für die Installation auf dem Handy muss sie über HTTPS bereitgestellt werden. Danach in Chrome das Menü öffnen und „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.
+
+## Dokumente und Texterkennung
+
+Im Bereich „Studium“ können PDF-, DOCX-, PPTX-, TXT- und Markdown-Dateien importiert werden. Bei bildbasierten PDFs und Fotos ist Texterkennung nötig.
+
+- **Am Computer:** `start.py` stellt eine lokale OCR-Schnittstelle bereit, wenn Tesseract installiert und verfügbar ist.
+- **Am Handy oder ohne lokalen Server:** Unter „Ich“ kann die browserbasierte Texterkennung einmalig geladen werden. Dafür ist zunächst eine Internetverbindung erforderlich. Die Erkennung selbst läuft anschließend im Browser.
+
+Die Texterkennung kann Fehler machen. Prüfe erkannte Inhalte und daraus erzeugte Lernkarten immer anhand der Originalunterlagen.
+
+## Sicherung und Wiederherstellung
+
+Unter „Ich“ lässt sich eine Sicherung herunterladen und später wieder einlesen. Sie enthält Lernstände, Projekte, persönliche Wörter, die Wissenssammlung und – sofern vorhanden – eingebettete Dokumentdateien.
+
+Bewahre Sicherungen privat auf. Sie können Vorlesungsunterlagen, Notizen und persönliche Lerninformationen enthalten.
+
+## Aktueller Entwicklungs- und Teststatus
+
+Die Entwicklungsfassung enthält Feed, Entdecken, gespeicherte Inhalte, Tschechisch, Studium, Wissenssammlung, lokale Speicherung und PWA-Grundlagen. Ein statischer Smoke-Test prüft JavaScript-Syntax, Service Worker, Manifest, lokale Bibliotheksdateien und zentrale App-Einstiegspunkte.
+
+**Noch nicht durch diese statischen Tests abgedeckt:**
+- reale Bedienung auf Android und iOS
+- vollständiger Import- und Wiederherstellungstest mit echten Dateien
+- OCR-Qualität bei Fotos und eingescannten PDFs
+- Verhalten im Flugmodus auf unterschiedlichen Geräten
+- Installation und Aktualisierung über GitHub Pages
+
+Die Entwicklungsfassung darf deshalb nicht als vollständig auf allen Geräten validiert gelten.
+
+## KI-Funktionen
+
+Automatische Texterkennung und lokale Dokumentverarbeitung sind von KI-gestützter Inhaltserstellung zu unterscheiden. Eine verlässlich angebundene lokale KI-Pipeline ist in dieser Repository-Fassung noch nicht als produktiv getestet zu betrachten. Erfinde keine Inhalte aus fehlenden Quellen und prüfe automatisch erzeugte Lernmaterialien immer nach.

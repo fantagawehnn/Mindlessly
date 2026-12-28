@@ -1,0 +1,20 @@
+name: Mindlessly quality checks
+
+on:
+  push:
+    branches: [mindlessly-development]
+  pull_request:
+    branches: [main, mindlessly-development]
+
+jobs:
+  smoke-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run static smoke tests
+        run: npm test
