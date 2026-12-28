@@ -1611,7 +1611,7 @@ function libraryLanguageBridge(){
 }
 function unifiedLibraryView(){
  S.tags??={};S.note??={};
- const feedCount=C.filter(c=>S.save[c.i]).length,items=kItems(),notes=Object.values(S.note||{}).filter(x=>String(x).trim()).length;
+ const feedCount=C.filter(c=>S.save[c.i]).length,items=kItems(),notes=Object.values(S.note||{}).filter(x=>String(x).trim()).length+items.filter(x=>String(x.notes||'').trim()).length;
  const books=items.filter(x=>x.type==='book').length,papers=items.filter(x=>x.type==='article').length,impulses=items.filter(x=>x.type==='impulse').length;
  const hasFeed=feedCount>0,hasKnowledge=items.length>0;
  return libraryLanguageBridge()+'<div class="library-page">'+
