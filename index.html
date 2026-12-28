@@ -962,7 +962,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  const kSafe=u=>{try{const x=new URL(u);return ['http:','https:'].includes(x.protocol)?x.href:''}catch{return''}};
  const kItems=()=>S.knowledge.items||[];
  const kCard=x=>{const link=kSafe(x.url);return `<article class="hero" style="display:block;margin:12px 0;padding:16px;border:1px solid var(--line);border-radius:16px">
- <small>${x.type==='book'?'BUCH':'WISSENSCHAFTLICHER ARTIKEL'} · ${esc(x.year||'Jahr nicht angegeben')}</small>
+ <small>${x.type==='book'?'BUCH':x.type==='impulse'?'WISSENSIMPULS':'WISSENSCHAFTLICHER ARTIKEL'} · ${esc(x.year||'Jahr nicht angegeben')}</small>
  <h3 style="margin-top:6px">${esc(x.title)}</h3><p><small>${esc(x.author||'Autor/in nicht angegeben')}</small></p>${x.origin?'<p><small>Aus Entdecken · '+esc(x.sourceLabel||'')+'</small></p>':''}
  ${x.summary?'<p>'+esc(x.summary)+'</p>':''}
  ${x.central?'<p><b>Kernaussage</b><br>'+esc(x.central)+'</p>':''}
@@ -1003,7 +1003,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
   const id='discover-'+item.id,existing=S.knowledge.items.find(x=>x.id===id);
   const isBook=e.detail.kind==='book';
   const entry={
-   id,sourceId:item.id,origin:'Entdecken',type:isBook?'book':'article',
+   id,sourceId:item.id,origin:'Entdecken',type:isBook?'book':e.detail.kind==='impulse'?'impulse':'article',
    title:String(item.title||item.name||'Wissensimpuls').slice(0,240),
    author:String(item.author||'').slice(0,180),
    sourceLabel:String(item.sourceLabel||item.source||(isBook?'Buchkatalog':'Wissensimpuls')).slice(0,180),
