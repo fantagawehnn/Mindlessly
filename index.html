@@ -1104,11 +1104,13 @@ function globalSearchRender(value){
  const cards=C.filter(c=>[c.h,c.t,c.k,c.q,c.x,c.e,c.m,c.s].join(' ').toLocaleLowerCase().includes(q)).slice(0,5);
  const books=kItems().filter(x=>[x.title,x.author,x.summary,x.central,x.notes].join(' ').toLocaleLowerCase().includes(q)).slice(0,4);
  const words=Object.keys(W).filter(w=>(w+' '+W[w].d+' '+W[w].s).toLocaleLowerCase().includes(q)).slice(0,4);
+  const grammar=czGrammarQuestions.filter(g=>(g.topic+' '+g.prompt+' '+g.options.join(' ')).toLocaleLowerCase().includes(q)).slice(0,3);
  const projects=Y.projects.filter(p=>String(p.name||'').toLocaleLowerCase().includes(q)).slice(0,3);
  let html='';
  if(cards.length)html+='<small>WISSENSKARTEN</small>'+cards.map(c=>'<p><button type="button" data-open="'+c.i+'">'+esc(c.h)+' <small>'+esc(c.t)+'</small></button></p>').join('');
  if(books.length)html+='<small>BÜCHER UND ARTIKEL</small>'+books.map(x=>'<p><button type="button" data-go-view="Wissen">'+esc(x.title)+' <small>'+(x.type==='book'?'Buch':'Artikel')+'</small></button></p>').join('');
  if(words.length)html+='<small>TScheCHISCH</small>'+words.map(w=>'<p><button type="button" data-go-view="Čeština">'+esc(w)+' – '+esc(W[w].d)+'</button></p>').join('');
+  if(grammar.length)html+='<small>TScheCHISCHE GRAMMATIK</small>'+grammar.map(g=>'<p><button type="button" data-go-view="Čeština">'+esc(g.topic)+' · '+esc(g.prompt)+'</button></p>').join('');
  if(projects.length)html+='<small>LERNPROJEKTE</small>'+projects.map(p=>'<p><button type="button" data-open-project="'+esc(p.id)+'">'+esc(p.name)+'</button></p>').join('');
  host.innerHTML=html||'<p class="muted-note">Keine Treffer in deinen Inhalten gefunden.</p>';host.hidden=false;
 }
