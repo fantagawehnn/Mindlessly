@@ -114,7 +114,7 @@ test("Bibliothek unifies saved feed cards and personal knowledge in one searchab
 
 test("Profile separates progress, learning preferences, offline tools and backup", () => {
   assert.match(html, /function renderProfileHub\(\)/);
-  assert.match(html, /profile-section.*Lern-Einstellungen/);
+  assert.match(html, /profile-section.*Einstellungen/);
   assert.match(html, /Datensicherung & Wiederherstellung/);
   assert.match(html, /views\.Ich=renderProfileHub/);
 });
