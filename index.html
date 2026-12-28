@@ -788,6 +788,25 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  }
  views.Wissen=knowledgeView;
 
+ const czGrammarQuestions=[
+ {id:'byt1',topic:'Být · Präsens',prompt:'Já ___ studentka.',options:['jsem','jsi','je'],answer:0},
+ {id:'byt2',topic:'Být · Präsens',prompt:'Ty ___ doma.',options:['jsme','jsi','jsou'],answer:1},
+ {id:'acc1',topic:'Akkusativ · feminin auf -a',prompt:'Vidím ___ (žena).',options:['žena','ženu','ženě'],answer:1},
+ {id:'acc2',topic:'Akkusativ · feminin auf -a',prompt:'Mám ___ (kniha).',options:['knihu','kniha','knize'],answer:0}
+ ];
+ S.czGrammar??={right:0,wrong:0,answers:{}};
+ document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-czg]');if(!b)return;
+ const q=czGrammarQuestions.find(x=>x.id===b.dataset.czg),state=S.czGrammar;
+ if(!q||state.answers[q.id])return;
+ const ok=+b.dataset.choice===q.answer;
+ state.answers[q.id]={ok,choice:+b.dataset.choice};
+ state[ok?'right':'wrong']++;
+ const card=b.closest('[data-czgcard]');
+ card.querySelectorAll('[data-czg]').forEach(x=>{x.disabled=true;if(+x.dataset.choice===q.answer)x.classList.add('on')});
+ card.querySelector('.fb').textContent=(ok?'Richtig! ':'Noch nicht. Richtig ist: ')+q.options[q.answer];
+ save();
+ });
  // ---- Persönlicher Tschechisch-Wortschatz ----
  S.czCustom??={};Object.assign(W,S.czCustom);
  const czBase=views.Čeština;
@@ -803,7 +822,27 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  </form>
  <h3>Meine eigenen Wörter (${Object.keys(S.czCustom).length})</h3>
  ${Object.keys(S.czCustom).length?Object.entries(S.czCustom).map(([w,o])=>`<p style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>${esc(w)}</b> – ${esc(o.d)} <button type="button" data-czdel="${esc(w)}">Entfernen</button></p>`).join(''):'<small>Du hast noch keine eigenen Wörter hinzugefügt.</small>'}
+ <h3 style="margin-top:28px">Grammatik trainieren</h3>
+ <p>Starte mit zwei wichtigen Grundlagen: dem Verb <i>být</i> (sein) und dem Akkusativ als Objektform.</p>
+ <div class="hero" style="display:block;padding:16px;margin:12px 0">
+ <b>Das Verb být – sein</b>
+ <p>já jsem · ty jsi · on/ona/ono je · my jsme · vy jste · oni/ony jsou</p>
+ <small>Beispiel: Já jsem studentka. – Ich bin Studentin.</small>
+ </div>
+ <div class="hero" style="display:block;padding:16px;margin:12px 0">
+ <b>Akkusativ – wen oder was?</b>
+ <p>Bei vielen femininen Substantiven auf -a wird im Akkusativ -u daraus: žena → ženu, kniha → knihu.</p>
+ <p>Beispiele: Vidím ženu. – Ich sehe eine Frau. / Mám knihu. – Ich habe ein Buch.</p>
+ <small>Das ist eine Einstiegsregel, keine vollständige Erklärung aller Deklinationsmuster.</small>
+ </div>
+ <p><b>Dein Übungsstand:</b> ${S.czGrammar?.right||0} richtig · ${S.czGrammar?.wrong||0} falsch beantwortet</p>
+ ${czGrammarQuestions.map(q=>{const a=S.czGrammar?.answers?.[q.id];return `<div class="hero" style="display:block;padding:16px;margin:12px 0" data-czgcard="${q.id}">
+ <small>${q.topic}</small><h3>${q.prompt}</h3>
+ ${q.options.map((o,i)=>`<button type="button" data-czg="${q.id}" data-choice="${i}" ${a?'disabled':''}>${o}</button>`).join('')}
+ <p class="fb">${a?(a.ok?'Richtig! ':'Noch nicht. Richtig ist: ')+q.options[q.answer]:''}</p>
+ </div>`}).join('')}
  `;
+
  document.addEventListener('submit',e=>{
  if(e.target.id!=='czadd')return;e.preventDefault();
  const word=$('czword').value.trim(),meaning=$('czmeaning').value.trim();
