@@ -209,6 +209,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#library-search").fill("Testbuch");await page.getByRole("heading",{name:"E2E Testbuch"}).waitFor();
       assert.match(await page.locator("#library-results-summary").textContent(),/1 von \d+ Einträgen gefunden/);
       await page.locator("#library-filter").selectOption("book");
+      await page.locator("#library-notes-only").check();
+      await page.locator("#library-notes-only").uncheck();
       assert.match(await page.locator("#library-results-summary").textContent(),/1 von \d+ Einträgen gefunden/);
       await page.locator("#library-search").fill("does-not-exist");
       await page.getByText("Keine passenden Einträge gefunden. Prüfe Suchbegriff oder Filter.").waitFor();
