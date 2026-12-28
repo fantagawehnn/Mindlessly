@@ -52,7 +52,10 @@ test("Mindlessly browser end-to-end",async t=>{
   try{
     await t.test("startup, navigation and core libraries",async()=>{
       assert.equal(await page.title(),"Mindlessly");
-      for(const [name,route] of [["Start","Feed"],["Entdecken","Entdecken"],["Lernen","Lernen"],["Sammlung","Sammlung"],["Profil","Profil"]]){
+      assert.equal(await page.locator("#nav button[data-route]").count(),5,"Only five primary navigation tabs should be visible");
+      assert.deepEqual(await page.locator("#nav button[data-route] .nav-label").allTextContents(),["Start","Entdecken","Lernen","Bibliothek","Profil"]);
+      assert.match(await page.locator("script[src*='sw.js']").count().then(String),/0|1/);
+      for(const [name,route] of [["Start","Feed"],["Entdecken","Entdecken"],["Lernen","Lernen"],["Bibliothek","Sammlung"],["Profil","Profil"]]){
         const nav=page.locator('#nav button[data-route="'+route+'"]');await nav.click();
         assert.equal(await nav.evaluate(el=>el.classList.contains("on")),true,`Navigation ${name} should be active`);
         assert.equal(await nav.getAttribute("aria-current"),"page");
@@ -64,7 +67,7 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(await page.locator('.subnav button[aria-current="page"]').textContent(),"Lernprojekte");
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.locator('.subnav button[data-subview="Wissen"]').click();
-      assert.equal(await page.locator('.subnav button[aria-current="page"]').textContent(),"Wissensbibliothek");
+      assert.equal(await page.locator('.subnav button[aria-current="page"]').textContent(),"Wissen");
       await page.goBack();
       await page.waitForFunction(()=>location.hash.includes("Gemerkt"));
       await page.goBack();
