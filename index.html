@@ -794,7 +794,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  {id:'acc1',topic:'Akkusativ · feminin auf -a',prompt:'Vidím ___ (žena).',options:['žena','ženu','ženě'],answer:1},
  {id:'acc2',topic:'Akkusativ · feminin auf -a',prompt:'Mám ___ (kniha).',options:['knihu','kniha','knize'],answer:0},
  {id:'gen1',topic:'Genitiv · Zugehörigkeit',prompt:'To je dům ___ (otec).',options:['otec','otce','otcem'],answer:1},
- {id:'loc1',topic:'Lokativ · Ortsangabe',prompt:'Bydlím ___ Praze.',options:['v','do','na'],answer:0},
+ {id:'loc1',topic:'Lokativ · Ortsangabe',prompt:'Bydlím v ___ (Praha).',options:['Praha','Praze','Prahou'],answer:1},
  {id:'acc3',topic:'Akkusativ · maskulin belebt',prompt:'Vidím ___ (student).',options:['student','studenta','studentovi'],answer:1},
  {id:'ins1',topic:'Instrumental · mit s',prompt:'Jdu s ___ (kamarád).',options:['kamarád','kamaráda','kamarádem'],answer:2},
  {id:'gender1',topic:'Adjektiv · Neutrum im Nominativ',prompt:'To je ___ město. (nový)',options:['nový','nová','nové'],answer:2},
@@ -807,6 +807,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  {id:'decl4',topic:'Deklination · feminin Instrumental',prompt:'Jdu s ___ (žena).',options:['ženu','ženě','ženou'],answer:2}
  ];
  S.czGrammar??={right:0,wrong:0,answers:{}};
+ S.czMixed??={order:[],answers:{}};
  document.addEventListener('click',e=>{
  const b=e.target.closest('[data-czg]');if(!b)return;
  const q=czGrammarQuestions.find(x=>x.id===b.dataset.czg),state=S.czGrammar;
@@ -817,6 +818,20 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  const card=b.closest('[data-czgcard]');
  card.querySelectorAll('[data-czg]').forEach(x=>{x.disabled=true;if(+x.dataset.choice===q.answer)x.classList.add('on')});
  card.querySelector('.fb').textContent=(ok?'Richtig! ':'Noch nicht. Richtig ist: ')+q.options[q.answer];
+ save();
+ });
+
+ document.addEventListener('click',e=>{
+ const start=e.target.closest('[data-czmix-start]');
+ if(start){S.czMixed={order:mix(czGrammarQuestions).slice(0,8).map(q=>q.id),answers:{}};save();show('Čeština');return}
+ const b=e.target.closest('[data-czmix]');if(!b)return;
+ const q=czGrammarQuestions.find(x=>x.id===b.dataset.czmix),state=S.czMixed;
+ if(!q||state.answers[q.id])return;
+ const ok=+b.dataset.choice===q.answer;state.answers[q.id]={ok,choice:+b.dataset.choice};
+ const card=b.closest('[data-czmixcard]');
+ card.querySelectorAll('[data-czmix]').forEach(x=>{x.disabled=true;if(+x.dataset.choice===q.answer)x.classList.add('on')});
+ card.querySelector('.fb').textContent=(ok?'Richtig! ':'Richtige Antwort: ')+q.options[q.answer];
+ const summary=card.parentElement.querySelector('p');if(summary){const done=state.order.filter(id=>state.answers[id]).length,correct=state.order.filter(id=>state.answers[id]?.ok).length;summary.innerHTML='<b>'+done+' von '+state.order.length+' beantwortet · '+correct+' richtig</b>'}
  save();
  });
  // ---- Persönlicher Tschechisch-Wortschatz ----
@@ -878,7 +893,23 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  <tr><td>Nominativ</td><td>město</td><td>To je město.</td></tr><tr><td>Genitiv</td><td>města</td><td>bez města</td></tr><tr><td>Dativ</td><td>městu</td><td>k městu</td></tr><tr><td>Akkusativ</td><td>město</td><td>vidím město</td></tr><tr><td>Vokativ</td><td>město</td><td>—</td></tr><tr><td>Lokativ</td><td>městě</td><td>v městě</td></tr><tr><td>Instrumental</td><td>městem</td><td>městem</td></tr></table></div>
  <small>Beim Neutrum ist der Vokativ in dieser Form mit dem Nominativ identisch und wird im Alltag selten als eigene Anredeform gebraucht.</small>
  </div>
+
+ <div class="hero" style="display:block;padding:16px;margin:12px 0">
+ <b>Deklination im Plural: drei Lernmuster</b><p>Die folgenden Tabellen zeigen häufige Formen genau dieser drei Substantive.</p>
+ <h3>Feminin: žena (Frau)</h3><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr><th>Kasus</th><th>Form</th><th>Beispiel</th></tr><tr><td>Nominativ</td><td>ženy</td><td>Ty ženy jsou doma.</td></tr><tr><td>Genitiv</td><td>žen</td><td>bez žen</td></tr><tr><td>Dativ</td><td>ženám</td><td>k ženám</td></tr><tr><td>Akkusativ</td><td>ženy</td><td>vidím ženy</td></tr><tr><td>Vokativ</td><td>ženy</td><td>Ženy!</td></tr><tr><td>Lokativ</td><td>ženách</td><td>o ženách</td></tr><tr><td>Instrumental</td><td>ženami</td><td>se ženami</td></tr></table></div>
+ <h3 style="margin-top:20px">Maskulin belebt: student (Student)</h3><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr><th>Kasus</th><th>Form</th><th>Beispiel</th></tr><tr><td>Nominativ</td><td>studenti</td><td>Studenti studují.</td></tr><tr><td>Genitiv</td><td>studentů</td><td>bez studentů</td></tr><tr><td>Dativ</td><td>studentům</td><td>ke studentům</td></tr><tr><td>Akkusativ</td><td>studenty</td><td>vidím studenty</td></tr><tr><td>Vokativ</td><td>studenti</td><td>Studenti!</td></tr><tr><td>Lokativ</td><td>studentech</td><td>o studentech</td></tr><tr><td>Instrumental</td><td>studenty</td><td>se studenty</td></tr></table></div>
+ <h3 style="margin-top:20px">Neutrum: město (Stadt)</h3><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr><th>Kasus</th><th>Form</th><th>Beispiel</th></tr><tr><td>Nominativ</td><td>města</td><td>Města jsou velká.</td></tr><tr><td>Genitiv</td><td>měst</td><td>bez měst</td></tr><tr><td>Dativ</td><td>městům</td><td>k městům</td></tr><tr><td>Akkusativ</td><td>města</td><td>vidím města</td></tr><tr><td>Vokativ</td><td>města</td><td>Města!</td></tr><tr><td>Lokativ</td><td>městech</td><td>v městech</td></tr><tr><td>Instrumental</td><td>městy</td><td>mezi městy</td></tr></table></div>
+ <small>Bei einzelnen Wörtern gibt es Besonderheiten und Varianten. Die Tabellen sind konkrete Lernparadigmen, keine allgemeine Endungstabelle für alle Substantive.</small></div>
  <p><b>Dein Übungsstand:</b> ${S.czGrammar?.right||0} richtig · ${S.czGrammar?.wrong||0} falsch beantwortet</p>
+
+ <div class="hero" style="display:block;padding:16px;margin:20px 0">
+ <h3>Gemischte Wiederholung</h3><p>Eine kurze Runde verbindet Wortformen, Fälle und Adjektivendungen. Jede Runde enthält acht zufällig ausgewählte Aufgaben. Das Ergebnis wird getrennt vom Übungsstand oben gespeichert.</p>
+ <button type="button" data-czmix-start>Neue gemischte Runde starten</button>
+ ${S.czMixed?.order?.length?(()=>{
+ const ids=S.czMixed.order,done=ids.filter(id=>S.czMixed.answers?.[id]).length,correct=ids.filter(id=>S.czMixed.answers?.[id]?.ok).length;
+ return `<p><b>${done} von ${ids.length} beantwortet · ${correct} richtig</b></p>`+ids.map(id=>{const q=czGrammarQuestions.find(x=>x.id===id),a=S.czMixed.answers?.[id];return `<div class="hero" style="display:block;padding:12px;margin:12px 0" data-czmixcard="${id}"><small>${q.topic}</small><h3>${q.prompt}</h3>${q.options.map((o,i)=>`<button type="button" data-czmix="${id}" data-choice="${i}" ${a?'disabled':''}>${o}</button>`).join('')}<p class="fb">${a?(a.ok?'Richtig! ':'Richtige Antwort: ')+q.options[q.answer]:''}</p></div>`}).join('')+(done===ids.length?'<p>Runde abgeschlossen. Starte eine neue Runde, um andere Aufgaben zu üben.</p>':'')
+ })():''}
+ </div>
  ${czGrammarQuestions.map(q=>{const a=S.czGrammar?.answers?.[q.id];return `<div class="hero" style="display:block;padding:16px;margin:12px 0" data-czgcard="${q.id}">
  <small>${q.topic}</small><h3>${q.prompt}</h3>
  ${q.options.map((o,i)=>`<button type="button" data-czg="${q.id}" data-choice="${i}" ${a?'disabled':''}>${o}</button>`).join('')}
