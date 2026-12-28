@@ -144,7 +144,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Feed"]').click();
       await page.locator(".czech-bridge").waitFor();
       await page.locator("#globalSearch").fill("Genitiv");
-      await page.getByRole("button",{name:/Genitiv/}).waitFor();
+      await page.getByRole("button",{name:/Genitiv/}).first().waitFor();
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await page.locator(".czech-bridge").waitFor();
       await page.locator('#nav button[data-route="Lernen"]').click();
