@@ -93,6 +93,9 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Entdecken"}).waitFor();
       await page.locator('[data-interest="Sport"]').click();
       assert.equal(await page.locator('[data-interest="Sport"]').getAttribute("aria-pressed"),"true");
+      await page.locator("[data-sort=\"title\"]").click();
+      assert.equal(await page.locator("[data-sort=\"title\"]").getAttribute("class"),"active");
+      await page.locator("[data-sort=\"newest\"]").click();
       await page.locator("[data-personal-feed]").click();
       await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
       await page.getByRole("heading",{name:"Training adaptation and recovery"}).waitFor();
