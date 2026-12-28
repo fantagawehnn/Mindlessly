@@ -86,7 +86,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.route("https://openlibrary.org/search.json**",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({docs:[{key:"/works/OL123W",title:"Test Book",author_name:["Test Author"],first_publish_year:2020,subject:["Psychology"]}]})}));
       await page.route("https://api.crossref.org/works**",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({message:{items:[{DOI:"10.1000/test-doi",title:["Training adaptation and recovery"],author:[{given:"Alex",family:"Example"}],published:{"date-parts":[[2025]]}, "container-title":["Journal of Sport Science"],URL:"https://doi.org/10.1000/test-doi"}]}})}));
       await page.locator('#nav button[data-route="Feed"]').click();
-      await page.getByRole("heading",{name:"Was möchtest du heute entdecken?"}).waitFor();
+      await page.getByRole("heading",{name:"Was inspiriert dich heute?"}).waitFor();
       await page.locator("#globalSearch").fill("Superkompensation");
       await page.locator("#globalSearchResults").getByRole("button",{name:/Superkompensation/}).waitFor();
       await page.locator('#nav button[data-route="Entdecken"]').click();
@@ -142,7 +142,7 @@ test("Mindlessly browser end-to-end",async t=>{
     });
     await t.test("Czech daily learning appears across the app",async()=>{
       await page.locator('#nav button[data-route="Feed"]').click();
-      await page.locator(".czech-bridge").waitFor();
+      await page.locator(".social-quick.word").waitFor();
       await page.locator("#globalSearch").fill("Genitiv");
       await page.getByRole("button",{name:/Genitiv/}).first().waitFor();
       await page.locator('#nav button[data-route="Entdecken"]').click();
