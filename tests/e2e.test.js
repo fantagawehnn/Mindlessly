@@ -144,8 +144,8 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.ok(await page.locator("#m").evaluate(el=>el.scrollTop>0),"The bottom of Discover must be reachable by scrolling");
       await page.locator('[data-feed-filter="Alle"]').evaluate(el=>el.click());
       await page.locator('[data-discover-mode="archive"]').evaluate(el=>el.click());
-      await page.locator('#discover-root [data-tab="Magazin"]').waitFor();
-      await page.locator("#discover-root .md-tabs").waitFor();
+      await page.locator('#discover-root [data-tab="Feed"]').waitFor();
+      await page.locator("#discover-root .md-tabs").waitFor();\n      assert.equal(await page.locator("#discover-root [data-tab]").count(),3,"Discover archive should have only Feed, Books and saved content");\n      assert.equal(await page.locator("#discover-root .md-feed-stream .md-impulse").count(),5,"Feed should include the five editorial learning impulses without a separate duplicate impulse tab");
       await page.locator('[data-interest="Sport"]').click();
       assert.equal(await page.locator('[data-interest="Sport"]').getAttribute("aria-pressed"),"true");
       await page.locator("[data-sort=\"title\"]").click();
@@ -166,8 +166,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Training adaptation and recovery"}).waitFor();
       await page.getByText("Forschung · Crossref").waitFor();
       await page.locator('[data-save="crossref-10-1000-test-doi"]').first().click();
-      await page.locator('[data-tab="Impulse"]').click();
-      await page.locator(".md-impulse-list .md-impulse").first().waitFor();
+      await page.locator('[data-tab="Feed"]').click();
+      await page.locator("#discover-root .md-feed-stream .md-impulse").first().waitFor();
       await page.locator('[data-save="imp-03"]').first().click();
       await page.locator('[data-tab="Bücher"]').click();
       await page.locator(".md-book-list .md-book").first().waitFor();
@@ -185,7 +185,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await context.setOffline(true);
       await page.locator('[data-tab="Bücher"]').click();
       await page.getByRole("heading",{name:"Test Book"}).waitFor();
-      await page.locator('[data-tab="Magazin"]').click();
+      await page.locator('[data-tab="Feed"]').click();
       await page.getByText("Superkompensation beschreibt eine Anpassungsreaktion").first().waitFor();
       await context.setOffline(false);
       await page.locator('#nav button[data-route="Sammlung"]').click();
@@ -274,9 +274,9 @@ test("Mindlessly browser end-to-end",async t=>{
     await t.test("discover saved content is added to the personal knowledge library",async()=>{
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await page.locator('[data-discover-mode="archive"]').evaluate(el=>el.click());
-      await page.locator('#discover-root [data-tab="Magazin"]').click();
+      await page.locator('#discover-root [data-tab="Feed"]').click();
       const psychology=page.locator('#discover-root [data-interest="Psychologie"]');if(await psychology.getAttribute("aria-pressed")!=="true")await psychology.click();
-      await page.locator('#discover-root [data-tab="Impulse"]').click();
+      await page.locator('#discover-root [data-tab="Feed"]').click();
       await page.locator('#discover-root [data-save="imp-01"]').click();
       await page.locator('#discover-root [data-tab="Bücher"]').click();
       await page.locator('#discover-root [data-save="seed-atomic-habits"]').click();
