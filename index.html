@@ -1479,28 +1479,31 @@ hd=function(){
 dashboard=function(){
  roll();
  const dueWords=Object.keys(S.w).filter(w=>W[w]&&S.w[w].due<=Date.now()).length;
- const dueStudy=Y.cards.filter(c=>c.ok&&Y.st[c.id]?.due<=Date.now()).length;
- const saved=C.filter(c=>S.save[c.i]).length;
- const books=kItems().filter(x=>x.type==='book').length;
+ const savedCards=C.filter(c=>S.save[c.i]).length;
+ const savedKnowledge=kItems().length;
  const read=Object.keys(S.read).length;
+ const saved=savedCards+savedKnowledge;
+ const streakDays=streak();
  const todayIndex=Math.floor(Date.now()/DAY)%Math.max(1,C.length);
  const impulse=C[todayIndex];
- const pct=Math.min(100,Math.round((S.n/Math.max(1,S.goal))*100));
- const topicNames=['Psychologie','Wissenschaft','Sport','Geschichte','Wirtschaft','Philosophie','Sprachen','Natur'];
- const topicButtons=topicNames.map((t,i)=>'<button type="button" data-go-view="Entdecken">'+t+'</button>').join('');
  const wordIndex=Math.floor(Date.now()/DAY)%Math.max(1,Object.keys(W).length);
  const word=Object.keys(W).sort()[wordIndex],entry=W[word]||{};
+ const lastRead=C.filter(c=>S.read[c.i]).sort((a,b)=>String(S.read[b.i]).localeCompare(String(S.read[a.i])))[0];
+ const nextAction=dueWords
+  ? '<article class="social-quick challenge"><span class="social-label">WIEDERHOLEN</span><div><h3>'+dueWords+' '+(dueWords===1?'Wort':'Wörter')+' sind fällig</h3><p>Ein kurzer Abruf hält deinen Wortschatz aktiv.</p></div><button type="button" data-go-view="Čeština">Wiederholung starten</button></article>'
+  : lastRead
+   ? '<article class="social-quick challenge"><span class="social-label">WEITERLESEN</span><div><h3>'+esc(lastRead.h)+'</h3><p>Dein zuletzt gelesener Beitrag.</p></div><button type="button" data-open="'+lastRead.i+'">Beitrag fortsetzen</button></article>'
+   : '<article class="social-quick challenge"><span class="social-label">DEIN NÄCHSTER SCHRITT</span><div><h3>Etwas Neues entdecken</h3><p>Finde einen Gedanken, der dich heute weiterbringt.</p></div><button type="button" data-go-view="Entdecken">Zum Entdecken-Feed</button></article>';
+ const activity=saved||read||streakDays
+  ? '<div class="social-home-activity" aria-label="Deine Aktivität">'+(read?'<span>'+read+' gelesene '+(read===1?'Karte':'Karten')+'</span>':'')+(saved?'<span>'+saved+' gespeicherte '+(saved===1?'Inhalt':'Inhalte')+'</span>':'')+(streakDays?'<span>'+streakDays+' Tage Lernserie</span>':'')+'</div>'
+  : '';
  return '<div class="social-home">'+
  '<div class="social-greeting"><div><div class="social-eyebrow">'+new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})+'</div><h2>Was inspiriert dich heute?</h2><p>Ein Gedanke, eine neue Perspektive oder fünf Minuten Lernen – du entscheidest.</p></div></div>'+
- '<article class="social-feature"><div class="social-label">DEIN FEED · HEUTE</div><div><h3>'+(impulse?esc(impulse.h):'Wissen beginnt mit Neugier.')+'</h3><p>'+(impulse?esc(plain(impulse.x)):'Entdecke neue Themen, sammle Ideen und lerne in deinem eigenen Tempo.')+'</p><div class="social-feature-meta"><span>'+(impulse?esc(impulse.t)+' · '+esc(impulse.k):'MINDLESSLY')+'</span><span>·</span><span>Ein Impuls für dich</span></div></div><div><button type="button" data-open="'+(impulse?impulse.i:0)+'">Beitrag entdecken ↗</button></div></article>'+
- '<div class="social-row-head"><h3>Deine Themenwelt</h3><span class="social-text-link">Zum Feed ↗</span></div><div class="social-topics">'+topicButtons+'</div>'+
- '<div class="social-row-head"><h3>Kleine Lernmomente</h3><span class="social-label">JEDEN TAG</span></div><div class="social-quick-grid">'+
- '<article class="social-quick word"><span class="social-label">ČEŠTINA · WORT DES TAGES</span><div><h3 lang="cs">'+esc(word||'Ahoj')+'</h3><p>'+esc(entry.d||'Hallo')+' · '+esc(entry.a||'')+'</p></div><button type="button" data-go-view="Čeština">Wortschatz öffnen</button></article>'+
- '<article class="social-quick challenge"><span class="social-label">DEIN LERNZIEL</span><div><h3>'+S.n+' von '+S.goal+'</h3><p>'+(pct>=100?'Heute schon geschafft.':'Noch '+Math.max(0,S.goal-S.n)+' kleine Schritte.')+'</p></div><button type="button" data-feed-open>Weiterlernen</button></article></div>'+
- '<div class="social-row-head"><h3>Dein persönlicher Fortschritt</h3><span class="social-label">OHNE DRUCK</span></div><div class="social-stats">'+
- '<div class="social-stat"><b>'+read+'</b><span>Entdeckte Karten</span></div><div class="social-stat"><b>'+dueWords+'</b><span>Wörter zur Wiederholung</span></div><div class="social-stat"><b>'+books+'</b><span>Bücher gesammelt</span></div><div class="social-stat"><b>'+streak()+'</b><span>Tage in Folge</span></div></div>'+
+ '<article class="social-feature"><div class="social-label">DEIN IMPULS · HEUTE</div><div><h3>'+(impulse?esc(impulse.h):'Wissen beginnt mit Neugier.')+'</h3><p>'+(impulse?esc(plain(impulse.x)):'Entdecke neue Themen, sammle Ideen und lerne in deinem eigenen Tempo.')+'</p><div class="social-feature-meta"><span>'+(impulse?esc(impulse.t)+' · '+esc(impulse.k):'MINDLESSLY')+'</span><span>·</span><span>Täglicher Wissensimpuls</span></div></div><div><button type="button" data-open="'+(impulse?impulse.i:0)+'">Beitrag entdecken ↗</button></div></article>'+
+ '<div class="social-row-head"><h3>Dein nächster Lernmoment</h3></div><div class="social-quick-grid"><article class="social-quick word"><span class="social-label">ČEŠTINA · WORT DES TAGES</span><div><h3 lang="cs">'+esc(word||'Ahoj')+'</h3><p>'+esc(entry.d||'Hallo')+' · '+esc(entry.a||'')+'</p></div><button type="button" data-go-view="Čeština">Wortschatz öffnen</button></article>'+nextAction+'</div>'+
+ activity+
  '<div class="social-search"><input id="globalSearch" placeholder="Alles durchsuchen – Themen, Bücher, Wörter …" aria-label="Mindlessly durchsuchen"><div id="globalSearchResults" class="search-results" hidden></div></div>'+
- '<div class="social-row-head"><h3>Mach dort weiter, wo du warst</h3></div><div class="dash-actions"><button type="button" data-go-view="Entdecken">Entdecken</button><button type="button" data-go-view="Čeština">Tschechisch üben</button><button type="button" data-go-view="Studium">Lernprojekte</button><button type="button" data-go-view="Wissen">Bücher & Artikel</button></div></div>';
+ '<div class="social-row-head"><h3>Deine Bereiche</h3></div><div class="dash-actions"><button type="button" data-go-view="Entdecken">Entdecken</button><button type="button" data-go-view="Čeština">Tschechisch üben</button><button type="button" data-go-view="Gemerkt">Bibliothek</button><button type="button" data-go-view="Studium">Lernprojekte</button></div></div>';
 };
 // Learning and library pages inherit the same editorial spacing; their existing
 // workflows and data structures stay untouched.
