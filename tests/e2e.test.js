@@ -185,10 +185,24 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#ksummary").fill("Zusammenfassung für den Browser-Test");
       await page.locator("#kform button[type=submit]").click();await page.getByRole("heading",{name:"E2E Testbuch"}).waitFor();
       await page.locator("#ksearch").fill("Testbuch");await page.getByRole("heading",{name:"E2E Testbuch"}).waitFor();
-      await page.locator('[data-kedit]').click();await page.locator("#ktitle").fill("E2E Testbuch bearbeitet");
+      await page.getByRole("article").filter({hasText:"E2E Testbuch"}).locator("[data-kedit]").click();await page.locator("#ktitle").fill("E2E Testbuch bearbeitet");
       await page.locator("#kform button[type=submit]").click();await page.getByRole("heading",{name:"E2E Testbuch bearbeitet"}).waitFor();
-      page.once("dialog",dialog=>dialog.accept());await page.locator('[data-kdel]').click();
-      await page.getByText("Noch keine Einträge. Füge oben dein erstes Buch oder deinen ersten Artikel hinzu.").waitFor();
+      const testEntry=page.getByRole("article").filter({hasText:"E2E Testbuch bearbeitet"});page.once("dialog",dialog=>dialog.accept());await testEntry.getByLabel("Eintrag löschen").click();
+      await page.getByRole("heading",{name:"E2E Testbuch bearbeitet"}).waitFor({state:"detached"});
+    });
+    await t.test("discover saved content is added to the personal knowledge library",async()=>{
+      await page.locator('#nav button[data-route="Entdecken"]').click();
+      await page.locator('#discover-root [data-tab="Magazin"]').click();
+      const psychology=page.locator('#discover-root [data-interest="Psychologie"]');if(await psychology.getAttribute("aria-pressed")!=="true")await psychology.click();
+      await page.locator('#discover-root [data-tab="Impulse"]').click();
+      await page.locator('#discover-root [data-save="imp-01"]').click();
+      await page.locator('#discover-root [data-tab="Bücher"]').click();
+      await page.locator('#discover-root [data-save="seed-atomic-habits"]').click();
+      await page.locator('#nav button[data-route="Sammlung"]').click();
+      await page.locator('.subnav button[data-subview="Wissen"]').click();
+      await page.getByRole("heading",{name:"Warum Wiederholung allein nicht genügt"}).waitFor();
+      assert.match(await page.locator('#klist').textContent(),/Beim Lernen ist es hilfreich/);
+      await page.getByRole("heading",{name:"Die 1%-Methode"}).waitFor();
     });
     await t.test("study project creation and deletion",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
