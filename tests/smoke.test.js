@@ -149,3 +149,17 @@ test("PDF import waits for the local PDF module before reading files", () => {
   assert.ok(html.includes("window.pdfReady=import('./lib/pdf.min.mjs')"));
   assert.ok(html.includes('await window.pdfReady;const d=await pdfjsLib.getDocument'));
 });
+
+test("quiet visual redesign keeps learning content primary and Study untouched", () => {
+  assert.match(html, /aria-label="Impuls öffnen"/);
+  assert.match(html, /data-discover-mode="feed" aria-label="Feed"/);
+  assert.doesNotMatch(html, /DEIN GEMISCHTER LERNFEED/);
+  assert.doesNotMatch(html, /Neugier in Bewegung\./);
+  assert.match(html, /placeholder="Suchen"/);
+  assert.match(html, /\.library-cover\{height:150px/);
+  assert.match(html, /#library-knowledge-list,#library-feed-list\{display:grid;grid-template-columns:repeat\(2/);
+  assert.match(html, /data-cz-open="words" aria-label="Wortschatz"/);
+  assert.match(html, /function renderProfileHub\(\)/);
+  assert.match(html, /views\.Studium/);
+  assert.match(html, /Datensicherung/);
+});
