@@ -1590,13 +1590,15 @@ function renderUnifiedLibraryLists(){
  const q=($('library-search')?.value||'').trim().toLocaleLowerCase();
  const filter=$('library-filter')?.value||'all';
  const feedSection=$('library-feed-section'),knowledgeSection=$('library-knowledge-section');
- if(!feedSection||!knowledgeSection)return;
+ if(!feedSection&&!knowledgeSection)return;
  const feedItems=C.filter(c=>S.save[c.i]&&(filter==='all'||filter==='feed')&&[c.h,c.q,c.x,c.e,c.m,c.s,c.k,S.note[c.i]||'',S.tags?.[c.i]||''].join(' ').toLocaleLowerCase().includes(q));
  const knowledgeItems=kItems().filter(x=>(filter==='all'||filter===x.type)&&[x.title,x.author,x.summary,x.central,x.method,x.results,x.limits,x.notes,x.sourceLabel].join(' ').toLocaleLowerCase().includes(q));
- feedSection.hidden=!(filter==='all'||filter==='feed');
- knowledgeSection.hidden=!(filter==='all'||['book','article','impulse'].includes(filter));
- $('library-feed-list').innerHTML=feedItems.length?feedItems.map(c=>'<p><button type="button" data-open="'+esc(c.i)+'">'+esc(c.h)+'</button><small>'+esc(c.t)+' · '+esc(c.k)+'</small><textarea data-note="'+esc(c.i)+'" aria-label="Notiz zu '+esc(c.h)+'" placeholder="Deine Notiz">'+esc(S.note[c.i]||'')+'</textarea><input data-tag="'+esc(c.i)+'" aria-label="Sammlungen zu '+esc(c.h)+'" placeholder="Tags, z. B. Training, Ideen" value="'+esc(S.tags?.[c.i]||'')+'"></p>').join(''):'<p class="library-empty">Keine gespeicherten Feed-Beiträge gefunden. Speichere interessante Karten direkt im Feed.</p>';
- $('library-knowledge-list').innerHTML=knowledgeItems.slice().reverse().map(kCard).join('')||'<p class="library-empty">Noch keine Bücher, Artikel oder Impulse gespeichert. Du kannst Inhalte aus Entdecken übernehmen oder selbst hinzufügen.</p>';
+ if(feedSection)feedSection.hidden=!(filter==='all'||filter==='feed');
+ if(knowledgeSection)knowledgeSection.hidden=!(filter==='all'||['book','article','impulse'].includes(filter));
+ const empty=$('library-filter-empty');
+ if(empty)empty.hidden=!(filter==='feed'&&!feedSection||['book','article','impulse'].includes(filter)&&!knowledgeSection);
+ if($('library-feed-list'))$('library-feed-list').innerHTML=feedItems.length?feedItems.map(c=>'<p><button type="button" data-open="'+esc(c.i)+'">'+esc(c.h)+'</button><small>'+esc(c.t)+' · '+esc(c.k)+'</small><textarea data-note="'+esc(c.i)+'" aria-label="Notiz zu '+esc(c.h)+'" placeholder="Deine Notiz">'+esc(S.note[c.i]||'')+'</textarea><input data-tag="'+esc(c.i)+'" aria-label="Sammlungen zu '+esc(c.h)+'" placeholder="Tags, z. B. Training, Ideen" value="'+esc(S.tags?.[c.i]||'')+'"></p>').join(''):'<p class="library-empty">Keine gespeicherten Feed-Beiträge gefunden. Speichere interessante Karten direkt im Feed.</p>';
+ if($('library-knowledge-list'))$('library-knowledge-list').innerHTML=knowledgeItems.slice().reverse().map(kCard).join('')||'<p class="library-empty">Noch keine Bücher, Artikel oder Impulse gespeichert. Du kannst Inhalte aus Entdecken übernehmen oder selbst hinzufügen.</p>';
 }
 function unifiedLibraryView(){
  const feedCount=C.filter(c=>S.save[c.i]).length,items=kItems(),notes=Object.values(S.note||{}).filter(x=>String(x).trim()).length;
@@ -1606,6 +1608,7 @@ function unifiedLibraryView(){
  '<header class="library-hero"><div class="eyebrow">MINDLESSLY · DEIN ARCHIV</div><h1>Deine Bibliothek.</h1><p>Alles, was du behalten möchtest, an einem Ort: gespeicherte Feed-Beiträge, Bücher, Artikel, Impulse und deine eigenen Notizen.</p></header>'+
  '<div class="library-stats"><div class="library-stat"><b>'+(feedCount+items.length)+'</b><span>Einträge gesamt</span></div><div class="library-stat"><b>'+items.length+'</b><span>Bücher, Artikel & Impulse</span></div><div class="library-stat"><b>'+notes+'</b><span>Eigene Notizen</span></div></div>'+
  '<div class="library-tools"><input id="library-search" placeholder="Bibliothek durchsuchen …" aria-label="Bibliothek durchsuchen"><select id="library-filter" aria-label="Bibliothek nach Inhalt filtern"><option value="all">Alle Inhalte</option><option value="feed">Feed-Beiträge</option><option value="book">Bücher ('+books+')</option><option value="article">Artikel ('+papers+')</option><option value="impulse">Impulse ('+impulses+')</option></select></div>'+
+ '<p id="library-filter-empty" class="library-empty" hidden>Für diesen Filter sind noch keine Einträge vorhanden.</p>'+
  (hasFeed?'<details class="library-section" id="library-feed-section" open><summary>Gespeicherte Feed-Beiträge · '+feedCount+'</summary><div class="library-section-body library-entry-list"><div id="library-feed-list"></div></div></details>':'')+
  (hasKnowledge?'<details class="library-section" id="library-knowledge-section" open><summary>Bücher, Artikel & Impulse · '+items.length+'</summary><div class="library-section-body"><div id="library-knowledge-list"></div></div></details>':'')+
  (!hasFeed&&!hasKnowledge?'<div class="library-empty">Deine Bibliothek ist noch leer. Speichere Beiträge im Feed oder übernimm Bücher, Artikel und Impulse aus Entdecken.</div>':'')+
@@ -1626,6 +1629,12 @@ function unifiedLibraryView(){
 }
 views.Gemerkt=unifiedLibraryView;
 views.Wissen=unifiedLibraryView;
+const showBeforeUnifiedLibrary=show;
+show=function(v,options={}){
+ const result=showBeforeUnifiedLibrary(v,options);
+ if(['Sammlung','Gemerkt','Wissen'].includes(v)&&document.querySelector('.library-page'))renderUnifiedLibraryLists();
+ return result;
+};
 document.addEventListener('input',e=>{
  if(e.target.id==='library-search')renderUnifiedLibraryLists();
  const n=e.target.dataset.note;if(n!=null){S.note[n]=e.target.value;save()}
