@@ -1752,24 +1752,27 @@ function renderUnifiedDiscoverFeed(){
 function renderUnifiedDiscoverArchive(){
  return '<div class="pad">'+discoverModeSwitch()+'<div id="discover-root" aria-live="polite"></div></div>';
 }
+const discoverScroll={feed:0,archive:0};
 function showUnifiedDiscover(options={}){
  if(activeView&&activeView!=='Entdecken')viewScroll[activeView]=m.scrollTop;
  $('pop').hidden=true;obs?.disconnect();activeView='Entdecken';
  [...$('nav').querySelectorAll('[data-route]')].forEach(b=>{const on=b.dataset.route==='Entdecken';b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  if(S.discoverMode==='archive'){m.className='';m.innerHTML=renderUnifiedDiscoverArchive();}
- else{m.className='discover-mode';m.innerHTML=renderUnifiedDiscoverFeed();m.scrollTop=0;}
+ else{m.className='discover-mode';m.innerHTML=renderUnifiedDiscoverFeed();}
+ m.scrollTop=discoverScroll[S.discoverMode||'feed']||0;
  const hash='#Entdecken';if(options.replace)history.replaceState({mindlesslyView:'Entdecken'},'',hash);else if(options.pop!==true&&history.state?.mindlesslyView!=='Entdecken')history.pushState({mindlesslyView:'Entdecken'},'',hash);
 }
 const showBeforeDiscoverFeed=show;
 show=function(v,options={}){
  const aliases={Start:'Feed',Lernen:'Čeština',Sammlung:'Gemerkt',Profil:'Ich'};
  if((aliases[v]||v)==='Entdecken')return showUnifiedDiscover(options);
+ if(activeView==='Entdecken')discoverScroll[S.discoverMode||'feed']=m.scrollTop;
  return showBeforeDiscoverFeed(v,options);
 };
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-discover-mode],[data-feed-filter]');if(!b)return;
- if(b.dataset.discoverMode){S.discoverMode=b.dataset.discoverMode;save();show('Entdecken');return;}
- if(b.dataset.feedFilter){S.unifiedFeedFilter=b.dataset.feedFilter;save();show('Entdecken');return;}
+ if(b.dataset.discoverMode){discoverScroll[S.discoverMode||'feed']=m.scrollTop;S.discoverMode=b.dataset.discoverMode;save();show('Entdecken');return;}
+ if(b.dataset.feedFilter){discoverScroll[S.discoverMode||'feed']=m.scrollTop;S.unifiedFeedFilter=b.dataset.feedFilter;save();show('Entdecken');return;}
 });
 
 
