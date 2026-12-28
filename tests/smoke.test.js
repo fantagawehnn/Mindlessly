@@ -38,8 +38,8 @@ test("all locally referenced library assets exist", () => {
   for (const match of html.matchAll(/url\(["']?(lib\/[^'")]+)["']?\)/g)) refs.add(match[1]);
   refs.add("lib/pdf.min.mjs");
   refs.add("lib/pdf.worker.min.mjs");
-  assert.ok(html.includes("from './lib/pdf.min.mjs'"));
-  assert.ok(html.includes("workerSrc='lib/pdf.worker.min.mjs'"));
+  assert.ok(html.includes("window.pdfReady=import('./lib/pdf.min.mjs')"));
+  assert.ok(html.includes("GlobalWorkerOptions.workerSrc=new URL('./lib/pdf.worker.min.mjs',import.meta.url)"));
   assert.ok(refs.size > 0, "expected local library references");
   for (const ref of refs) assert.ok(existsSync(join(root, ref)), `Missing local asset: ${ref}`);
 });
@@ -48,7 +48,20 @@ test("offline persistence and backup entry points remain present", () => {
   assert.match(html, /indexedDB\.open\(['"]mindlessly['"]/);
   assert.match(html, /id="imp"/);
   assert.ok(html.includes("btn('exp'"));
-  assert.match(sw, /addAll\(F\)/);
+  assert.ok(sw.includes("cache.addAll(CORE)"));
+  assert.ok(html.includes("navigator.serviceWorker.register('./sw.js'"));
+  assert.ok(sw.includes("lib/pdf.worker.min.mjs"));
+  assert.ok(sw.includes("lib/pdf.min.mjs"));
+  assert.ok(sw.includes('caches.open("ocr")'));
+  assert.ok(html.includes("pdfjsLib.getDocument"));
+  assert.ok(!html.includes("cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174"));
+  assert.ok(html.includes('data-w="${esc(w)}">'));
+  assert.ok(html.includes('data-say="${esc(d.w)}. ${esc(o.s)}"'));
+  assert.ok(html.includes("stale=keys.filter"));
+  assert.ok(html.includes("const btn=(u,v,l)=>`<button data-u=\"${esc(u)}\" data-v=\"${esc(v)}\">"));
+  assert.ok(html.includes("<h2>${esc(c.h)}</h2>"));
+  assert.ok(html.includes("return out+esc(source.slice(last))"));
+  assert.ok(html.includes(String.raw`source.matchAll(/\{(.+?)\}/g)`));
 });
 
 test("learning areas and Czech mixed practice remain wired", () => {
@@ -62,6 +75,22 @@ test("backup restore includes personal learning areas and OCR is connected", () 
   assert.match(html, /S\.czCustom=both/);
   assert.match(html, /S\.knowledge=\{/);
   assert.match(html, /S\.czGrammar=\{/);
+  for (const key of ["czCustom","czGrammar","czMixed","knowledge","learn","model","orig","ui"]) assert.ok(html.includes("'" + key + "'"), `Backup preview should recognize ${key}`);
   assert.match(html, /fetch\('ocr\?lang=deu&psm=11'/);
   assert.match(html, /Import fehlgeschlagen:/);
+});
+
+
+test("local storage handles unavailable databases and aborted transactions", () => {
+  assert.ok(html.includes("indexedDB.open('mindlessly',1)"));
+  assert.ok(html.includes('q.onerror=()=>reject'));
+  assert.ok(html.includes('transaction.onabort=()=>reject'));
+  assert.match(html, /idbSaveChain/);
+  assert.ok(html.includes("addEventListener('pagehide'"));
+  assert.match(html, /store-status/);
+});
+
+test("PDF import waits for the local PDF module before reading files", () => {
+  assert.ok(html.includes("window.pdfReady=import('./lib/pdf.min.mjs')"));
+  assert.ok(html.includes('await window.pdfReady;const d=await pdfjsLib.getDocument'));
 });

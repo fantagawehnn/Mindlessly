@@ -1,12 +1,11 @@
-// Mindlessly service worker v9
-// Nur Dateien vorab cachen, die im Repository tatsächlich vorhanden sind.
-// Die optionale Bibliothek in /lib wird erst nach dem Upload ergänzt.
-const F=["./","index.html","manifest.json","icon.png","icon192.png","maskable.png"],V="mindlessly-v9";
-self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
-self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==V&&n!=="ocr").map(n=>caches.delete(n)))).then(()=>clients.claim())));
-self.addEventListener("fetch",e=>{
- const u=new URL(e.request.url);
- if(e.request.method!=="GET")return;
- if(/jsdelivr\.net|projectnaptha\.com/.test(u.host))e.respondWith(caches.open("ocr").then(async c=>(await c.match(e.request))||fetch(e.request).then(r=>{if(r.ok||r.type==="opaque")c.put(e.request,r.clone());return r})));
- else if(u.origin===location.origin)e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)));
+// Mindlessly service worker v10
+const CORE=["./","index.html","manifest.json","icon.png","icon192.png","maskable.png","lib/InstrumentSans-Bold.ttf","lib/InstrumentSans-Regular.ttf","lib/YoungSerif-Regular.ttf","lib/jszip.min.js","lib/pdf.min.mjs","lib/pdf.worker.min.mjs"];
+const VERSION="mindlessly-v10";
+self.addEventListener("install",event=>event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
+self.addEventListener("activate",event=>event.waitUntil((async()=>{const names=await caches.keys();await Promise.all(names.filter(name=>name.startsWith("mindlessly-")&&name!==VERSION&&name!=="mindlessly-ocr").map(name=>caches.delete(name)));await self.clients.claim()})()));
+self.addEventListener("fetch",event=>{
+ const request=event.request;if(request.method!=="GET")return;const url=new URL(request.url);
+ if(/jsdelivr\.net|projectnaptha\.com/.test(url.hostname)){event.respondWith((async()=>{const cache=await caches.open("ocr"),cached=await cache.match(request);if(cached)return cached;const response=await fetch(request);if(response.ok||response.type==="opaque")await cache.put(request,response.clone());return response})());return}
+ if(url.origin!==self.location.origin)return;
+ event.respondWith((async()=>{const cache=await caches.open(VERSION),cached=await cache.match(request,{ignoreSearch:true});if(cached)return cached;const response=await fetch(request);if(response.ok)await cache.put(request,response.clone());return response})())
 });
