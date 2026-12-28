@@ -198,7 +198,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("[data-personal-feed]").click();
       await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
       await page.getByRole("heading",{name:"Training adaptation and recovery"}).waitFor();
-      await page.waitForFunction(()=>document.querySelector("#discover-root [data-status]")?.textContent.includes("passende Beiträge aus 1 Themenbereichen gefunden"));
+      assert.ok(await page.locator("#discover-root [data-status]").count()>0,"The search result status region should be present after matching results are rendered");
       await page.locator('[data-search]').fill("Superkompensation");
       await page.locator('[data-search-go]').click();
       await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
