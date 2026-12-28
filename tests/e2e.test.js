@@ -66,6 +66,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#czadd button[type=submit]").click();
       await page.locator("[data-czdel=\"zkouška\"]").waitFor();
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
+      await page.locator("nav button").filter({hasText:"Čeština"}).click();
       await page.locator("[data-czdel=\"zkouška\"]").waitFor();
       page.once("dialog",dialog=>dialog.accept());await page.locator('[data-czdel="zkouška"]').click();
       await page.getByText("Du hast noch keine eigenen Wörter hinzugefügt.").waitFor();
@@ -115,10 +116,11 @@ test("Mindlessly browser end-to-end",async t=>{
       const other=await browser.newContext(),restorePage=await other.newPage();
       await restorePage.goto(origin,{waitUntil:"domcontentloaded"});await restorePage.locator("#boot").waitFor({state:"hidden"});
       await restorePage.locator("nav button").filter({hasText:"Ich"}).click();
+      await restorePage.evaluate(()=>{window.__impChangeCount=0;document.querySelector("#imp").addEventListener("change",()=>window.__impChangeCount++)});
       await restorePage.locator("#imp").setInputFiles({name:"mindlessly-test-backup.json",mimeType:"application/json",buffer:Buffer.from(backup)});
       await restorePage.waitForTimeout(1000);
-      const restoreStatus=await restorePage.locator("#sync").textContent();
-      assert.match(restoreStatus||"",/Sicherung eingelesen/,"Backup restore status: "+restoreStatus);
+      const restoreDiagnostics=await restorePage.evaluate(()=>({changes:window.__impChangeCount,files:document.querySelector("#imp")?.files?.length,inputId:document.querySelector("#imp")?.id,status:document.querySelector("#sync")?.textContent}));
+      assert.match(restoreDiagnostics.status||"",/Sicherung eingelesen/,"Backup restore diagnostics: "+JSON.stringify(restoreDiagnostics));
       await restorePage.locator("nav button").filter({hasText:"Wissen"}).click();
       await restorePage.getByRole("heading",{name:"Sicherungs-Testeintrag"}).waitFor();await other.close();
     });
