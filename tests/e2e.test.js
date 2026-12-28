@@ -52,8 +52,8 @@ test("Mindlessly browser end-to-end",async t=>{
   try{
     await t.test("startup, navigation and core libraries",async()=>{
       assert.equal(await page.title(),"Mindlessly");
-      for(const name of ["Start","Entdecken","Lernen","Sammlung","Profil"]){
-        const nav=page.locator('#nav button[data-route="'+name+'"]');await nav.click();
+      for(const [name,route] of [["Start","Feed"],["Entdecken","Entdecken"],["Lernen","Lernen"],["Sammlung","Sammlung"],["Profil","Profil"]]){
+        const nav=page.locator('#nav button[data-route="'+route+'"]');await nav.click();
         assert.equal(await nav.evaluate(el=>el.classList.contains("on")),true,`Navigation ${name} should be active`);
         assert.equal(await nav.getAttribute("aria-current"),"page");
       }
