@@ -210,7 +210,7 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.match(await page.locator("#library-results-summary").textContent(),/1 von \d+ Einträgen gefunden/);
       await page.locator("#library-filter").selectOption("book");
       await page.locator("#library-notes-only").check();
-      assert.match(await page.locator("#library-results-summary").textContent(),/1 von \\d+ Einträgen gefunden/);
+      assert.match(await page.locator("#library-results-summary").textContent(),/1 von \d+ Einträgen gefunden/);
       await page.locator("#library-notes-only").uncheck();
       assert.match(await page.locator("#library-results-summary").textContent(),/1 von \d+ Einträgen gefunden/);
       await page.locator("#library-search").fill("does-not-exist");
