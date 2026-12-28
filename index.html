@@ -67,6 +67,38 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;m
 .discover-feed .grammar-feed-card button{display:block;width:100%;text-align:left;background:rgba(255,255,255,.72);color:#24232D;border:0;margin:8px 0}
 .discover-feed .feed-source-note{font-size:.75rem;color:var(--mute);padding:12px 4px}
 @media(min-width:900px){.discover-feed{padding:16px 24px 56px}.discover-feed section[data-c],.discover-feed section[data-q],.discover-feed section[data-wq],.discover-feed section[data-czgcard]{min-height:620px}}
+
+/* Czech learning hub: compact overview with progressive disclosure */
+.cz-hub{max-width:900px;margin:0 auto;padding:8px 0 42px}
+.cz-hub-hero{padding:24px;border-radius:26px;background:var(--lavender);color:#24232d;margin:8px 0 18px}
+.cz-hub-hero .eyebrow{font-size:.72rem;letter-spacing:.12em;font-weight:700;opacity:.72}
+.cz-hub-hero h1{font-size:clamp(2rem,7vw,3rem);line-height:1.04;letter-spacing:-.045em;margin:10px 0}
+.cz-hub-hero p{color:#24232d;opacity:.78;max-width:560px;margin:0}
+.cz-hub-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0 22px}
+.cz-hub-stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;min-width:0}
+.cz-hub-stat b{display:block;font:1.8rem 'Young Serif';line-height:1.1;margin-bottom:4px}
+.cz-hub-stat span{font-size:.78rem;color:var(--mute)}
+.cz-hub-section{border:1px solid var(--line);border-radius:20px;background:var(--card);margin:10px 0;overflow:hidden}
+.cz-hub-section summary{cursor:pointer;list-style:none;padding:17px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
+.cz-hub-section summary::-webkit-details-marker{display:none}
+.cz-hub-section summary:after{content:"＋";font-size:1.2rem;color:var(--mute)}
+.cz-hub-section[open] summary:after{content:"−"}
+.cz-hub-section-body{padding:0 18px 20px}
+.cz-hub-section-body>h2:first-child,.cz-hub-section-body>h3:first-child{margin-top:8px}
+.cz-hub-section-body .hero{border-radius:16px}
+.cz-hub-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0 20px}
+.cz-hub-shortcuts button{margin:0;min-height:74px;border-radius:17px;padding:12px;text-align:left;background:var(--surface);color:var(--fg);border:1px solid var(--line)}
+.cz-hub-shortcuts button b{display:block;font-size:.95rem;margin-bottom:3px}
+.cz-hub-shortcuts button small{color:var(--mute);font-size:.75rem}
+.cz-hub-review{background:var(--lime);color:#24232d;border-radius:20px;padding:18px;margin:12px 0 18px}
+.cz-hub-review h2{color:#24232d;margin:4px 0 10px}
+.cz-hub-review p{color:#24232d}
+.cz-hub-review section{background:rgba(255,255,255,.55);border-radius:16px;padding:16px}
+.cz-hub-review button{background:#fff;color:#24232d}
+.cz-hub .md-meta{color:var(--mute)}
+.cz-hub .cz-word-list{display:flex;flex-wrap:wrap;gap:7px}
+.cz-hub .cz-word-list button{margin:0;border-radius:999px;padding:7px 11px}
+@media(max-width:460px){.cz-hub-stats{gap:7px}.cz-hub-stat{padding:10px}.cz-hub-stat b{font-size:1.45rem}.cz-hub-shortcuts{gap:6px}.cz-hub-shortcuts button{padding:9px;min-height:68px}.cz-hub-section summary{padding:15px}}
 </style>
 <style>@font-face{font-family:'Young Serif';src:url(lib/YoungSerif-Regular.ttf)}@font-face{font-family:Figtree;src:url(lib/InstrumentSans-Regular.ttf)}@font-face{font-family:Figtree;font-weight:600;src:url(lib/InstrumentSans-Bold.ttf)}</style><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><script src="lib/jszip.min.js"></script>
 <script type="module">window.pdfReady=import('./lib/pdf.min.mjs').then(p=>{p.GlobalWorkerOptions.workerSrc=new URL('./lib/pdf.worker.min.mjs',import.meta.url).href;window.pdfjsLib=p;return p}).catch(e=>{console.error('Mindlessly: PDF-Modul konnte nicht geladen werden.',e);throw e})</script>
@@ -1484,6 +1516,43 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-discover-mode],[data-feed-filter]');if(!b)return;
  if(b.dataset.discoverMode){S.discoverMode=b.dataset.discoverMode;save();show('Entdecken');return;}
  if(b.dataset.feedFilter){S.unifiedFeedFilter=b.dataset.feedFilter;save();show('Entdecken');return;}
+});
+
+
+/* ---- Lernen / Tschechisch: kompakter Lern-Hub mit aufklappbaren Inhalten ---- */
+const renderCzechLegacy=views.Čeština;
+function renderCzechLearningHub(){
+ const legacy=renderCzechLegacy();
+ const ownMarker='<h3 style="margin-top:24px">Eigene Wörter hinzufügen</h3>';
+ const grammarMarker='<h3 style="margin-top:28px">Grammatik trainieren</h3>';
+ const practiceMarker='<p><b>Dein Übungsstand:</b>';
+ const ownParts=legacy.split(ownMarker);
+ const grammarParts=(ownParts[1]||'').split(grammarMarker);
+ const practiceParts=(grammarParts[1]||'').split(practiceMarker);
+ let vocabulary=(ownParts[0]||'').replace('<h2>Dein Wortschatz</h2>','').replace(/<section data-wq="[\s\S]*?<\/section>/,'');
+ const ownWords=ownMarker+(grammarParts[0]||'');
+ const grammarTheory=(practiceParts[0]||'');
+ const grammarPractice=practiceMarker+(practiceParts[1]||'');
+ const due=Object.keys(S.w).filter(w=>S.w[w].due<=Date.now()&&W[w]).length;
+ const known=Object.keys(S.w).filter(w=>(S.w[w].box||0)>=3).length;
+ const total=Object.keys(W).length;
+ const answered=Object.keys(S.czGrammar?.answers||{}).length;
+ const review=wquiz()||'<p>Für heute ist keine Wortwiederholung fällig. Du kannst im Wortschatz neue Wörter entdecken.</p>';
+ return '<div class="cz-hub">'+
+ '<header class="cz-hub-hero"><div class="eyebrow">MINDLESSLY · LERNEN</div><h1>Tschechisch, Schritt für Schritt.</h1><p>Ein klarer Lernort für deinen Wortschatz, Grammatik und kurze Übungseinheiten. Öffne immer nur den Bereich, an dem du gerade arbeiten möchtest.</p></header>'+
+ '<div class="cz-hub-stats"><div class="cz-hub-stat"><b>'+total+'</b><span>Wörter verfügbar</span></div><div class="cz-hub-stat"><b>'+known+'</b><span>Wörter sicher</span></div><div class="cz-hub-stat"><b>'+due+'</b><span>Wiederholungen fällig</span></div></div>'+
+ '<div class="cz-hub-shortcuts"><button type="button" data-cz-open="words"><b>Wortschatz</b><small>Wörter ansehen & ergänzen</small></button><button type="button" data-cz-open="theory"><b>Grammatik</b><small>Regeln verständlich erklärt</small></button><button type="button" data-cz-open="practice"><b>Üben</b><small>'+answered+' Aufgaben beantwortet</small></button></div>'+
+ '<section class="cz-hub-review"><small>DEINE NÄCHSTE KLEINE EINHEIT</small><h2>Wiederholen statt nur lesen.</h2>'+review+'</section>'+
+ '<details class="cz-hub-section" id="cz-words"><summary>Wortschatz & eigene Wörter</summary><div class="cz-hub-section-body">'+vocabulary+ownWords+'</div></details>'+
+ '<details class="cz-hub-section" id="cz-theory"><summary>Grammatik verstehen</summary><div class="cz-hub-section-body">'+grammarTheory+'</div></details>'+
+ '<details class="cz-hub-section" id="cz-practice"><summary>Grammatik trainieren</summary><div class="cz-hub-section-body">'+grammarPractice+'</div></details>'+
+ '</div>';
+}
+views.Čeština=renderCzechLearningHub;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-cz-open]');if(!b)return;
+ const target=document.getElementById('cz-'+b.dataset.czOpen);if(!target)return;
+ target.open=true;target.scrollIntoView({behavior:'smooth',block:'start'});
 });
 
 hd();let initialView='Feed';try{const candidate=decodeURIComponent(location.hash.slice(1));if(views[candidate])initialView=candidate}catch{}show(initialView,{replace:true});
