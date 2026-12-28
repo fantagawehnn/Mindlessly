@@ -323,7 +323,15 @@ document.addEventListener('change',async e=>{
 const NONE='Nicht zugeordnet',proj=()=>Y.projects.find(x=>x.id===P),hash=t=>{let h=0;for(let i=0;i<t.length;i++)h=h*31+t.charCodeAt(i)|0;return h};
 let queue=Promise.resolve();
 const note=(d,s)=>{d.status=s;save();draw()};
-const see=async(blob)=>(await AI('Schreibe den gesamten lesbaren Text dieses Bildes wortgetreu ab. Nichts ergänzen. Unleserliches als [unleserlich] markieren.',{images:[blob]})).text;
+const see=async(blob)=>{
+ const response=await fetch('ocr?lang=deu&psm=11',{method:'POST',body:blob});
+ if(!response.ok)throw Error(localStorage.getItem('jsocr')==='1'?'Texterkennung nicht verfügbar. Bitte Verbindung und OCR-Einstellung prüfen.':'Bitte unter „Ich“ zuerst die Texterkennung laden.');
+ const raw=await response.text(),lines=raw.split(/\\r?\\n/),header=lines.findIndex(x=>x.startsWith('level\\t'));
+ if(header<0)throw Error('Die Texterkennung hat kein lesbares Ergebnis geliefert.');
+ const words=lines.slice(header+1).map(line=>line.split('\\t').slice(11).join('\\t')).filter(Boolean);
+ if(!words.length)throw Error('Auf der Seite wurde kein lesbarer Text erkannt.');
+ return words.join(' ');
+};
 async function segments(f){if(f.type.startsWith('image/'))return[[1,await see(f)]];const pg=await pages(f);
 if(/\.pdf$/i.test(f.name)&&pg.some(x=>x[1].trim().length<20)){const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;for(const x of pg){if(x[1].trim().length>=20)continue;const page=await doc.getPage(x[0]),vp=page.getViewport({scale:1.6}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;x[1]=await see(await new Promise(r=>cv.toBlob(r,'image/jpeg',.85)))}}return pg}
 function chunks(pg){const out=[];let b='';for(const[n,t]of pg)for(let i=0;i<t.length;i+=4000){const a=`\n[Seite ${n||'?'}]\n${t.slice(i,i+4000)}`;if(b&&b.length+a.length>4500){out.push(b);b=''}b+=a}if(b.trim())out.push(b);return out}
