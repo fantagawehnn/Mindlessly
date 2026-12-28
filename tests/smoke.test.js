@@ -176,10 +176,10 @@ test("quiet visual redesign keeps learning content primary and Study untouched",
 
 
 test("Start is a continuous mixed feed and Discover opens separate topic worlds", () => {
-  assert.match(html, /function renderUnifiedHomeFeed\\(\\)/);
+  assert.match(html, /function renderUnifiedHomeFeed\(\)/);
   assert.match(html, /home-word-card/);
   assert.match(html, /discoverFeedWordQuestion/);
-  assert.match(html, /S\\.discoverMode\\?\\?='archive'/);
+  assert.match(html, /S\.discoverMode\?\?='archive'/);
   assert.match(html, /data-topic=/);
   assert.match(html, /md-topic-grid/);
   assert.match(html, /md-topic-header/);
