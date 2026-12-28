@@ -67,6 +67,29 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;m
 .discover-feed .grammar-feed-card button{display:block;width:100%;text-align:left;background:rgba(255,255,255,.72);color:#24232D;border:0;margin:8px 0}
 .discover-feed .feed-source-note{font-size:.75rem;color:var(--mute);padding:12px 4px}
 @media(min-width:900px){.discover-feed{padding:16px 24px 56px}.discover-feed section[data-c],.discover-feed section[data-q],.discover-feed section[data-wq],.discover-feed section[data-czgcard]{min-height:620px}}
+
+/* Czech learning hub: progressive disclosure instead of one long lesson wall */
+.cz-learning{display:grid;gap:14px;max-width:820px;margin:0 auto}
+.cz-learning .dash-card{margin:0!important}
+.cz-learning .cz-today{padding:20px;border-radius:22px;background:var(--lavender);color:#24232D}
+.cz-learning .cz-today h2,.cz-learning .cz-today p,.cz-learning .cz-today small{color:#24232D}
+.cz-learning .cz-today [data-wq],.cz-learning .cz-today [data-czgcard]{margin:12px 0 0;padding:16px;border-radius:16px;background:rgba(255,255,255,.72);color:#24232D}
+.cz-learning .cz-today [data-wq] h2,.cz-learning .cz-today [data-czgcard] h3{color:#24232D;font-size:1.35rem}
+.cz-learning .cz-today [data-wq] button,.cz-learning .cz-today [data-czgcard] button{background:#fff;color:#24232D;border-color:rgba(36,35,45,.12)}
+.cz-learning .cz-module{border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:0 16px;overflow:hidden}
+.cz-learning .cz-module summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 2px;margin:0;font-weight:700;cursor:pointer}
+.cz-learning .cz-module summary::-webkit-details-marker{display:none}
+.cz-learning .cz-module summary:after{content:'+';font-size:1.3rem;color:var(--mute)}
+.cz-learning .cz-module[open] summary:after{content:'−'}
+.cz-learning .cz-module summary small{font-weight:400;text-align:right}
+.cz-learning .cz-module-body{padding:4px 0 18px}
+.cz-learning .cz-word-grid{display:flex;flex-wrap:wrap;gap:7px;max-height:230px;overflow:auto;padding:8px 0 14px}
+.cz-learning .cz-word-grid button{margin:0;padding:8px 12px;border-radius:999px}
+.cz-learning .cz-module .hero{border-radius:16px;background:var(--card);padding:16px;margin:10px 0}
+.cz-learning .cz-module h3{margin-top:16px}
+.cz-learning .cz-module table{font-size:.9rem}
+.cz-learning .cz-module [data-czgcard] button,.cz-learning .cz-module [data-czmix] button{margin:4px}
+@media(min-width:760px){.cz-learning{gap:16px}.cz-learning .cz-today{padding:26px}}
 </style>
 <style>@font-face{font-family:'Young Serif';src:url(lib/YoungSerif-Regular.ttf)}@font-face{font-family:Figtree;src:url(lib/InstrumentSans-Regular.ttf)}@font-face{font-family:Figtree;font-weight:600;src:url(lib/InstrumentSans-Bold.ttf)}</style><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><script src="lib/jszip.min.js"></script>
 <script type="module">window.pdfReady=import('./lib/pdf.min.mjs').then(p=>{p.GlobalWorkerOptions.workerSrc=new URL('./lib/pdf.worker.min.mjs',import.meta.url).href;window.pdfjsLib=p;return p}).catch(e=>{console.error('Mindlessly: PDF-Modul konnte nicht geladen werden.',e);throw e})</script>
@@ -1323,6 +1346,48 @@ views.Ich=()=>{
  const extra='<div class="dash-card" style="margin-bottom:18px"><small>DEINE ENTWICKLUNG</small><h3>Lernen statt nur konsumieren</h3><div class="collection-stats"><div><b>'+Object.keys(S.read).length+'</b><small>Gelesene Karten</small></div><div><b>'+words+'</b><small>Tschechische Wörter</small></div><div><b>'+activeDays+'</b><small>Aktive Tage · 7 Tage</small></div></div><p class="muted-note">'+(S.asked?accuracy+' % richtige Antworten in bisherigen Quizfragen.':'Noch keine Quizdaten vorhanden. Starte mit einer kurzen Übung.')+'</p><div class="dash-actions"><button type="button" data-go-view="Gemerkt">Sammlung ansehen</button><button type="button" data-go-view="Entdecken">Interessen entdecken</button></div></div>';
  return czechBridge()+oldProfileView().replace('<h2>Mein Wissen</h2>', '<h2>Profil und Fortschritt</h2>'+extra);
 };
+
+/* ---- Lernen: Tschechisch als übersichtlicher Lernbereich ---- */
+const previousCzechLearningView=views.Čeština;
+views.Čeština=()=>{
+ const template=document.createElement('template');template.innerHTML=previousCzechLearningView();
+ const nodes=[...template.content.childNodes];
+ const ownIndex=nodes.findIndex(n=>n.nodeType===1&&n.matches('h3')&&n.textContent.includes('Eigene Wörter hinzufügen'));
+ const grammarIndex=nodes.findIndex(n=>n.nodeType===1&&n.matches('h3')&&n.textContent.includes('Grammatik trainieren'));
+ const split=ownIndex>=0?ownIndex:nodes.length,grammarAt=grammarIndex>split?grammarIndex:nodes.length;
+ const intro=nodes.slice(0,split),vocab=nodes.slice(split,grammarAt),grammar=nodes.slice(grammarAt);
+ const htmlOf=a=>a.map(n=>n.outerHTML??(n.textContent||'')).join('');
+ const words=intro.filter(n=>n.nodeType===1&&n.matches('button[data-w]'));
+ const due=intro.find(n=>n.nodeType===1&&n.matches('[data-wq]'));
+ const cleanIntro=intro.filter(n=>!(n.nodeType===1&&(n.matches('button[data-w],h2')||n.matches('p')&&n.textContent.includes('gesammelt')))&&n!==due);
+ const hero=grammar.filter(n=>n.nodeType===1&&n.classList.contains('hero'));
+ const lead=grammar.filter(n=>!hero.includes(n));
+ const firstQuestion=hero.find(n=>n.matches('[data-czgcard]')&&n.dataset.czgcard==='byt1')||hero.find(n=>n.matches('[data-czgcard]'));
+ const basics=hero.filter(n=>/Die sieben Fälle|Merke dir diese Muster|Das Verb být|Genus:|Adjektive passen sich an/i.test(n.textContent));
+ const cases=hero.filter(n=>/Akkusativ – wen|Deklination im Singular|Deklination im Plural/i.test(n.textContent));
+ const practice=hero.filter(n=>n!==firstQuestion&&(n.querySelector('[data-czmix-start],[data-czg]')||n.matches('[data-czgcard]')));
+ const used=new Set([...basics,...cases,...practice,...(firstQuestion?[firstQuestion]:[])]);
+ const other=hero.filter(n=>!used.has(n));
+ const dueHtml=due?.outerHTML||'<p class="muted-note">Heute sind keine Vokabeln fällig. Du kannst im Wortschatz neue Wörter lernen oder eine Grammatikfrage üben.</p>';
+ const grammarQuestion=firstQuestion?.outerHTML||'';
+ const stats=Object.keys(S.w).length+' Wörter · '+Object.keys(S.w).filter(w=>S.w[w].box>=3).length+' sicher · '+Object.keys(S.w).filter(w=>S.w[w].due<=Date.now()).length+' fällig';
+ return '<div class="cz-learning">'+
+ htmlOf(cleanIntro)+
+ '<section class="cz-today"><small>DEIN SPRACHTRAINING</small><h2>Heute üben</h2><p>Eine kurze Wiederholung statt vieler offener Lerninhalte.</p>'+dueHtml+grammarQuestion+'</section>'+
+ '<details class="cz-module" data-cz-module="vocab"><summary><span>Wortschatz</span><small>'+stats+'</small></summary><div class="cz-module-body"><p>Öffne ein Wort für seine Bedeutung oder ergänze eigene Vokabeln.</p><div class="cz-word-grid">'+htmlOf(words)+'</div>'+htmlOf(vocab)+'</div></details>'+
+ '<details class="cz-module" data-cz-module="basics"><summary><span>Grammatik · Grundlagen</span><small>Fälle, Genus, Verben und Adjektive</small></summary><div class="cz-module-body">'+htmlOf(basics)+'</div></details>'+
+ '<details class="cz-module" data-cz-module="cases"><summary><span>Grammatik · Fälle & Deklination</span><small>Regeln und Beispielt Tabellen</small></summary><div class="cz-module-body">'+htmlOf(cases)+htmlOf(other)+'</div></details>'+
+ '<details class="cz-module" data-cz-module="practice"><summary><span>Grammatik · Übungen</span><small>Gemischte Wiederholung und Quizfragen</small></summary><div class="cz-module-body">'+htmlOf(practice)+'</div></details>'+
+ '</div>';
+};
+/* Sprachimpulse bleiben im Start- und Lernkontext; Bibliothek und Profil bleiben thematisch fokussiert. */
+const savedWithoutCzechBridge=views.Gemerkt;
+views.Gemerkt=()=>savedWithoutCzechBridge().replace('<h2>Deine Bibliothek</h2>','<h2>Deine Bibliothek</h2>');
+const knowledgeWithoutCzechBridge=views.Wissen;
+views.Wissen=()=>knowledgeWithoutCzechBridge();
+const profileWithoutCzechBridge=views.Ich;
+views.Ich=()=>profileWithoutCzechBridge().replace('<h2>Profil und Fortschritt</h2>','<h2>Profil und Fortschritt</h2>');
+
 function globalSearchRender(value){
  const host=$('globalSearchResults');if(!host)return;
  const q=String(value||'').trim().toLocaleLowerCase();
