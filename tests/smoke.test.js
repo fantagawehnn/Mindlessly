@@ -90,8 +90,18 @@ test("Czech learning is organized as a compact hub with expandable vocabulary, g
   assert.match(html, /id="cz-words"/);
   assert.match(html, /id="cz-theory"/);
   assert.match(html, /id="cz-practice"/);
-  assert.match(html, /data-cz-open=/);
   assert.match(html, /Czech learning hub: compact overview/);
+});
+
+test("Start and Czech learning do not duplicate navigation already provided by the main tabs and expandable sections", () => {
+  const homeSource = html.slice(html.indexOf("dashboard=function(){"), html.indexOf("// Learning and library pages"));
+  const czechSource = html.slice(html.indexOf("function renderCzechLearningHub()"), html.indexOf("function refreshCzechProgress()"));
+  assert.doesNotMatch(homeSource, /<div class="dash-actions">/);
+  assert.doesNotMatch(czechSource, /<div class="cz-hub-shortcuts">/);
+  assert.match(html, /id="cz-words"/);
+  assert.match(html, /id="cz-theory"/);
+  assert.match(html, /id="cz-practice"/);
+  assert.match(html, /\[\x27Studium\x27,\x27Lernprojekte\x27\]/);
 });
 
 test("Bibliothek unifies saved feed cards and personal knowledge in one searchable archive", () => {
@@ -159,7 +169,6 @@ test("quiet visual redesign keeps learning content primary and Study untouched",
   assert.match(html, /placeholder="Suchen"/);
   assert.match(html, /\.library-cover\{height:150px/);
   assert.match(html, /#library-knowledge-list,#library-feed-list\{display:grid;grid-template-columns:repeat\(2/);
-  assert.match(html, /data-cz-open="words" aria-label="Wortschatz"/);
   assert.match(html, /function renderProfileHub\(\)/);
   assert.match(html, /views\.Studium/);
   assert.match(html, /Datensicherung/);

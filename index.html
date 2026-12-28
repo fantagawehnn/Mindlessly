@@ -1682,7 +1682,7 @@ dashboard=function(){
  '<div class="social-quick-grid"><article class="social-quick word"><div><h3 lang="cs">'+esc(word||'Ahoj')+'</h3><p>'+esc(entry.d||'Hallo')+'</p></div><button type="button" data-go-view="Čeština" aria-label="Tschechisch öffnen" title="Tschechisch">↗</button></article>'+nextAction+'</div>'+
  activity+
  '<div class="social-search"><input id="globalSearch" placeholder="Suchen" aria-label="Mindlessly durchsuchen"><div id="globalSearchResults" class="search-results" hidden></div></div>'+
- '<div class="dash-actions"><button type="button" data-go-view="Entdecken">Entdecken</button><button type="button" data-go-view="Čeština">Tschechisch üben</button><button type="button" data-go-view="Gemerkt">Bibliothek</button><button type="button" data-go-view="Studium">Lernprojekte</button></div></div>';
+ '</div>';
 };
 // Learning and library pages inherit the same editorial spacing; their existing
 // workflows and data structures stay untouched.
@@ -1805,7 +1805,7 @@ function renderCzechLearningHub(){
  const review=due?wquiz():'<button type="button" data-cz-open="words" aria-label="Wortschatz öffnen" title="Wortschatz öffnen">Aa</button>';
  return '<div class="cz-hub">'+
  '<div class="cz-hub-progress"><div class="cz-hub-progress-head"><div><small>FORTSCHRITT</small><h2>Wortschatz</h2></div><span>'+known+' / '+total+' gefestigt</span></div><div class="cz-hub-progress-track"><i style="width:'+wordProgress+'%"></i></div><div class="cz-hub-progress-grid"><div><b>'+wordsPracticed+'</b><span>Wörter geübt</span></div><div><b>'+due+'</b><span>Fällig</span></div><div><b>'+grammarAccuracy+' %</b><span>Grammatik richtig</span></div></div></div>'+
- '<div class="cz-hub-shortcuts"><button type="button" data-cz-open="words" aria-label="Wortschatz" title="Wortschatz">Aa</button><button type="button" data-cz-open="theory" aria-label="Grammatik" title="Grammatik">文</button><button type="button" data-cz-open="practice" aria-label="Üben" title="Üben">✓</button></div>'+
+
  '<section class="cz-hub-review"><div class="cz-hub-review-head"><small>WIEDERHOLUNG</small><span>'+due+' fällig</span></div>'+review+'</section>'+
  '<details class="cz-hub-section" id="cz-words"><summary>Wortschatz <span>'+total+' Wörter</span></summary><div class="cz-hub-section-body">'+vocabulary+ownWords+'</div></details>'+
  '<details class="cz-hub-section" id="cz-theory"><summary>Grammatik verstehen</summary><div class="cz-hub-section-body">'+grammarTheory+'</div></details>'+
