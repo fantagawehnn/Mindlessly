@@ -1759,7 +1759,10 @@ function showUnifiedDiscover(options={}){
  [...$('nav').querySelectorAll('[data-route]')].forEach(b=>{const on=b.dataset.route==='Entdecken';b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  if(S.discoverMode==='archive'){m.className='';m.innerHTML=renderUnifiedDiscoverArchive();}
  else{m.className='discover-mode';m.innerHTML=renderUnifiedDiscoverFeed();}
- m.scrollTop=discoverScroll[S.discoverMode||'feed']||0;
+ const mode=S.discoverMode||'feed',restore=discoverScroll[mode]||0;
+ m.scrollTop=restore;
+ // The archive is mounted by a MutationObserver; restore again after its content has rendered.
+ requestAnimationFrame(()=>{if(activeView==='Entdecken'&&(S.discoverMode||'feed')===mode)m.scrollTop=restore;});
  const hash='#Entdecken';if(options.replace)history.replaceState({mindlesslyView:'Entdecken'},'',hash);else if(options.pop!==true&&history.state?.mindlesslyView!=='Entdecken')history.pushState({mindlesslyView:'Entdecken'},'',hash);
 }
 const showBeforeDiscoverFeed=show;
