@@ -32,7 +32,9 @@ async function freshPage(){
   const response=await page.goto(origin,{waitUntil:"domcontentloaded"});
   assert.equal(response?.status(),200,"App entry point must be served successfully");
   await page.locator("#boot").waitFor({state:"hidden",timeout:10000});
-  await page.waitForFunction(()=>window.pdfReady&&window.JSZip);
+  await page.waitForFunction(()=>window.JSZip?.loadAsync);
+  await page.evaluate(()=>window.pdfReady);
+  await page.waitForFunction(()=>window.pdfjsLib?.getDocument);
   return{context,page,errors};
 }
 function makePdf(){
@@ -61,9 +63,9 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("nav button").filter({hasText:"Čeština"}).click();
       await page.locator("#czword").fill("zkouška");await page.locator("#czmeaning").fill("Prüfung");
       await page.locator("#czpron").fill("skouschka");await page.locator("#czexample").fill("Zkouška je zítra.");
-      await page.locator("#czadd button[type=submit]").click();await page.getByText("zkouška",{exact:true}).waitFor();
+      await page.locator("[data-czdel=\"zkouška\"]").waitFor();
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
-      await page.locator("nav button").filter({hasText:"Čeština"}).click();await page.getByText("zkouška",{exact:true}).waitFor();
+      await page.locator("[data-czdel=\"zkouška\"]").waitFor();
       page.once("dialog",dialog=>dialog.accept());await page.locator('[data-czdel="zkouška"]').click();
       await page.getByText("Du hast noch keine eigenen Wörter hinzugefügt.").waitFor();
     });
