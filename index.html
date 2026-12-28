@@ -116,6 +116,13 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;m
 .library-search-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:38px;margin:0 0 14px;color:var(--mute);font-size:.82rem}
 .library-search-meta button{margin:0;min-height:34px;padding:6px 11px;border-radius:999px;font-size:.78rem}
 .library-search-meta button[hidden]{display:none!important}
+.library-notes-toggle{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:.78rem;color:var(--mute)}
+.library-notes-toggle input{width:16px;min-height:16px;margin:0;accent-color:var(--buoy)}
+.library-topics{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 16px}
+.library-topics[hidden]{display:none!important}
+.library-topic-label{font-size:.76rem;color:var(--mute);margin-right:3px}
+.library-topics button{min-height:32px;padding:5px 11px;margin:0;border-radius:999px;font-size:.78rem;background:var(--surface)}
+.library-topics button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .library-section{border:1px solid var(--line);border-radius:20px;background:var(--card);margin:10px 0;overflow:hidden}
 .library-section>summary{cursor:pointer;list-style:none;padding:17px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
 .library-section>summary::-webkit-details-marker{display:none}
@@ -1637,20 +1644,24 @@ document.addEventListener('click',e=>{
 
 
 /* ---- Bibliothek: ein gemeinsames Archiv statt getrennter Gespeichert-/Wissen-Tabs ---- */
+let activeLibraryTag='';
 function renderUnifiedLibraryLists(){
+ const onlyNotes=$('library-notes-only')?.checked||false;
  const q=($('library-search')?.value||'').trim().toLocaleLowerCase();
  const filter=$('library-filter')?.value||'all';
  const feedSection=$('library-feed-section'),knowledgeSection=$('library-knowledge-section');
  if(!feedSection&&!knowledgeSection)return;
  const allFeed=C.filter(c=>S.save[c.i]);
  const allKnowledge=kItems();
- const feedItems=allFeed.filter(c=>(filter==='all'||filter==='feed')&&[c.h,c.q,c.x,c.e,c.m,c.s,c.k,S.note[c.i]||'',S.tags?.[c.i]||''].join(' ').toLocaleLowerCase().includes(q));
- const knowledgeItems=allKnowledge.filter(x=>(filter==='all'||filter===x.type)&&[x.title,x.author,x.summary,x.central,x.method,x.results,x.limits,x.notes,x.sourceLabel].join(' ').toLocaleLowerCase().includes(q));
+ const feedItems=allFeed.filter(c=>{const tags=String(S.tags?.[c.i]||'').split(/[,;#]/).map(x=>x.trim().toLocaleLowerCase()).filter(Boolean);const note=String(S.note[c.i]||'').trim();return(filter==='all'||filter==='feed')&&(!activeLibraryTag||tags.includes(activeLibraryTag))&&(!onlyNotes||!!note)&&[c.h,c.q,c.x,c.e,c.m,c.s,c.k,note,tags.join(' ')].join(' ').toLocaleLowerCase().includes(q)});
+ const knowledgeItems=allKnowledge.filter(x=>!activeLibraryTag&&(filter==='all'||filter===x.type)&&(!onlyNotes||!!String(x.notes||'').trim())&&[x.title,x.author,x.summary,x.central,x.method,x.results,x.limits,x.notes,x.sourceLabel].join(' ').toLocaleLowerCase().includes(q));
  if(feedSection){feedSection.hidden=!(filter==='all'||filter==='feed');if(filter==='feed'||q&&feedItems.length)feedSection.open=true;}
  if(knowledgeSection){knowledgeSection.hidden=!(filter==='all'||['book','article','impulse'].includes(filter));if(['book','article','impulse'].includes(filter)||q&&knowledgeItems.length)knowledgeSection.open=true;}
  const empty=$('library-filter-empty');
  const matched=feedItems.length+knowledgeItems.length,total=allFeed.length+allKnowledge.length;
- const searching=!!q||filter!=='all';
+ const searching=!!q||filter!=='all'||onlyNotes||!!activeLibraryTag;
+ const topicBox=$('library-topics');
+ if(topicBox){const topics=[...new Set(allFeed.flatMap(c=>String(S.tags?.[c.i]||'').split(/[,;#]/).map(x=>x.trim()).filter(Boolean)))].sort((a,b)=>a.localeCompare(b,'de'));topicBox.hidden=!topics.length;topicBox.innerHTML=topics.length?'<span class="library-topic-label">Themen</span><button type="button" data-library-tag="" class="'+(!activeLibraryTag?'on':'')+'">Alle</button>'+topics.map(tag=>'<button type="button" data-library-tag="'+esc(tag.toLocaleLowerCase())+'" class="'+(activeLibraryTag===tag.toLocaleLowerCase()?'on':'')+'">'+esc(tag)+'</button>').join(''):'';}
  const summary=$('library-results-summary');
  if(summary)summary.textContent=searching?matched+' von '+total+' Einträgen gefunden':total+' gespeicherte Einträge';
  const clear=$('library-clear');
@@ -1669,7 +1680,7 @@ function unifiedLibraryView(){
  return '<div class="library-page">'+
  '<header class="library-hero"><div class="eyebrow">MINDLESSLY · DEIN ARCHIV</div><h1>Deine Bibliothek.</h1><p>Alles, was du behalten möchtest, an einem Ort: gespeicherte Feed-Beiträge, Bücher, Artikel, Impulse und deine eigenen Notizen.</p></header>'+
  '<div class="library-stats"><div class="library-stat"><b>'+(feedCount+items.length)+'</b><span>Gespeicherte Einträge</span></div><div class="library-stat"><b>'+feedCount+'</b><span>Feed-Beiträge</span></div><div class="library-stat"><b>'+notes+'</b><span>Eigene Notizen</span></div></div>'+
- '<div class="library-tools"><input id="library-search" placeholder="Titel, Inhalte, Notizen oder Tags suchen …" aria-label="Bibliothek durchsuchen"><select id="library-filter" aria-label="Bibliothek nach Inhalt filtern"><option value="all">Alle Inhalte</option><option value="feed">Feed-Beiträge</option><option value="book">Bücher ('+books+')</option><option value="article">Artikel ('+papers+')</option><option value="impulse">Impulse ('+impulses+')</option></select></div><div class="library-search-meta"><span id="library-results-summary" role="status" aria-live="polite"></span><button type="button" id="library-clear" data-library-clear hidden>Suche & Filter zurücksetzen</button></div>'+
+ '<div class="library-tools"><input id="library-search" placeholder="Titel, Inhalte, Notizen oder Tags suchen …" aria-label="Bibliothek durchsuchen"><select id="library-filter" aria-label="Bibliothek nach Inhalt filtern"><option value="all">Alle Inhalte</option><option value="feed">Feed-Beiträge</option><option value="book">Bücher ('+books+')</option><option value="article">Artikel ('+papers+')</option><option value="impulse">Impulse ('+impulses+')</option></select></div><div class="library-search-meta"><span id="library-results-summary" role="status" aria-live="polite"></span><label class="library-notes-toggle"><input type="checkbox" id="library-notes-only"> Nur Einträge mit Notizen</label><button type="button" id="library-clear" data-library-clear hidden>Zurücksetzen</button></div><div id="library-topics" class="library-topics" hidden></div>'+
  '<p id="library-filter-empty" class="library-empty library-filter-empty" hidden>Für diesen Filter sind noch keine Einträge vorhanden.</p>'+
  (hasFeed?'<details class="library-section" id="library-feed-section" open><summary>Gespeicherte Feed-Beiträge · '+feedCount+'</summary><div class="library-section-body library-entry-list"><div id="library-feed-list"></div></div></details>':'')+
  (hasKnowledge?'<details class="library-section" id="library-knowledge-section" '+(hasFeed?'':'open')+'><summary>Bücher, Artikel & Impulse · '+items.length+'</summary><div class="library-section-body"><div id="library-knowledge-list"></div></div></details>':'')+
@@ -1702,13 +1713,15 @@ show=function(v,options={}){
 document.addEventListener('input',e=>{
  if(e.target.id==='library-search')renderUnifiedLibraryLists();
 });
-document.addEventListener('change',e=>{if(e.target.id==='library-filter')renderUnifiedLibraryLists()});
+document.addEventListener('change',e=>{if(e.target.id==='library-filter'||e.target.id==='library-notes-only')renderUnifiedLibraryLists()});
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-library-clear]')){
-  const search=$('library-search'),filter=$('library-filter');
-  if(search)search.value='';if(filter)filter.value='all';
+  const search=$('library-search'),filter=$('library-filter'),notes=$('library-notes-only');
+  if(search)search.value='';if(filter)filter.value='all';if(notes)notes.checked=false;activeLibraryTag='';
   renderUnifiedLibraryLists();if(search)search.focus();return;
  }
+ const tag=e.target.closest('[data-library-tag]');
+ if(tag){activeLibraryTag=tag.dataset.libraryTag||'';renderUnifiedLibraryLists();return;}
  const edit=e.target.closest('[data-kedit]');
  if(edit){const add=document.getElementById('library-add');if(add)add.open=true;}
 });
