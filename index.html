@@ -1601,6 +1601,7 @@ function renderUnifiedLibraryLists(){
  if($('library-knowledge-list'))$('library-knowledge-list').innerHTML=knowledgeItems.slice().reverse().map(kCard).join('')||'<p class="library-empty">Noch keine Bücher, Artikel oder Impulse gespeichert. Du kannst Inhalte aus Entdecken übernehmen oder selbst hinzufügen.</p>';
 }
 function unifiedLibraryView(){
+ S.tags??={};S.note??={};
  const feedCount=C.filter(c=>S.save[c.i]).length,items=kItems(),notes=Object.values(S.note||{}).filter(x=>String(x).trim()).length;
  const books=items.filter(x=>x.type==='book').length,papers=items.filter(x=>x.type==='article').length,impulses=items.filter(x=>x.type==='impulse').length;
  const hasFeed=feedCount>0,hasKnowledge=items.length>0;
@@ -1637,8 +1638,6 @@ show=function(v,options={}){
 };
 document.addEventListener('input',e=>{
  if(e.target.id==='library-search')renderUnifiedLibraryLists();
- const n=e.target.dataset.note;if(n!=null){S.note[n]=e.target.value;save()}
- const tag=e.target.dataset.tag;if(tag!=null){S.tags??={};S.tags[tag]=e.target.value;save()}
 });
 document.addEventListener('change',e=>{if(e.target.id==='library-filter')renderUnifiedLibraryLists()});
 document.addEventListener('click',e=>{
