@@ -1247,7 +1247,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  const card=b.closest('[data-czgcard]');
  card.querySelectorAll('[data-czg]').forEach(x=>{x.disabled=true;if(+x.dataset.choice===q.answer)x.classList.add('on')});
  card.querySelector('.fb').textContent=(ok?'Richtig! ':'Noch nicht. Richtig ist: ')+q.options[q.answer];
- save();
+ save();refreshCzechProgress();
  });
 
  document.addEventListener('click',e=>{
@@ -1261,7 +1261,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  card.querySelectorAll('[data-czmix]').forEach(x=>{x.disabled=true;if(+x.dataset.choice===q.answer)x.classList.add('on')});
  card.querySelector('.fb').textContent=(ok?'Richtig! ':'Richtige Antwort: ')+q.options[q.answer];
  const summary=card.parentElement.querySelector('p');if(summary){const done=state.order.filter(id=>state.answers[id]).length,correct=state.order.filter(id=>state.answers[id]?.ok).length;summary.innerHTML='<b>'+done+' von '+state.order.length+' beantwortet · '+correct+' richtig</b>'}
- save();
+ save();refreshCzechProgress();
  });
  // ---- Persönlicher Tschechisch-Wortschatz ----
  S.czCustom??={};Object.assign(W,S.czCustom);
@@ -1404,7 +1404,7 @@ if(d.w){const o=W[d.w];S.w[d.w]??={box:0,due:Date.now()+DAY};$('pop').innerHTML=
 else if(d.say)say(d.say);else if(d.x)$('pop').hidden=true;
 else if(d.open){show('Feed');feed(+d.open)}
 else if(d.ans){const ok=d.ans==='1',w=sec.dataset?.wq,store=w?S.w:S.q,id=w||sec.dataset.q,old=store[id]?.box||0,box=ok?Math.min(4,old+1):0;store[id]={box,due:Date.now()+IV[box]*DAY};S.asked++;if(ok){S.right++;S.pts+=10}
-sec.querySelectorAll('[data-ans]').forEach(x=>{x.disabled=true;if(x.dataset.ans==='1')x.classList.add('on')});sec.querySelector('.fb').textContent=(ok?'Richtig. ':'Noch nicht. Richtig ist die markierte Antwort. ')+(w?W[w].s:C[id].x.replace(/\{(.+?)\}/g,(_,k)=>W[k].d));save()}
+sec.querySelectorAll('[data-ans]').forEach(x=>{x.disabled=true;if(x.dataset.ans==='1')x.classList.add('on')});sec.querySelector('.fb').textContent=(ok?'Richtig. ':'Noch nicht. Richtig ist die markierte Antwort. ')+(w?W[w].s:C[id].x.replace(/\{(.+?)\}/g,(_,k)=>W[k].d));save();refreshCzechProgress()}
 else if(d.a==='extra'){extra=true;feed()}
 else if(d.a){const i=sec.dataset.c;if(d.a==='share'){const t=C[i].h+': '+plain(C[i].x),f=()=>{$('pop').innerHTML='<small>Text markieren und kopieren</small><textarea rows="4" readonly></textarea><button data-x="1">Schließen</button>';$('pop').querySelector('textarea').value=t;$('pop').hidden=false};navigator.share?navigator.share({text:t}).catch(f):f();return}if(d.a==='less'){S.weight[C[i].t]=0.3;b.classList.add('on');save();return}if(d.a==='more')sec.querySelector('.more').hidden^=1;else if(d.a==='quiz'){if(!sec.nextElementSibling?.matches(`[data-q="${i}"]`))sec.insertAdjacentHTML('afterend',quiz(C[i]));sec.nextElementSibling.scrollIntoView({behavior:'smooth'})}
 else if(d.a==='mark'){S.weight[C[i].t]=2;b.classList.add('on');save()}else{const k=S[d.a];k[i]?delete k[i]:k[i]=1;b.classList.toggle('on');save();if(d.a==='no'&&k[i])sec.nextElementSibling?.scrollIntoView({behavior:'smooth'})}}};
@@ -1695,10 +1695,10 @@ function renderCzechLearningHub(){
  const due=Object.keys(S.w).filter(w=>S.w[w].due<=Date.now()&&W[w]).length;
  const known=Object.keys(S.w).filter(w=>(S.w[w].box||0)>=3).length;
  const total=Object.keys(W).length;
- const answered=Object.keys(S.czGrammar?.answers||{}).length;
+ const answered=Object.keys({...S.czGrammar?.answers,...S.czMixed?.answers}).length;
  const review=(wquiz().replace('<section','<div').replace('</section>','</div>'))||'<p>Für heute ist keine Wortwiederholung fällig. Du kannst im Wortschatz neue Wörter entdecken.</p>';
  const grammarTotal=czGrammarQuestions.length;
- const grammarAnswers=Object.values(S.czGrammar?.answers||{});
+ const grammarAnswers=Object.values({...S.czGrammar?.answers,...S.czMixed?.answers});
  const grammarAnswered=grammarAnswers.length;
  const grammarRight=grammarAnswers.filter(answer=>answer?.ok).length;
  const grammarWrong=grammarAnswered-grammarRight;
@@ -1722,6 +1722,41 @@ function renderCzechLearningHub(){
  '<details class="cz-hub-section" id="cz-theory"><summary>Grammatik verstehen</summary><div class="cz-hub-section-body">'+grammarTheory+'</div></details>'+
  '<details class="cz-hub-section" id="cz-practice"><summary>Grammatik trainieren</summary><div class="cz-hub-section-body">'+grammarPractice+'</div></details>'+
  '</div>';
+}
+function refreshCzechProgress(){
+ const panel=document.querySelector('.cz-hub-progress');if(!panel)return;
+ const total=Object.keys(W).length;
+ const known=Object.keys(S.w).filter(w=>(S.w[w].box||0)>=3).length;
+ const due=Object.keys(S.w).filter(w=>W[w]&&S.w[w].due<=Date.now()).length;
+ const practiced=Object.keys(S.w).filter(w=>W[w]&&(S.w[w].box||0)>0).length;
+ const answers=Object.values({...S.czGrammar?.answers,...S.czMixed?.answers});
+ const right=answers.filter(answer=>answer?.ok).length;
+ const wrong=answers.length-right;
+ const accuracy=answers.length?Math.round(right/answers.length*100):0;
+ const pct=Math.round(known/Math.max(1,total)*100);
+ const hasProgress=practiced>0||answers.length>0;
+ const metrics=panel.querySelectorAll('.cz-hub-progress-grid b');
+ [practiced,known,answers.length+'/'+czGrammarQuestions.length,accuracy+' %'].forEach((value,index)=>{if(metrics[index])metrics[index].textContent=value});
+ const heading=panel.querySelector('.cz-hub-progress-head h2');
+ if(heading)heading.textContent=hasProgress?'Du machst Fortschritte.':'Dein Lernstart.';
+ const percent=panel.querySelector('.cz-hub-progress-head>span');
+ if(percent)percent.textContent=pct+' % Wortschatz gefestigt';
+ const bar=panel.querySelector('.cz-hub-progress-track i');if(bar)bar.style.width=pct+'%';
+ const detail=metrics[3]?.nextElementSibling;
+ if(detail)detail.textContent='Grammatik-Trefferquote · '+right+' richtig, '+wrong+' falsch';
+ const achievements=[
+  practiced>=1?'Erste Wörter geübt':'',
+  known>=5?'5 Wörter gefestigt':'',
+  right>=1?'Erste Grammatikfrage richtig':'',
+  answers.length>=10?'10 Grammatikfragen beantwortet':''
+ ].filter(Boolean);
+ const achievementHost=panel.querySelector('.cz-hub-achievements');
+ if(achievementHost)achievementHost.innerHTML='<small>DEINE ERFOLGE</small>'+(achievements.length?achievements.map(item=>'<span>'+esc(item)+'</span>').join(''):'<p>Deine ersten Erfolge erscheinen hier, sobald du Wörter übst oder Grammatikfragen beantwortest.</p>');
+ const topStats=document.querySelectorAll('.cz-hub-stats .cz-hub-stat');
+ if(topStats[1])topStats[1].querySelector('b').textContent=known;
+ if(topStats[2])topStats[2].querySelector('b').textContent=due;
+ const practice=document.querySelector('[data-cz-open="practice"] small');
+ if(practice)practice.textContent=answers.length+' Aufgaben beantwortet';
 }
 views.Čeština=renderCzechLearningHub;
 document.addEventListener('click',e=>{
