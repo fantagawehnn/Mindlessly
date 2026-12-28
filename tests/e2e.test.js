@@ -72,7 +72,7 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(await page.locator('.subnav button[aria-current="page"]').textContent(),"Lernprojekte");
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.locator('.subnav button[data-subview="Wissen"]').click();
-      assert.equal(await page.locator('.subnav button[aria-current="page"]').textContent(),"Wissen");
+      assert.equal(await page.locator('.subnav button[aria-current="page"]').textContent(),"Wissensarchiv");
       await page.goBack();
       await page.waitForFunction(()=>location.hash.includes("Gemerkt"));
       await page.goBack();
@@ -138,9 +138,9 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByText("Superkompensation beschreibt eine Anpassungsreaktion").first().waitFor();
       await context.setOffline(false);
       await page.locator('#nav button[data-route="Sammlung"]').click();
-      await page.getByRole("heading",{name:"Gespeicherte Inhalte"}).waitFor();
+      await page.getByRole("heading",{name:"Merkliste"}).waitFor();
       await page.locator('.subnav button[data-subview="Wissen"]').click();
-      await page.getByRole("heading",{name:"Wissensbibliothek"}).waitFor();
+      await page.getByRole("heading",{name:"Wissensarchiv"}).waitFor();
       await page.locator('#nav button[data-route="Profil"]').click();
       await page.getByRole("heading",{name:"Profil und Fortschritt"}).waitFor();
     });
@@ -160,9 +160,9 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('.subnav button[data-subview="Studium"]').click();
       await page.locator(".czech-bridge").waitFor();
       await page.locator('#nav button[data-route="Sammlung"]').click();
-      await page.locator(".czech-bridge").waitFor();
+      await page.locator(".czech-bridge").waitFor({state:"detached"});
       await page.locator('#nav button[data-route="Profil"]').click();
-      await page.locator(".czech-bridge").waitFor();
+      await page.locator(".czech-bridge").waitFor({state:"detached"});
     });
     await t.test("Czech vocabulary create, persist and delete",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
@@ -195,6 +195,7 @@ test("Mindlessly browser end-to-end",async t=>{
     await t.test("knowledge library create, search, edit and delete",async()=>{
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.locator('.subnav button[data-subview="Wissen"]').click();
+      await page.locator("#k-add").evaluate(el=>el.open=true);
       await page.locator("#ktitle").fill("E2E Testbuch");await page.locator("#kauthor").fill("Test Author");
       await page.locator("#kyear").fill("2026");await page.locator("#kurl").fill("https://example.com/book");
       await page.locator("#ksummary").fill("Zusammenfassung für den Browser-Test");
@@ -239,6 +240,7 @@ test("Mindlessly browser end-to-end",async t=>{
     await t.test("backup download and restore in a fresh browser profile",async()=>{
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.locator('.subnav button[data-subview="Wissen"]').click();
+      await page.locator("#k-add").evaluate(el=>el.open=true);
       await page.locator("#ktitle").fill("Sicherungs-Testeintrag");await page.locator("#kform button[type=submit]").click();
       await page.locator('#nav button[data-route="Profil"]').click();
       const downloadPromise=page.waitForEvent("download");await page.getByRole("button",{name:"Sicherung herunterladen"}).click();
