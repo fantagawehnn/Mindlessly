@@ -97,6 +97,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('[data-save="imp-03"]').click();
       await page.locator('[data-tab="Bücher"]').click();
       await page.getByRole("heading",{name:"Ideen, die bleiben."}).waitFor();
+      await page.getByText("Wissenswerte Zusammenfassung lesen").first().click();
+      await page.getByText("James Clear beschreibt Gewohnheiten als wiederkehrende Verhaltensmuster").waitFor();
       await page.locator('[data-book-search]').fill("Test Book");
       await page.locator('[data-book-go]').click();
       await page.getByRole("heading",{name:"Test Book"}).waitFor();
