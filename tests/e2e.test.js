@@ -156,7 +156,7 @@ test("Mindlessly browser end-to-end",async t=>{
       const archivePosition=await page.locator("#m").evaluate(el=>{el.scrollTop=Math.min(160,Math.max(0,el.scrollHeight-el.clientHeight));return el.scrollTop});
       await page.locator('[data-discover-mode="feed"]').evaluate(el=>el.click());
       await page.locator(".discover-feed").waitFor();
-      assert.ok(Math.abs(await page.locator("#m").evaluate(el=>el.scrollTop)-feedPosition)<=1,"Switching back to the feed should restore its previous scroll position");
+      await page.waitForFunction(expected=>Math.abs(document.querySelector("#m").scrollTop-expected)<=1,feedPosition);
       await page.locator('[data-discover-mode="archive"]').evaluate(el=>el.click());
       await page.locator('#discover-root [data-tab="Feed"]').waitFor();
       await page.waitForFunction(expected=>Math.abs(document.querySelector("#m").scrollTop-expected)<=1,archivePosition);
