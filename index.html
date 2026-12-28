@@ -99,6 +99,37 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;m
 .cz-hub .cz-word-list{display:flex;flex-wrap:wrap;gap:7px}
 .cz-hub .cz-word-list button{margin:0;border-radius:999px;padding:7px 11px}
 @media(max-width:460px){.cz-hub-stats{gap:7px}.cz-hub-stat{padding:10px}.cz-hub-stat b{font-size:1.45rem}.cz-hub-shortcuts{gap:6px}.cz-hub-shortcuts button{padding:9px;min-height:68px}.cz-hub-section summary{padding:15px}}
+
+/* Unified library: one archive for saved feed cards, books, articles and impulses */
+.library-page{max-width:920px;margin:0 auto;padding:8px 0 44px}
+.library-hero{padding:24px;border-radius:26px;background:var(--sky);color:#24232d;margin:8px 0 18px}
+.library-hero .eyebrow{font-size:.72rem;letter-spacing:.12em;font-weight:700;opacity:.72}
+.library-hero h1{font-size:clamp(2rem,7vw,3rem);line-height:1.04;letter-spacing:-.045em;margin:10px 0}
+.library-hero p{color:#24232d;opacity:.78;max-width:560px;margin:0}
+.library-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0 20px}
+.library-stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;min-width:0}
+.library-stat b{display:block;font:1.8rem 'Young Serif';line-height:1.1;margin-bottom:4px}
+.library-stat span{font-size:.78rem;color:var(--mute)}
+.library-tools{display:flex;gap:8px;align-items:center;margin:14px 0 18px}
+.library-tools input{flex:1;min-width:0;margin:0}
+.library-tools select{width:auto;max-width:42%;margin:0}
+.library-section{border:1px solid var(--line);border-radius:20px;background:var(--card);margin:10px 0;overflow:hidden}
+.library-section>summary{cursor:pointer;list-style:none;padding:17px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
+.library-section>summary::-webkit-details-marker{display:none}
+.library-section>summary:after{content:"＋";font-size:1.2rem;color:var(--mute)}
+.library-section[open]>summary:after{content:"−"}
+.library-section-body{padding:0 18px 18px}
+.library-section-body>article{margin:12px 0}
+.library-entry-list>p{border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;background:var(--surface)}
+.library-entry-list>p>button{margin:0 0 8px;text-align:left;width:100%;font-weight:700}
+.library-entry-list textarea,.library-entry-list input{margin:7px 0 0}
+.library-add summary{color:var(--ink)}
+.library-language-bridge{margin:8px 0 14px;padding:12px 16px;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.library-language-bridge p{margin:0;font-size:.88rem}
+.library-language-bridge button{margin:0}
+.library-empty{padding:18px;border:1px dashed var(--line);border-radius:16px;color:var(--mute)}
+.library-add-form{padding:0 18px 18px}
+@media(max-width:460px){.library-stats{gap:7px}.library-stat{padding:10px}.library-stat b{font-size:1.45rem}.library-tools{align-items:stretch;flex-direction:column}.library-tools select{max-width:none;width:100%}.library-section>summary{padding:15px}}
 </style>
 <style>@font-face{font-family:'Young Serif';src:url(lib/YoungSerif-Regular.ttf)}@font-face{font-family:Figtree;src:url(lib/InstrumentSans-Regular.ttf)}@font-face{font-family:Figtree;font-weight:600;src:url(lib/InstrumentSans-Bold.ttf)}</style><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><script src="lib/jszip.min.js"></script>
 <script type="module">window.pdfReady=import('./lib/pdf.min.mjs').then(p=>{p.GlobalWorkerOptions.workerSrc=new URL('./lib/pdf.worker.min.mjs',import.meta.url).href;window.pdfjsLib=p;return p}).catch(e=>{console.error('Mindlessly: PDF-Modul konnte nicht geladen werden.',e);throw e})</script>
@@ -412,8 +443,8 @@ return`<h2>Mein Wissen</h2><div class="hero"><span><b>${level()}</b>Level</span>
 let activeView='Feed';const viewScroll={};
 const routeGroup=v=>v==='Feed'?'Feed':v==='Entdecken'?'Entdecken':['Čeština','Studium'].includes(v)?'Lernen':['Gemerkt','Wissen'].includes(v)?'Sammlung':'Profil';
 const routeDefault={Start:'Feed',Entdecken:'Entdecken',Lernen:'Čeština',Sammlung:'Gemerkt',Profil:'Ich'};
-const routeNames={Feed:'Start',Entdecken:'Entdecken',Čeština:'Tschechisch',Studium:'Lernprojekte',Gemerkt:'Gespeicherte Inhalte',Wissen:'Wissensbibliothek',Ich:'Profil'};
-function subnav(v){const group=routeGroup(v);if(group!=='Lernen'&&group!=='Sammlung')return'';const items=group==='Lernen'?[['Čeština','Tschechisch'],['Studium','Lernprojekte']]:[['Gemerkt','Gespeichert'],['Wissen','Wissen']];return'<nav class="subnav" aria-label="Unterbereiche">'+items.map(([id,label])=>'<button type="button" data-subview="'+id+'" aria-current="'+(v===id?'page':'false')+'" class="'+(v===id?'on':'')+'">'+label+'</button>').join('')+'</nav>'}
+const routeNames={Feed:'Start',Entdecken:'Entdecken',Čeština:'Tschechisch',Studium:'Lernprojekte',Gemerkt:'Bibliothek',Wissen:'Bibliothek',Ich:'Profil'};
+function subnav(v){const group=routeGroup(v);if(group==='Sammlung')return'';if(group!=='Lernen')return'';const items=[['Čeština','Tschechisch'],['Studium','Lernprojekte']];return'<nav class="subnav" aria-label="Unterbereiche">'+items.map(([id,label])=>'<button type="button" data-subview="'+id+'" aria-current="'+(v===id?'page':'false')+'" class="'+(v===id?'on':'')+'">'+label+'</button>').join('')+'</nav>'}
 function show(v,options={}){
  const aliases={Start:'Feed',Lernen:'Čeština',Sammlung:'Gemerkt',Profil:'Ich'};v=aliases[v]||v;if(!views[v])v='Feed';
  if(activeView&&activeView!==v)viewScroll[activeView]=m.scrollTop;
@@ -1240,6 +1271,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  const edit=e.target.closest('[data-kedit]');
  if(edit){const x=kItems().find(v=>v.id===edit.dataset.kedit);if(!x)return;
  S.knowledge.editingId=x.id;
+ document.getElementById('library-add')?.setAttribute('open','');
  const fields={ktype:x.type,ktitle:x.title,kauthor:x.author,kyear:x.year,kurl:x.url,ksummary:x.summary,kcentral:x.central,kmeth:x.method,kresults:x.results,klimits:x.limits,knotes:x.notes};
  Object.entries(fields).forEach(([id,value])=>{const el=$(id);if(el)el.value=value||''});
  const submit=$('kform')?.querySelector('button[type=submit]');if(submit)submit.textContent='Änderungen speichern';
@@ -1553,6 +1585,75 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-cz-open]');if(!b)return;
  const target=document.getElementById('cz-'+b.dataset.czOpen);if(!target)return;
  target.open=true;target.scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+
+/* ---- Bibliothek: ein gemeinsames Archiv statt getrennter Gespeichert-/Wissen-Tabs ---- */
+function renderUnifiedLibraryLists(){
+ const q=($('library-search')?.value||'').trim().toLocaleLowerCase();
+ const filter=$('library-filter')?.value||'all';
+ const feedSection=$('library-feed-section'),knowledgeSection=$('library-knowledge-section');
+ if(!feedSection&&!knowledgeSection)return;
+ const feedItems=C.filter(c=>S.save[c.i]&&(filter==='all'||filter==='feed')&&[c.h,c.q,c.x,c.e,c.m,c.s,c.k,S.note[c.i]||'',S.tags?.[c.i]||''].join(' ').toLocaleLowerCase().includes(q));
+ const knowledgeItems=kItems().filter(x=>(filter==='all'||filter===x.type)&&[x.title,x.author,x.summary,x.central,x.method,x.results,x.limits,x.notes,x.sourceLabel].join(' ').toLocaleLowerCase().includes(q));
+ if(feedSection){feedSection.hidden=!(filter==='all'||filter==='feed');if(filter==='feed'||q&&feedItems.length)feedSection.open=true;}
+ if(knowledgeSection){knowledgeSection.hidden=!(filter==='all'||['book','article','impulse'].includes(filter));if(['book','article','impulse'].includes(filter)||q&&knowledgeItems.length)knowledgeSection.open=true;}
+ const empty=$('library-filter-empty');
+ if(empty)empty.hidden=!(filter==='feed'&&!feedSection||['book','article','impulse'].includes(filter)&&!knowledgeSection);
+ if($('library-feed-list'))$('library-feed-list').innerHTML=feedItems.length?feedItems.map(c=>'<p><button type="button" data-open="'+esc(c.i)+'">'+esc(c.h)+'</button><small>'+esc(c.t)+' · '+esc(c.k)+'</small><textarea data-note="'+esc(c.i)+'" aria-label="Notiz zu '+esc(c.h)+'" placeholder="Deine Notiz">'+esc(S.note[c.i]||'')+'</textarea><input data-tag="'+esc(c.i)+'" aria-label="Sammlungen zu '+esc(c.h)+'" placeholder="Tags, z. B. Training, Ideen" value="'+esc(S.tags?.[c.i]||'')+'"></p>').join(''):'<p class="library-empty">Keine gespeicherten Feed-Beiträge gefunden. Speichere interessante Karten direkt im Feed.</p>';
+ if($('library-knowledge-list'))$('library-knowledge-list').innerHTML=knowledgeItems.slice().reverse().map(kCard).join('')||'<p class="library-empty">Noch keine Bücher, Artikel oder Impulse gespeichert. Du kannst Inhalte aus Entdecken übernehmen oder selbst hinzufügen.</p>';
+}
+
+function libraryLanguageBridge(){
+ const due=Object.keys(S.w).filter(w=>S.w[w].due<=Date.now()&&W[w]).length;
+ const known=Object.keys(S.w).filter(w=>(S.w[w].box||0)>=3).length;
+ return '<aside class="czech-bridge library-language-bridge"><small>TSCHECHISCH · SPRACHBEREICH</small><p>'+known+' Wörter sicher · '+due+' Wiederholungen fällig</p><button type="button" data-library-learn>Zum Sprachtraining</button></aside>';
+}
+function unifiedLibraryView(){
+ S.tags??={};S.note??={};
+ const feedCount=C.filter(c=>S.save[c.i]).length,items=kItems(),notes=Object.values(S.note||{}).filter(x=>String(x).trim()).length+items.filter(x=>String(x.notes||'').trim()).length;
+ const books=items.filter(x=>x.type==='book').length,papers=items.filter(x=>x.type==='article').length,impulses=items.filter(x=>x.type==='impulse').length;
+ const hasFeed=feedCount>0,hasKnowledge=items.length>0;
+ return libraryLanguageBridge()+'<div class="library-page">'+
+ '<header class="library-hero"><div class="eyebrow">MINDLESSLY · DEIN ARCHIV</div><h1>Deine Bibliothek.</h1><p>Alles, was du behalten möchtest, an einem Ort: gespeicherte Feed-Beiträge, Bücher, Artikel, Impulse und deine eigenen Notizen.</p></header>'+
+ '<div class="library-stats"><div class="library-stat"><b>'+(feedCount+items.length)+'</b><span>Einträge gesamt</span></div><div class="library-stat"><b>'+items.length+'</b><span>Bücher, Artikel & Impulse</span></div><div class="library-stat"><b>'+notes+'</b><span>Eigene Notizen</span></div></div>'+
+ '<div class="library-tools"><input id="library-search" placeholder="Bibliothek durchsuchen …" aria-label="Bibliothek durchsuchen"><select id="library-filter" aria-label="Bibliothek nach Inhalt filtern"><option value="all">Alle Inhalte</option><option value="feed">Feed-Beiträge</option><option value="book">Bücher ('+books+')</option><option value="article">Artikel ('+papers+')</option><option value="impulse">Impulse ('+impulses+')</option></select></div>'+
+ '<p id="library-filter-empty" class="library-empty" hidden>Für diesen Filter sind noch keine Einträge vorhanden.</p>'+
+ (hasFeed?'<details class="library-section" id="library-feed-section" open><summary>Gespeicherte Feed-Beiträge · '+feedCount+'</summary><div class="library-section-body library-entry-list"><div id="library-feed-list"></div></div></details>':'')+
+ (hasKnowledge?'<details class="library-section" id="library-knowledge-section" '+(hasFeed?'':'open')+'><summary>Bücher, Artikel & Impulse · '+items.length+'</summary><div class="library-section-body"><div id="library-knowledge-list"></div></div></details>':'')+
+ (!hasFeed&&!hasKnowledge?'<div class="library-empty">Deine Bibliothek ist noch leer. Speichere Beiträge im Feed oder übernimm Bücher, Artikel und Impulse aus Entdecken.</div>':'')+
+ '<details class="library-section library-add" id="library-add"><summary>Eigenen Eintrag hinzufügen</summary><div class="library-add-form"><form id="kform">'+
+ '<label>Art des Inhalts<select id="ktype"><option value="book">Buch</option><option value="article">Wissenschaftlicher Artikel</option><option value="impulse">Wissensimpuls</option></select></label>'+
+ '<label>Titel<input id="ktitle" required maxlength="240" placeholder="Titel des Buchs oder Artikels"></label>'+
+ '<label>Autor/in<input id="kauthor" maxlength="180" placeholder="Autorinnen und Autoren"></label>'+
+ '<label>Jahr<input id="kyear" maxlength="20" placeholder="Erscheinungsjahr"></label>'+
+ '<label>Quelle, DOI oder URL<input id="kurl" type="url" placeholder="https://doi.org/..."></label>'+
+ '<label>Zusammenfassung<textarea id="ksummary" rows="3" placeholder="Worum geht es?"></textarea></label>'+
+ '<label>Kernaussage / wichtigste Idee<textarea id="kcentral" rows="2"></textarea></label>'+
+ '<label>Methodik / Aufbau<textarea id="kmeth" rows="2" placeholder="Bei Artikeln: Studiendesign, Stichprobe und Methode."></textarea></label>'+
+ '<label>Erkenntnisse / zentrale Inhalte<textarea id="kresults" rows="2"></textarea></label>'+
+ '<label>Limitationen / kritische Einordnung<textarea id="klimits" rows="2"></textarea></label>'+
+ '<label>Meine Notizen<textarea id="knotes" rows="2"></textarea></label>'+
+ '<button type="submit">In Bibliothek speichern</button></form></div></details>'+
+ '</div>';
+}
+views.Gemerkt=unifiedLibraryView;
+views.Wissen=unifiedLibraryView;
+const showBeforeUnifiedLibrary=show;
+show=function(v,options={}){
+ const target=v==='Wissen'?'Gemerkt':v;
+ const result=showBeforeUnifiedLibrary(target,options);
+ if(['Sammlung','Gemerkt','Wissen'].includes(v)&&document.querySelector('.library-page'))renderUnifiedLibraryLists();
+ return result;
+};
+document.addEventListener('input',e=>{
+ if(e.target.id==='library-search')renderUnifiedLibraryLists();
+});
+document.addEventListener('click',e=>{if(e.target.closest('[data-library-learn]'))show('Čeština')});
+document.addEventListener('change',e=>{if(e.target.id==='library-filter')renderUnifiedLibraryLists()});
+document.addEventListener('click',e=>{
+ const edit=e.target.closest('[data-kedit]');
+ if(edit){const add=document.getElementById('library-add');if(add)add.open=true;}
 });
 
 hd();let initialView='Feed';try{const candidate=decodeURIComponent(location.hash.slice(1));if(views[candidate])initialView=candidate}catch{}show(initialView,{replace:true});

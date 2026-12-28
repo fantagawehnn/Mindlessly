@@ -30,7 +30,7 @@ test("social editorial design is active and installed PWAs receive a fresh app s
   assert.match(html, /class="social-feature"/);
   assert.match(html, /--coral:#FF735F/);
   assert.match(html, /\.md-card:nth-child\(5n\+1\)/);
-  assert.match(sw, /mindlessly-v14-editorial/);
+  assert.match(sw, /mindlessly-v15-unified-library/);
   assert.match(html, /navigator\.serviceWorker\.register\('\.\/sw\.js'.*\.then\(reg=>reg\.update\(\)\)/);
   assert.match(html, /controllerchange/);
 });
@@ -91,6 +91,16 @@ test("Czech learning is organized as a compact hub with expandable vocabulary, g
   assert.match(html, /id="cz-practice"/);
   assert.match(html, /data-cz-open=/);
   assert.match(html, /Czech learning hub: compact overview/);
+});
+
+test("Bibliothek unifies saved feed cards and personal knowledge in one searchable archive", () => {
+  assert.match(html, /function unifiedLibraryView\(\)/);
+  assert.match(html, /id="library-search"/);
+  assert.match(html, /id="library-feed-list"/);
+  assert.match(html, /id="library-knowledge-list"/);
+  assert.match(html, /views\.Gemerkt=unifiedLibraryView/);
+  assert.match(html, /views\.Wissen=unifiedLibraryView/);
+  assert.match(html, /function renderUnifiedLibraryLists\(\)/);
 });
 
 test("learning areas and Czech mixed practice remain wired", () => {

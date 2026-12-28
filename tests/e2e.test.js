@@ -71,10 +71,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('.subnav button[data-subview="Studium"]').click();
       assert.equal(await page.locator('.subnav button[aria-current="page"]').textContent(),"Lernprojekte");
       await page.locator('#nav button[data-route="Sammlung"]').click();
-      await page.locator('.subnav button[data-subview="Wissen"]').click();
-      assert.equal(await page.locator('.subnav button[aria-current="page"]').textContent(),"Wissen");
-      await page.goBack();
-      await page.waitForFunction(()=>location.hash.includes("Gemerkt"));
+      await page.getByRole("heading",{name:"Deine Bibliothek."}).waitFor();
+      await page.locator("#library-search").waitFor();
       await page.goBack();
       await page.waitForFunction(()=>location.hash.includes("Studium"));
       assert.equal(await page.evaluate(()=>!!window.pdfjsLib?.getDocument),true,"PDF.js must initialize");
@@ -138,9 +136,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByText("Superkompensation beschreibt eine Anpassungsreaktion").first().waitFor();
       await context.setOffline(false);
       await page.locator('#nav button[data-route="Sammlung"]').click();
-      await page.getByRole("heading",{name:"Gespeicherte Inhalte"}).waitFor();
-      await page.locator('.subnav button[data-subview="Wissen"]').click();
-      await page.getByRole("heading",{name:"Wissensbibliothek"}).waitFor();
+      await page.getByRole("heading",{name:"Deine Bibliothek."}).waitFor();
+      await page.locator("#library-search").waitFor();
       await page.locator('#nav button[data-route="Profil"]').click();
       await page.getByRole("heading",{name:"Profil und Fortschritt"}).waitFor();
     });
@@ -194,12 +191,12 @@ test("Mindlessly browser end-to-end",async t=>{
     });
     await t.test("knowledge library create, search, edit and delete",async()=>{
       await page.locator('#nav button[data-route="Sammlung"]').click();
-      await page.locator('.subnav button[data-subview="Wissen"]').click();
+      await page.locator('#library-add > summary').click();
       await page.locator("#ktitle").fill("E2E Testbuch");await page.locator("#kauthor").fill("Test Author");
       await page.locator("#kyear").fill("2026");await page.locator("#kurl").fill("https://example.com/book");
       await page.locator("#ksummary").fill("Zusammenfassung für den Browser-Test");
       await page.locator("#kform button[type=submit]").click();await page.getByRole("heading",{name:"E2E Testbuch"}).waitFor();
-      await page.locator("#ksearch").fill("Testbuch");await page.getByRole("heading",{name:"E2E Testbuch"}).waitFor();
+      await page.locator("#library-search").fill("Testbuch");await page.getByRole("heading",{name:"E2E Testbuch"}).waitFor();
       await page.getByRole("article").filter({hasText:"E2E Testbuch"}).locator("[data-kedit]").click();await page.locator("#ktitle").fill("E2E Testbuch bearbeitet");
       await page.locator("#kform button[type=submit]").click();await page.getByRole("heading",{name:"E2E Testbuch bearbeitet"}).waitFor();
       const testEntry=page.getByRole("article").filter({hasText:"E2E Testbuch bearbeitet"});page.once("dialog",dialog=>dialog.accept());await testEntry.getByLabel("Eintrag löschen").click();
@@ -215,9 +212,9 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#discover-root [data-tab="Bücher"]').click();
       await page.locator('#discover-root [data-save="seed-atomic-habits"]').click();
       await page.locator('#nav button[data-route="Sammlung"]').click();
-      await page.locator('.subnav button[data-subview="Wissen"]').click();
+      await page.locator("#library-search").waitFor();
       await page.getByRole("heading",{name:"Warum Wiederholung allein nicht genügt"}).waitFor();
-      assert.match(await page.locator('#klist').textContent(),/Beim Lernen ist es hilfreich/);
+      assert.match(await page.locator('#library-knowledge-list').textContent(),/Beim Lernen ist es hilfreich/);
       await page.getByRole("heading",{name:"Die 1%-Methode"}).waitFor();
     });
     await t.test("study project creation and deletion",async()=>{
@@ -238,7 +235,7 @@ test("Mindlessly browser end-to-end",async t=>{
     });
     await t.test("backup download and restore in a fresh browser profile",async()=>{
       await page.locator('#nav button[data-route="Sammlung"]').click();
-      await page.locator('.subnav button[data-subview="Wissen"]').click();
+      await page.locator('#library-add > summary').click();
       await page.locator("#ktitle").fill("Sicherungs-Testeintrag");await page.locator("#kform button[type=submit]").click();
       await page.locator('#nav button[data-route="Profil"]').click();
       const downloadPromise=page.waitForEvent("download");await page.getByRole("button",{name:"Sicherung herunterladen"}).click();
@@ -270,7 +267,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await restorePage.locator("#pop [data-u=\"impok\"]").click();
       await restorePage.waitForFunction(()=>document.querySelector("#sync")?.textContent.includes("Sicherung eingelesen"),null,{timeout:10000});
       await restorePage.locator('#nav button[data-route="Sammlung"]').click();
-      await restorePage.locator('.subnav button[data-subview="Wissen"]').click();
+      await restorePage.locator("#library-search").waitFor();
       await restorePage.getByRole("heading",{name:"Sicherungs-Testeintrag"}).waitFor();await other.close();
     });
     await t.test("offline reload works after service-worker installation",async()=>{
