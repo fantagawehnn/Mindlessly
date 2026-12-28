@@ -197,7 +197,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.locator('.subnav button[data-subview="Wissen"]').click();
       await page.getByRole("heading",{name:"Warum Wiederholung allein nicht genügt"}).waitFor();
-      assert.match(await page.locator('#klist').textContent(),/Entdecken|WISSENSIMPULS/);
+      assert.match(await page.locator('#klist').textContent(),/Beim Lernen ist es hilfreich/);
     });
     await t.test("study project creation and deletion",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
