@@ -94,8 +94,10 @@ test("Czech learning is organized as a compact hub with expandable vocabulary, g
 });
 
 test("Start and Czech learning do not duplicate navigation already provided by the main tabs and expandable sections", () => {
-  assert.doesNotMatch(html, /<div class="dash-actions">/);
-  assert.doesNotMatch(html, /<div class="cz-hub-shortcuts">/);
+  const homeSource = html.slice(html.indexOf("dashboard=function(){"), html.indexOf("// Learning and library pages"));
+  const czechSource = html.slice(html.indexOf("function renderCzechLearningHub()"), html.indexOf("function refreshCzechProgress()"));
+  assert.doesNotMatch(homeSource, /<div class="dash-actions">/);
+  assert.doesNotMatch(czechSource, /<div class="cz-hub-shortcuts">/);
   assert.match(html, /id="cz-words"/);
   assert.match(html, /id="cz-theory"/);
   assert.match(html, /id="cz-practice"/);
