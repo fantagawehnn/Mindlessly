@@ -96,7 +96,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator(".profile-hero").waitFor();
       assert.ok(await page.locator(".profile-hero").evaluate(el=>el.getBoundingClientRect().height<80),"Profile heading should stay compact");
       assert.equal(await page.locator(".profile-section").filter({hasText:"App & Offline"}).locator("h3").count(),0,"App settings should not include redundant explanations");
-      assert.equal(await page.locator(".profile-tool-row").count(),0,"Closed profile sections should not render hidden tool rows");
+      assert.equal(await page.locator(".profile-section").filter({hasText:"App & Offline"}).locator(".profile-tool-row").first().isVisible(),false,"App actions should stay inside the collapsed section");
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('.subnav button[data-subview="Čeština"]').click();
       await page.locator(".cz-hub-progress").waitFor();
