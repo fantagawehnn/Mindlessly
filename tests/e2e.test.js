@@ -15,7 +15,6 @@ before(async () => {
       let pathname=decodeURIComponent(new URL(req.url,"http://localhost").pathname);
       if(pathname==="/")pathname="/index.html";
       const file=resolve(root,"."+pathname);
-      const file=resolve(root,"."+pathname);
       if(file!==root&&!file.startsWith(root+sep)){res.writeHead(403).end("Forbidden");return}
       const body=await readFile(file);
       res.writeHead(200,{"Content-Type":mime[extname(file)]||"application/octet-stream","Cache-Control":"no-store"});res.end(body);
