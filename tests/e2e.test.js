@@ -94,7 +94,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('[data-save="wiki-12345"]').click();
       await page.locator('[data-tab="Impulse"]').click();
       await page.getByRole("heading",{name:"Wissen für zwischendurch."}).waitFor();
-      await page.locator('[data-save="imp-01"]').click();
+      await page.locator('[data-save="imp-03"]').click();
       await page.locator('[data-tab="Bücher"]').click();
       await page.getByRole("heading",{name:"Ideen, die bleiben."}).waitFor();
       await page.locator('[data-book-search]').fill("Test Book");
@@ -105,7 +105,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Deine Merkliste"}).waitFor();
       await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
       await page.getByRole("heading",{name:"Test Book"}).waitFor();
-      await page.getByRole("heading",{name:"Warum Wiederholung allein nicht genügt"}).waitFor();
+      await page.getByRole("heading",{name:"Anpassung entsteht in der Erholung"}).waitFor();
       await context.setOffline(true);
       await page.locator('[data-tab="Bücher"]').click();
       await page.getByRole("heading",{name:"Test Book"}).waitFor();
