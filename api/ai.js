@@ -173,11 +173,7 @@ module.exports = async function handler(req, res) {
     let result;
     switch (body.action) {
       case 'book-search': result = { books: await bookSearch(body.query) }; break;
-      case 'generate-book': result = await generateBook(body.book); break;
-      case 'generate-feed': result = { cards: await generateFeed(String(body.topic || 'Wissen'), Array.isArray(body.exclude) ? body.exclude.map(String) : []) }; break;
-      case 'generate-json': result = await gateway(String(body.prompt || '').slice(0, 18000), true, 4500); break;
-      case 'generate-text': result = { text: await gateway(String(body.prompt || '').slice(0, 18000), false, 2500) }; break;
-      default: throw fail(400, 'Unbekannte KI-Funktion.');
+      default: throw fail(400, 'Diese Funktion wird nicht über die Cloud ausgeführt. Verbinde den lokalen Mindlessly-KI-Rechner.');
     }
     return res.status(200).json(result);
   } catch (error) {
