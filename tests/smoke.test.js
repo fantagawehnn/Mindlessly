@@ -101,6 +101,9 @@ test("Bibliothek unifies saved feed cards and personal knowledge in one searchab
   assert.match(html, /views\.Gemerkt=unifiedLibraryView/);
   assert.match(html, /views\.Wissen=unifiedLibraryView/);
   assert.match(html, /function renderUnifiedLibraryLists\(\)/);
+  assert.doesNotMatch(html, /return libraryLanguageBridge\(\)/);
+  assert.match(html, /library-optional-fields/);
+  assert.match(html, /const noResults=!feedItems\.length&&!knowledgeItems\.length/);
 });
 
 test("learning areas and Czech mixed practice remain wired", () => {

@@ -73,6 +73,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.getByRole("heading",{name:"Deine Bibliothek."}).waitFor();
       await page.locator("#library-search").waitFor();
+      assert.equal(await page.locator(".library-language-bridge").count(),0,"The library is a personal archive, not a second language dashboard");
+      await page.locator("#library-add details.library-optional-fields").waitFor({state:"attached"});
       await page.goBack();
       await page.waitForFunction(()=>location.hash.includes("Studium"));
       assert.equal(await page.evaluate(()=>!!window.pdfjsLib?.getDocument),true,"PDF.js must initialize");
@@ -157,7 +159,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('.subnav button[data-subview="Studium"]').click();
       await page.locator(".czech-bridge").waitFor();
       await page.locator('#nav button[data-route="Sammlung"]').click();
-      await page.locator(".czech-bridge").waitFor();
+      assert.equal(await page.locator(".czech-bridge").count(),0,"The library must not repeat Czech learning progress");
       await page.locator('#nav button[data-route="Profil"]').click();
       await page.locator(".czech-bridge").waitFor();
     });
@@ -197,6 +199,9 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#ksummary").fill("Zusammenfassung für den Browser-Test");
       await page.locator("#kform button[type=submit]").click();await page.getByRole("heading",{name:"E2E Testbuch"}).waitFor();
       await page.locator("#library-search").fill("Testbuch");await page.getByRole("heading",{name:"E2E Testbuch"}).waitFor();
+      await page.locator("#library-search").fill("does-not-exist");
+      await page.getByText("Keine passenden Einträge gefunden. Prüfe Suchbegriff oder Filter.").waitFor();
+      await page.locator("#library-search").fill("Testbuch");
       await page.getByRole("article").filter({hasText:"E2E Testbuch"}).locator("[data-kedit]").click();await page.locator("#ktitle").fill("E2E Testbuch bearbeitet");
       await page.locator("#kform button[type=submit]").click();await page.getByRole("heading",{name:"E2E Testbuch bearbeitet"}).waitFor();
       const testEntry=page.getByRole("article").filter({hasText:"E2E Testbuch bearbeitet"});page.once("dialog",dialog=>dialog.accept());await testEntry.getByLabel("Eintrag löschen").click();
