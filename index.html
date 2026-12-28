@@ -1020,8 +1020,8 @@ document.addEventListener('input',e=>{const n=e.target.dataset.note;if(n!=null){
 /* ---- Tab-Ausbau: Start-Dashboard, Entdecken, Sammlung und Profil ---- */
 S.exploreCategory??='Alle';
 S.exploreTime??='Alle';
-function discoverPool(){
- const q=String($('find')?.value||'').trim().toLocaleLowerCase();
+function discoverPool(queryValue=''){
+ const q=String(queryValue||'').trim().toLocaleLowerCase();
  return C.filter(c=>{
   const category=S.exploreCategory==='Alle'||c.t===S.exploreCategory;
   const hay=[c.h,c.q,c.x,c.e,c.m,c.s,c.k].join(' ').toLocaleLowerCase();
@@ -1038,14 +1038,14 @@ function discoverPool(){
 }
 function renderDiscoverResults(){
  const el=$('res');if(!el)return;
- const items=discoverPool();
+ const items=discoverPool($('find')?.value||'');
  el.innerHTML=items.length?list(items.slice(0,40)):'<div class="empty-note">Keine passenden Inhalte. Ändere die Filter oder suche nach einem anderen Begriff.</div>';
 }
 views.Entdecken=()=>'<div class="dash"><div class="dash-intro"><small>NEUES WISSEN FINDEN</small><h2>Entdecken</h2><p>Folge deiner Neugier. Vertiefe ein Thema oder lass dich überraschen.</p></div>'+
  '<div class="dash-search"><input id="find" placeholder="Thema, Frage oder Begriff suchen" aria-label="Inhalte entdecken"><div id="globalSearchResults" class="search-results" hidden></div></div>'+
  '<div class="section-head"><h3>Themenwelten</h3><span class="muted-note">Wähle deinen Fokus</span></div><div class="topic-chips">'+['Alle',...T].map(t=>'<button type="button" data-explore-category="'+esc(t)+'" class="'+(S.exploreCategory===t?'on':'')+'">'+esc(t)+'</button>').join('')+'</div>'+
  '<div class="section-head"><h3>Wie viel Zeit hast du?</h3></div><div class="topic-chips">'+[['Alle','Alle'],['2','Bis 2 Min.'],['5','Bis 5 Min.'],['10','Bis 10 Min.']].map(([v,l])=>'<button type="button" data-explore-time="'+v+'" class="'+(S.exploreTime===v?'on':'')+'">'+l+'</button>').join('')+'</div>'+
- '<div class="section-head"><h3>Für dich ausgewählt</h3><span class="muted-note">'+discoverPool().length+' Inhalte</span></div><div id="res">'+list(discoverPool().slice(0,40))+'</div>'+
+ '<div class="section-head"><h3>Für dich ausgewählt</h3><span class="muted-note">'+discoverPool('').length+' Inhalte</span></div><div id="res">'+list(discoverPool('').slice(0,40))+'</div>'+
  '<div class="dash-actions"><button type="button" data-random-discover>Überrasch mich</button><button type="button" data-feed-open>Zum Wissensfeed</button></div></div>';
 function dashboard(){
  roll();
