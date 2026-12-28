@@ -32,6 +32,7 @@ test("social editorial design is active and installed PWAs receive a fresh app s
   assert.match(html, /\.md-card:nth-child\(5n\+1\)/);
   assert.match(sw, /mindlessly-v14-editorial/);
   assert.match(html, /navigator\.serviceWorker\.register\('\.\/sw\.js'.*\.then\(reg=>reg\.update\(\)\)/);
+  assert.match(html, /controllerchange/);
 });
 
 test("PWA manifest is valid and scoped to the app directory", () => {
