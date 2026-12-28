@@ -54,3 +54,11 @@ test("learning areas and Czech mixed practice remain wired", () => {
   assert.match(html, /data-czmix-start/);
   assert.match(html, /data-czgcard/);
 });
+
+test("backup restore includes personal learning areas and OCR is connected", () => {
+  assert.match(html, /S\.czCustom=both/);
+  assert.match(html, /S\.knowledge=\{/);
+  assert.match(html, /S\.czGrammar=\{/);
+  assert.match(html, /fetch\('ocr\?lang=deu&psm=11'/);
+  assert.match(html, /Import fehlgeschlagen:/);
+});
