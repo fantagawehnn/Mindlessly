@@ -30,7 +30,7 @@ test("social editorial design is active and installed PWAs receive a fresh app s
   assert.match(html, /class="social-feature"/);
   assert.match(html, /--coral:#FF735F/);
   assert.match(html, /\.md-card:nth-child\(5n\+1\)/);
-  assert.match(sw, /mindlessly-v17-quality-repair/);
+  assert.match(sw, /mindlessly-v18-quiet-visual/);
   assert.match(html, /navigator\.serviceWorker\.register\('\.\/sw\.js'.*\.then\(reg=>reg\.update\(\)\)/);
   assert.match(html, /controllerchange/);
 });
@@ -114,7 +114,7 @@ test("Bibliothek unifies saved feed cards and personal knowledge in one searchab
 
 test("Profile separates progress, learning preferences, offline tools and backup", () => {
   assert.match(html, /function renderProfileHub\(\)/);
-  assert.match(html, /profile-section.*Lern-Einstellungen/);
+  assert.match(html, /profile-section.*Einstellungen/);
   assert.match(html, /Datensicherung & Wiederherstellung/);
   assert.match(html, /views\.Ich=renderProfileHub/);
 });
@@ -148,4 +148,18 @@ test("local storage handles unavailable databases and aborted transactions", () 
 test("PDF import waits for the local PDF module before reading files", () => {
   assert.ok(html.includes("window.pdfReady=import('./lib/pdf.min.mjs')"));
   assert.ok(html.includes('await window.pdfReady;const d=await pdfjsLib.getDocument'));
+});
+
+test("quiet visual redesign keeps learning content primary and Study untouched", () => {
+  assert.match(html, /aria-label="Impuls öffnen"/);
+  assert.match(html, /data-discover-mode="feed" aria-label="Feed"/);
+  assert.doesNotMatch(html, /DEIN GEMISCHTER LERNFEED/);
+  assert.doesNotMatch(html, /Neugier in Bewegung\./);
+  assert.match(html, /placeholder="Suchen"/);
+  assert.match(html, /\.library-cover\{height:150px/);
+  assert.match(html, /#library-knowledge-list,#library-feed-list\{display:grid;grid-template-columns:repeat\(2/);
+  assert.match(html, /data-cz-open="words" aria-label="Wortschatz"/);
+  assert.match(html, /function renderProfileHub\(\)/);
+  assert.match(html, /views\.Studium/);
+  assert.match(html, /Datensicherung/);
 });
