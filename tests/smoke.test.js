@@ -93,6 +93,15 @@ test("Czech learning is organized as a compact hub with expandable vocabulary, g
   assert.match(html, /Czech learning hub: compact overview/);
 });
 
+test("Library separates saved feed cards from the knowledge archive and keeps adding optional", () => {
+  assert.match(html, /Gespeicherte Wissenskarten/);
+  assert.match(html, /Wissensarchiv/);
+  assert.match(html, /id="k-add"/);
+  assert.match(html, /option value="impulse">Nur Impulse/);
+  assert.match(html, /Zum Wissensarchiv/);
+  assert.match(html, /kform\)\?\.closest\(\x27details\x27\)\?\.setAttribute\(\x27open\x27/);
+});
+
 test("learning areas and Czech mixed practice remain wired", () => {
   assert.match(html, /views\.Studium/);
   assert.match(html, /views\.Wissen/);
