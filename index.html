@@ -267,7 +267,7 @@ S.del=both(S.del,B.del);const uni=(a,b=[],key)=>{const M=new Map();(newer?[...a,
 Y.projects=uni(Y.projects,B.study.projects,'id');Y.cards=uni(Y.cards,B.study.cards,'id');S.gen=uni(S.gen,B.gen,'i');
 S.czCustom=both(S.czCustom,B.czCustom);
 const cg=S.czGrammar||{},bg=B.czGrammar||{};S.czGrammar={right:Math.max(cg.right||0,bg.right||0),wrong:Math.max(cg.wrong||0,bg.wrong||0),answers:both(cg.answers,bg.answers)};
-if(B.czMixed&&(!S.czMixed||newer))S.czMixed=B.czMixed;
+if(B.czMixed&&(!S.czMixed?.order?.length||newer))S.czMixed=B.czMixed;
 const ki=S.knowledge?.items||[],bi=B.knowledge?.items||[],km=new Map();(newer?[...ki,...bi]:[...bi,...ki]).forEach(x=>{if(x?.id)km.set(x.id,x)});S.knowledge={...(newer?S.knowledge:B.knowledge),items:[...km.values()]};
 Object.assign(W,S.czCustom||{});loadGen();known=ids();S.t=Math.max(S.t||0,B.t||0)}
 async function sync(){if(!DB||syncing)return;syncing=true;try{const col='data/users/'+UID,meta=await DB.doc(col+'/meta').get();
@@ -299,26 +299,7 @@ m.innerHTML='<section id="end"></section>';if(start!=null)add([C[start]]);m.scro
 io=new IntersectionObserver(es=>es.some(e=>e.isIntersecting)&&more(),{root:m,rootMargin:'0px 0px 150% 0px'});io.observe($('end'))};
 const ich=views.Ich;views.Ich=()=>ich()+`<p>Studienkarten im Feed <select data-set="share">${[[0,'keine'],[6,'wenige'],[3,'mittel'],[2,'viele']].map(([v,l])=>`<option value="${v}" ${S.share==v?'selected':''}>${l}</option>`).join('')}</select></p><h3>Sicherung</h3><p id="sync" role="status">${esc(state)}</p>${btn('exp','','Sicherung herunterladen')}<label>Sicherung einlesen<input type="file" id="imp" accept=".json"></label>`;
 document.addEventListener('click',async e=>{const u=e.target.closest('[data-u]')?.dataset.u;if(u==='reload'||u==='gen'){lastGen=0;more()}if(u==='exp'){try{if(!DL)throw 0;await DL.save({filename:`mindlessly-${today()}.json`,data:JSON.stringify(S)})}catch(x){$('sync').textContent='Download nicht möglich oder abgebrochen.'}}});
-document.addEventListener('change',async e=>{
- if(e.target.id!=='imp')return;
- const file=e.target.files?.[0],status=$('sync');if(!file)return;
- try{
-  const backup=JSON.parse(await file.text());
-  if(!backup||typeof backup!=='object'||!backup.study||typeof backup.study!=='object')throw Error('Keine gültige Mindlessly-Sicherung.');
-  const entries=Array.isArray(backup._files)?backup._files:[];
-  const restored=[];
-  for(const entry of entries){
-   if(!Array.isArray(entry)||entry.length!==2||typeof entry[0]!=='string'||typeof entry[1]!=='string'||!entry[1].startsWith('data:'))throw Error('Eine eingebettete Datei ist beschädigt.');
-   const response=await fetch(entry[1]);if(!response.ok)throw Error('Eine eingebettete Datei konnte nicht gelesen werden.');
-   restored.push([entry[0],await response.blob()]);
-  }
-  for(const[name,blob]of restored)await tx('readwrite',s=>s.put(blob,name));
-  delete backup._files;
-  merge(backup,true);save();
-  if(status)status.textContent='Sicherung eingelesen. '+restored.length+' Dateien wiederhergestellt.';
- }catch(x){if(status)status.textContent='Import fehlgeschlagen: '+(x.message||'Datei konnte nicht gelesen werden.')}
- finally{e.target.value=''}
-});
+
 // ---- Study Guide ----
 const NONE='Nicht zugeordnet',proj=()=>Y.projects.find(x=>x.id===P),hash=t=>{let h=0;for(let i=0;i<t.length;i++)h=h*31+t.charCodeAt(i)|0;return h};
 let queue=Promise.resolve();
@@ -577,13 +558,30 @@ busy=skipped?`${skipped} Karten übersprungen: Aus dem Material lässt sich daf�
 // Import mit Vorschau: erst nach Bestätigung, Vorhandenes bleibt standardmäßig
 let PENDING=null;
 document.addEventListener('change',async e=>{if(e.target.id!=='imp')return;e.stopPropagation();const file=e.target.files[0];e.target.value='';
-try{const B=JSON.parse(await file.text());if(!B.study)throw 0;PENDING=B;const known=['read','like','save','no','w','q','weight','days','day','n','goal','cz','quiz','pts','right','asked','theme','study','gen','del','share','t','synced','note','tags','time','rday','_files'],lost=Object.keys(B).filter(k=>!known.includes(k)),dup=(a,b)=>a.filter(x=>b.some(y=>y.id===x.id)).length;
-$('pop').innerHTML=`<b style="font-size:1.3rem">Vorschau</b><p>Projekte: ${B.study.projects.length} (${dup(B.study.projects,Y.projects)} schon vorhanden)<br>Karten: ${B.study.cards.length} (${dup(B.study.cards,Y.cards)} schon vorhanden)<br>Lernstände: ${Object.keys(B.study.st||{}).length}<br>Gespeicherte Feed-Karten: ${Object.keys(B.save||{}).length}<br>Tagesziel: ${B.goal}<br>Originaldateien: ${(B._files||[]).length}${B._files?'':' (in Sicherungen der alten App nicht enthalten)'}<br>Nicht übernommen: ${lost.join(', ')||'nichts erkannt'}; Gelöschtes bleibt gelöscht.</p><label><input type="checkbox" id="ovr" style="width:auto"> Vorhandene Projekte, Karten und Einstellungen durch die Sicherung ersetzen</label><button data-u="impok">Importieren</button><button data-x="1">Abbrechen</button>`;$('pop').hidden=false}
+try{const B=JSON.parse(await file.text());if(!B.study)throw 0;PENDING=B;const known=['read','like','save','no','w','q','weight','days','day','n','goal','cz','quiz','pts','right','asked','theme','study','gen','del','share','t','synced','note','tags','time','rday','_files','czCustom','czGrammar','czMixed','knowledge'],lost=Object.keys(B).filter(k=>!known.includes(k)),dup=(a,b)=>a.filter(x=>b.some(y=>y.id===x.id)).length;
+$('pop').innerHTML=`<b style="font-size:1.3rem">Vorschau</b><p>Projekte: ${B.study.projects.length} (${dup(B.study.projects,Y.projects)} schon vorhanden)<br>Karten: ${B.study.cards.length} (${dup(B.study.cards,Y.cards)} schon vorhanden)<br>Lernstände: ${Object.keys(B.study.st||{}).length}<br>Gespeicherte Feed-Karten: ${Object.keys(B.save||{}).length}<br>Tagesziel: ${B.goal}<br>Originaldateien: ${(B._files||[]).length}${B._files?'':' (keine eingebettet)'}<br>Eigene Wörter: ${Object.keys(B.czCustom||{}).length} · Grammatikantworten: ${Object.keys(B.czGrammar?.answers||{}).length}<br>Wissenssammlung: ${(B.knowledge?.items||[]).length} Einträge<br>Nicht erkannt: ${lost.join(', ')||'nichts'}; Gelöschtes bleibt gelöscht.</p><label><input type="checkbox" id="ovr" style="width:auto"> Vorhandene Projekte, Karten und Einstellungen durch die Sicherung ersetzen</label><button data-u="impok">Importieren</button><button data-x="1">Abbrechen</button>`;$('pop').hidden=false}
 catch(x){$('sync').textContent='Datei ist keine Mindlessly-Sicherung.'}},true);
-document.addEventListener('click',async e=>{if(!e.target.closest('[data-u="impok"]')||!PENDING)return;const B=PENDING,over=$('ovr').checked;PENDING=null;$('pop').hidden=true;
-const cp=x=>JSON.parse(JSON.stringify(x??null)),keep=over?null:cp({p:Y.projects,c:Y.cards,s:Y.st,set:Object.fromEntries(['goal','cz','quiz','theme','share','weight'].map(k=>[k,S[k]])),own:Y.projects.length>0});
-merge(cp(B),true);if(keep){const back=(now,old)=>now.map(x=>{const o=old.find(o=>o.id===x.id);return o?{...x,...o,tr:{...x.tr,...o.tr},guide:o.guide?.length?o.guide:x.guide}:x});Y.projects=back(Y.projects,keep.p);Y.cards=back(Y.cards,keep.c);Object.assign(Y.st,keep.s);if(keep.own)Object.assign(S,keep.set)}
-const have=await tx('readonly',s=>s.getAllKeys());for(const[n,u]of B._files||[])if(over||!have.includes(n)){const b=await(await fetch(u)).blob();await tx('readwrite',s=>s.put(b,n))}save();show('Ich');$('sync').textContent='Sicherung eingelesen.'},true);
+document.addEventListener('click',async e=>{
+ if(!e.target.closest('[data-u="impok"]')||!PENDING)return;
+ const B=PENDING,over=$('ovr').checked;PENDING=null;$('pop').hidden=true;
+ const status=$('sync');
+ try{
+  const cp=x=>JSON.parse(JSON.stringify(x??null)),keep=over?null:cp({p:Y.projects,c:Y.cards,s:Y.st,set:Object.fromEntries(['goal','cz','quiz','theme','share','weight'].map(k=>[k,S[k]])),own:Y.projects.length>0});
+  merge(cp(B),true);
+  if(keep){
+   const back=(now,old)=>now.map(x=>{const o=old.find(o=>o.id===x.id);return o?{...x,...o,tr:{...x.tr,...o.tr},guide:o.guide?.length?o.guide:x.guide}:x});
+   Y.projects=back(Y.projects,keep.p);Y.cards=back(Y.cards,keep.c);Object.assign(Y.st,keep.s);if(keep.own)Object.assign(S,keep.set);
+  }
+  const entries=Array.isArray(B._files)?B._files:[],prepared=[];
+  for(const entry of entries){
+   if(!Array.isArray(entry)||entry.length!==2||typeof entry[0]!=='string'||typeof entry[1]!=='string'||!entry[1].startsWith('data:'))throw Error('Eine eingebettete Datei ist beschädigt.');
+   prepared.push([entry[0],await (await fetch(entry[1])).blob()]);
+  }
+  const have=await tx('readonly',s=>s.getAllKeys());let restored=0;
+  for(const[name,blob]of prepared)if(over||!have.includes(name)){await tx('readwrite',s=>s.put(blob,name));restored++}
+  save();show('Ich');$('sync').textContent='Sicherung eingelesen. '+restored+' Originaldateien wiederhergestellt.';
+ }catch(x){if(status)status.textContent='Import teilweise fehlgeschlagen: '+(x.message||'Bitte Sicherung prüfen.');}
+},true);
 // Diagnose
 const LOG=[];async function probe(){LOG.length=0;for(const u of['https://en.wikipedia.org/w/api.php?origin=*&format=json&action=query&list=search&srsearch=servant+leadership','https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=3&query=TITLE:%22servant%20leadership%22'])try{await getJSON(u)}catch(e){}draw()}
 const st7=views.Studium;views.Studium=()=>{const h=st7(),p=proj();return p&&!R&&!T2?h.replace('<h3>Study Guide</h3>',()=>`${btn('probe','','Verbindung testen')}<small>${LOG.map(esc).join('<br>')}</small><h3>Study Guide</h3>`):h};
