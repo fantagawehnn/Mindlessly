@@ -762,7 +762,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  ${x.limits?'<p><b>Limitationen / kritische Einordnung</b><br>'+esc(x.limits)+'</p>':''}
  ${x.notes?'<p><b>Meine Notizen</b><br>'+esc(x.notes)+'</p>':''}
  <p><small>${link?'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Originalquelle öffnen ↗</a>':'Keine Quellen-URL hinterlegt'}</small></p>
- <button type="button" data-kdel="${esc(x.id)}" aria-label="Eintrag löschen">Eintrag löschen</button></article>`};
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-kedit="${esc(x.id)}">Bearbeiten</button><button type="button" data-kdel="${esc(x.id)}" aria-label="Eintrag löschen">Eintrag löschen</button></div></article>`};
  function knowledgeView(){
  const items=kItems(),books=items.filter(x=>x.type==='book'),papers=items.filter(x=>x.type==='article');
  return `<h2>Wissenswelt</h2><p>Deine persönliche Sammlung aus Büchern, Forschung und eigenen Gedanken. Alles wird zunächst auf diesem Gerät gespeichert.</p>
@@ -783,7 +783,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  <button type="submit">In Bibliothek speichern</button>
  </form>
  <h3 style="margin-top:28px">Meine Sammlung</h3>
- <input id="ksearch" placeholder="Titel, Autor oder Inhalt suchen" aria-label="Wissenssammlung durchsuchen">
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="ksearch" placeholder="Titel, Autor oder Inhalt suchen" aria-label="Wissenssammlung durchsuchen" style="flex:1;min-width:180px"><select id="kfilter" aria-label="Inhaltstyp filtern"><option value="all">Alle Inhalte</option><option value="book">Nur Bücher</option><option value="article">Nur Artikel</option></select></div>
  <div id="klist">${items.slice().reverse().map(kCard).join('')||'<p>Noch keine Einträge. Füge oben dein erstes Buch oder deinen ersten Artikel hinzu.</p>'}</div>`;
  }
  views.Wissen=knowledgeView;
@@ -794,20 +794,27 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  const title=val('ktitle');if(!title)return;
  const url=val('kurl');
  if(url&&!kSafe(url)){alert('Bitte eine gültige http- oder https-Quellenadresse eingeben.');return}
- S.knowledge.items.push({id:uid(),type:val('ktype'),title,author:val('kauthor'),year:val('kyear'),url,summary:val('ksummary'),central:val('kcentral'),method:val('kmeth'),results:val('kresults'),limits:val('klimits'),notes:val('knotes'),created:Date.now()});
+ const record={type:val('ktype'),title,author:val('kauthor'),year:val('kyear'),url,summary:val('ksummary'),central:val('kcentral'),method:val('kmeth'),results:val('kresults'),limits:val('klimits'),notes:val('knotes')};
+ const editing=S.knowledge.editingId;
+ if(editing){const idx=S.knowledge.items.findIndex(x=>x.id===editing);if(idx>=0)S.knowledge.items[idx]={...S.knowledge.items[idx],...record};delete S.knowledge.editingId;}
+ else S.knowledge.items.push({id:uid(),...record,created:Date.now()});
  save();show('Wissen');
  });
  document.addEventListener('click',e=>{
+ const edit=e.target.closest('[data-kedit]');
+ if(edit){const x=kItems().find(v=>v.id===edit.dataset.kedit);if(!x)return;
+ S.knowledge.editingId=x.id;
+ const fields={ktype:x.type,ktitle:x.title,kauthor:x.author,kyear:x.year,kurl:x.url,ksummary:x.summary,kcentral:x.central,kmeth:x.method,kresults:x.results,klimits:x.limits,knotes:x.notes};
+ Object.entries(fields).forEach(([id,value])=>{const el=$(id);if(el)el.value=value||''});
+ const submit=$('kform')?.querySelector('button[type=submit]');if(submit)submit.textContent='Änderungen speichern';
+ $('kform')?.scrollIntoView({behavior:'smooth',block:'start'});return;}
  const b=e.target.closest('[data-kdel]');if(!b)return;
  if(!confirm('Diesen Eintrag wirklich löschen?'))return;
  S.knowledge.items=kItems().filter(x=>x.id!==b.dataset.kdel);save();show('Wissen');
  });
- document.addEventListener('input',e=>{
- if(e.target.id!=='ksearch')return;
- const q=e.target.value.toLocaleLowerCase();
- const found=kItems().filter(x=>[x.title,x.author,x.summary,x.central,x.method,x.results,x.limits,x.notes].join(' ').toLocaleLowerCase().includes(q));
- $('klist').innerHTML=found.slice().reverse().map(kCard).join('')||'<p>Keine passenden Einträge gefunden.</p>';
- });
+ function renderKnowledgeList(){const q=($('ksearch')?.value||'').toLocaleLowerCase(),f=$('kfilter')?.value||'all';const found=kItems().filter(x=>(f==='all'||x.type===f)&&[x.title,x.author,x.summary,x.central,x.method,x.results,x.limits,x.notes].join(' ').toLocaleLowerCase().includes(q));$('klist').innerHTML=found.slice().reverse().map(kCard).join('')||'<p>Keine passenden Einträge gefunden.</p>';}
+ document.addEventListener('input',e=>{if(e.target.id==='ksearch')renderKnowledgeList()});
+ document.addEventListener('change',e=>{if(e.target.id==='kfilter')renderKnowledgeList()});
 
 $('nav').innerHTML=Object.keys(views).map(v=>`<button>${ic(v)}${v}</button>`).join('');
 $('nav').onclick=e=>{const b=e.target.closest('button');b&&show(Object.keys(views)[[...$('nav').children].indexOf(b)])};
