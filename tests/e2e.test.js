@@ -78,6 +78,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.route("https://de.wikipedia.org/w/api.php**",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({query:{search:[{pageid:12345,title:"Superkompensation",snippet:"Ein Begriff aus der Trainingswissenschaft."}]}})}));
       await page.route("https://de.wikipedia.org/api/rest_v1/page/summary/**",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({extract:"Superkompensation beschreibt eine Anpassungsreaktion nach einer Belastung.",content_urls:{desktop:{page:"https://de.wikipedia.org/wiki/Superkompensation"}}})}));
       await page.route("https://openlibrary.org/search.json**",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({docs:[{key:"/works/OL123W",title:"Test Book",author_name:["Test Author"],first_publish_year:2020,subject:["Psychology"]}]})}));
+      await page.route("https://api.crossref.org/works**",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({message:{items:[{DOI:"10.1000/test-doi",title:["Training adaptation and recovery"],author:[{given:"Alex",family:"Example"}],published:{"date-parts":[[2025]]}, "container-title":["Journal of Sport Science"],URL:"https://doi.org/10.1000/test-doi"}]}})}));
       await page.locator('#nav button[data-route="Feed"]').click();
       await page.getByRole("heading",{name:"Was möchtest du heute entdecken?"}).waitFor();
       await page.locator("#globalSearch").fill("Superkompensation");
@@ -92,6 +93,11 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('[data-read="wiki-12345"]').click();
       await page.getByText("Superkompensation beschreibt eine Anpassungsreaktion").first().waitFor();
       await page.locator('[data-save="wiki-12345"]').click();
+      await page.locator('[data-search]').fill("training recovery");
+      await page.locator('[data-research-go]').click();
+      await page.getByRole("heading",{name:"Training adaptation and recovery"}).waitFor();
+      await page.getByText("Forschung · Crossref").waitFor();
+      await page.locator('[data-save="crossref-10-1000-test-doi"]').click();
       await page.locator('[data-tab="Impulse"]').click();
       await page.getByRole("heading",{name:"Wissen für zwischendurch."}).waitFor();
       await page.locator('[data-save="imp-03"]').click();
