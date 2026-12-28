@@ -49,6 +49,8 @@ test("offline persistence and backup entry points remain present", () => {
   assert.match(html, /id="imp"/);
   assert.ok(html.includes("btn('exp'"));
   assert.match(sw, /addAll\(F\)/);
+  assert.match(sw, /lib\/pdf\.min\.mjs/);
+  assert.match(sw, /lib\/jszip\.min\.js/);
 });
 
 test("learning areas and Czech mixed practice remain wired", () => {
