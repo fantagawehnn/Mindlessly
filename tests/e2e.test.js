@@ -185,7 +185,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#ksummary").fill("Zusammenfassung für den Browser-Test");
       await page.locator("#kform button[type=submit]").click();await page.getByRole("heading",{name:"E2E Testbuch"}).waitFor();
       await page.locator("#ksearch").fill("Testbuch");await page.getByRole("heading",{name:"E2E Testbuch"}).waitFor();
-      await page.getByRole("article").filter({hasText:"E2E Testbuch"}).getByLabel("Eintrag bearbeiten").click();await page.locator("#ktitle").fill("E2E Testbuch bearbeitet");
+      await page.getByRole("article").filter({hasText:"E2E Testbuch"}).locator("[data-kedit]").click();await page.locator("#ktitle").fill("E2E Testbuch bearbeitet");
       await page.locator("#kform button[type=submit]").click();await page.getByRole("heading",{name:"E2E Testbuch bearbeitet"}).waitFor();
       const testEntry=page.getByRole("article").filter({hasText:"E2E Testbuch bearbeitet"});page.once("dialog",dialog=>dialog.accept());await testEntry.getByLabel("Eintrag löschen").click();
       await page.getByRole("heading",{name:"E2E Testbuch bearbeitet"}).waitFor({state:"detached"});
