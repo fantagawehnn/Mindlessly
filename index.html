@@ -749,7 +749,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
 
  // ---- Wissenswelt: eigene Buch- und Artikelsammlung ----
  S.knowledge??={items:[]};
- I.Wissenswelt='M4 4h16v16H4zM8 8h8M8 12h8M8 16h5';
+ I.Wissen='M4 4h16v16H4zM8 8h8M8 12h8M8 16h5';
  const kSafe=u=>{try{const x=new URL(u);return ['http:','https:'].includes(x.protocol)?x.href:''}catch{return''}};
  const kItems=()=>S.knowledge.items||[];
  const kCard=x=>{const link=kSafe(x.url);return `<article class="hero" style="display:block;margin:12px 0;padding:16px;border:1px solid var(--line);border-radius:16px">
@@ -786,7 +786,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  <input id="ksearch" placeholder="Titel, Autor oder Inhalt suchen" aria-label="Wissenssammlung durchsuchen">
  <div id="klist">${items.slice().reverse().map(kCard).join('')||'<p>Noch keine Einträge. Füge oben dein erstes Buch oder deinen ersten Artikel hinzu.</p>'}</div>`;
  }
- views.Wissenswelt=knowledgeView;
+ views.Wissen=knowledgeView;
  document.addEventListener('submit',e=>{
  if(e.target.id!=='kform')return;
  e.preventDefault();
@@ -795,12 +795,12 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  const url=val('kurl');
  if(url&&!kSafe(url)){alert('Bitte eine gültige http- oder https-Quellenadresse eingeben.');return}
  S.knowledge.items.push({id:uid(),type:val('ktype'),title,author:val('kauthor'),year:val('kyear'),url,summary:val('ksummary'),central:val('kcentral'),method:val('kmeth'),results:val('kresults'),limits:val('klimits'),notes:val('knotes'),created:Date.now()});
- save();show('Wissenswelt');
+ save();show('Wissen');
  });
  document.addEventListener('click',e=>{
  const b=e.target.closest('[data-kdel]');if(!b)return;
  if(!confirm('Diesen Eintrag wirklich löschen?'))return;
- S.knowledge.items=kItems().filter(x=>x.id!==b.dataset.kdel);save();show('Wissenswelt');
+ S.knowledge.items=kItems().filter(x=>x.id!==b.dataset.kdel);save();show('Wissen');
  });
  document.addEventListener('input',e=>{
  if(e.target.id!=='ksearch')return;
