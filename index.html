@@ -1251,7 +1251,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
   const label=kind==='book'?'BUCH':kind==='article'?'ARTIKEL':'IMPULS';
   const artwork=cover
    ? '<div class="library-cover '+kind+'"><img src="'+esc(cover)+'" alt="Cover: '+esc(x.title)+'" loading="lazy"></div>'
-   : '<div class="library-cover '+kind+'"><span>'+label+'</span><small>'+esc(x.author||x.sourceLabel||'MINDLESSLY')+'</small></div>';
+   : '<div class="library-cover '+kind+'"><span>'+label+'</span></div>';
   const detailContent=
    (x.summary?'<p>'+esc(x.summary)+'</p>':'')+
    (x.central?'<p><b>Kernaussage</b><br>'+esc(x.central)+'</p>':'')+
