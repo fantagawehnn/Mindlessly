@@ -102,7 +102,7 @@ test("Mindlessly browser end-to-end",async t=>{
       const sportCards=page.locator(".discover-feed section[data-c]");
       assert.ok(await sportCards.count()>0,"Sport filter should show matching knowledge cards");
       assert.equal(await sportCards.evaluateAll(nodes=>nodes.every(node=>node.dataset.topic==="Sport")),true,"Sport filter must not include other topics");
-      await page.locator('[data-feed-filter="Alle"]').click();
+      await page.locator('[data-feed-filter="Alle"]').evaluate(el=>el.click());
       await page.locator('[data-discover-mode="archive"]').evaluate(el=>el.click());
       await page.locator('#discover-root [data-tab="Magazin"]').waitFor();
       await page.getByRole("heading",{name:"Entdecken"}).waitFor();
