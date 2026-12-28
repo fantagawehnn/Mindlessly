@@ -24,6 +24,9 @@ Die lokale KI ist optional und für den Computerbetrieb über Ollama vorgesehen.
 3. **Sicherungs-Vorschau:** Die Vorschau erkennt nun auch persönliche Wörter, Grammatik- und Mischübungsstände, Wissenssammlung sowie Sprach- und KI-Einstellungen als bekannte Sicherungsfelder.
 4. **Ausgabe persönlicher Eingaben:** Eigene tschechische Wörter, Bedeutungen, Aussprachehilfen, Beispiele, Notizen und Tags werden beim Einsetzen in HTML maskiert.
 5. **Projektlöschung:** Beim endgültigen Löschen eines Studienprojekts werden die dazugehörigen Originaldateien und extrahierten Bilder aus IndexedDB entfernt, statt als verwaiste Dateien zurückzubleiben.
+6. **Lokale Speicherung:** IndexedDB-Fehler und abgebrochene Transaktionen werden abgefangen; zusätzliche Zustands-Sicherungen laufen serialisiert und verzögert, statt bei jeder Eingabe parallel geschrieben zu werden. Beim Verlassen der Seite wird ein letzter Schreibversuch ausgelöst.
+7. **Start-Wiederherstellung:** Ein kurzer Startschirm verhindert Eingaben, solange die neueste lokale Sicherung eingelesen wird. Fehler beim Lesen einzelner Sicherungsdateien werden nicht mehr als hängender Export verschluckt.
+8. **PDF-Initialisierung:** Dokumentimporte warten auf die dynamische Initialisierung der lokalen PDF.js-Version und verwenden einen zur App-URL aufgelösten Worker-Pfad.
 
 ## Priorisierte nächste Entwicklungsschritte
 
