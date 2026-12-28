@@ -72,6 +72,24 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(await page.evaluate(()=>!!window.pdfjsLib?.getDocument),true,"PDF.js must initialize");
       assert.equal(await page.evaluate(()=>!!window.JSZip?.loadAsync),true,"JSZip must initialize");
     });
+    await t.test("new tab experience: dashboard, discovery, collection and profile",async()=>{
+      await page.locator('#nav button[data-route="Start"]').click();
+      await page.getByRole("heading",{name:"Was möchtest du heute entdecken?"}).waitFor();
+      await page.locator("#globalSearch").fill("Superkompensation");
+      await page.locator("#globalSearchResults").getByRole("button",{name:/Superkompensation/}).waitFor();
+      await page.locator('#nav button[data-route="Entdecken"]').click();
+      await page.locator('[data-explore-category="Sport"]').click();
+      await page.locator("#find").fill("Superkompensation");
+      await page.locator("#res").getByRole("button",{name:/Superkompensation/}).waitFor();
+      await page.locator('[data-explore-time="2"]').click();
+      assert.equal(await page.locator('[data-explore-time="2"]').getAttribute("class"),"on");
+      await page.locator('#nav button[data-route="Sammlung"]').click();
+      await page.getByRole("heading",{name:"Gespeicherte Inhalte"}).waitFor();
+      await page.locator('.subnav button[data-subview="Wissen"]').click();
+      await page.getByRole("heading",{name:"Wissensbibliothek"}).waitFor();
+      await page.locator('#nav button[data-route="Profil"]').click();
+      await page.getByRole("heading",{name:"Profil und Fortschritt"}).waitFor();
+    });
     await t.test("Czech vocabulary create, persist and delete",async()=>{
       await page.locator("nav button").filter({hasText:"Tschechisch"}).click();
       await page.locator("#czword").fill("zkouška");await page.locator("#czmeaning").fill("Prüfung");
