@@ -48,12 +48,12 @@ test("offline persistence and backup entry points remain present", () => {
   assert.match(html, /indexedDB\.open\(['"]mindlessly['"]/);
   assert.match(html, /id="imp"/);
   assert.ok(html.includes("btn('exp'"));
-  assert.match(sw, /addAll\(CORE\)/);
-  assert.match(html, /navigator\\.serviceWorker\\.register\\('\.\\/sw\\.js'/);
-  assert.match(sw, /lib\\/pdf\\.worker\\.min\\.mjs/);
-  assert.match(sw, /lib\\/pdf\\.min\\.mjs/);
-  assert.match(html, /pdfjsLib\\.getDocument/);
-  assert.doesNotMatch(html, /cdnjs\\.cloudflare\\.com\\/ajax\\/libs\\/pdf\\.js\\/3\\.11\\.174/);
+  assert.match(sw, /addAll\\(CORE\\)/);
+  assert.ok(html.includes("navigator.serviceWorker.register('./sw.js'"));
+  assert.ok(sw.includes("lib/pdf.worker.min.mjs"));
+  assert.ok(sw.includes("lib/pdf.min.mjs"));
+  assert.ok(html.includes("pdfjsLib.getDocument"));
+  assert.ok(!html.includes("cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174"));
 });
 
 test("learning areas and Czech mixed practice remain wired", () => {
