@@ -204,12 +204,13 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#library-add > summary').click();
       await page.locator("#ktitle").fill("E2E Testbuch");await page.locator("#kauthor").fill("Test Author");
       await page.locator("#kyear").fill("2026");await page.locator("#kurl").fill("https://example.com/book");
-      await page.locator("#ksummary").fill("Zusammenfassung für den Browser-Test");
+      await page.locator("#ksummary").fill("Zusammenfassung für den Browser-Test");await page.locator("#knotes").fill("Persönliche Testnotiz");
       await page.locator("#kform button[type=submit]").click();await page.getByRole("heading",{name:"E2E Testbuch"}).waitFor();
       await page.locator("#library-search").fill("Testbuch");await page.getByRole("heading",{name:"E2E Testbuch"}).waitFor();
       assert.match(await page.locator("#library-results-summary").textContent(),/1 von \d+ Einträgen gefunden/);
       await page.locator("#library-filter").selectOption("book");
       await page.locator("#library-notes-only").check();
+      assert.match(await page.locator("#library-results-summary").textContent(),/1 von \\d+ Einträgen gefunden/);
       await page.locator("#library-notes-only").uncheck();
       assert.match(await page.locator("#library-results-summary").textContent(),/1 von \d+ Einträgen gefunden/);
       await page.locator("#library-search").fill("does-not-exist");
