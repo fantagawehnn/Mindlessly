@@ -477,6 +477,42 @@ main.discover-mode .discover-feed section[data-c] .cover{min-height:190px}
 .profile-actions button:before{content:"↗";font-size:1rem}
 @media(max-width:600px){#library-knowledge-list,#library-feed-list{grid-template-columns:repeat(2,minmax(0,1fr))}.library-cover{height:138px}.library-media-content>p{display:none}}
 @media(min-width:900px){.social-feature{min-height:180px}.discover-feed{padding-left:0;padding-right:0}}
+</style><style>
+/* Compact archive surfaces inside Entdecken. */
+.md-shell{max-width:760px;padding:0 0 24px}
+.md-top,.md-kicker,.md-sub,.md-footnote{display:none!important}
+.md-section h2{display:none}
+.md-tabs{gap:5px;margin:0 0 12px;padding:0;border:0}
+.md-tabs button{min-height:36px;padding:7px 11px;font-size:.78rem}
+.md-toolbar{gap:6px;margin:8px 0 12px}
+.md-toolbar input{min-height:40px;padding:8px 12px}
+.md-toolbar button{width:38px;min-width:38px;height:38px;min-height:38px;padding:0;font-size:0;border-radius:50%}
+.md-toolbar button:before{content:"⌕";font-size:1.15rem}
+.md-section-head{margin:14px 0 8px}
+.md-section-head h3{font-size:.95rem}
+.md-section-head span{display:none}
+.md-chips{gap:5px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}
+.md-chip{padding:6px 9px;min-height:32px;font-size:.72rem}
+.md-sort{margin:8px 0;gap:5px}
+.md-sort button{min-height:32px;padding:5px 9px;font-size:.72rem}
+.md-grid,.md-impulse-list{gap:8px}
+.md-card,.md-impulse{padding:13px;border-radius:15px}
+.md-card h3,.md-impulse h3,.md-book h3{font-size:1rem;line-height:1.25;margin:4px 0 7px}
+.md-card p,.md-impulse p,.md-book p{font-size:.82rem;line-height:1.4;margin-bottom:7px}
+.md-meta{font-size:.58rem;letter-spacing:.04em}
+.md-actions{margin-top:7px;padding-top:5px}
+.md-save,.md-actions a{width:34px;height:34px;min-height:34px;padding:0;display:inline-grid;place-items:center;font-size:1rem;border-radius:50%}
+.md-actions .md-source{display:none}
+.md-impulse details{margin-top:5px}
+.md-impulse details summary{font-size:.75rem}
+.md-book-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.md-book{display:flex;flex-direction:column;gap:8px;padding:9px;border-radius:14px}
+.md-book-cover{width:100%;min-width:0;height:145px;min-height:145px;border-radius:8px}
+.md-book-info h3{font-size:.9rem}
+.md-book-info>p{font-size:.75rem}
+.md-book-summary summary{font-size:.75rem}
+.md-status{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:560px){.md-grid,.md-impulse-list{grid-template-columns:repeat(2,minmax(0,1fr))}.md-book-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
 <header id="hd"></header><main id="m"></main><div id="pop" hidden></div><nav id="nav"></nav><div id="boot" role="status">Deine Daten werden geladen …</div>
 <script>
