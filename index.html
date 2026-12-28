@@ -796,7 +796,11 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  {id:'gen1',topic:'Genitiv · Zugehörigkeit',prompt:'To je dům ___ (otec).',options:['otec','otce','otcem'],answer:1},
  {id:'loc1',topic:'Lokativ · Ortsangabe',prompt:'Bydlím ___ Praze.',options:['v','do','na'],answer:0},
  {id:'acc3',topic:'Akkusativ · maskulin belebt',prompt:'Vidím ___ (student).',options:['student','studenta','studentovi'],answer:1},
- {id:'ins1',topic:'Instrumental · mit s',prompt:'Jdu s ___ (kamarád).',options:['kamarád','kamaráda','kamarádem'],answer:2}
+ {id:'ins1',topic:'Instrumental · mit s',prompt:'Jdu s ___ (kamarád).',options:['kamarád','kamaráda','kamarádem'],answer:2},
+ {id:'gender1',topic:'Adjektiv · Neutrum im Nominativ',prompt:'To je ___ město. (nový)',options:['nový','nová','nové'],answer:2},
+ {id:'gender2',topic:'Adjektiv · Feminin im Nominativ',prompt:'To je ___ žena. (mladý)',options:['mladý','mladá','mladé'],answer:1},
+ {id:'gender3',topic:'Adjektiv · Feminin im Akkusativ',prompt:'Vidím ___ ženu. (krásný)',options:['krásná','krásnou','krásné'],answer:1},
+ {id:'gender4',topic:'Adjektiv · Maskulin belebt im Akkusativ',prompt:'Vidím ___ studenta. (nový)',options:['nový','nového','novým'],answer:1}
  ];
  S.czGrammar??={right:0,wrong:0,answers:{}};
  document.addEventListener('click',e=>{
@@ -841,6 +845,19 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  <p>Bei vielen femininen Substantiven auf -a wird im Akkusativ -u daraus: žena → ženu, kniha → knihu.</p>
  <p>Beispiele: Vidím ženu. – Ich sehe eine Frau. / Mám knihu. – Ich habe ein Buch.</p>
  <small>Das ist eine Einstiegsregel, keine vollständige Erklärung aller Deklinationsmuster.</small>
+ </div>
+ <div class="hero" style="display:block;padding:16px;margin:12px 0">
+ <b>Genus: maskulin, feminin und neutrum</b>
+ <p>Tschechische Substantive haben ein grammatisches Geschlecht. Im Singular unterscheidet man maskulin, feminin und neutrum. Bei maskulinen Wörtern ist zusätzlich wichtig, ob sie belebt oder unbelebt sind – besonders für den Akkusativ.</p>
+ <p><b>Typische Beispiele im Nominativ:</b></p>
+ <ul><li>Maskulin belebt: muž (Mann), student (Student)</li><li>Maskulin unbelebt: hrad (Burg), stůl (Tisch)</li><li>Feminin: žena (Frau), kniha (Buch)</li><li>Neutrum: město (Stadt), moře (Meer)</li></ul>
+ <small>Die Wortendung ist ein Hinweis, aber keine ausnahmslose Regel. Das Genus am besten zusammen mit einem Beispielsatz lernen.</small>
+ </div>
+ <div class="hero" style="display:block;padding:16px;margin:12px 0">
+ <b>Adjektive passen sich an</b>
+ <p>Ein Adjektiv richtet sich nach Genus, Numerus und Kasus des Substantivs. Vergleiche:</p>
+ <ul><li>nový muž – ein neuer Mann (Maskulin, Nominativ)</li><li>nová žena – eine neue Frau (Feminin, Nominativ)</li><li>nové město – eine neue Stadt (Neutrum, Nominativ)</li><li>vidím nového studenta – ich sehe einen neuen Studenten (Maskulin belebt, Akkusativ)</li><li>vidím krásnou ženu – ich sehe eine schöne Frau (Feminin, Akkusativ)</li></ul>
+ <small>Die Endung hängt nicht nur vom Geschlecht ab: Der Kasus verändert sie ebenfalls. Deshalb immer das ganze Satzmuster mitlernen.</small>
  </div>
  <p><b>Dein Übungsstand:</b> ${S.czGrammar?.right||0} richtig · ${S.czGrammar?.wrong||0} falsch beantwortet</p>
  ${czGrammarQuestions.map(q=>{const a=S.czGrammar?.answers?.[q.id];return `<div class="hero" style="display:block;padding:16px;margin:12px 0" data-czgcard="${q.id}">
