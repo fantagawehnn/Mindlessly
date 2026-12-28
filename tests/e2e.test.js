@@ -362,6 +362,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await restorePage.waitForFunction(()=>document.querySelector("#sync")?.textContent.includes("Sicherung eingelesen"),null,{timeout:10000});
       await restorePage.locator('#nav button[data-route="Sammlung"]').click();
       await restorePage.locator("#library-search").waitFor();
+      await restorePage.locator("#library-knowledge-section > summary").click();
       await restorePage.getByRole("heading",{name:"Sicherungs-Testeintrag"}).waitFor();await other.close();
     });
     await t.test("offline reload works after service-worker installation",async()=>{
