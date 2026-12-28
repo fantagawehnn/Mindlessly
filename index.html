@@ -99,6 +99,23 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;m
 .cz-hub .cz-word-list{display:flex;flex-wrap:wrap;gap:7px}
 .cz-hub .cz-word-list button{margin:0;border-radius:999px;padding:7px 11px}
 @media(max-width:460px){.cz-hub-stats{gap:7px}.cz-hub-stat{padding:10px}.cz-hub-stat b{font-size:1.45rem}.cz-hub-shortcuts{gap:6px}.cz-hub-shortcuts button{padding:9px;min-height:68px}.cz-hub-section summary{padding:15px}}
+
+/* Library: one clear home for saved feed cards and a separate knowledge archive */
+.library-page{max-width:900px;margin:0 auto}
+.library-intro{padding:24px;border-radius:24px;background:var(--lavender);color:#24232D;margin-bottom:16px}
+.library-intro small,.library-intro p{color:#24232D}
+.library-intro h2{margin:8px 0;font-size:clamp(2rem,7vw,2.8rem)}
+.library-stats{display:flex;align-items:baseline;gap:12px;padding:12px 4px 18px}
+.library-stats b{font:2rem 'Young Serif';color:var(--buoy)}
+.library-stats span{color:var(--mute)}
+.library-page .dash-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
+.library-page .dash-actions button{margin:0}
+.library-add{border:1px solid var(--line);border-radius:18px;padding:0 16px;margin:18px 0;background:var(--surface);overflow:hidden}
+.library-add summary{padding:16px 2px;font-weight:700;cursor:pointer}
+.library-add[open] summary{border-bottom:1px solid var(--line);margin-bottom:16px}
+.library-add form{padding-bottom:14px}
+.library-page #lib>p{padding:12px 0;border-bottom:1px solid var(--line)}
+.library-page #lib textarea{margin-top:8px}
 </style>
 <style>@font-face{font-family:'Young Serif';src:url(lib/YoungSerif-Regular.ttf)}@font-face{font-family:Figtree;src:url(lib/InstrumentSans-Regular.ttf)}@font-face{font-family:Figtree;font-weight:600;src:url(lib/InstrumentSans-Bold.ttf)}</style><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><script src="lib/jszip.min.js"></script>
 <script type="module">window.pdfReady=import('./lib/pdf.min.mjs').then(p=>{p.GlobalWorkerOptions.workerSrc=new URL('./lib/pdf.worker.min.mjs',import.meta.url).href;window.pdfjsLib=p;return p}).catch(e=>{console.error('Mindlessly: PDF-Modul konnte nicht geladen werden.',e);throw e})</script>
@@ -412,8 +429,8 @@ return`<h2>Mein Wissen</h2><div class="hero"><span><b>${level()}</b>Level</span>
 let activeView='Feed';const viewScroll={};
 const routeGroup=v=>v==='Feed'?'Feed':v==='Entdecken'?'Entdecken':['Čeština','Studium'].includes(v)?'Lernen':['Gemerkt','Wissen'].includes(v)?'Sammlung':'Profil';
 const routeDefault={Start:'Feed',Entdecken:'Entdecken',Lernen:'Čeština',Sammlung:'Gemerkt',Profil:'Ich'};
-const routeNames={Feed:'Start',Entdecken:'Entdecken',Čeština:'Tschechisch',Studium:'Lernprojekte',Gemerkt:'Gespeicherte Inhalte',Wissen:'Wissensbibliothek',Ich:'Profil'};
-function subnav(v){const group=routeGroup(v);if(group!=='Lernen'&&group!=='Sammlung')return'';const items=group==='Lernen'?[['Čeština','Tschechisch'],['Studium','Lernprojekte']]:[['Gemerkt','Gespeichert'],['Wissen','Wissen']];return'<nav class="subnav" aria-label="Unterbereiche">'+items.map(([id,label])=>'<button type="button" data-subview="'+id+'" aria-current="'+(v===id?'page':'false')+'" class="'+(v===id?'on':'')+'">'+label+'</button>').join('')+'</nav>'}
+const routeNames={Feed:'Start',Entdecken:'Entdecken',Čeština:'Tschechisch',Studium:'Lernprojekte',Gemerkt:'Gespeicherte Inhalte',Wissen:'Wissensarchiv',Ich:'Profil'};
+function subnav(v){const group=routeGroup(v);if(group!=='Lernen'&&group!=='Sammlung')return'';const items=group==='Lernen'?[['Čeština','Tschechisch'],['Studium','Lernprojekte']]:[['Gemerkt','Merkliste'],['Wissen','Wissensarchiv']];return'<nav class="subnav" aria-label="Unterbereiche">'+items.map(([id,label])=>'<button type="button" data-subview="'+id+'" aria-current="'+(v===id?'page':'false')+'" class="'+(v===id?'on':'')+'">'+label+'</button>').join('')+'</nav>'}
 function show(v,options={}){
  const aliases={Start:'Feed',Lernen:'Čeština',Sammlung:'Gemerkt',Profil:'Ich'};v=aliases[v]||v;if(!views[v])v='Feed';
  if(activeView&&activeView!==v)viewScroll[activeView]=m.scrollTop;
@@ -1032,9 +1049,9 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  <p><small>${link?'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Originalquelle öffnen ↗</a>':'Keine Quellen-URL hinterlegt'}</small></p>
  <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-kedit="${esc(x.id)}">Bearbeiten</button><button type="button" data-kdel="${esc(x.id)}" aria-label="Eintrag löschen">Eintrag löschen</button></div></article>`};
  function knowledgeView(){
- const items=kItems(),books=items.filter(x=>x.type==='book'),papers=items.filter(x=>x.type==='article');
- return `<h2>Wissenswelt</h2><p>Deine persönliche Sammlung aus Büchern, Forschung und eigenen Gedanken. Alles wird zunächst auf diesem Gerät gespeichert.</p>
- <div class="hero"><span><b>${books.length}</b>Bücher</span><span><b>${papers.length}</b>Artikel</span><span><b>${items.length}</b>Einträge</span></div>
+ const items=kItems(),books=items.filter(x=>x.type==='book'),papers=items.filter(x=>x.type==='article'),impulses=items.filter(x=>x.type==='impulse');
+ return `<h2>Wissensarchiv</h2><p>Hier sammelst du Bücher, wissenschaftliche Artikel und Wissensimpulse aus Entdecken. Eigene Feed-Karten findest du separat in deiner Merkliste.</p>
+ <div class="hero"><span><b>${books.length}</b>Bücher</span><span><b>${papers.length}</b>Artikel</span><span><b>${impulses.length}</b>Impulse</span></div>
  <h3>Neuen Inhalt sammeln</h3>
  <form id="kform">
  <label>Art des Inhalts<select id="ktype"><option value="book">Buch</option><option value="article">Wissenschaftlicher Artikel</option></select></label>
@@ -1051,7 +1068,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  <button type="submit">In Bibliothek speichern</button>
  </form>
  <h3 style="margin-top:28px">Meine Sammlung</h3>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="ksearch" placeholder="Titel, Autor oder Inhalt suchen" aria-label="Wissenssammlung durchsuchen" style="flex:1;min-width:180px"><select id="kfilter" aria-label="Inhaltstyp filtern"><option value="all">Alle Inhalte</option><option value="book">Nur Bücher</option><option value="article">Nur Artikel</option></select></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="ksearch" placeholder="Titel, Autor oder Inhalt suchen" aria-label="Wissenssammlung durchsuchen" style="flex:1;min-width:180px"><select id="kfilter" aria-label="Inhaltstyp filtern"><option value="all">Alle Inhalte</option><option value="book">Nur Bücher</option><option value="article">Nur Artikel</option><option value="impulse">Nur Impulse</option></select></div>
  <div id="klist">${items.slice().reverse().map(kCard).join('')||'<p>Noch keine Einträge. Füge oben dein erstes Buch oder deinen ersten Artikel hinzu.</p>'}</div>`;
  }
  views.Wissen=knowledgeView;
@@ -1243,7 +1260,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  const fields={ktype:x.type,ktitle:x.title,kauthor:x.author,kyear:x.year,kurl:x.url,ksummary:x.summary,kcentral:x.central,kmeth:x.method,kresults:x.results,klimits:x.limits,knotes:x.notes};
  Object.entries(fields).forEach(([id,value])=>{const el=$(id);if(el)el.value=value||''});
  const submit=$('kform')?.querySelector('button[type=submit]');if(submit)submit.textContent='Änderungen speichern';
- $('kform')?.scrollIntoView({behavior:'smooth',block:'start'});return;}
+ $('kform')?.closest('details')?.setAttribute('open','');$('kform')?.scrollIntoView({behavior:'smooth',block:'start'});return;}
  const b=e.target.closest('[data-kdel]');if(!b)return;
  if(!confirm('Diesen Eintrag wirklich löschen?'))return;
  S.knowledge.items=kItems().filter(x=>x.id!==b.dataset.kdel);save();show('Wissen');
@@ -1344,16 +1361,16 @@ views['Čeština']=()=>'<div class="dash-card" style="margin-bottom:18px"><small
 const oldStudyView=views.Studium;
 views.Studium=()=>czechBridge()+'<div class="dash-card" style="margin-bottom:18px"><small>AKTIVES LERNEN</small><h3>Deine Lernprojekte</h3><p>Arbeite mit deinen Unterlagen, prüfe dein Wissen und erkenne offene Wissenslücken.</p><div class="collection-stats"><div><b>'+Y.projects.length+'</b><small>Projekte</small></div><div><b>'+Y.cards.filter(c=>c.ok).length+'</b><small>Aktive Karten</small></div><div><b>'+Y.cards.filter(c=>c.ok&&Y.st[c.id]?.due<=Date.now()).length+'</b><small>Fällig</small></div></div></div>'+oldStudyView();
 const oldSavedView=views.Gemerkt;
-views.Gemerkt=()=>czechBridge()+'<div class="dash"><div class="dash-intro"><small>DEIN PERSÖNLICHES ARCHIV</small><h2>Gespeicherte Inhalte</h2><p>Bewahre Erkenntnisse auf, ergänze eigene Gedanken und finde sie später wieder.</p></div><div class="collection-stats"><div><b>'+C.filter(c=>S.save[c.i]).length+'</b><small>Wissenskarten</small></div><div><b>'+kItems().filter(x=>x.type==='book').length+'</b><small>Bücher</small></div><div><b>'+kItems().filter(x=>x.type==='article').length+'</b><small>Artikel</small></div></div><div class="dash-actions"><button type="button" data-go-view="Wissen">Zur Wissensbibliothek</button><button type="button" data-go-view="Entdecken">Neue Inhalte finden</button></div>'+oldSavedView()+'</div>';
+views.Gemerkt=()=>'<div class="library-page"><div class="library-intro"><small>DEIN PERSÖNLICHES ARCHIV</small><h2>Merkliste</h2><p>Hier findest du Wissenskarten, die du im Feed gespeichert hast. Bücher, Artikel und Impulse liegen im Wissensarchiv.</p></div><div class="library-stats"><b>'+C.filter(c=>S.save[c.i]).length+'</b><span>gespeicherte Wissenskarten</span></div><div class="dash-actions"><button type="button" data-go-view="Wissen">Zum Wissensarchiv</button><button type="button" data-go-view="Entdecken">Neue Inhalte entdecken</button></div>'+oldSavedView().replace('<h2>Deine Bibliothek</h2>','<h3>Gespeicherte Wissenskarten</h3>')+'</div>';
 const oldKnowledgeView=views.Wissen;
-views.Wissen=()=>czechBridge()+oldKnowledgeView().replace('<h2>Wissenswelt</h2>','<h2>Wissensbibliothek</h2><p class="muted-note">Bücher und wissenschaftliche Artikel mit eigenen Zusammenfassungen, Erkenntnissen und kritischer Einordnung.</p>');
+views.Wissen=()=>oldKnowledgeView();
 const oldProfileView=views.Ich;
 views.Ich=()=>{
  const activeDays=(S.days||[]).filter(d=>{const dt=new Date(d+'T12:00:00');return (Date.now()-dt.getTime())<=7*DAY}).length;
  const words=Object.keys(S.w).length,mastered=Object.keys(S.w).filter(w=>S.w[w].box>=3).length;
  const accuracy=S.asked?Math.round(S.right/S.asked*100):0;
  const extra='<div class="dash-card" style="margin-bottom:18px"><small>DEINE ENTWICKLUNG</small><h3>Lernen statt nur konsumieren</h3><div class="collection-stats"><div><b>'+Object.keys(S.read).length+'</b><small>Gelesene Karten</small></div><div><b>'+words+'</b><small>Tschechische Wörter</small></div><div><b>'+activeDays+'</b><small>Aktive Tage · 7 Tage</small></div></div><p class="muted-note">'+(S.asked?accuracy+' % richtige Antworten in bisherigen Quizfragen.':'Noch keine Quizdaten vorhanden. Starte mit einer kurzen Übung.')+'</p><div class="dash-actions"><button type="button" data-go-view="Gemerkt">Sammlung ansehen</button><button type="button" data-go-view="Entdecken">Interessen entdecken</button></div></div>';
- return czechBridge()+oldProfileView().replace('<h2>Mein Wissen</h2>', '<h2>Profil und Fortschritt</h2>'+extra);
+ return oldProfileView().replace('<h2>Mein Wissen</h2>', '<h2>Profil und Fortschritt</h2>'+extra);
 };
 function globalSearchRender(value){
  const host=$('globalSearchResults');if(!host)return;
