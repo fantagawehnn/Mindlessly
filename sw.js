@@ -6,6 +6,7 @@ self.addEventListener("activate",event=>event.waitUntil((async()=>{const names=a
 self.addEventListener("fetch",event=>{
  const request=event.request;if(request.method!=="GET")return;const url=new URL(request.url);
  if(/jsdelivr\.net|projectnaptha\.com/.test(url.hostname)){event.respondWith((async()=>{const cache=await caches.open("ocr"),cached=await cache.match(request);if(cached)return cached;const response=await fetch(request);if(response.ok||response.type==="opaque")await cache.put(request,response.clone());return response})());return}
+ if(url.hostname==="covers.openlibrary.org"){event.respondWith((async()=>{const cache=await caches.open("mindlessly-external-media-v1"),cached=await cache.match(request);if(cached)return cached;const response=await fetch(request);if(response.ok||response.type==="opaque")await cache.put(request,response.clone());return response})());return}
  if(url.origin!==self.location.origin)return;
  event.respondWith((async()=>{const cache=await caches.open(VERSION),cached=await cache.match(request,{ignoreSearch:true});if(cached)return cached;const response=await fetch(request);if(response.ok)await cache.put(request,response.clone());return response})())
 });
