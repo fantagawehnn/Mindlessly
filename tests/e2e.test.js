@@ -161,6 +161,12 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#discover-root [data-tab="Feed"]').waitFor();
       await page.waitForFunction(expected=>Math.abs(document.querySelector("#m").scrollTop-expected)<=1,archivePosition);
       assert.ok(archivePosition>0,"Archive should provide a meaningful scroll position to restore");
+      await page.locator('#nav button[data-route="Profil"]').click();
+      await page.locator(".profile-hub").waitFor();
+      await page.locator('#nav button[data-route="Entdecken"]').click();
+      await page.locator('#discover-root [data-tab="Feed"]').waitFor();
+      await page.waitForFunction(expected=>Math.abs(document.querySelector("#m").scrollTop-expected)<=1,archivePosition);
+      assert.equal(await page.locator('#nav button[data-route="Entdecken"]').getAttribute("aria-current"),"page","Returning from another tab should restore Discover as the active navigation item");
       await page.locator("#discover-root .md-tabs").waitFor();
       assert.equal(await page.locator("#discover-root [data-tab]").count(),3,"Discover archive should have only Feed, Books and saved content");
       assert.equal(await page.locator("#discover-root .md-feed-stream .md-impulse").count(),5,"Feed should include the five editorial learning impulses without a separate duplicate impulse tab");
