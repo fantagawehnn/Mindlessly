@@ -29,7 +29,7 @@ async function freshPage(){
   const context=await browser.newContext({acceptDownloads:true}),page=await context.newPage(),errors=[];
   page.on("pageerror",error=>errors.push(error.message));
   await page.goto(origin,{waitUntil:"domcontentloaded"});
-  await page.locator("#boot[hidden]").waitFor({timeout:10000});
+  await page.locator("#boot").waitFor({state:"hidden",timeout:10000});
   await page.waitForFunction(()=>window.pdfReady&&window.JSZip);
   return{context,page,errors};
 }
@@ -60,7 +60,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#czword").fill("zkouška");await page.locator("#czmeaning").fill("Prüfung");
       await page.locator("#czpron").fill("skouschka");await page.locator("#czexample").fill("Zkouška je zítra.");
       await page.locator("#czadd button[type=submit]").click();await page.getByText("zkouška",{exact:true}).waitFor();
-      await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot[hidden]").waitFor();
+      await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
       await page.locator("nav button").filter({hasText:"Čeština"}).click();await page.getByText("zkouška",{exact:true}).waitFor();
       page.once("dialog",dialog=>dialog.accept());await page.locator('[data-czdel="zkouška"]').click();
       await page.getByText("Du hast noch keine eigenen Wörter hinzugefügt.").waitFor();
@@ -68,7 +68,7 @@ test("Mindlessly browser end-to-end",async t=>{
     await t.test("Czech grammar answer is stored",async()=>{
       await page.locator('[data-czg="byt1"][data-choice="0"]').click();
       assert.match(await page.locator('[data-czgcard="byt1"] .fb').textContent(),/Richtig/);
-      await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot[hidden]").waitFor();
+      await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
       await page.locator("nav button").filter({hasText:"Čeština"}).click();
       assert.match(await page.locator('[data-czgcard="byt1"] .fb').textContent(),/Richtig/);
     });
@@ -108,7 +108,7 @@ test("Mindlessly browser end-to-end",async t=>{
       const backup=await readFile(path,"utf8"),parsed=JSON.parse(backup);
       assert.ok(parsed.knowledge?.items?.some(item=>item.title==="Sicherungs-Testeintrag"));
       const other=await browser.newContext(),restorePage=await other.newPage();
-      await restorePage.goto(origin,{waitUntil:"domcontentloaded"});await restorePage.locator("#boot[hidden]").waitFor();
+      await restorePage.goto(origin,{waitUntil:"domcontentloaded"});await restorePage.locator("#boot").waitFor({state:"hidden"});
       await restorePage.locator("nav button").filter({hasText:"Ich"}).click();
       await restorePage.locator("#imp").setInputFiles({name:"mindlessly-test-backup.json",mimeType:"application/json",buffer:Buffer.from(backup)});
       await restorePage.waitForFunction(()=>document.querySelector("#sync")?.textContent.includes("Sicherung eingelesen"),null,{timeout:10000});
@@ -117,8 +117,8 @@ test("Mindlessly browser end-to-end",async t=>{
     });
     await t.test("offline reload works after service-worker installation",async()=>{
       await page.goto(origin,{waitUntil:"domcontentloaded"});await page.evaluate(async()=>{await navigator.serviceWorker.ready});
-      await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot[hidden]").waitFor();
-      await context.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot[hidden]").waitFor({timeout:10000});
+      await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
+      await context.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden",timeout:10000});
       assert.equal(await page.title(),"Mindlessly");assert.equal(await page.evaluate(()=>!!window.pdfjsLib?.getDocument),true);
       await context.setOffline(false);
     });
