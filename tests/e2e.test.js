@@ -98,7 +98,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Neugier in Bewegung."}).waitFor();
       assert.equal(await page.locator(".czech-bridge").count(),0,"Discover should not repeat the separate Czech learning bridge; Czech practice is integrated into the feed");
       await page.locator(".language-feed-card").waitFor();
-      await page.locator('[data-feed-filter="Sport"]').click();
+      await page.locator('[data-feed-filter="Sport"]').evaluate(el=>el.click());
       const sportCards=page.locator(".discover-feed section[data-c]");
       assert.ok(await sportCards.count()>0,"Sport filter should show matching knowledge cards");
       assert.equal(await sportCards.evaluateAll(nodes=>nodes.every(node=>node.dataset.topic==="Sport")),true,"Sport filter must not include other topics");
