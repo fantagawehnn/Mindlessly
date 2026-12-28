@@ -337,6 +337,11 @@ section[data-c]{max-width:none;padding:0;scroll-snap-align:start}
  .md-shell{padding:12px 12px 48px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Start activity is a compact, data-dependent footer rather than a second dashboard. */
+.social-home-activity{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px;padding-top:14px;border-top:1px solid var(--line)}
+.social-home-activity span{font-size:.76rem;color:var(--mute);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 11px}
+@media(max-width:520px){.social-quick-grid{grid-template-columns:1fr}.social-quick{min-height:132px}}
 </style></head><body>
 <header id="hd"></header><main id="m"></main><div id="pop" hidden></div><nav id="nav"></nav><div id="boot" role="status">Deine Daten werden geladen …</div>
 <script>
