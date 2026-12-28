@@ -32,9 +32,8 @@ function parseBody(body) {
 
 async function gateway(prompt, json = true, maxTokens = 4500) {
   const token = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN;
-  const model = process.env.AI_GATEWAY_MODEL;
+  const model = process.env.AI_GATEWAY_MODEL || 'google/gemini-3.1-flash-lite';
   if (!token) throw fail(503, 'Die Cloud-KI ist noch nicht verbunden. Der Gateway-Schlüssel muss serverseitig eingerichtet werden.');
-  if (!model) throw fail(503, 'Das KI-Modell ist noch nicht konfiguriert.');
   const response = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
