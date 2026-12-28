@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import vm from "node:vm";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
@@ -18,7 +19,7 @@ function mainInlineScript(source) {
 }
 
 test("main application JavaScript parses", () => {
-  assert.doesNotThrow(() => new Function(mainInlineScript(html)));
+  assert.doesNotThrow(() => new vm.Script(mainInlineScript(html), {filename:"index-inline.js"}));
 });
 
 test("service worker JavaScript parses", () => {
