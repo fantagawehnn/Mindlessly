@@ -149,8 +149,18 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator(".discover-feed section[data-c]").last().scrollIntoViewIfNeeded();
       assert.ok(await page.locator("#m").evaluate(el=>el.scrollTop>0),"The bottom of Discover must be reachable by scrolling");
       await page.locator('[data-feed-filter="Alle"]').evaluate(el=>el.click());
+      const feedPosition=await page.locator("#m").evaluate(el=>{el.scrollTop=Math.min(240,Math.max(0,el.scrollHeight-el.clientHeight));return el.scrollTop});
+      assert.ok(feedPosition>0,"Feed should provide a meaningful scroll position to restore");
       await page.locator('[data-discover-mode="archive"]').evaluate(el=>el.click());
       await page.locator('#discover-root [data-tab="Feed"]').waitFor();
+      const archivePosition=await page.locator("#m").evaluate(el=>{el.scrollTop=Math.min(160,Math.max(0,el.scrollHeight-el.clientHeight));return el.scrollTop});
+      await page.locator('[data-discover-mode="feed"]').evaluate(el=>el.click());
+      await page.locator(".discover-feed").waitFor();
+      await page.waitForFunction(expected=>Math.abs(document.querySelector("#m").scrollTop-expected)<=1,feedPosition);
+      await page.locator('[data-discover-mode="archive"]').evaluate(el=>el.click());
+      await page.locator('#discover-root [data-tab="Feed"]').waitFor();
+      await page.waitForFunction(expected=>Math.abs(document.querySelector("#m").scrollTop-expected)<=1,archivePosition);
+      assert.ok(archivePosition>0,"Archive should provide a meaningful scroll position to restore");
       await page.locator("#discover-root .md-tabs").waitFor();
       assert.equal(await page.locator("#discover-root [data-tab]").count(),3,"Discover archive should have only Feed, Books and saved content");
       assert.equal(await page.locator("#discover-root .md-feed-stream .md-impulse").count(),5,"Feed should include the five editorial learning impulses without a separate duplicate impulse tab");
