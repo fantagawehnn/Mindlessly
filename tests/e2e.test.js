@@ -52,21 +52,34 @@ test("Mindlessly browser end-to-end",async t=>{
   try{
     await t.test("startup, navigation and core libraries",async()=>{
       assert.equal(await page.title(),"Mindlessly");
-      for(const name of ["Feed","Entdecken","Gemerkt","Čeština","Ich","Studium","Wissen"]){
-        const nav=page.locator("nav button").filter({hasText:name});await nav.click();
+      for(const name of ["Start","Entdecken","Lernen","Sammlung","Profil"]){
+        const nav=page.locator('#nav button[data-route="'+name+'"]');await nav.click();
         assert.equal(await nav.evaluate(el=>el.classList.contains("on")),true,`Navigation ${name} should be active`);
+        assert.equal(await nav.getAttribute("aria-current"),"page");
       }
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator('.subnav button[data-subview="Čeština"]').click();
+      assert.equal(await page.locator('.subnav button[aria-current="page"]').textContent(),"Tschechisch");
+      await page.locator('.subnav button[data-subview="Studium"]').click();
+      assert.equal(await page.locator('.subnav button[aria-current="page"]').textContent(),"Lernprojekte");
+      await page.locator('#nav button[data-route="Sammlung"]').click();
+      await page.locator('.subnav button[data-subview="Wissen"]').click();
+      assert.equal(await page.locator('.subnav button[aria-current="page"]').textContent(),"Wissensbibliothek");
+      await page.goBack();
+      await page.waitForFunction(()=>location.hash.includes("Gemerkt"));
+      await page.goBack();
+      await page.waitForFunction(()=>location.hash.includes("Studium"));
       assert.equal(await page.evaluate(()=>!!window.pdfjsLib?.getDocument),true,"PDF.js must initialize");
       assert.equal(await page.evaluate(()=>!!window.JSZip?.loadAsync),true,"JSZip must initialize");
     });
     await t.test("Czech vocabulary create, persist and delete",async()=>{
-      await page.locator("nav button").filter({hasText:"Čeština"}).click();
+      await page.locator("nav button").filter({hasText:"Tschechisch"}).click();
       await page.locator("#czword").fill("zkouška");await page.locator("#czmeaning").fill("Prüfung");
       await page.locator("#czpron").fill("skouschka");await page.locator("#czexample").fill("Zkouška je zítra.");
       await page.locator("#czadd button[type=submit]").click();
       await page.locator("[data-czdel=\"zkouška\"]").waitFor();
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
-      await page.locator("nav button").filter({hasText:"Čeština"}).click();
+      await page.locator("nav button").filter({hasText:"Tschechisch"}).click();
       await page.locator("[data-czdel=\"zkouška\"]").waitFor();
       page.once("dialog",dialog=>dialog.accept());await page.locator('[data-czdel="zkouška"]').click();
       await page.getByText("Du hast noch keine eigenen Wörter hinzugefügt.").waitFor();
@@ -75,11 +88,11 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('[data-czg="byt1"][data-choice="0"]').click();
       assert.match(await page.locator('[data-czgcard="byt1"] .fb').textContent(),/Richtig/);
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
-      await page.locator("nav button").filter({hasText:"Čeština"}).click();
+      await page.locator("nav button").filter({hasText:"Tschechisch"}).click();
       assert.match(await page.locator('[data-czgcard="byt1"] .fb').textContent(),/Richtig/);
     });
     await t.test("knowledge library create, search, edit and delete",async()=>{
-      await page.locator("nav button").filter({hasText:"Wissen"}).click();
+      await page.locator("nav button").filter({hasText:"Wissensbibliothek"}).click();
       await page.locator("#ktitle").fill("E2E Testbuch");await page.locator("#kauthor").fill("Test Author");
       await page.locator("#kyear").fill("2026");await page.locator("#kurl").fill("https://example.com/book");
       await page.locator("#ksummary").fill("Zusammenfassung für den Browser-Test");
@@ -91,7 +104,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByText("Noch keine Einträge. Füge oben dein erstes Buch oder deinen ersten Artikel hinzu.").waitFor();
     });
     await t.test("study project creation and deletion",async()=>{
-      await page.locator("nav button").filter({hasText:"Studium"}).click();await page.locator("#pn").fill("Browser-Testprojekt");
+      await page.locator("nav button").filter({hasText:"Lernprojekte"}).click();await page.locator("#pn").fill("Browser-Testprojekt");
       await page.locator('[data-u="new"]').click();await page.getByRole("heading",{name:"Browser-Testprojekt"}).waitFor();
       assert.equal(await page.locator("#up").count(),1,"Study document upload must be available");
       await page.locator('[data-u="drop"]').click();await page.locator('[data-u="drop"]').click();await page.locator("#pn").waitFor();
@@ -106,9 +119,9 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.match(result,/Mindlessly PDF smoke test/);
     });
     await t.test("backup download and restore in a fresh browser profile",async()=>{
-      await page.locator("nav button").filter({hasText:"Wissen"}).click();
+      await page.locator("nav button").filter({hasText:"Wissensbibliothek"}).click();
       await page.locator("#ktitle").fill("Sicherungs-Testeintrag");await page.locator("#kform button[type=submit]").click();
-      await page.locator("nav button").filter({hasText:"Ich"}).click();
+      await page.locator("nav button").filter({hasText:"Profil"}).click();
       const downloadPromise=page.waitForEvent("download");await page.getByRole("button",{name:"Sicherung herunterladen"}).click();
       const download=await downloadPromise,path=await download.path();assert.ok(path,"Backup download should produce a file");
       const backup=await readFile(path,"utf8"),parsed=JSON.parse(backup);
@@ -117,12 +130,12 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.ok(Array.isArray(parsed._files),"Backup must include an embedded file list");
       const other=await browser.newContext(),restorePage=await other.newPage();
       await restorePage.goto(origin,{waitUntil:"domcontentloaded"});await restorePage.locator("#boot").waitFor({state:"hidden"});
-      await restorePage.locator("nav button").filter({hasText:"Ich"}).click();
+      await restorePage.locator("nav button").filter({hasText:"Profil"}).click();
       await restorePage.locator("#imp").setInputFiles({name:"mindlessly-test-backup.json",mimeType:"application/json",buffer:Buffer.from(backup)});
       await restorePage.locator("#pop").waitFor({state:"visible",timeout:5000});
       await restorePage.locator("#pop [data-u=\"impok\"]").click();
       await restorePage.waitForFunction(()=>document.querySelector("#sync")?.textContent.includes("Sicherung eingelesen"),null,{timeout:10000});
-      await restorePage.locator("nav button").filter({hasText:"Wissen"}).click();
+      await restorePage.locator("nav button").filter({hasText:"Wissensbibliothek"}).click();
       await restorePage.getByRole("heading",{name:"Sicherungs-Testeintrag"}).waitFor();await other.close();
     });
     await t.test("offline reload works after service-worker installation",async()=>{
