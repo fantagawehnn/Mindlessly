@@ -91,18 +91,21 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Profil und Fortschritt"}).waitFor();
     });
     await t.test("Czech vocabulary create, persist and delete",async()=>{
+      await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('.subnav button[data-subview="Čeština"]').click();
       await page.locator("#czword").fill("zkouška");await page.locator("#czmeaning").fill("Prüfung");
       await page.locator("#czpron").fill("skouschka");await page.locator("#czexample").fill("Zkouška je zítra.");
       await page.locator("#czadd button[type=submit]").click();
       await page.locator("[data-czdel=\"zkouška\"]").waitFor();
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
+      await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('.subnav button[data-subview="Čeština"]').click();
       await page.locator("[data-czdel=\"zkouška\"]").waitFor();
       page.once("dialog",dialog=>dialog.accept());await page.locator('[data-czdel="zkouška"]').click();
       await page.getByText("Du hast noch keine eigenen Wörter hinzugefügt.").waitFor();
     });
     await t.test("Czech grammar answer is stored",async()=>{
+      await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('[data-czg="byt1"][data-choice="0"]').click();
       assert.match(await page.locator('[data-czgcard="byt1"] .fb').textContent(),/Richtig/);
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
@@ -110,6 +113,7 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.match(await page.locator('[data-czgcard="byt1"] .fb').textContent(),/Richtig/);
     });
     await t.test("knowledge library create, search, edit and delete",async()=>{
+      await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.locator('.subnav button[data-subview="Wissen"]').click();
       await page.locator("#ktitle").fill("E2E Testbuch");await page.locator("#kauthor").fill("Test Author");
       await page.locator("#kyear").fill("2026");await page.locator("#kurl").fill("https://example.com/book");
@@ -122,6 +126,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByText("Noch keine Einträge. Füge oben dein erstes Buch oder deinen ersten Artikel hinzu.").waitFor();
     });
     await t.test("study project creation and deletion",async()=>{
+      await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('.subnav button[data-subview="Studium"]').click();await page.locator("#pn").fill("Browser-Testprojekt");
       await page.locator('[data-u="new"]').click();await page.getByRole("heading",{name:"Browser-Testprojekt"}).waitFor();
       assert.equal(await page.locator("#up").count(),1,"Study document upload must be available");
@@ -137,6 +142,7 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.match(result,/Mindlessly PDF smoke test/);
     });
     await t.test("backup download and restore in a fresh browser profile",async()=>{
+      await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.locator('.subnav button[data-subview="Wissen"]').click();
       await page.locator("#ktitle").fill("Sicherungs-Testeintrag");await page.locator("#kform button[type=submit]").click();
       await page.locator('#nav button[data-route="Profil"]').click();
