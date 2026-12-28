@@ -106,6 +106,13 @@ test("Bibliothek unifies saved feed cards and personal knowledge in one searchab
   assert.match(html, /const noResults=!feedItems\.length&&!knowledgeItems\.length/);
 });
 
+test("Profile separates progress, learning preferences, offline tools and backup", () => {
+  assert.match(html, /function renderProfileHub\(\)/);
+  assert.match(html, /profile-section.*Lern-Einstellungen/);
+  assert.match(html, /Datensicherung & Wiederherstellung/);
+  assert.match(html, /views\.Ich=renderProfileHub/);
+});
+
 test("learning areas and Czech mixed practice remain wired", () => {
   assert.match(html, /views\.Studium/);
   assert.match(html, /views\.Wissen/);
