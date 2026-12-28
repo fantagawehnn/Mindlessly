@@ -1052,7 +1052,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  const items=kItems(),books=items.filter(x=>x.type==='book'),papers=items.filter(x=>x.type==='article'),impulses=items.filter(x=>x.type==='impulse');
  return `<h2>Wissensarchiv</h2><p>Hier sammelst du Bücher, wissenschaftliche Artikel und Wissensimpulse aus Entdecken. Eigene Feed-Karten findest du separat in deiner Merkliste.</p>
  <div class="hero"><span><b>${books.length}</b>Bücher</span><span><b>${papers.length}</b>Artikel</span><span><b>${impulses.length}</b>Impulse</span></div>
- <h3>Neuen Inhalt sammeln</h3>
+ <details class="library-add" id="k-add"><summary>Neuen Eintrag hinzufügen</summary>
  <form id="kform">
  <label>Art des Inhalts<select id="ktype"><option value="book">Buch</option><option value="article">Wissenschaftlicher Artikel</option></select></label>
  <label>Titel<input id="ktitle" required maxlength="240" placeholder="Titel des Buchs oder Artikels"></label>
@@ -1066,8 +1066,8 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  <label>Limitationen / kritische Einordnung<textarea id="klimits" rows="2"></textarea></label>
  <label>Meine Notizen<textarea id="knotes" rows="2"></textarea></label>
  <button type="submit">In Bibliothek speichern</button>
- </form>
- <h3 style="margin-top:28px">Meine Sammlung</h3>
+ </form></details>
+ <h3 style="margin-top:28px">Deine Einträge</h3>
  <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="ksearch" placeholder="Titel, Autor oder Inhalt suchen" aria-label="Wissenssammlung durchsuchen" style="flex:1;min-width:180px"><select id="kfilter" aria-label="Inhaltstyp filtern"><option value="all">Alle Inhalte</option><option value="book">Nur Bücher</option><option value="article">Nur Artikel</option><option value="impulse">Nur Impulse</option></select></div>
  <div id="klist">${items.slice().reverse().map(kCard).join('')||'<p>Noch keine Einträge. Füge oben dein erstes Buch oder deinen ersten Artikel hinzu.</p>'}</div>`;
  }
