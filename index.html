@@ -800,7 +800,11 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  {id:'gender1',topic:'Adjektiv · Neutrum im Nominativ',prompt:'To je ___ město. (nový)',options:['nový','nová','nové'],answer:2},
  {id:'gender2',topic:'Adjektiv · Feminin im Nominativ',prompt:'To je ___ žena. (mladý)',options:['mladý','mladá','mladé'],answer:1},
  {id:'gender3',topic:'Adjektiv · Feminin im Akkusativ',prompt:'Vidím ___ ženu. (krásný)',options:['krásná','krásnou','krásné'],answer:1},
- {id:'gender4',topic:'Adjektiv · Maskulin belebt im Akkusativ',prompt:'Vidím ___ studenta. (nový)',options:['nový','nového','novým'],answer:1}
+ {id:'gender4',topic:'Adjektiv · Maskulin belebt im Akkusativ',prompt:'Vidím ___ studenta. (nový)',options:['nový','nového','novým'],answer:1},
+ {id:'decl1',topic:'Deklination · feminin Genitiv',prompt:'Bez ___ (žena).',options:['žena','ženy','ženou'],answer:1},
+ {id:'decl2',topic:'Deklination · neutrum Dativ',prompt:'Jdu k ___ (město).',options:['město','města','městu'],answer:2},
+ {id:'decl3',topic:'Deklination · maskulin belebt Lokativ',prompt:'Mluvím o ___ (student).',options:['student','studentovi','studentem'],answer:1},
+ {id:'decl4',topic:'Deklination · feminin Instrumental',prompt:'Jdu s ___ (žena).',options:['ženu','ženě','ženou'],answer:2}
  ];
  S.czGrammar??={right:0,wrong:0,answers:{}};
  document.addEventListener('click',e=>{
@@ -858,6 +862,21 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  <p>Ein Adjektiv richtet sich nach Genus, Numerus und Kasus des Substantivs. Vergleiche:</p>
  <ul><li>nový muž – ein neuer Mann (Maskulin, Nominativ)</li><li>nová žena – eine neue Frau (Feminin, Nominativ)</li><li>nové město – eine neue Stadt (Neutrum, Nominativ)</li><li>vidím nového studenta – ich sehe einen neuen Studenten (Maskulin belebt, Akkusativ)</li><li>vidím krásnou ženu – ich sehe eine schöne Frau (Feminin, Akkusativ)</li></ul>
  <small>Die Endung hängt nicht nur vom Geschlecht ab: Der Kasus verändert sie ebenfalls. Deshalb immer das ganze Satzmuster mitlernen.</small>
+ </div>
+ <div class="hero" style="display:block;padding:16px;margin:12px 0">
+ <b>Deklination im Singular: drei häufige Muster</b>
+ <p>Die Tabellen zeigen typische Formen für drei konkrete Wörter. Sie sind Lernmuster, keine vollständigen Regeln für alle Substantive derselben Geschlechtsgruppe.</p>
+ <h3>Feminin: žena (Frau)</h3>
+ <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left">Kasus</th><th style="text-align:left">Form</th><th style="text-align:left">Beispiel</th></tr>
+ <tr><td>Nominativ</td><td>žena</td><td>To je žena.</td></tr><tr><td>Genitiv</td><td>ženy</td><td>bez ženy</td></tr><tr><td>Dativ</td><td>ženě</td><td>k ženě</td></tr><tr><td>Akkusativ</td><td>ženu</td><td>vidím ženu</td></tr><tr><td>Vokativ</td><td>ženo</td><td>Ženo!</td></tr><tr><td>Lokativ</td><td>ženě</td><td>o ženě</td></tr><tr><td>Instrumental</td><td>ženou</td><td>s ženou</td></tr></table></div>
+ <h3 style="margin-top:20px">Maskulin belebt: student (Student)</h3>
+ <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left">Kasus</th><th style="text-align:left">Form</th><th style="text-align:left">Beispiel</th></tr>
+ <tr><td>Nominativ</td><td>student</td><td>To je student.</td></tr><tr><td>Genitiv</td><td>studenta</td><td>bez studenta</td></tr><tr><td>Dativ</td><td>studentovi</td><td>ke studentovi</td></tr><tr><td>Akkusativ</td><td>studenta</td><td>vidím studenta</td></tr><tr><td>Vokativ</td><td>studente</td><td>Studente!</td></tr><tr><td>Lokativ</td><td>studentovi</td><td>o studentovi</td></tr><tr><td>Instrumental</td><td>studentem</td><td>se studentem</td></tr></table></div>
+ <small>Im Dativ und Lokativ sind bei manchen maskulinen Substantiven weitere Formen möglich, etwa studentu. Hier steht jeweils eine gebräuchliche Lernform.</small>
+ <h3 style="margin-top:20px">Neutrum: město (Stadt)</h3>
+ <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left">Kasus</th><th style="text-align:left">Form</th><th style="text-align:left">Beispiel</th></tr>
+ <tr><td>Nominativ</td><td>město</td><td>To je město.</td></tr><tr><td>Genitiv</td><td>města</td><td>bez města</td></tr><tr><td>Dativ</td><td>městu</td><td>k městu</td></tr><tr><td>Akkusativ</td><td>město</td><td>vidím město</td></tr><tr><td>Vokativ</td><td>město</td><td>—</td></tr><tr><td>Lokativ</td><td>městě</td><td>v městě</td></tr><tr><td>Instrumental</td><td>městem</td><td>městem</td></tr></table></div>
+ <small>Beim Neutrum ist der Vokativ in dieser Form mit dem Nominativ identisch und wird im Alltag selten als eigene Anredeform gebraucht.</small>
  </div>
  <p><b>Dein Übungsstand:</b> ${S.czGrammar?.right||0} richtig · ${S.czGrammar?.wrong||0} falsch beantwortet</p>
  ${czGrammarQuestions.map(q=>{const a=S.czGrammar?.answers?.[q.id];return `<div class="hero" style="display:block;padding:16px;margin:12px 0" data-czgcard="${q.id}">
