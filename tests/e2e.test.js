@@ -194,10 +194,13 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await page.locator('#discover-root [data-tab="Impulse"]').click();
       await page.locator('#discover-root [data-save="imp-01"]').click();
+      await page.locator('#discover-root [data-tab="Bücher"]').click();
+      await page.locator('#discover-root [data-save="seed-atomic-habits"]').click();
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.locator('.subnav button[data-subview="Wissen"]').click();
       await page.getByRole("heading",{name:"Warum Wiederholung allein nicht genügt"}).waitFor();
       assert.match(await page.locator('#klist').textContent(),/Beim Lernen ist es hilfreich/);
+      await page.getByRole("heading",{name:"Die 1%-Methode"}).waitFor();
     });
     await t.test("study project creation and deletion",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
