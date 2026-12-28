@@ -141,7 +141,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Deine Bibliothek."}).waitFor();
       await page.locator("#library-search").waitFor();
       await page.locator('#nav button[data-route="Profil"]').click();
-      await page.getByRole("heading",{name:"Profil und Fortschritt"}).waitFor();
+      await page.getByRole("heading",{name:"Dein Profil."}).waitFor();
     });
     await t.test("Czech daily learning appears across the app",async()=>{
       await page.locator('#nav button[data-route="Feed"]').click();
@@ -161,7 +161,9 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Sammlung"]').click();
       assert.equal(await page.locator(".czech-bridge").count(),0,"The library must not repeat Czech learning progress");
       await page.locator('#nav button[data-route="Profil"]').click();
-      await page.locator(".czech-bridge").waitFor();
+      await page.getByRole("heading",{name:"Dein Profil."}).waitFor();
+      assert.equal(await page.locator(".czech-bridge").count(),0,"Profile should not repeat the Czech learning bridge");
+      await page.locator(".profile-section").filter({hasText:"Lern-Einstellungen"}).waitFor();
     });
     await t.test("Czech vocabulary create, persist and delete",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
