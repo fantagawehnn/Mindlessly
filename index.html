@@ -1799,39 +1799,36 @@ function renderCzechLearningHub(){
  const ownParts=legacy.split(ownMarker);
  const grammarParts=(ownParts[1]||'').split(grammarMarker);
  const practiceParts=(grammarParts[1]||'').split(practiceMarker);
- let vocabulary=(ownParts[0]||'').replace('<h2>Dein Wortschatz</h2>','').replace(/<section data-wq="[\s\S]*?<\/section>/,'');
+ const vocabulary=(ownParts[0]||'').replace('<h2>Dein Wortschatz</h2>','').replace(/<section data-wq="[\\s\\S]*?<\\/section>/,'');
  const ownWords=ownMarker+(grammarParts[0]||'');
- const grammarTheory=(practiceParts[0]||'');
+ const grammarTheory=practiceParts[0]||'';
  const grammarPractice=practiceMarker+(practiceParts[1]||'');
  const due=Object.keys(S.w).filter(w=>S.w[w].due<=Date.now()&&W[w]).length;
- const known=Object.keys(S.w).filter(w=>(S.w[w].box||0)>=3).length;
  const total=Object.keys(W).length;
  const answered=Object.keys({...S.czGrammar?.answers,...S.czMixed?.answers}).length;
- const review=(wquiz().replace('<section','<div').replace('</section>','</div>'))||'<p>Für heute ist keine Wortwiederholung fällig. Du kannst im Wortschatz neue Wörter entdecken.</p>';
+ const review=(wquiz().replace('<section','<div').replace('</section>','</div>'))||(due===0?'<p>Keine Wiederholung fällig. Nutze die Zeit für ein neues Wort oder eine Grammatikregel.</p>':'');
  const grammarTotal=czGrammarQuestions.length;
  const grammarAnswers=Object.values({...S.czGrammar?.answers,...S.czMixed?.answers});
- const grammarAnswered=grammarAnswers.length;
  const grammarRight=grammarAnswers.filter(answer=>answer?.ok).length;
- const grammarWrong=grammarAnswered-grammarRight;
- const grammarAccuracy=grammarAnswered?Math.round(grammarRight/grammarAnswered*100):0;
+ const grammarWrong=grammarAnswers.length-grammarRight;
+ const grammarAccuracy=grammarAnswers.length?Math.round(grammarRight/grammarAnswers.length*100):0;
  const wordsPracticed=Object.keys(S.w).filter(w=>W[w]&&(S.w[w].box||0)>0).length;
+ const known=Object.keys(S.w).filter(w=>(S.w[w].box||0)>=3).length;
  const wordProgress=Math.round(known/Math.max(1,total)*100);
- const hasLearningProgress=wordsPracticed>0||grammarAnswered>0;
+ const hasLearningProgress=wordsPracticed>0||grammarAnswers.length>0;
  const achievements=[
   wordsPracticed>=1?'Erste Wörter geübt':'',
   known>=5?'5 Wörter gefestigt':'',
   grammarRight>=1?'Erste Grammatikfrage richtig':'',
-  grammarAnswered>=10?'10 Grammatikfragen beantwortet':''
+  grammarAnswers.length>=10?'10 Grammatikfragen beantwortet':''
  ].filter(Boolean);
  return '<div class="cz-hub">'+
- ''+
- '<div class="cz-hub-stats"><div class="cz-hub-stat"><b>'+total+'</b><span>Wörter verfügbar</span></div><div class="cz-hub-stat"><b>'+known+'</b><span>Wörter gefestigt</span></div><div class="cz-hub-stat"><b>'+due+'</b><span>Wiederholungen fällig</span></div></div>'+
- '<div class="cz-hub-progress"><div class="cz-hub-progress-head"><div><small>FORTSCHRITT</small><h2>'+wordProgress+' %</h2></div><span>'+known+' / '+total+'</span></div><div class="cz-hub-progress-track"><i style="width:'+wordProgress+'%"></i></div><div class="cz-hub-progress-grid"><div><b>'+wordsPracticed+'</b><span>Wörter aktiv geübt</span></div><div><b>'+known+'</b><span>Wörter gefestigt</span></div><div><b>'+grammarAnswered+' / '+grammarTotal+'</b><span>Grammatikfragen beantwortet</span></div><div><b>'+grammarAccuracy+' %</b><span>Grammatik-Trefferquote · '+grammarRight+' richtig, '+grammarWrong+' falsch</span></div></div><div class="cz-hub-achievements"><small>DEINE ERFOLGE</small>'+(achievements.length?achievements.map(item=>'<span>'+esc(item)+'</span>').join(''):'<p>Deine ersten Erfolge erscheinen hier, sobald du Wörter übst oder Grammatikfragen beantwortest.</p>')+'</div></div>'+
+ '<div class="cz-hub-progress"><div class="cz-hub-progress-head"><div><small>FORTSCHRITT</small><h2>'+wordProgress+' %</h2></div><span>'+known+' / '+total+'</span></div><div class="cz-hub-progress-track"><i style="width:'+wordProgress+'%"></i></div><div class="cz-hub-progress-grid"><div><b>'+wordsPracticed+'</b><span>Wörter aktiv geübt</span></div><div><b>'+known+'</b><span>Wörter gefestigt</span></div><div><b>'+grammarAnswers.length+' / '+grammarTotal+'</b><span>Grammatikfragen beantwortet</span></div><div><b>'+grammarAccuracy+' %</b><span>Grammatik-Trefferquote · '+grammarRight+' richtig, '+grammarWrong+' falsch</span></div></div><div class="cz-hub-achievements"><small>DEINE ERFOLGE</small>'+(achievements.length?achievements.map(item=>'<span>'+esc(item)+'</span>').join(''):'<p>Deine ersten Erfolge erscheinen hier, sobald du Wörter übst oder Grammatikfragen beantwortest.</p>')+'</div></div>'+
  '<div class="cz-hub-shortcuts"><button type="button" data-cz-open="words" aria-label="Wortschatz" title="Wortschatz">Aa</button><button type="button" data-cz-open="theory" aria-label="Grammatik" title="Grammatik">文</button><button type="button" data-cz-open="practice" aria-label="Üben" title="Üben">✓</button></div>'+
- '<div class="cz-hub-review">'+review+'</div>'+
- '<details class="cz-hub-section" id="cz-words"><summary>Wortschatz</summary><div class="cz-hub-section-body">'+vocabulary+ownWords+'</div></details>'+
- '<details class="cz-hub-section" id="cz-theory"><summary>Grammatik</summary><div class="cz-hub-section-body">'+grammarTheory+'</div></details>'+
- '<details class="cz-hub-section" id="cz-practice"><summary>Übungen</summary><div class="cz-hub-section-body">'+grammarPractice+'</div></details>'+
+ '<section class="cz-hub-review"><small>DEIN NÄCHSTER LERNSCHRITT</small><h2>'+(due?'Wiederhole deine fälligen Wörter.':'Bleib mit einer kurzen Übung dran.')+'</h2>'+review+'</section>'+
+ '<details class="cz-hub-section" id="cz-words"><summary>Wortschatz & eigene Wörter <span>'+total+' Wörter</span></summary><div class="cz-hub-section-body">'+vocabulary+ownWords+'</div></details>'+
+ '<details class="cz-hub-section" id="cz-theory"><summary>Grammatik verstehen</summary><div class="cz-hub-section-body">'+grammarTheory+'</div></details>'+
+ '<details class="cz-hub-section" id="cz-practice"><summary>Grammatik trainieren <span>'+answered+' / '+grammarTotal+'</span></summary><div class="cz-hub-section-body">'+grammarPractice+'</div></details>'+
  '</div>';
 }
 function refreshCzechProgress(){
