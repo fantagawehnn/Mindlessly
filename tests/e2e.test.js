@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
+import vm from "node:vm";
 import { chromium } from "playwright";
 
 const root = process.cwd();
@@ -47,6 +48,11 @@ function makePdf(){
   pdf+=`trailer\n<< /Size ${objects.length+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;return pdf;
 }
 
+test("Discover module has valid JavaScript syntax",async()=>{
+  const source=await readFile(resolve(root,"lib/discover.js"),"utf8");
+  assert.doesNotThrow(()=>new vm.Script(source,{filename:"lib/discover.js"}));
+});
+
 test("Mindlessly browser end-to-end",async t=>{
   const{context,page,errors}=await freshPage();
   try{
@@ -74,23 +80,80 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(await page.evaluate(()=>!!window.pdfjsLib?.getDocument),true,"PDF.js must initialize");
       assert.equal(await page.evaluate(()=>!!window.JSZip?.loadAsync),true,"JSZip must initialize");
     });
-    await t.test("new tab experience: dashboard, discovery, collection and profile",async()=>{
+    await t.test("new tab experience: dashboard, magazine, impulses and book catalogue",async()=>{
+      await page.route("https://de.wikipedia.org/w/api.php**",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({query:{search:[{pageid:12345,title:"Superkompensation",snippet:"Ein Begriff aus der Trainingswissenschaft."}]}})}));
+      await page.route("https://de.wikipedia.org/api/rest_v1/page/summary/**",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({extract:"Superkompensation beschreibt eine Anpassungsreaktion nach einer Belastung.",content_urls:{desktop:{page:"https://de.wikipedia.org/wiki/Superkompensation"}}})}));
+      await page.route("https://openlibrary.org/search.json**",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({docs:[{key:"/works/OL123W",title:"Test Book",author_name:["Test Author"],first_publish_year:2020,subject:["Psychology"]}]})}));
+      await page.route("https://api.crossref.org/works**",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({message:{items:[{DOI:"10.1000/test-doi",title:["Training adaptation and recovery"],author:[{given:"Alex",family:"Example"}],published:{"date-parts":[[2025]]}, "container-title":["Journal of Sport Science"],URL:"https://doi.org/10.1000/test-doi"}]}})}));
       await page.locator('#nav button[data-route="Feed"]').click();
       await page.getByRole("heading",{name:"Was möchtest du heute entdecken?"}).waitFor();
       await page.locator("#globalSearch").fill("Superkompensation");
       await page.locator("#globalSearchResults").getByRole("button",{name:/Superkompensation/}).waitFor();
       await page.locator('#nav button[data-route="Entdecken"]').click();
-      await page.locator('[data-explore-category="Sport"]').click();
-      await page.locator("#find").fill("Superkompensation");
-      await page.locator("#res").getByRole("button",{name:/Superkompensation/}).waitFor();
-      await page.locator('[data-explore-time="2"]').click();
-      assert.equal(await page.locator('[data-explore-time="2"]').getAttribute("class"),"on");
+      await page.getByRole("heading",{name:"Entdecken"}).waitFor();
+      await page.locator('[data-interest="Sport"]').click();
+      assert.equal(await page.locator('[data-interest="Sport"]').getAttribute("aria-pressed"),"true");
+      await page.locator("[data-sort=\"title\"]").click();
+      assert.equal(await page.locator("[data-sort=\"title\"]").getAttribute("class"),"active");
+      await page.locator("[data-sort=\"newest\"]").click();
+      await page.locator("[data-personal-feed]").click();
+      await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
+      await page.getByRole("heading",{name:"Training adaptation and recovery"}).waitFor();
+      await page.getByText(/passende Beiträge aus 1 Themenbereichen gefunden/).waitFor();
+      await page.locator('[data-search]').fill("Superkompensation");
+      await page.locator('[data-search-go]').click();
+      await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
+      await page.locator('[data-read="wiki-12345"]').click();
+      await page.getByText("Superkompensation beschreibt eine Anpassungsreaktion").first().waitFor();
+      await page.locator('[data-save="wiki-12345"]').first().click();
+      await page.locator('[data-search]').fill("training recovery");
+      await page.locator('[data-research-go]').click();
+      await page.getByRole("heading",{name:"Training adaptation and recovery"}).waitFor();
+      await page.getByText("Forschung · Crossref").waitFor();
+      await page.locator('[data-save="crossref-10-1000-test-doi"]').first().click();
+      await page.locator('[data-tab="Impulse"]').click();
+      await page.getByRole("heading",{name:"Wissen für zwischendurch."}).waitFor();
+      await page.locator('[data-save="imp-03"]').first().click();
+      await page.locator('[data-tab="Bücher"]').click();
+      await page.getByRole("heading",{name:"Ideen, die bleiben."}).waitFor();
+      await page.getByText("Wissenswerte Zusammenfassung lesen").first().click();
+      await page.getByText("James Clear beschreibt Gewohnheiten als wiederkehrende Verhaltensmuster").waitFor();
+      await page.locator('[data-book-search]').fill("Test Book");
+      await page.locator('[data-book-go]').click();
+      await page.getByRole("heading",{name:"Test Book"}).waitFor();
+      await page.locator('[data-save="ol--works-OL123W"]').first().click();
+      await page.locator('[data-tab="Gespeichert"]').click();
+      await page.getByRole("heading",{name:"Deine Merkliste"}).waitFor();
+      await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
+      await page.getByRole("heading",{name:"Test Book"}).waitFor();
+      await page.getByRole("heading",{name:"Anpassung entsteht in der Erholung"}).waitFor();
+      await context.setOffline(true);
+      await page.locator('[data-tab="Bücher"]').click();
+      await page.getByRole("heading",{name:"Test Book"}).waitFor();
+      await page.locator('[data-tab="Magazin"]').click();
+      await page.getByText("Superkompensation beschreibt eine Anpassungsreaktion").first().waitFor();
+      await context.setOffline(false);
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.getByRole("heading",{name:"Gespeicherte Inhalte"}).waitFor();
       await page.locator('.subnav button[data-subview="Wissen"]').click();
       await page.getByRole("heading",{name:"Wissensbibliothek"}).waitFor();
       await page.locator('#nav button[data-route="Profil"]').click();
       await page.getByRole("heading",{name:"Profil und Fortschritt"}).waitFor();
+    });
+    await t.test("Czech daily learning appears across the app",async()=>{
+      await page.locator('#nav button[data-route="Feed"]').click();
+      await page.locator(".czech-bridge").waitFor();
+      await page.locator("#globalSearch").fill("Genitiv");
+      await page.getByRole("button",{name:/Genitiv/}).first().waitFor();
+      await page.locator('#nav button[data-route="Entdecken"]').click();
+      await page.locator(".czech-bridge").waitFor();
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator('.subnav button[data-subview="Studium"]').click();
+      await page.locator(".czech-bridge").waitFor();
+      await page.locator('#nav button[data-route="Sammlung"]').click();
+      await page.locator(".czech-bridge").waitFor();
+      await page.locator('#nav button[data-route="Profil"]').click();
+      await page.locator(".czech-bridge").waitFor();
     });
     await t.test("Czech vocabulary create, persist and delete",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
