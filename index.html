@@ -1380,13 +1380,6 @@ views.Čeština=()=>{
  '<details class="cz-module" data-cz-module="practice"><summary><span>Grammatik · Übungen</span><small>Gemischte Wiederholung und Quizfragen</small></summary><div class="cz-module-body">'+htmlOf(practice)+'</div></details>'+
  '</div>';
 };
-/* Sprachimpulse bleiben im Start- und Lernkontext; Bibliothek und Profil bleiben thematisch fokussiert. */
-const savedWithoutCzechBridge=views.Gemerkt;
-views.Gemerkt=()=>savedWithoutCzechBridge().replace('<h2>Deine Bibliothek</h2>','<h2>Deine Bibliothek</h2>');
-const knowledgeWithoutCzechBridge=views.Wissen;
-views.Wissen=()=>knowledgeWithoutCzechBridge();
-const profileWithoutCzechBridge=views.Ich;
-views.Ich=()=>profileWithoutCzechBridge().replace('<h2>Profil und Fortschritt</h2>','<h2>Profil und Fortschritt</h2>');
 
 function globalSearchRender(value){
  const host=$('globalSearchResults');if(!host)return;
