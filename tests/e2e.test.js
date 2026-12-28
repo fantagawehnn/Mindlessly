@@ -291,8 +291,9 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Warum Wiederholung allein nicht genügt"}).waitFor();
       assert.match(await page.locator('#library-knowledge-list').textContent(),/Beim Lernen ist es hilfreich/);
       await page.getByRole("heading",{name:"Die 1%-Methode"}).waitFor();
-      await page.locator('#nav button[data-route="Feed"]').click();
-      await page.locator('#m section[data-c] button[data-a="save"]:not(.on)').first().click();
+      await page.locator('#nav button[data-route="Entdecken"]').click();
+      await page.locator('[data-discover-mode="feed"]').evaluate(el=>el.click());
+      await page.locator('.discover-feed section[data-c] button[data-a="save"]:not(.on)').first().click();
       await page.locator('#nav button[data-route="Sammlung"]').click();
       const feedNote=page.locator("#library-feed-list .library-entry-tools").first();
       await feedNote.waitFor();
