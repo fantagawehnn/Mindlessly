@@ -12,7 +12,9 @@ const mime = {".html":"text/html; charset=utf-8",".js":"text/javascript; charset
 before(async () => {
   server = createServer(async (req,res) => {
     try {
-      const pathname=decodeURIComponent(new URL(req.url,"http://localhost").pathname);
+      let pathname=decodeURIComponent(new URL(req.url,"http://localhost").pathname);
+      if(pathname==="/")pathname="/index.html";
+      const file=resolve(root,"."+pathname);
       const file=resolve(root,"."+pathname);
       if(file!==root&&!file.startsWith(root+sep)){res.writeHead(403).end("Forbidden");return}
       const body=await readFile(file);
@@ -28,7 +30,8 @@ after(async()=>{await browser?.close();await new Promise(resolve=>server?.close(
 async function freshPage(){
   const context=await browser.newContext({acceptDownloads:true}),page=await context.newPage(),errors=[];
   page.on("pageerror",error=>errors.push(error.message));
-  await page.goto(origin,{waitUntil:"domcontentloaded"});
+  const response=await page.goto(origin,{waitUntil:"domcontentloaded"});
+  assert.equal(response?.status(),200,"App entry point must be served successfully");
   await page.locator("#boot").waitFor({state:"hidden",timeout:10000});
   await page.waitForFunction(()=>window.pdfReady&&window.JSZip);
   return{context,page,errors};
