@@ -622,7 +622,7 @@ let obs,extra=false;
 function feed(start){roll();m.className='feed';const left=extra?99:S.goal-S.n;
 const done=`<section><h2>Tagesziel geschafft 🎉</h2><p>Gut gemacht. Dein Kopf darf jetzt Pause haben.</p><button data-a="extra">Freiwillig weiterlesen</button></section>`;
 if(left<=0&&start==null){m.innerHTML=done;return}
-let list=order();if(start!=null)list=[C[start],...list.filter(c=>c.i!=start)];list=list.slice(0,Math.max(1,left));
+let list=order();if(start!=null)list=[C[start],...list.filter(c=>c.i!=start)];// Start bleibt ein durchgehender Feed; das Tagesziel stoppt das Lesen nicht.
 const due=C.filter(c=>S.q[c.i]&&S.q[c.i].due<=Date.now());let h='';
 list.forEach((c,i)=>{h+=card(c);if(S.quiz&&(i+1)%S.quiz===0){const d=due.shift();h+=d?quiz(d):wquiz()}});
 m.innerHTML=h+(extra?'<section><h2>Alles durchgesehen</h2><p>Für jetzt war’s das.</p></section>':done);m.scrollTop=0;
@@ -1632,7 +1632,7 @@ show=function(v,options={}){
   if(activeView&&activeView!=='Feed')viewScroll[activeView]=m.scrollTop;
   $('pop').hidden=true;obs?.disconnect();activeView='Feed';
   [...$('nav').querySelectorAll('[data-route]')].forEach(b=>{const on=b.dataset.route==='Feed';b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  m.className='';m.innerHTML='<div class="pad">'+dashboard()+'</div>';m.scrollTop=viewScroll.Feed||0;
+  feed();if(viewScroll.Feed)m.scrollTop=viewScroll.Feed;
   const hash='#Feed';if(options.replace)history.replaceState({mindlesslyView:'Feed'},'',hash);else if(options.pop!==true&&history.state?.mindlesslyView!=='Feed')history.pushState({mindlesslyView:'Feed'},'',hash);
   return;
  }
