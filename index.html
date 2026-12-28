@@ -54,12 +54,15 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;m
 .discover-feed .feed-intro{padding:20px;border-radius:24px;background:var(--lavender);color:#24232D;margin:0 0 16px}
 .discover-feed .feed-intro h2{font-size:1.6rem;margin:5px 0}
 .discover-feed .feed-intro p{margin:0;color:#24232D;opacity:.78}
-.discover-feed section[data-c],.discover-feed section[data-q],.discover-feed section[data-wq],.discover-feed section[data-czgcard]{min-height:calc(100dvh - 190px);height:auto;max-width:100%;margin:0 auto 16px;border-radius:24px;overflow:hidden;scroll-snap-align:start}
-.discover-feed section[data-c] .cover{min-height:34%;border-radius:0 0 28px 28px}
-.discover-feed section[data-c] .body{padding:22px}
-.discover-feed section[data-q],.discover-feed section[data-wq],.discover-feed section[data-czgcard]{padding:26px;background:var(--surface);justify-content:center}
-.discover-feed section[data-q] h2,.discover-feed section[data-wq] h2,.discover-feed section[data-czgcard] h2{font-size:clamp(1.7rem,6vw,2.4rem);margin:12px 0 22px}
-.discover-feed .language-feed-card{padding:26px;background:var(--lime);color:#24232D;border-radius:24px;min-height:240px;margin:0 0 16px}
+.discover-feed section[data-c],.discover-feed section[data-q],.discover-feed section[data-wq],.discover-feed section[data-czgcard]{min-height:0;height:auto;max-width:100%;margin:0 auto 16px;border-radius:22px;overflow:hidden;scroll-snap-align:start}
+.discover-feed section[data-c] .cover{min-height:210px;border-radius:0 0 22px 22px}
+.discover-feed section[data-c] .cover h2{font-size:clamp(1.65rem,6vw,2.25rem)}
+.discover-feed section[data-c] .body{padding:18px 20px}
+.discover-feed section[data-c] .body .lead{font-size:1.08rem}
+.discover-feed section[data-q],.discover-feed section[data-wq],.discover-feed section[data-czgcard]{padding:22px;background:var(--surface);justify-content:flex-start}
+.discover-feed section[data-q] h2,.discover-feed section[data-wq] h2,.discover-feed section[data-czgcard] h2{font-size:clamp(1.35rem,5vw,1.9rem);margin:10px 0 16px}
+.discover-feed .language-feed-card{padding:22px;background:var(--lime);color:#24232D;border-radius:22px;min-height:0;margin:0 0 16px}
+.discover-feed .language-feed-card h2{font-size:clamp(1.9rem,7vw,2.6rem)}
 .discover-feed .language-feed-card h2{font-size:clamp(2.2rem,8vw,3.2rem);color:#24232D;margin:10px 0}
 .discover-feed .language-feed-card p{color:#24232D}
 .discover-feed .language-feed-card button{background:rgba(255,255,255,.78);color:#24232D;border:0}
@@ -469,7 +472,7 @@ if(t==='vs')return`<div class="vs"><b>${a[0]}</b><b>${a[1]}</b></div>`;
 if(t==='bar'){const d=a.map(x=>x.split(':')),mx=Math.max(...d.map(x=>+x[1]));return d.map(x=>`<span class="bar">${x[0]} (${x[1]})<em style="width:${x[1]/mx*100}%"></em></span>`).join('')}
 if(t==='art')return`<svg class="ill" viewBox="0 0 400 200" aria-hidden="true"><circle cx="${70+i*67%260}" cy="56" r="40"/>${[0,1,2,3,4].map(n=>`<path d="M-10 ${100+n*22}C80 ${50+n*22+i%4*12} 150 ${160+n*18} 240 ${105+n*20}S370 ${80+n*22} 410 ${100+n*18}"/>`).join('')}</svg>`;
 return t==='myth'?'<div class="big">Mythos?</div>':''}
-function card(c){const u={used:0},i=c.i,t=(V[i]||['art','edit','story'][i%3]).split('~')[0],secs=Math.min(45,Math.max(20,Math.round((String(c.q||'')+String(c.x||'')+String(c.e||'')+String(c.m||'')).split(' ').length/2.5)));const q=cz(c.q,u),x=cz(c.x,u),e=cz(c.e,u),known=[...(String(c.x||'')+String(c.e||'')).matchAll(/\{(.+?)\}/g)].map(r=>r[1]).find(w=>S.w[w]?.box>=2);const rel=C.filter(o=>o.t===c.t&&o.i!==i).sort(()=>Math.random()-.5).slice(0,2);return`<section data-c="${esc(i)}" style="${COL[T.indexOf(c.t)]||''}"><div class="cover ${t}">${visual(i)}<h2>${esc(c.h)}</h2><small>${esc(c.t)}, ${esc(c.k)}, ${secs} Sek.</small></div><div class="body"><p class="lead">${q}</p><p>${x}</p><p>${e}</p>${known&&W[known]?`<p class="cs" lang="cs">${esc(W[known].s)}</p>`:''}<div class="actions">${[['like','Gefällt mir'],['save','Speichern'],['share','Teilen']].map(([a,l])=>`<button data-a="${a}" aria-label="${l}" title="${l}" class="${S[a]?.[i]?'on':''}">${ic(a)}</button>`).join('')}<button data-a="more">Mehr entdecken</button></div><div class="more" hidden><p>${cz(c.m,u)}</p>${c.ai?`<small>${esc(c.s)}</small>`:`<small>Quelle: <a target="_blank" rel="noopener" href="https://scholar.google.com/scholar?q=${encodeURIComponent(String(c.s||''))}">${esc(c.s)}</a></small>`}<p>${rel.map(o=>`<button data-open="${esc(o.i)}">${esc(o.h)}</button>`).join('')}</p>${[['quiz','Quiz'],['mark','Interessiert mich'],['less','Weniger davon'],['no','Karte ausblenden']].map(([a,l])=>`<button data-a="${a}">${l}</button>`).join('')}</div></div></section>`}
+function card(c){const u={used:0},i=c.i,t=(V[i]||['art','edit','story'][i%3]).split('~')[0],secs=Math.min(45,Math.max(20,Math.round((String(c.q||'')+String(c.x||'')+String(c.e||'')+String(c.m||'')).split(' ').length/2.5)));const q=cz(c.q,u),x=cz(c.x,u),e=cz(c.e,u),known=[...(String(c.x||'')+String(c.e||'')).matchAll(/\{(.+?)\}/g)].map(r=>r[1]).find(w=>S.w[w]?.box>=2);const rel=C.filter(o=>o.t===c.t&&o.i!==i).sort(()=>Math.random()-.5).slice(0,2);return`<section data-c="${esc(i)}" data-topic="${esc(c.t)}" style="${COL[T.indexOf(c.t)]||''}"><div class="cover ${t}">${visual(i)}<h2>${esc(c.h)}</h2><small>${esc(c.t)}, ${esc(c.k)}, ${secs} Sek.</small></div><div class="body"><p class="lead">${q}</p><p>${x}</p><p>${e}</p>${known&&W[known]?`<p class="cs" lang="cs">${esc(W[known].s)}</p>`:''}<div class="actions">${[['like','Gefällt mir'],['save','Speichern'],['share','Teilen']].map(([a,l])=>`<button data-a="${a}" aria-label="${l}" title="${l}" class="${S[a]?.[i]?'on':''}">${ic(a)}</button>`).join('')}<button data-a="more">Mehr entdecken</button></div><div class="more" hidden><p>${cz(c.m,u)}</p>${c.ai?`<small>${esc(c.s)}</small>`:`<small>Quelle: <a target="_blank" rel="noopener" href="https://scholar.google.com/scholar?q=${encodeURIComponent(String(c.s||''))}">${esc(c.s)}</a></small>`}<p>${rel.map(o=>`<button data-open="${esc(o.i)}">${esc(o.h)}</button>`).join('')}</p>${[['quiz','Quiz'],['mark','Interessiert mich'],['less','Weniger davon'],['no','Karte ausblenden']].map(([a,l])=>`<button data-a="${a}">${l}</button>`).join('')}</div></div></section>`}
 function quiz(c){const o=[...(Array.isArray(c.a)?c.a:[])].sort(()=>Math.random()-.5);return`<section data-q="${esc(c.i)}"><small>Kurz nachgefragt</small><h2>${esc(c.f)}</h2>${o.map(v=>`<button style="display:block;width:100%;text-align:left" data-ans="${v===c.a[0]?1:0}">${esc(v)}</button>`).join('')}<p class="fb"></p></section>`}
 function wquiz(){const due=Object.keys(S.w).filter(w=>S.w[w].due<=Date.now()&&W[w]);if(!due.length)return'';const w=due[0],o=[W[w].d,...Object.values(W).map(x=>x.d).filter(d=>d!==W[w].d).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);return`<section data-wq="${esc(w)}"><small>Tschechisch wiederholen</small><h2>Was heißt „${esc(w)}“?</h2>${o.map(v=>`<button data-ans="${v===W[w].d?1:0}">${esc(v)}</button>`).join('')}<p class="fb"></p></section>`}
 function order(){const score=c=>(S.weight[c.t]??1)*2+Object.keys(S.like).filter(i=>C[i]?.t===c.t).length*.3-(S.read[c.i]?4:0)+Math.random()*3;
@@ -1550,7 +1553,7 @@ function discoverFeedGrammarQuestion(q){
 function renderUnifiedDiscoverFeed(){
  const filter=S.unifiedFeedFilter||'Alle';
  const items=order().filter(c=>!S.save[c.i]&&S.weight[c.t]!==0);
- const visible=items.filter(c=>filter==='Alle'||filter==='Wissen'||filter==='Quiz'||filter===c.t);
+ const visible=items.filter(c=>filter==='Alle'||filter==='Quiz'||filter===c.t);
  const blocks=[];
  if(filter!=='Tschechisch'){
   const picked=visible.slice(0,filter==='Quiz'?8:12);
