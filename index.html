@@ -1659,7 +1659,7 @@ show=function(v,options={}){
 /* Mindlessly Social Editorial Home */
 hd=function(){
  roll();
- $('hd').innerHTML='<div class="brand-lockup"><span class="brand">mindlessly</span><span class="brand-tag">curiosity, in motion</span></div><div class="header-progress"><span class="header-progress-label">Tagesziel · '+S.n+' von '+S.goal+'</span></div>';
+ $('hd').innerHTML='<div class="brand-lockup"><span class="brand">mindlessly</span></div><div class="header-progress"><span class="header-progress-label">Tagesziel · '+S.n+' von '+S.goal+'</span></div>';
  document.documentElement.dataset.theme=S.theme;
 };
 const homeRecommendationSession=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
