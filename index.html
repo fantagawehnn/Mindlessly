@@ -1753,6 +1753,8 @@ function renderUnifiedDiscoverArchive(){
  return '<div class="pad">'+discoverModeSwitch()+'<div id="discover-root" aria-live="polite"></div></div>';
 }
 const discoverScroll={feed:0,archive:0};
+// Keep the active Discover position current, not only when a mode button is clicked.
+m.addEventListener('scroll',()=>{if(activeView==='Entdecken')discoverScroll[S.discoverMode||'feed']=m.scrollTop;},{passive:true});
 function showUnifiedDiscover(options={}){
  if(activeView&&activeView!=='Entdecken')viewScroll[activeView]=m.scrollTop;
  $('pop').hidden=true;obs?.disconnect();activeView='Entdecken';
@@ -1762,7 +1764,7 @@ function showUnifiedDiscover(options={}){
  const mode=S.discoverMode||'feed',restore=discoverScroll[mode]||0;
  m.scrollTop=restore;
  // The archive is mounted by a MutationObserver; restore again after its content has rendered.
- requestAnimationFrame(()=>{if(activeView==='Entdecken'&&(S.discoverMode||'feed')===mode)m.scrollTop=restore;});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{if(activeView==='Entdecken'&&(S.discoverMode||'feed')===mode)m.scrollTop=restore;}));
  const hash='#Entdecken';if(options.replace)history.replaceState({mindlesslyView:'Entdecken'},'',hash);else if(options.pop!==true&&history.state?.mindlesslyView!=='Entdecken')history.pushState({mindlesslyView:'Entdecken'},'',hash);
 }
 const showBeforeDiscoverFeed=show;
