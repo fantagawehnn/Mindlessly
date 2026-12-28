@@ -1001,7 +1001,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
   const item=e.detail?.item;if(!e.detail?.saved||!item?.id)return;
   S.knowledge??={items:[]};S.knowledge.items??=[];
   const id='discover-'+item.id,existing=S.knowledge.items.find(x=>x.id===id);
-  const isBook=!!(item.author||item.summary||item.keyIdeas)&&!item.topic;
+  const isBook=e.detail.kind==='book';
   const entry={
    id,sourceId:item.id,origin:'Entdecken',type:isBook?'book':'article',
    title:String(item.title||item.name||'Wissensimpuls').slice(0,240),
