@@ -1554,28 +1554,37 @@ function renderUnifiedDiscoverFeed(){
  const filter=S.unifiedFeedFilter||'Alle';
  const items=order().filter(c=>!S.save[c.i]&&S.weight[c.t]!==0);
  const visible=items.filter(c=>filter==='Alle'||filter==='Quiz'||filter===c.t);
- const blocks=[];
+ const knowledge=[];
  if(filter!=='Tschechisch'){
   const picked=visible.slice(0,filter==='Quiz'?8:12);
-  picked.forEach((c,i)=>{
-   if(filter==='Quiz'){blocks.push(quiz(c));return}
-   blocks.push(card(c));
-   if(S.quiz&&(i+1)%3===0)blocks.push(quiz(c));
-  });
+  picked.forEach(c=>knowledge.push(filter==='Quiz'?quiz(c):card(c)));
  }
+ const language=[];
  if(filter==='Alle'||filter==='Tschechisch'||filter==='Quiz'){
   const words=Object.keys(W).filter(w=>W[w]).sort();
   const day=Math.floor(Date.now()/DAY);
   const word=words.length?words[day%words.length]:null;
   if(word&&filter!=='Quiz'){
    const entry=W[word];
-   blocks.push('<article class="language-feed-card"><small>ČEŠTINA · WORT DES TAGES</small><h2 lang="cs">'+esc(word)+'</h2><p>'+esc(entry.d)+' · '+esc(entry.a||'')+'</p><p lang="cs">'+esc(entry.s||'')+'</p><button type="button" data-w="'+esc(word)+'">Wort anhören und ansehen</button></article>');
+   language.push('<article class="language-feed-card"><small>ČEŠTINA · WORT DES TAGES</small><h2 lang="cs">'+esc(word)+'</h2><p>'+esc(entry.d)+' · '+esc(entry.a||'')+'</p><p lang="cs">'+esc(entry.s||'')+'</p><button type="button" data-w="'+esc(word)+'">Wort anhören und ansehen</button></article>');
   }
-  if(word)blocks.push(discoverFeedWordQuestion(word));
+  const quizWord=words.length>1?words[(day+1)%words.length]:null;
+  if(quizWord)language.push(discoverFeedWordQuestion(quizWord));
   const pending=czGrammarQuestions.filter(q=>!S.czGrammar?.answers?.[q.id]);
   const grammar=pending.length?pending:czGrammarQuestions;
-  const g=grammar[day%grammar.length];
-  if(g)blocks.push(discoverFeedGrammarQuestion(g));
+  const g=grammar.length?grammar[day%grammar.length]:null;
+  if(g)language.push(discoverFeedGrammarQuestion(g));
+ }
+ const blocks=[];
+ if(filter==='Alle'){
+  let languageIndex=0;
+  knowledge.forEach((block,index)=>{
+   blocks.push(block);
+   if((index+1)%3===0&&languageIndex<language.length)blocks.push(language[languageIndex++]);
+  });
+  while(languageIndex<language.length)blocks.push(language[languageIndex++]);
+ }else{
+  blocks.push(...knowledge,...language);
  }
  const topicButtons=['Alle','Wissen','Tschechisch','Quiz',...T].map(t=>'<button type="button" data-feed-filter="'+esc(t)+'" class="'+(filter===t?'active':'')+'" aria-pressed="'+(filter===t?'true':'false')+'">'+esc(t)+'</button>').join('');
  return '<div class="discover-feed">'+discoverModeSwitch()+
