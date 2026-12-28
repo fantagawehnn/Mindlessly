@@ -264,7 +264,12 @@ S.read=best(S.read,B.read,x=>x);S.w=best(S.w,B.w,x=>x.due);S.q=best(S.q,B.q,x=>x
 S.days=[...new Set([...S.days,...(B.days||[])])];for(const k of['pts','right','asked'])S[k]=Math.max(S[k],B[k]||0);if(B.day===S.day)S.n=Math.max(S.n,B.n);
 if(newer||first)for(const k of['weight','goal','cz','quiz','theme','share'])if(B[k]!=null)S[k]=B[k];
 S.del=both(S.del,B.del);const uni=(a,b=[],key)=>{const M=new Map();(newer?[...a,...b]:[...b,...a]).forEach(x=>M.set(x[key],x));return[...M.values()].filter(x=>!S.del[x[key]])};
-Y.projects=uni(Y.projects,B.study.projects,'id');Y.cards=uni(Y.cards,B.study.cards,'id');S.gen=uni(S.gen,B.gen,'i');loadGen();known=ids();S.t=Math.max(S.t||0,B.t||0)}
+Y.projects=uni(Y.projects,B.study.projects,'id');Y.cards=uni(Y.cards,B.study.cards,'id');S.gen=uni(S.gen,B.gen,'i');
+S.czCustom=both(S.czCustom,B.czCustom);
+const cg=S.czGrammar||{},bg=B.czGrammar||{};S.czGrammar={right:Math.max(cg.right||0,bg.right||0),wrong:Math.max(cg.wrong||0,bg.wrong||0),answers:both(cg.answers,bg.answers)};
+if(B.czMixed&&(!S.czMixed||newer))S.czMixed=B.czMixed;
+const ki=S.knowledge?.items||[],bi=B.knowledge?.items||[],km=new Map();(newer?[...ki,...bi]:[...bi,...ki]).forEach(x=>{if(x?.id)km.set(x.id,x)});S.knowledge={...(newer?S.knowledge:B.knowledge),items:[...km.values()]};
+Object.assign(W,S.czCustom||{});loadGen();known=ids();S.t=Math.max(S.t||0,B.t||0)}
 async function sync(){if(!DB||syncing)return;syncing=true;try{const col='data/users/'+UID,meta=await DB.doc(col+'/meta').get();
 if(!meta.exists&&meta.metadata?.fromCache)throw Error('offline');let old=null;
 if(meta.exists){old=meta.data();let j='';for(let k=0;k<old.n;k++){const d=await DB.doc(`${col}/g${old.g}_${k}`).get();if(!d.exists)throw Error('unvollständig');j+=d.data().s}merge(JSON.parse(j))}
@@ -294,7 +299,26 @@ m.innerHTML='<section id="end"></section>';if(start!=null)add([C[start]]);m.scro
 io=new IntersectionObserver(es=>es.some(e=>e.isIntersecting)&&more(),{root:m,rootMargin:'0px 0px 150% 0px'});io.observe($('end'))};
 const ich=views.Ich;views.Ich=()=>ich()+`<p>Studienkarten im Feed <select data-set="share">${[[0,'keine'],[6,'wenige'],[3,'mittel'],[2,'viele']].map(([v,l])=>`<option value="${v}" ${S.share==v?'selected':''}>${l}</option>`).join('')}</select></p><h3>Sicherung</h3><p id="sync" role="status">${esc(state)}</p>${btn('exp','','Sicherung herunterladen')}<label>Sicherung einlesen<input type="file" id="imp" accept=".json"></label>`;
 document.addEventListener('click',async e=>{const u=e.target.closest('[data-u]')?.dataset.u;if(u==='reload'||u==='gen'){lastGen=0;more()}if(u==='exp'){try{if(!DL)throw 0;await DL.save({filename:`mindlessly-${today()}.json`,data:JSON.stringify(S)})}catch(x){$('sync').textContent='Download nicht möglich oder abgebrochen.'}}});
-document.addEventListener('change',async e=>{if(e.target.id!=='imp')return;try{merge(JSON.parse(await e.target.files[0].text()),true);save();$('sync').textContent='Sicherung eingelesen.'}catch(x){$('sync').textContent='Datei konnte nicht gelesen werden.'}});
+document.addEventListener('change',async e=>{
+ if(e.target.id!=='imp')return;
+ const file=e.target.files?.[0],status=$('sync');if(!file)return;
+ try{
+  const backup=JSON.parse(await file.text());
+  if(!backup||typeof backup!=='object'||!backup.study||typeof backup.study!=='object')throw Error('Keine gültige Mindlessly-Sicherung.');
+  const entries=Array.isArray(backup._files)?backup._files:[];
+  const restored=[];
+  for(const entry of entries){
+   if(!Array.isArray(entry)||entry.length!==2||typeof entry[0]!=='string'||typeof entry[1]!=='string'||!entry[1].startsWith('data:'))throw Error('Eine eingebettete Datei ist beschädigt.');
+   const response=await fetch(entry[1]);if(!response.ok)throw Error('Eine eingebettete Datei konnte nicht gelesen werden.');
+   restored.push([entry[0],await response.blob()]);
+  }
+  for(const[name,blob]of restored)await tx('readwrite',s=>s.put(blob,name));
+  delete backup._files;
+  merge(backup,true);save();
+  if(status)status.textContent='Sicherung eingelesen. '+restored.length+' Dateien wiederhergestellt.';
+ }catch(x){if(status)status.textContent='Import fehlgeschlagen: '+(x.message||'Datei konnte nicht gelesen werden.')}
+ finally{e.target.value=''}
+});
 // ---- Study Guide ----
 const NONE='Nicht zugeordnet',proj=()=>Y.projects.find(x=>x.id===P),hash=t=>{let h=0;for(let i=0;i<t.length;i++)h=h*31+t.charCodeAt(i)|0;return h};
 let queue=Promise.resolve();
@@ -406,7 +430,7 @@ importTopics=async f=>{const p=proj();try{busy='Klausurthemen werden gelesen';dr
 const idb=new Promise(r=>{const q=indexedDB.open('mindlessly',1);q.onupgradeneeded=()=>q.result.createObjectStore('files');q.onsuccess=()=>r(q.result)});
 const tx=async(mode,fn)=>{const s=(await idb).transaction('files',mode).objectStore('files');return new Promise((ok,no)=>{const q=fn(s);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})};
 window.allFiles=async()=>{const k=await tx('readonly',s=>s.getAllKeys()),out=[];for(const n of k){const b=await tx('readonly',s=>s.get(n));out.push([n,await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})])}return out};
-document.addEventListener('change',async e=>{if(e.target.id!=='imp')return;try{for(const[n,u]of JSON.parse(await e.target.files[0].text())._files||[]){const b=await(await fetch(u)).blob();await tx('readwrite',s=>s.put(b,n))}}catch(x){}});
+
 navigator.storage?.persist?.();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 async function extract(f){const n=f.name.toLowerCase(),lines=t=>t.split('\n').map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean),graf=[];let pg=[];
 if(n.endsWith('.pdf')){const d=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;for(let i=1;i<=d.numPages;i++){const t=await(await d.getPage(i)).getTextContent(),l=lines(t.items.map(x=>x.str+(x.hasEOL?'\n':'')).join(''));if(!l.length)graf.push(i);pg.push([i,l])}}
