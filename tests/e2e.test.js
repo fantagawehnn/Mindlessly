@@ -159,7 +159,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await restorePage.locator("#pop").waitFor({state:"visible",timeout:5000});
       await restorePage.locator("#pop [data-u=\"impok\"]").click();
       await restorePage.waitForFunction(()=>document.querySelector("#sync")?.textContent.includes("Sicherung eingelesen"),null,{timeout:10000});
-      await restorePage.locator("nav button").filter({hasText:"Wissensbibliothek"}).click();
+      await restorePage.locator('#nav button[data-route="Sammlung"]').click();\n      await restorePage.locator('.subnav button[data-subview="Wissen"]').click();
       await restorePage.getByRole("heading",{name:"Sicherungs-Testeintrag"}).waitFor();await other.close();
     });
     await t.test("offline reload works after service-worker installation",async()=>{
