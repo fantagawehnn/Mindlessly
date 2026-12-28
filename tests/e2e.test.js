@@ -1,0 +1,215 @@
+import test, { before, after } from "node:test";
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { extname, resolve, sep } from "node:path";
+import { chromium } from "playwright";
+
+const root = process.cwd();
+let server, origin, browser;
+const mime = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
+  ".json": "application/manifest+json",
+  ".png": "image/png",
+  ".ttf": "font/ttf",
+  ".txt": "text/plain; charset=utf-8",
+  ".css": "text/css; charset=utf-8"
+};
+
+before(async () => {
+  server = createServer(async (req, res) => {
+    try {
+      const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+      const file = resolve(root, "." + pathname);
+      if (file !== root && !file.startsWith(root + sep)) {
+        res.writeHead(403).end("Forbidden");
+        return;
+      }
+      const body = await readFile(file);
+      res.writeHead(200, {
+        "Content-Type": mime[extname(file)] || "application/octet-stream",
+        "Cache-Control": "no-store"
+      });
+      res.end(body);
+    } catch {
+      res.writeHead(404).end("Not found");
+    }
+  });
+  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+  origin = `http://127.0.0.1:${server.address().port}/`;
+  browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
+});
+
+after(async () => {
+  await browser?.close();
+  await new Promise(resolve => server?.close(resolve));
+});
+
+async function freshPage() {
+  const context = await browser.newContext({ acceptDownloads: true });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto(origin, { waitUntil: "domcontentloaded" });
+  await page.locator("#boot[hidden]").waitFor({ timeout: 10000 });
+  await page.waitForFunction(() => window.pdfReady && window.JSZip);
+  return { context, page, errors };
+}
+
+function makePdf() {
+  const stream = "BT /F1 18 Tf 20 100 Td (Mindlessly PDF smoke test) Tj ET";
+  const objects = [
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 144] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    `<< /Length ${Buffer.byteLength(stream)} >>\nstream\n${stream}\nendstream`
+  ];
+  let pdf = "%PDF-1.4\n";
+  const offsets = [0];
+  objects.forEach((object, index) => {
+    offsets.push(Buffer.byteLength(pdf));
+    pdf += `${index + 1} 0 obj\n${object}\nendobj\n`;
+  });
+  const xref = Buffer.byteLength(pdf);
+  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+  for (const offset of offsets.slice(1)) pdf += String(offset).padStart(10, "0") + " 00000 n \n";
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return pdf;
+}
+
+test("Mindlessly browser end-to-end", async t => {
+  const { context, page, errors } = await freshPage();
+  try {
+    await t.test("startup, navigation and core libraries", async () => {
+      assert.equal(await page.title(), "Mindlessly");
+      for (const name of ["Feed", "Entdecken", "Gemerkt", "Čeština", "Ich", "Studium", "Wissen"]) {
+        const nav = page.locator("nav button").filter({ hasText: name });
+        await nav.click();
+        await page.locator("main").waitFor();
+        assert.equal(await nav.evaluate(el => el.classList.contains("on")), true, `Navigation ${name} should be active`);
+      }
+      assert.equal(await page.evaluate(() => !!window.pdfjsLib?.getDocument), true, "PDF.js must initialize");
+      assert.equal(await page.evaluate(() => !!window.JSZip?.loadAsync), true, "JSZip must initialize");
+    });
+
+    await t.test("Czech vocabulary create, persist and delete", async () => {
+      await page.locator("nav button").filter({ hasText: "Čeština" }).click();
+      await page.locator("#czword").fill("zkouška");
+      await page.locator("#czmeaning").fill("Prüfung");
+      await page.locator("#czpron").fill("skouschka");
+      await page.locator("#czexample").fill("Zkouška je zítra.");
+      await page.locator("#czadd button[type=submit]").click();
+      await page.getByText("zkouška", { exact: true }).waitFor();
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await page.locator("#boot[hidden]").waitFor();
+      await page.locator("nav button").filter({ hasText: "Čeština" }).click();
+      await page.getByText("zkouška", { exact: true }).waitFor();
+      page.once("dialog", dialog => dialog.accept());
+      await page.locator('[data-czdel="zkouška"]').click();
+      await page.getByText("Du hast noch keine eigenen Wörter hinzugefügt.").waitFor();
+    });
+
+    await t.test("Czech grammar answer is stored", async () => {
+      await page.locator('[data-czg="byt1"][data-choice="0"]').click();
+      assert.match(await page.locator('[data-czgcard="byt1"] .fb').textContent(), /Richtig/);
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await page.locator("#boot[hidden]").waitFor();
+      await page.locator("nav button").filter({ hasText: "Čeština" }).click();
+      assert.match(await page.locator('[data-czgcard="byt1"] .fb').textContent(), /Richtig/);
+    });
+
+    await t.test("knowledge library create, search, edit and delete", async () => {
+      await page.locator("nav button").filter({ hasText: "Wissen" }).click();
+      await page.locator("#ktitle").fill("E2E Testbuch");
+      await page.locator("#kauthor").fill("Test Author");
+      await page.locator("#kyear").fill("2026");
+      await page.locator("#kurl").fill("https://example.com/book");
+      await page.locator("#ksummary").fill("Zusammenfassung für den Browser-Test");
+      await page.locator("#kform button[type=submit]").click();
+      await page.getByRole("heading", { name: "E2E Testbuch" }).waitFor();
+      await page.locator("#ksearch").fill("Testbuch");
+      await page.getByRole("heading", { name: "E2E Testbuch" }).waitFor();
+      await page.locator('[data-kedit]').click();
+      await page.locator("#ktitle").fill("E2E Testbuch bearbeitet");
+      await page.locator("#kform button[type=submit]").click();
+      await page.getByRole("heading", { name: "E2E Testbuch bearbeitet" }).waitFor();
+      page.once("dialog", dialog => dialog.accept());
+      await page.locator('[data-kdel]').click();
+      await page.getByText("Noch keine Einträge. Füge oben dein erstes Buch oder deinen ersten Artikel hinzu.").waitFor();
+    });
+
+    await t.test("study project creation and deletion", async () => {
+      await page.locator("nav button").filter({ hasText: "Studium" }).click();
+      await page.locator("#pn").fill("Browser-Testprojekt");
+      await page.locator('[data-u="new"]').click();
+      await page.getByRole("heading", { name: "Browser-Testprojekt" }).waitFor();
+      assert.equal(await page.locator("#up").count(), 1, "Study document upload must be available");
+      await page.locator('[data-u="drop"]').click();
+      await page.locator('[data-u="drop"]').click();
+      await page.locator("#pn").waitFor();
+      assert.equal(await page.getByRole("heading", { name: "Browser-Testprojekt" }).count(), 0);
+    });
+
+    await t.test("PDF.js extracts text from a real in-memory PDF", async () => {
+      const pdf = makePdf();
+      const bytes = [...Buffer.from(pdf, "binary")];
+      const result = await page.evaluate(async data => {
+        const doc = await window.pdfjsLib.getDocument({ data: new Uint8Array(data) }).promise;
+        const text = await (await doc.getPage(1)).getTextContent();
+        return text.items.map(item => item.str).join(" ");
+      }, bytes);
+      assert.match(result, /Mindlessly PDF smoke test/);
+    });
+
+    await t.test("backup download and restore in a fresh browser profile", async () => {
+      await page.locator("nav button").filter({ hasText: "Wissen" }).click();
+      await page.locator("#ktitle").fill("Sicherungs-Testeintrag");
+      await page.locator("#kform button[type=submit]").click();
+      await page.locator("nav button").filter({ hasText: "Ich" }).click();
+      const downloadPromise = page.waitForEvent("download");
+      await page.getByRole("button", { name: "Sicherung herunterladen" }).click();
+      const download = await downloadPromise;
+      const path = await download.path();
+      assert.ok(path, "Backup download should produce a file");
+      const backup = await readFile(path, "utf8");
+      const parsed = JSON.parse(backup);
+      assert.ok(parsed.knowledge?.items?.some(item => item.title === "Sicherungs-Testeintrag"));
+      const other = await browser.newContext();
+      const restorePage = await other.newPage();
+      await restorePage.goto(origin, { waitUntil: "domcontentloaded" });
+      await restorePage.locator("#boot[hidden]").waitFor();
+      await restorePage.locator("nav button").filter({ hasText: "Ich" }).click();
+      await restorePage.locator("#imp").setInputFiles({
+        name: "mindlessly-test-backup.json",
+        mimeType: "application/json",
+        buffer: Buffer.from(backup)
+      });
+      await restorePage.waitForFunction(() => document.querySelector("#sync")?.textContent.includes("Sicherung eingelesen"), null, { timeout: 10000 });
+      await restorePage.locator("nav button").filter({ hasText: "Wissen" }).click();
+      await restorePage.getByRole("heading", { name: "Sicherungs-Testeintrag" }).waitFor();
+      await other.close();
+    });
+
+    await t.test("offline reload works after service-worker installation", async () => {
+      await page.goto(origin, { waitUntil: "domcontentloaded" });
+      await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await page.locator("#boot[hidden]").waitFor();
+      await context.setOffline(true);
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await page.locator("#boot[hidden]").waitFor({ timeout: 10000 });
+      assert.equal(await page.title(), "Mindlessly");
+      assert.equal(await page.evaluate(() => !!window.pdfjsLib?.getDocument), true);
+      await context.setOffline(false);
+    });
+
+    await t.test("no uncaught browser JavaScript errors", async () => {
+      assert.deepEqual(errors, []);
+    });
+  } finally {
+    await context.close();
+  }
+});
