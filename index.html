@@ -77,10 +77,6 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;m
 .cz-hub-hero .eyebrow{font-size:.72rem;letter-spacing:.12em;font-weight:700;opacity:.72}
 .cz-hub-hero h1{font-size:clamp(2rem,7vw,3rem);line-height:1.04;letter-spacing:-.045em;margin:10px 0}
 .cz-hub-hero p{color:#24232d;opacity:.78;max-width:560px;margin:0}
-.cz-hub-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0 22px}
-.cz-hub-stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;min-width:0}
-.cz-hub-stat b{display:block;font:1.8rem 'Young Serif';line-height:1.1;margin-bottom:4px}
-.cz-hub-stat span{font-size:.78rem;color:var(--mute)}
 .cz-hub-section{border:1px solid var(--line);border-radius:20px;background:var(--card);margin:10px 0;overflow:hidden}
 .cz-hub-section summary{cursor:pointer;list-style:none;padding:17px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
 .cz-hub-section summary::-webkit-details-marker{display:none}
@@ -90,18 +86,18 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;m
 .cz-hub-section-body>h2:first-child,.cz-hub-section-body>h3:first-child{margin-top:8px}
 .cz-hub-section-body .hero{border-radius:16px}
 .cz-hub-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0 20px}
-.cz-hub-shortcuts button{margin:0;min-height:74px;border-radius:17px;padding:12px;text-align:left;background:var(--surface);color:var(--fg);border:1px solid var(--line)}
+.cz-hub-shortcuts button{margin:0;min-height:54px;border-radius:15px;padding:9px;text-align:center;background:var(--surface);color:var(--fg);border:1px solid var(--line);font-size:1.15rem}
 .cz-hub-shortcuts button b{display:block;font-size:.95rem;margin-bottom:3px}
 .cz-hub-shortcuts button small{color:var(--mute);font-size:.75rem}
 .cz-hub-review{background:var(--lime);color:#24232d;border-radius:20px;padding:18px;margin:12px 0 18px}
-.cz-hub-review h2{color:#24232d;margin:4px 0 10px}
+.cz-hub-review-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.cz-hub-review-head small{font-size:.68rem;letter-spacing:.1em;font-weight:800}.cz-hub-review-head span{font-size:.78rem;color:#24232d}.cz-hub-review button{min-height:42px;border-radius:14px}
 .cz-hub-review p{color:#24232d}
 .cz-hub-review section{background:rgba(255,255,255,.55);border-radius:16px;padding:16px}
 .cz-hub-review button{background:#fff;color:#24232d}
 .cz-hub .md-meta{color:var(--mute)}
 .cz-hub .cz-word-list{display:flex;flex-wrap:wrap;gap:7px}
 .cz-hub .cz-word-list button{margin:0;border-radius:999px;padding:7px 11px}
-@media(max-width:460px){.cz-hub-stats{gap:7px}.cz-hub-stat{padding:10px}.cz-hub-stat b{font-size:1.45rem}.cz-hub-shortcuts{gap:6px}.cz-hub-shortcuts button{padding:9px;min-height:68px}.cz-hub-section summary{padding:15px}}
+@media(max-width:460px){.cz-hub-shortcuts{gap:6px}.cz-hub-shortcuts button{padding:9px;min-height:48px}.cz-hub-section summary{padding:15px}}
 
 /* Unified library: one archive for saved feed cards, books, articles and impulses */
 .library-page{max-width:920px;margin:0 auto;padding:8px 0 44px}
@@ -373,7 +369,7 @@ main.discover-mode .discover-feed section[data-c] .cover{min-height:190px}
 .cz-hub-progress-head>span{font-size:.78rem;color:var(--mute)}
 .cz-hub-progress-track{height:9px;border-radius:20px;background:var(--line);overflow:hidden;margin:12px 0 16px}
 .cz-hub-progress-track i{display:block;height:100%;border-radius:20px;background:var(--coral)}
-.cz-hub-progress-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cz-hub-progress-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .cz-hub-progress-grid>div{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:11px}
 .cz-hub-progress-grid b{display:block;font:1.45rem 'Young Serif';line-height:1.15;margin-bottom:5px;overflow-wrap:anywhere}
 .cz-hub-progress-grid span{display:block;font-size:.72rem;color:var(--mute);line-height:1.35}
@@ -395,10 +391,6 @@ main.discover-mode .discover-feed section[data-c] .cover{min-height:190px}
 .library-media-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .library-media-actions button{margin:0;min-height:38px;padding:7px 12px;font-size:.78rem}
 @media(max-width:600px){#library-knowledge-list{grid-template-columns:1fr}.library-cover{height:205px}}
-</style><style>.cz-hub-achievements{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:13px;margin-top:14px}
-.cz-hub-achievements>small{width:100%;font-size:.66rem;font-weight:800;letter-spacing:.1em;color:var(--mute)}
-.cz-hub-achievements>span{display:inline-flex;align-items:center;border-radius:999px;padding:7px 11px;background:var(--lime);color:#24232D;font-size:.74rem;font-weight:700}
-.cz-hub-achievements>p{font-size:.8rem;color:var(--mute);margin:0}
 </style><style>
 /* Quiet visual system: content first, compact type, icon-led actions. */
 .social-home,.discover-feed,.cz-hub,.library-page,.profile-hub{font-size:.92rem}
@@ -433,15 +425,11 @@ main.discover-mode .discover-feed section[data-c] .cover{min-height:190px}
 .discover-feed .actions button[data-a="more"]{font-size:1.15rem}
 .discover-feed .more button{width:auto;height:auto;min-height:36px;padding:7px 10px;border-radius:10px;display:inline-flex}
 .discover-feed .fb{font-size:.82rem;margin:5px 0 0}.discover-empty{padding:24px;text-align:center;color:var(--mute)}
-.cz-hub{padding-bottom:28px}.cz-hub-stats{gap:7px;margin:8px 0 12px}
-.cz-hub-stat{padding:10px;border-radius:14px}.cz-hub-stat b{font-size:1.35rem}.cz-hub-stat span{font-size:.7rem}
 .cz-hub-progress{padding:14px;border-radius:18px;margin:10px 0}
 .cz-hub-progress-head h2{font-size:1.25rem;margin:2px 0}
-.cz-hub-progress-head small,.cz-hub-achievements>small{font-size:.62rem;letter-spacing:.08em}
+ .cz-hub-progress-head small{font-size:.62rem;letter-spacing:.08em}
 .cz-hub-progress-grid{gap:8px;margin-top:10px}.cz-hub-progress-grid b{font-size:1.05rem}
 .cz-hub-progress-grid span{font-size:.68rem;line-height:1.25}
-.cz-hub-achievements{padding-top:9px;margin-top:9px}.cz-hub-achievements>span{padding:5px 8px;font-size:.68rem}
-.cz-hub-achievements>p{font-size:.75rem}
 .cz-hub-shortcuts{gap:8px;margin:10px 0}
 .cz-hub-shortcuts button{min-height:48px;height:48px;padding:0;text-align:center;display:grid;place-items:center;font-size:1.05rem;border-radius:14px}
 .cz-hub-review{padding:12px;margin:10px 0;border-radius:16px}.cz-hub-review section{padding:12px}
@@ -1806,30 +1794,21 @@ function renderCzechLearningHub(){
  const grammarPractice=practiceMarker+(practiceParts[1]||'');
  const due=Object.keys(S.w).filter(w=>S.w[w].due<=Date.now()&&W[w]).length;
  const total=Object.keys(W).length;
- const answered=Object.keys({...S.czGrammar?.answers,...S.czMixed?.answers}).length;
- const review=(wquiz().replace('<section','<div').replace('</section>','</div>'))||(due===0?'<p>Keine Wiederholung fällig. Nutze die Zeit für ein neues Wort oder eine Grammatikregel.</p>':'');
- const grammarTotal=czGrammarQuestions.length;
  const grammarAnswers=Object.values({...S.czGrammar?.answers,...S.czMixed?.answers});
+ const grammarTotal=czGrammarQuestions.length;
  const grammarRight=grammarAnswers.filter(answer=>answer?.ok).length;
- const grammarWrong=grammarAnswers.length-grammarRight;
  const grammarAccuracy=grammarAnswers.length?Math.round(grammarRight/grammarAnswers.length*100):0;
  const wordsPracticed=Object.keys(S.w).filter(w=>W[w]&&(S.w[w].box||0)>0).length;
  const known=Object.keys(S.w).filter(w=>(S.w[w].box||0)>=3).length;
  const wordProgress=Math.round(known/Math.max(1,total)*100);
- const hasLearningProgress=wordsPracticed>0||grammarAnswers.length>0;
- const achievements=[
-  wordsPracticed>=1?'Erste Wörter geübt':'',
-  known>=5?'5 Wörter gefestigt':'',
-  grammarRight>=1?'Erste Grammatikfrage richtig':'',
-  grammarAnswers.length>=10?'10 Grammatikfragen beantwortet':''
- ].filter(Boolean);
+ const review=due?wquiz():'<button type="button" data-cz-open="words" aria-label="Wortschatz öffnen" title="Wortschatz öffnen">Aa</button>';
  return '<div class="cz-hub">'+
- '<div class="cz-hub-progress"><div class="cz-hub-progress-head"><div><small>FORTSCHRITT</small><h2>'+wordProgress+' %</h2></div><span>'+known+' / '+total+'</span></div><div class="cz-hub-progress-track"><i style="width:'+wordProgress+'%"></i></div><div class="cz-hub-progress-grid"><div><b>'+wordsPracticed+'</b><span>Wörter aktiv geübt</span></div><div><b>'+known+'</b><span>Wörter gefestigt</span></div><div><b>'+grammarAnswers.length+' / '+grammarTotal+'</b><span>Grammatikfragen beantwortet</span></div><div><b>'+grammarAccuracy+' %</b><span>Grammatik-Trefferquote · '+grammarRight+' richtig, '+grammarWrong+' falsch</span></div></div><div class="cz-hub-achievements"><small>DEINE ERFOLGE</small>'+(achievements.length?achievements.map(item=>'<span>'+esc(item)+'</span>').join(''):'<p>Deine ersten Erfolge erscheinen hier, sobald du Wörter übst oder Grammatikfragen beantwortest.</p>')+'</div></div>'+
+ '<div class="cz-hub-progress"><div class="cz-hub-progress-head"><div><small>FORTSCHRITT</small><h2>Wortschatz</h2></div><span>'+known+' / '+total+' gefestigt</span></div><div class="cz-hub-progress-track"><i style="width:'+wordProgress+'%"></i></div><div class="cz-hub-progress-grid"><div><b>'+wordsPracticed+'</b><span>Wörter geübt</span></div><div><b>'+due+'</b><span>Fällig</span></div><div><b>'+grammarAccuracy+' %</b><span>Grammatik richtig</span></div></div></div>'+
  '<div class="cz-hub-shortcuts"><button type="button" data-cz-open="words" aria-label="Wortschatz" title="Wortschatz">Aa</button><button type="button" data-cz-open="theory" aria-label="Grammatik" title="Grammatik">文</button><button type="button" data-cz-open="practice" aria-label="Üben" title="Üben">✓</button></div>'+
- '<section class="cz-hub-review"><small>DEIN NÄCHSTER LERNSCHRITT</small><h2>'+(due?'Wiederhole deine fälligen Wörter.':'Bleib mit einer kurzen Übung dran.')+'</h2>'+review+'</section>'+
- '<details class="cz-hub-section" id="cz-words"><summary>Wortschatz & eigene Wörter <span>'+total+' Wörter</span></summary><div class="cz-hub-section-body">'+vocabulary+ownWords+'</div></details>'+
+ '<section class="cz-hub-review"><div class="cz-hub-review-head"><small>WIEDERHOLUNG</small><span>'+due+' fällig</span></div>'+review+'</section>'+
+ '<details class="cz-hub-section" id="cz-words"><summary>Wortschatz <span>'+total+' Wörter</span></summary><div class="cz-hub-section-body">'+vocabulary+ownWords+'</div></details>'+
  '<details class="cz-hub-section" id="cz-theory"><summary>Grammatik verstehen</summary><div class="cz-hub-section-body">'+grammarTheory+'</div></details>'+
- '<details class="cz-hub-section" id="cz-practice"><summary>Grammatik trainieren <span>'+answered+' / '+grammarTotal+'</span></summary><div class="cz-hub-section-body">'+grammarPractice+'</div></details>'+
+ '<details class="cz-hub-section" id="cz-practice"><summary>Grammatik üben <span>'+grammarAnswers.length+' / '+grammarTotal+'</span></summary><div class="cz-hub-section-body">'+grammarPractice+'</div></details>'+
  '</div>';
 }
 function refreshCzechProgress(){
@@ -1840,32 +1819,17 @@ function refreshCzechProgress(){
  const practiced=Object.keys(S.w).filter(w=>W[w]&&(S.w[w].box||0)>0).length;
  const answers=Object.values({...S.czGrammar?.answers,...S.czMixed?.answers});
  const right=answers.filter(answer=>answer?.ok).length;
- const wrong=answers.length-right;
  const accuracy=answers.length?Math.round(right/answers.length*100):0;
  const pct=Math.round(known/Math.max(1,total)*100);
- const hasProgress=practiced>0||answers.length>0;
  const metrics=panel.querySelectorAll('.cz-hub-progress-grid b');
- [practiced,known,answers.length+'/'+czGrammarQuestions.length,accuracy+' %'].forEach((value,index)=>{if(metrics[index])metrics[index].textContent=value});
- const heading=panel.querySelector('.cz-hub-progress-head h2');
- if(heading)heading.textContent=hasProgress?'Du machst Fortschritte.':'Dein Lernstart.';
+ [practiced,due,accuracy+' %'].forEach((value,index)=>{if(metrics[index])metrics[index].textContent=value});
  const percent=panel.querySelector('.cz-hub-progress-head>span');
- if(percent)percent.textContent=pct+' % Wortschatz gefestigt';
+ if(percent)percent.textContent=known+' / '+total+' gefestigt';
  const bar=panel.querySelector('.cz-hub-progress-track i');if(bar)bar.style.width=pct+'%';
- const detail=metrics[3]?.nextElementSibling;
- if(detail)detail.textContent='Grammatik-Trefferquote · '+right+' richtig, '+wrong+' falsch';
- const achievements=[
-  practiced>=1?'Erste Wörter geübt':'',
-  known>=5?'5 Wörter gefestigt':'',
-  right>=1?'Erste Grammatikfrage richtig':'',
-  answers.length>=10?'10 Grammatikfragen beantwortet':''
- ].filter(Boolean);
- const achievementHost=panel.querySelector('.cz-hub-achievements');
- if(achievementHost)achievementHost.innerHTML='<small>DEINE ERFOLGE</small>'+(achievements.length?achievements.map(item=>'<span>'+esc(item)+'</span>').join(''):'<p>Deine ersten Erfolge erscheinen hier, sobald du Wörter übst oder Grammatikfragen beantwortest.</p>');
- const topStats=document.querySelectorAll('.cz-hub-stats .cz-hub-stat');
- if(topStats[1])topStats[1].querySelector('b').textContent=known;
- if(topStats[2])topStats[2].querySelector('b').textContent=due;
- const practice=document.querySelector('[data-cz-open="practice"] small');
- if(practice)practice.textContent=answers.length+' Aufgaben beantwortet';
+ const reviewHead=document.querySelector('.cz-hub-review-head>span');
+ if(reviewHead)reviewHead.textContent=due+' fällig';
+ const practiceCount=document.querySelector('#cz-practice summary span');
+ if(practiceCount)practiceCount.textContent=answers.length+'/'+czGrammarQuestions.length;
 }
 views.Čeština=renderCzechLearningHub;
 document.addEventListener('click',e=>{

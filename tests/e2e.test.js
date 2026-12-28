@@ -70,6 +70,10 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(await page.locator('.subnav button[aria-current="page"]').textContent(),"Tschechisch");
       await page.locator(".cz-hub-progress").waitFor();
       assert.equal(await page.locator(".cz-hub-stats").count(),0,"Repeated progress tiles should be removed");
+      assert.equal(await page.locator(".cz-hub-progress-grid > div").count(),3,"Learning progress should show only three non-duplicated metrics");
+      assert.equal(await page.locator(".cz-hub-achievements").count(),0,"Duplicate achievement copy should be removed");
+      await page.locator(".cz-hub-review [data-cz-open=\"words\"]").waitFor();
+      assert.equal(await page.locator(".cz-hub-review h2").count(),0,"The next action should not be surrounded by explanatory text");
       await page.locator("#cz-words").waitFor();
       await page.locator("#cz-theory").waitFor();
       await page.locator("#cz-practice").waitFor();
@@ -95,7 +99,6 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator(".cz-hub-progress").waitFor();
       assert.ok(await page.locator(".cz-hub-progress").evaluate(el=>el.getBoundingClientRect().height>100),"Learning progress should be visible as a real section");
       assert.equal(await page.locator(".cz-hub-hero").count(),0,"Learning should start with the actual learning controls, not an explanatory hero");
-      await page.locator(".cz-hub-achievements").waitFor();
       await page.goBack();
       await page.goBack();
       await page.goBack();
@@ -242,8 +245,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#cz-practice > summary').click();
       await page.locator('[data-czg="byt1"][data-choice="0"]').click();
       assert.match(await page.locator('[data-czgcard="byt1"] .fb').textContent(),/Richtig/);
-      assert.match(await page.locator(".cz-hub-progress-grid b").nth(2).textContent(),/1\s*\/\s*\d+/,"Learning progress should update immediately after a correct answer");
-      await page.locator(".cz-hub-achievements").getByText("Erste Grammatikfrage richtig").waitFor();
+      assert.equal(await page.locator(".cz-hub-progress-grid b").nth(2).textContent(),"100 %","Grammar accuracy should update immediately after a correct answer");
+      assert.match(await page.locator("#cz-practice summary").textContent(),/1\s*\/\s*\d+/,"The grammar section counter should update immediately");
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
       await page.locator('.subnav button[data-subview="Čeština"]').click();
       await page.locator('#cz-practice > summary').click();
