@@ -178,7 +178,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
       await page.getByRole("heading",{name:"Test Book"}).waitFor();
       await context.setOffline(true);
-      await page.locator("#discover-root [data-topic-back]").click();
+      await page.locator("#discover-root [data-topic-back]").first().click();
       await page.locator('[data-topic="Bücher"]').click();
       await page.getByRole("heading",{name:"Die 1%-Methode"}).waitFor();
       await context.setOffline(false);
@@ -264,7 +264,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator(".md-topic-grid").waitFor();
       await page.locator('[data-topic="Wissen"]').click();
       await page.locator('#discover-root [data-save="imp-01"]').click();
-      await page.locator("#discover-root [data-topic-back]").click();
+      await page.locator("#discover-root [data-topic-back]").first().click();
       await page.locator('[data-topic="Bücher"]').click();
       await page.locator('#discover-root [data-save="seed-atomic-habits"]').click();
       await page.locator('#nav button[data-route="Sammlung"]').click();
