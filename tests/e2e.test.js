@@ -137,7 +137,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('[data-feed-filter="Alle"]').evaluate(el=>el.click());
       await page.locator('[data-discover-mode="archive"]').evaluate(el=>el.click());
       await page.locator('#discover-root [data-tab="Magazin"]').waitFor();
-      await page.getByRole("heading",{name:"Entdecken"}).waitFor();
+      await page.locator("#discover-root .md-tabs").waitFor();
       await page.locator('[data-interest="Sport"]').click();
       assert.equal(await page.locator('[data-interest="Sport"]').getAttribute("aria-pressed"),"true");
       await page.locator("[data-sort=\"title\"]").click();
@@ -146,7 +146,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("[data-personal-feed]").click();
       await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
       await page.getByRole("heading",{name:"Training adaptation and recovery"}).waitFor();
-      await page.getByText(/passende Beiträge aus 1 Themenbereichen gefunden/).waitFor();
+      await page.waitForFunction(()=>document.querySelector("#discover-root [data-status]")?.textContent.includes("passende Beiträge aus 1 Themenbereichen gefunden"));
       await page.locator('[data-search]').fill("Superkompensation");
       await page.locator('[data-search-go]').click();
       await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
