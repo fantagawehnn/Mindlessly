@@ -37,6 +37,9 @@ section[data-q] button,section[data-wq] button{display:block;width:100%;text-ali
 .hero{display:flex;gap:24px;margin:16px 0 32px}.hero b{display:block;font:2.5rem 'Young Serif'}
 @media(min-width:900px){section[data-c]{max-width:1040px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px}.cover{height:calc(100% - 48px);border-radius:32px}.book{margin:0 40px}.edit{justify-content:center}}
 details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;margin-bottom:8px}label{display:block;margin-bottom:8px}#boot{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--bg);color:var(--fg);font-size:1.05rem}#boot[hidden]{display:none}
+
+/* Mindlessly: tabbed learning workspace */
+.dash{max-width:900px;margin:auto}.dash-intro{padding:10px 0 22px}.dash-intro h2{font-size:clamp(2.2rem,8vw,3.2rem);margin-bottom:8px}.dash-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 26px}.dash-card{border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--card);min-width:0}.dash-card h3{font-size:1.2rem;margin:0 0 8px}.dash-card p:last-child{margin-bottom:0}.dash-card .metric{font:2rem 'Young Serif';display:block;line-height:1.15;margin:4px 0}.dash-wide{grid-column:1/-1}.dash-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.dash-actions button,.topic-chips button{margin:0}.topic-chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.topic-chips button{border-radius:24px;padding:8px 13px}.topic-chips button.on{background:var(--fg);color:var(--bg)}.dash-search{position:relative;margin:14px 0}.dash-search input{margin:0}.search-results{border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:8px;background:var(--card)}.search-results p{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}.search-results p:last-child{border:0}.search-results button{margin:0;text-align:left;width:100%}.progress-line{height:9px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 12px}.progress-line i{display:block;height:100%;background:var(--buoy);border-radius:9px}.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:24px 0 10px}.section-head h3{margin:0}.muted-note{color:var(--mute);font-size:.9rem}.collection-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}.collection-stats>div{border:1px solid var(--line);border-radius:16px;padding:12px}.collection-stats b{display:block;font:1.7rem 'Young Serif'}.empty-note{padding:18px;border:1px dashed var(--line);border-radius:16px;color:var(--mute)}@media(max-width:420px){.dash-grid{gap:8px}.dash-card{padding:13px}.collection-stats>div{padding:9px}.collection-stats b{font-size:1.4rem}}@media(min-width:900px){.dash{padding:8px 12px}.dash-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <style>@font-face{font-family:'Young Serif';src:url(lib/YoungSerif-Regular.ttf)}@font-face{font-family:Figtree;src:url(lib/InstrumentSans-Regular.ttf)}@font-face{font-family:Figtree;font-weight:600;src:url(lib/InstrumentSans-Bold.ttf)}</style><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><script src="lib/jszip.min.js"></script>
 <script type="module">window.pdfReady=import('./lib/pdf.min.mjs').then(p=>{p.GlobalWorkerOptions.workerSrc=new URL('./lib/pdf.worker.min.mjs',import.meta.url).href;window.pdfjsLib=p;return p}).catch(e=>{console.error('Mindlessly: PDF-Modul konnte nicht geladen werden.',e);throw e})</script>
@@ -1013,5 +1016,119 @@ function lib(){const q=($('lq')?.value||'').toLowerCase(),k=$('lk')?.value||'';c
 return a.map(c=>`<p><button data-open="${c.i}">${c.h}</button><small>${c.t}, ${c.k}</small><textarea data-note="${c.i}" aria-label="Notiz" placeholder="Deine Notiz">${esc(S.note[c.i]||'')}</textarea><input data-tag="${c.i}" aria-label="Sammlungen" placeholder="Sammlungen, z. B. Klausur, Bachelorarbeit" value="${esc(S.tags?.[c.i]||'')}"></p>`).join('')||'<p>Keine Treffer. Speichere Karten im Feed.</p>'}
 views.Gemerkt=()=>`<h2>Deine Bibliothek</h2><input id="lq" placeholder="Suchen" aria-label="Suchen"><select id="lk" aria-label="Thema"><option value="">Alle Themen</option>${T.map(t=>`<option>${t}</option>`).join('')}</select><p>${[...new Set(Object.values(S.tags||{}).join(',').split(',').map(x=>x.replace(/["<&]/g,'').trim()).filter(Boolean))].map(t=>`<button data-coll="${esc(t)}">${esc(t)}</button>`).join('')}</p><div id="lib">${lib()}</div>`;
 document.addEventListener('input',e=>{const n=e.target.dataset.note;if(n!=null){S.note[n]=e.target.value;save()}if(['lq','lk'].includes(e.target.id))$('lib').innerHTML=lib()});
+
+/* ---- Tab-Ausbau: Start-Dashboard, Entdecken, Sammlung und Profil ---- */
+S.exploreCategory??='Alle';
+S.exploreTime??='Alle';
+function discoverPool(){
+ const q=String($('find')?.value||'').trim().toLocaleLowerCase();
+ return C.filter(c=>{
+  const category=S.exploreCategory==='Alle'||c.t===S.exploreCategory;
+  const hay=[c.h,c.q,c.x,c.e,c.m,c.s,c.k].join(' ').toLocaleLowerCase();
+  const search=!q||hay.includes(q);
+  const words=[c.q,c.x,c.e,c.m].join(' ').trim().split(/\s+/).filter(Boolean).length;
+  const mins=Math.max(2,Math.ceil(words/180));
+  const time=S.exploreTime==='Alle'||(S.exploreTime==='2'&&mins<=2)||(S.exploreTime==='5'&&mins<=5)||(S.exploreTime==='10'&&mins<=10);
+  return category&&search&&time&&!S.no[c.i]&&S.weight[c.t]!==0;
+ }).sort((a,b)=>{
+  const aw=(S.weight[a.t]??1)+(S.like[a.i]?1:0)+(S.read[a.i]?-.4:0);
+  const bw=(S.weight[b.t]??1)+(S.like[b.i]?1:0)+(S.read[b.i]?-.4:0);
+  return bw-aw;
+ });
+}
+function renderDiscoverResults(){
+ const el=$('res');if(!el)return;
+ const items=discoverPool();
+ el.innerHTML=items.length?list(items.slice(0,40)):'<div class="empty-note">Keine passenden Inhalte. Ändere die Filter oder suche nach einem anderen Begriff.</div>';
+}
+views.Entdecken=()=>'<div class="dash"><div class="dash-intro"><small>NEUES WISSEN FINDEN</small><h2>Entdecken</h2><p>Folge deiner Neugier. Vertiefe ein Thema oder lass dich überraschen.</p></div>'+
+ '<div class="dash-search"><input id="find" placeholder="Thema, Frage oder Begriff suchen" aria-label="Inhalte entdecken"><div id="globalSearchResults" class="search-results" hidden></div></div>'+
+ '<div class="section-head"><h3>Themenwelten</h3><span class="muted-note">Wähle deinen Fokus</span></div><div class="topic-chips">'+['Alle',...T].map(t=>'<button type="button" data-explore-category="'+esc(t)+'" class="'+(S.exploreCategory===t?'on':'')+'">'+esc(t)+'</button>').join('')+'</div>'+
+ '<div class="section-head"><h3>Wie viel Zeit hast du?</h3></div><div class="topic-chips">'+[['Alle','Alle'],['2','Bis 2 Min.'],['5','Bis 5 Min.'],['10','Bis 10 Min.']].map(([v,l])=>'<button type="button" data-explore-time="'+v+'" class="'+(S.exploreTime===v?'on':'')+'">'+l+'</button>').join('')+'</div>'+
+ '<div class="section-head"><h3>Für dich ausgewählt</h3><span class="muted-note">'+discoverPool().length+' Inhalte</span></div><div id="res">'+list(discoverPool().slice(0,40))+'</div>'+
+ '<div class="dash-actions"><button type="button" data-random-discover>Überrasch mich</button><button type="button" data-feed-open>Zum Wissensfeed</button></div></div>';
+function dashboard(){
+ roll();
+ const dueWords=Object.keys(S.w).filter(w=>W[w]&&S.w[w].due<=Date.now()).length;
+ const dueStudy=Y.cards.filter(c=>c.ok&&Y.st[c.id]?.due<=Date.now()).length;
+ const saved=C.filter(c=>S.save[c.i]).length;
+ const read=Object.keys(S.read).length;
+ const books=kItems().filter(x=>x.type==='book').length;
+ const papers=kItems().filter(x=>x.type==='article').length;
+ const todayIndex=Math.floor(Date.now()/DAY)%Math.max(1,C.length);
+ const impulse=C[todayIndex];
+ const pct=Math.min(100,Math.round((S.n/Math.max(1,S.goal))*100));
+ const projectCount=Y.projects.length;
+ return '<div class="dash"><div class="dash-intro"><small>'+new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'}).toUpperCase()+'</small><h2>Was möchtest du heute entdecken?</h2><p>Ein kleiner Schritt reicht. Dein Wissen wächst mit jeder bewussten Lerneinheit.</p></div>'+
+ '<div class="dash-search"><input id="globalSearch" placeholder="Alles durchsuchen: Wissen, Bücher, Wörter, Lernprojekte …" aria-label="Mindlessly durchsuchen"><div id="globalSearchResults" class="search-results" hidden></div></div>'+
+ '<div class="dash-grid">'+
+ '<article class="dash-card dash-wide"><small>DEIN TAGESZIEL</small><span class="metric">'+S.n+' / '+S.goal+'</span><div class="progress-line"><i style="width:'+pct+'%"></i></div><p class="muted-note">'+(pct>=100?'Tagesziel erreicht – gönn dir eine Pause.':(S.goal-S.n)+' kleine Lernschritte bis zu deinem Ziel.')+'</p><div class="dash-actions"><button type="button" data-feed-open>Wissensfeed öffnen</button><button type="button" data-go-view="Entdecken">Etwas Neues entdecken</button></div></article>'+
+ '<article class="dash-card"><small>WIEDERHOLEN</small><span class="metric">'+(dueWords+dueStudy)+'</span><p>Fällige Lerninhalte'+(dueWords?' · '+dueWords+' Wörter':'')+(dueStudy?' · '+dueStudy+' Lernkarten':'')+'</p><button type="button" data-go-view="Čeština">Jetzt lernen</button></article>'+
+ '<article class="dash-card"><small>DEINE SAMMLUNG</small><span class="metric">'+(saved+books+papers)+'</span><p>'+saved+' gespeicherte Karten · '+books+' Bücher · '+papers+' Artikel</p><button type="button" data-go-view="Gemerkt">Sammlung öffnen</button></article>'+
+ '<article class="dash-card"><small>LERNPROJEKTE</small><span class="metric">'+projectCount+'</span><p>'+Y.cards.filter(c=>c.ok).length+' aktive Lernkarten</p><button type="button" data-go-view="Studium">Lernprojekte öffnen</button></article>'+
+ '<article class="dash-card"><small>WISSENSWEG</small><span class="metric">'+read+'</span><p>Gelesene Wissenskarten insgesamt</p><span class="muted-note">'+streak()+' Tage Lernserie</span></article></div>'+
+ '<div class="section-head"><h3>Dein Impuls für heute</h3><span class="muted-note">Täglich wechselnd</span></div>'+
+ (impulse?'<article class="dash-card"><small>'+esc(impulse.t)+' · '+esc(impulse.k)+'</small><h3>'+esc(impulse.h)+'</h3><p>'+esc(plain(impulse.x))+'</p><button type="button" data-open="'+impulse.i+'">Mehr erfahren</button></article>':'')+
+ '<div class="section-head"><h3>Direkt weitermachen</h3></div><div class="dash-actions"><button type="button" data-go-view="Čeština">Tschechisch üben</button><button type="button" data-go-view="Studium">Lernprojekt fortsetzen</button><button type="button" data-go-view="Wissen">Bücher und Artikel</button></div>'+
+ '<p class="muted-note">Deine persönlichen Inhalte und Fortschritte bleiben lokal auf diesem Gerät gespeichert.</p></div>';
+}
+const oldCzechView=views['Čeština'];
+views['Čeština']=()=>'<div class="dash-card" style="margin-bottom:18px"><small>SPRACHLERNEN</small><h3>Tschechisch Schritt für Schritt</h3><p>Wortschatz aufbauen, Grammatik verstehen und Wörter aktiv abrufen.</p><div class="collection-stats"><div><b>'+Object.keys(S.w).length+'</b><small>Wörter gesammelt</small></div><div><b>'+Object.keys(S.w).filter(w=>S.w[w].box>=3).length+'</b><small>Relativ sicher</small></div><div><b>'+Object.keys(S.w).filter(w=>S.w[w].due<=Date.now()).length+'</b><small>Wiederholen</small></div></div></div>'+oldCzechView();
+const oldStudyView=views.Studium;
+views.Studium=()=>'<div class="dash-card" style="margin-bottom:18px"><small>AKTIVES LERNEN</small><h3>Deine Lernprojekte</h3><p>Arbeite mit deinen Unterlagen, prüfe dein Wissen und erkenne offene Wissenslücken.</p><div class="collection-stats"><div><b>'+Y.projects.length+'</b><small>Projekte</small></div><div><b>'+Y.cards.filter(c=>c.ok).length+'</b><small>Aktive Karten</small></div><div><b>'+Y.cards.filter(c=>c.ok&&Y.st[c.id]?.due<=Date.now()).length+'</b><small>Fällig</small></div></div></div>'+oldStudyView();
+const oldSavedView=views.Gemerkt;
+views.Gemerkt=()=>'<div class="dash"><div class="dash-intro"><small>DEIN PERSÖNLICHES ARCHIV</small><h2>Gespeicherte Inhalte</h2><p>Bewahre Erkenntnisse auf, ergänze eigene Gedanken und finde sie später wieder.</p></div><div class="collection-stats"><div><b>'+C.filter(c=>S.save[c.i]).length+'</b><small>Wissenskarten</small></div><div><b>'+kItems().filter(x=>x.type==='book').length+'</b><small>Bücher</small></div><div><b>'+kItems().filter(x=>x.type==='article').length+'</b><small>Artikel</small></div></div><div class="dash-actions"><button type="button" data-go-view="Wissen">Zur Wissensbibliothek</button><button type="button" data-go-view="Entdecken">Neue Inhalte finden</button></div>'+oldSavedView()+'</div>';
+const oldKnowledgeView=views.Wissen;
+views.Wissen=()=>oldKnowledgeView().replace('<h2>Wissenswelt</h2>','<h2>Wissensbibliothek</h2><p class="muted-note">Bücher und wissenschaftliche Artikel mit eigenen Zusammenfassungen, Erkenntnissen und kritischer Einordnung.</p>');
+const oldProfileView=views.Ich;
+views.Ich=()=>{
+ const activeDays=(S.days||[]).filter(d=>{const dt=new Date(d+'T12:00:00');return (Date.now()-dt.getTime())<=7*DAY}).length;
+ const words=Object.keys(S.w).length,mastered=Object.keys(S.w).filter(w=>S.w[w].box>=3).length;
+ const accuracy=S.asked?Math.round(S.right/S.asked*100):0;
+ const extra='<div class="dash-card" style="margin-bottom:18px"><small>DEINE ENTWICKLUNG</small><h3>Lernen statt nur konsumieren</h3><div class="collection-stats"><div><b>'+Object.keys(S.read).length+'</b><small>Gelesene Karten</small></div><div><b>'+words+'</b><small>Tschechische Wörter</small></div><div><b>'+activeDays+'</b><small>Aktive Tage · 7 Tage</small></div></div><p class="muted-note">'+(S.asked?accuracy+' % richtige Antworten in bisherigen Quizfragen.':'Noch keine Quizdaten vorhanden. Starte mit einer kurzen Übung.')+'</p><div class="dash-actions"><button type="button" data-go-view="Gemerkt">Sammlung ansehen</button><button type="button" data-go-view="Entdecken">Interessen entdecken</button></div></div>';
+ return oldProfileView().replace('<h2>Mein Wissen</h2>', '<h2>Profil und Fortschritt</h2>'+extra);
+};
+function globalSearchRender(value){
+ const host=$('globalSearchResults');if(!host)return;
+ const q=String(value||'').trim().toLocaleLowerCase();
+ if(!q){host.hidden=true;host.innerHTML='';return}
+ const cards=C.filter(c=>[c.h,c.t,c.k,c.q,c.x,c.e,c.m,c.s].join(' ').toLocaleLowerCase().includes(q)).slice(0,5);
+ const books=kItems().filter(x=>[x.title,x.author,x.summary,x.central,x.notes].join(' ').toLocaleLowerCase().includes(q)).slice(0,4);
+ const words=Object.keys(W).filter(w=>(w+' '+W[w].d+' '+W[w].s).toLocaleLowerCase().includes(q)).slice(0,4);
+ const projects=Y.projects.filter(p=>String(p.name||'').toLocaleLowerCase().includes(q)).slice(0,3);
+ let html='';
+ if(cards.length)html+='<small>WISSENSKARTEN</small>'+cards.map(c=>'<p><button type="button" data-open="'+c.i+'">'+esc(c.h)+' <small>'+esc(c.t)+'</small></button></p>').join('');
+ if(books.length)html+='<small>BÜCHER UND ARTIKEL</small>'+books.map(x=>'<p><button type="button" data-go-view="Wissen">'+esc(x.title)+' <small>'+(x.type==='book'?'Buch':'Artikel')+'</small></button></p>').join('');
+ if(words.length)html+='<small>TScheCHISCH</small>'+words.map(w=>'<p><button type="button" data-go-view="Čeština">'+esc(w)+' – '+esc(W[w].d)+'</button></p>').join('');
+ if(projects.length)html+='<small>LERNPROJEKTE</small>'+projects.map(p=>'<p><button type="button" data-open-project="'+esc(p.id)+'">'+esc(p.name)+'</button></p>').join('');
+ host.innerHTML=html||'<p class="muted-note">Keine Treffer in deinen Inhalten gefunden.</p>';host.hidden=false;
+}
+document.addEventListener('input',e=>{
+ if(e.target.id==='globalSearch')globalSearchRender(e.target.value);
+ if(e.target.id==='find')renderDiscoverResults();
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.goView){show(b.dataset.goView);return}
+ if(b.hasAttribute('data-feed-open')){feed();return}
+ if(b.dataset.randomDiscover){const a=discoverPool();if(a.length) {show('Feed');feed(a[Math.floor(Math.random()*a.length)].i)}return}
+ if(b.dataset.exploreCategory!==undefined){S.exploreCategory=b.dataset.exploreCategory;save();show('Entdecken');return}
+ if(b.dataset.exploreTime!==undefined){S.exploreTime=b.dataset.exploreTime;save();show('Entdecken');return}
+ if(b.dataset.openProject){P=b.dataset.openProject;R=null;show('Studium');return}
+});
+const oldShow=show;
+show=function(v,options={}){
+ const aliases={Start:'Feed',Lernen:'Čeština',Sammlung:'Gemerkt',Profil:'Ich'};const resolved=aliases[v]||v;
+ if(resolved==='Feed'){
+  if(activeView&&activeView!=='Feed')viewScroll[activeView]=m.scrollTop;
+  $('pop').hidden=true;obs?.disconnect();activeView='Feed';
+  [...$('nav').querySelectorAll('[data-route]')].forEach(b=>{const on=b.dataset.route==='Start';b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  m.className='';m.innerHTML='<div class="pad">'+dashboard()+'</div>';m.scrollTop=viewScroll.Feed||0;
+  const hash='#Feed';if(options.replace)history.replaceState({mindlesslyView:'Feed'},'',hash);else if(options.pop!==true&&history.state?.mindlesslyView!=='Feed')history.pushState({mindlesslyView:'Feed'},'',hash);
+  return;
+ }
+ return oldShow(v,options);
+};
+
 hd();let initialView='Feed';try{const candidate=decodeURIComponent(location.hash.slice(1));if(views[candidate])initialView=candidate}catch{}show(initialView,{replace:true});
 </script></body></html>
