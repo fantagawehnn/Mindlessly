@@ -1,0 +1,12 @@
+{
+  "name": "mindlessly",
+  "version": "0.9.0",
+  "private": true,
+  "description": "Offline-first personal learning and knowledge app",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
