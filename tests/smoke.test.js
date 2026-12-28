@@ -7,6 +7,7 @@ const root = process.cwd();
 const html = readFileSync(join(root, "index.html"), "utf8");
 const sw = readFileSync(join(root, "sw.js"), "utf8");
 const api = readFileSync(join(root, "api", "ai.js"), "utf8");
+const localAI = readFileSync(join(root, "local-ai", "server.js"), "utf8");
 const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
 
 function mainInlineScript(source) {
@@ -69,13 +70,23 @@ test("backup restore includes personal learning areas and OCR is connected", () 
   assert.match(html, /Import fehlgeschlagen:/);
 });
 
-test("cloud AI backend parses and exposes source-backed generation routes", () => {
+test("book search endpoint parses and does not run paid cloud generation", () => {
   assert.doesNotThrow(() => new Function(api));
   assert.match(api, /book-search/);
-  assert.match(api, /generate-book/);
-  assert.match(api, /generate-feed/);
-  assert.match(api, /AI_GATEWAY_API_KEY/);
+  assert.match(api, /Diese Funktion wird nicht über die Cloud ausgeführt/);
   assert.doesNotMatch(html, /AI_GATEWAY_API_KEY|VERCEL_OIDC_TOKEN/);
+});
+
+test("optional local Ollama bridge parses and exposes authenticated generation", () => {
+  assert.doesNotThrow(() => new Function(localAI));
+  assert.match(localAI, /MINDLESSLY_AI_TOKEN/);
+  assert.match(localAI, /generate-book/);
+  assert.match(localAI, /generate-feed/);
+  assert.match(localAI, /OLLAMA_URL/);
+  assert.match(html, /mindlessly-ai-bridge/);
+  assert.match(html, /localAIRequest/);
+  assert.match(html, /ai-config/);
+  assert.match(html, /ai-test/);
 });
 
 test("book search and long-form AI cards are connected to the UI", () => {
