@@ -157,16 +157,19 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('[data-discover-mode="archive"]').click();
       await page.locator("#discover-root").waitFor();
       await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator('[data-cz-module="vocab"] summary').waitFor();
+      await page.locator('[data-cz-module="basics"] summary').waitFor();
       await page.locator('.subnav button[data-subview="Studium"]').click();
       await page.locator(".czech-bridge").waitFor();
       await page.locator('#nav button[data-route="Sammlung"]').click();
-      await page.locator(".czech-bridge").waitFor();
+      await page.locator(".czech-bridge").waitFor({state:"detached"});
       await page.locator('#nav button[data-route="Profil"]').click();
-      await page.locator(".czech-bridge").waitFor();
+      await page.locator(".czech-bridge").waitFor({state:"detached"});
     });
     await t.test("Czech vocabulary create, persist and delete",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('.subnav button[data-subview="Čeština"]').click();
+      await page.locator('[data-cz-module="vocab"] summary').click();
       await page.locator("#czword").fill("zkouška");await page.locator("#czmeaning").fill("Prüfung");
       await page.locator("#czpron").fill("skouschka");await page.locator("#czexample").fill("Zkouška je zítra.");
       await page.locator("#czadd button[type=submit]").click();
@@ -174,6 +177,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('.subnav button[data-subview="Čeština"]').click();
+      await page.locator('[data-cz-module="vocab"] summary').click();
       await page.locator("[data-czdel=\"zkouška\"]").waitFor();
       page.once("dialog",dialog=>dialog.accept());await page.locator('[data-czdel="zkouška"]').click();
       await page.getByText("Du hast noch keine eigenen Wörter hinzugefügt.").waitFor();
