@@ -1026,6 +1026,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  });
  function renderKnowledgeList(){const q=($('ksearch')?.value||'').toLocaleLowerCase(),f=$('kfilter')?.value||'all';const found=kItems().filter(x=>(f==='all'||x.type===f)&&[x.title,x.author,x.summary,x.central,x.method,x.results,x.limits,x.notes].join(' ').toLocaleLowerCase().includes(q));$('klist').innerHTML=found.slice().reverse().map(kCard).join('')||'<p>Keine passenden Einträge gefunden.</p>';}
  document.addEventListener('input',e=>{if(e.target.id==='ksearch')renderKnowledgeList()});
+document.addEventListener('input',e=>{if(e.target.id!=='discoverSearch')return;const q=e.target.value.trim().toLocaleLowerCase('de'),box=$('discoverResults');if(!q){box.hidden=true;box.innerHTML='';return}const hits=C.filter(c=>(c.h+' '+c.t+' '+c.q+' '+c.x+' '+c.e).toLocaleLowerCase('de').includes(q)).slice(0,8);box.hidden=false;box.innerHTML=hits.length?'<small>PASSENDE INHALTE</small>'+hits.map(c=>'<button data-open="'+c.i+'"><b>'+esc(c.h)+'</b><small>'+esc(c.t)+'</small></button>').join(''):'<p>Keine passenden Inhalte gefunden.</p>'});
  document.addEventListener('change',e=>{if(e.target.id==='kfilter')renderKnowledgeList()});
 
 const NAVLABEL={Feed:'Start',Entdecken:'Entdecken',Gemerkt:'Sammlung',Čeština:'Lernen',Ich:'Profil',Studium:'Studium'};$('nav').innerHTML=Object.keys(views).map(v=>`<button>${ic(v)}${NAVLABEL[v]||v}</button>`).join('');
