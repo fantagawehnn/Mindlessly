@@ -74,6 +74,16 @@ test("offline persistence and backup entry points remain present", () => {
   assert.ok(html.includes(String.raw`source.matchAll(/\{(.+?)\}/g)`));
 });
 
+test("Entdecken combines knowledge, Czech practice and quizzes in one feed while retaining the magazine archive", () => {
+  assert.match(html, /function renderUnifiedDiscoverFeed\(\)/);
+  assert.match(html, /data-discover-mode="feed"/);
+  assert.match(html, /data-discover-mode="archive"/);
+  assert.match(html, /function discoverFeedWordQuestion\(word\)/);
+  assert.match(html, /function discoverFeedGrammarQuestion\(q\)/);
+  assert.match(html, /data-feed-filter=/);
+  assert.match(html, /const showBeforeDiscoverFeed=show/);
+});
+
 test("learning areas and Czech mixed practice remain wired", () => {
   assert.match(html, /views\.Studium/);
   assert.match(html, /views\.Wissen/);
