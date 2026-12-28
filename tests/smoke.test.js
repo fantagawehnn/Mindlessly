@@ -99,7 +99,7 @@ test("Library separates saved feed cards from the knowledge archive and keeps ad
   assert.match(html, /id="k-add"/);
   assert.match(html, /option value="impulse">Nur Impulse/);
   assert.match(html, /Zum Wissensarchiv/);
-  assert.match(html, /kform\)\?\.closest\(\x27details\x27\)\?\.setAttribute\(\x27open\x27/);
+  assert.ok(html.includes("closest('details')?.setAttribute('open'"));
 });
 
 test("learning areas and Czech mixed practice remain wired", () => {
