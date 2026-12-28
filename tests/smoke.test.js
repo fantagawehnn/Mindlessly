@@ -93,6 +93,16 @@ test("Czech learning is organized as a compact hub with expandable vocabulary, g
   assert.match(html, /Czech learning hub: compact overview/);
 });
 
+test("Bibliothek unifies saved feed cards and personal knowledge in one searchable archive", () => {
+  assert.match(html, /function unifiedLibraryView\(\)/);
+  assert.match(html, /id="library-search"/);
+  assert.match(html, /id="library-feed-list"/);
+  assert.match(html, /id="library-knowledge-list"/);
+  assert.match(html, /views\.Gemerkt=unifiedLibraryView/);
+  assert.match(html, /views\.Wissen=unifiedLibraryView/);
+  assert.match(html, /function renderUnifiedLibraryLists\(\)/);
+});
+
 test("learning areas and Czech mixed practice remain wired", () => {
   assert.match(html, /views\.Studium/);
   assert.match(html, /views\.Wissen/);
