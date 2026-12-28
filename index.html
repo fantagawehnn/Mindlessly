@@ -1335,16 +1335,16 @@ views['Čeština']=()=>'<div class="dash-card" style="margin-bottom:18px"><small
 const oldStudyView=views.Studium;
 views.Studium=()=>czechBridge()+'<div class="dash-card" style="margin-bottom:18px"><small>AKTIVES LERNEN</small><h3>Deine Lernprojekte</h3><p>Arbeite mit deinen Unterlagen, prüfe dein Wissen und erkenne offene Wissenslücken.</p><div class="collection-stats"><div><b>'+Y.projects.length+'</b><small>Projekte</small></div><div><b>'+Y.cards.filter(c=>c.ok).length+'</b><small>Aktive Karten</small></div><div><b>'+Y.cards.filter(c=>c.ok&&Y.st[c.id]?.due<=Date.now()).length+'</b><small>Fällig</small></div></div></div>'+oldStudyView();
 const oldSavedView=views.Gemerkt;
-views.Gemerkt=()=>czechBridge()+'<div class="dash"><div class="dash-intro"><small>DEIN PERSÖNLICHES ARCHIV</small><h2>Gespeicherte Inhalte</h2><p>Bewahre Erkenntnisse auf, ergänze eigene Gedanken und finde sie später wieder.</p></div><div class="collection-stats"><div><b>'+C.filter(c=>S.save[c.i]).length+'</b><small>Wissenskarten</small></div><div><b>'+kItems().filter(x=>x.type==='book').length+'</b><small>Bücher</small></div><div><b>'+kItems().filter(x=>x.type==='article').length+'</b><small>Artikel</small></div></div><div class="dash-actions"><button type="button" data-go-view="Wissen">Zur Wissensbibliothek</button><button type="button" data-go-view="Entdecken">Neue Inhalte finden</button></div>'+oldSavedView()+'</div>';
+views.Gemerkt=()=>'<div class="dash"><div class="dash-intro"><small>DEIN PERSÖNLICHES ARCHIV</small><h2>Gespeicherte Inhalte</h2><p>Bewahre Erkenntnisse auf, ergänze eigene Gedanken und finde sie später wieder.</p></div><div class="collection-stats"><div><b>'+C.filter(c=>S.save[c.i]).length+'</b><small>Wissenskarten</small></div><div><b>'+kItems().filter(x=>x.type==='book').length+'</b><small>Bücher</small></div><div><b>'+kItems().filter(x=>x.type==='article').length+'</b><small>Artikel</small></div></div><div class="dash-actions"><button type="button" data-go-view="Wissen">Zur Wissensbibliothek</button><button type="button" data-go-view="Entdecken">Neue Inhalte finden</button></div>'+oldSavedView()+'</div>';
 const oldKnowledgeView=views.Wissen;
-views.Wissen=()=>czechBridge()+oldKnowledgeView().replace('<h2>Wissenswelt</h2>','<h2>Wissensbibliothek</h2><p class="muted-note">Bücher und wissenschaftliche Artikel mit eigenen Zusammenfassungen, Erkenntnissen und kritischer Einordnung.</p>');
+views.Wissen=()=>oldKnowledgeView().replace('<h2>Wissenswelt</h2>','<h2>Wissensbibliothek</h2><p class="muted-note">Bücher und wissenschaftliche Artikel mit eigenen Zusammenfassungen, Erkenntnissen und kritischer Einordnung.</p>');
 const oldProfileView=views.Ich;
 views.Ich=()=>{
  const activeDays=(S.days||[]).filter(d=>{const dt=new Date(d+'T12:00:00');return (Date.now()-dt.getTime())<=7*DAY}).length;
  const words=Object.keys(S.w).length,mastered=Object.keys(S.w).filter(w=>S.w[w].box>=3).length;
  const accuracy=S.asked?Math.round(S.right/S.asked*100):0;
  const extra='<div class="dash-card" style="margin-bottom:18px"><small>DEINE ENTWICKLUNG</small><h3>Lernen statt nur konsumieren</h3><div class="collection-stats"><div><b>'+Object.keys(S.read).length+'</b><small>Gelesene Karten</small></div><div><b>'+words+'</b><small>Tschechische Wörter</small></div><div><b>'+activeDays+'</b><small>Aktive Tage · 7 Tage</small></div></div><p class="muted-note">'+(S.asked?accuracy+' % richtige Antworten in bisherigen Quizfragen.':'Noch keine Quizdaten vorhanden. Starte mit einer kurzen Übung.')+'</p><div class="dash-actions"><button type="button" data-go-view="Gemerkt">Sammlung ansehen</button><button type="button" data-go-view="Entdecken">Interessen entdecken</button></div></div>';
- return czechBridge()+oldProfileView().replace('<h2>Mein Wissen</h2>', '<h2>Profil und Fortschritt</h2>'+extra);
+ return oldProfileView().replace('<h2>Mein Wissen</h2>', '<h2>Profil und Fortschritt</h2>'+extra);
 };
 
 /* ---- Lernen: Tschechisch als übersichtlicher Lernbereich ---- */
@@ -1376,7 +1376,7 @@ views.Čeština=()=>{
  '<section class="cz-today"><small>DEIN SPRACHTRAINING</small><h2>Heute üben</h2><p>Eine kurze Wiederholung statt vieler offener Lerninhalte.</p>'+dueHtml+grammarQuestion+'</section>'+
  '<details class="cz-module" data-cz-module="vocab"><summary><span>Wortschatz</span><small>'+stats+'</small></summary><div class="cz-module-body"><p>Öffne ein Wort für seine Bedeutung oder ergänze eigene Vokabeln.</p><div class="cz-word-grid">'+htmlOf(words)+'</div>'+htmlOf(vocab)+'</div></details>'+
  '<details class="cz-module" data-cz-module="basics"><summary><span>Grammatik · Grundlagen</span><small>Fälle, Genus, Verben und Adjektive</small></summary><div class="cz-module-body">'+htmlOf(basics)+'</div></details>'+
- '<details class="cz-module" data-cz-module="cases"><summary><span>Grammatik · Fälle & Deklination</span><small>Regeln und Beispielt Tabellen</small></summary><div class="cz-module-body">'+htmlOf(cases)+htmlOf(other)+'</div></details>'+
+ '<details class="cz-module" data-cz-module="cases"><summary><span>Grammatik · Fälle & Deklination</span><small>Regeln und Beispieltabelle</small></summary><div class="cz-module-body">'+htmlOf(cases)+htmlOf(other)+'</div></details>'+
  '<details class="cz-module" data-cz-module="practice"><summary><span>Grammatik · Übungen</span><small>Gemischte Wiederholung und Quizfragen</small></summary><div class="cz-module-body">'+htmlOf(practice)+'</div></details>'+
  '</div>';
 };
