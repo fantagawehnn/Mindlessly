@@ -192,7 +192,8 @@ test("Mindlessly browser end-to-end",async t=>{
       const feedMode=page.locator('[data-discover-mode="feed"]');
       if(await feedMode.count())await feedMode.evaluate(el=>el.click());
       await page.locator(".discover-feed").waitFor();
-      await page.locator(".language-feed-card").waitFor();
+      assert.equal(await page.locator(".language-feed-card").count(),0,"The daily word is shown on Start only, not repeated in Discover");
+      await page.locator(".discover-feed section[data-wq], .discover-feed section[data-czgcard]").first().waitFor();
       await page.locator('[data-discover-mode="archive"]').evaluate(el=>el.click());
       await page.locator("#discover-root").waitFor();
       await page.locator('#nav button[data-route="Lernen"]').click();
