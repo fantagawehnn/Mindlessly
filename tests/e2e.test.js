@@ -281,7 +281,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await feedNote.locator("textarea[data-note]").fill("Merke ich mir");
       await feedNote.locator("input[data-tag]").fill("Lernen");
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
-      await page.locator("#nav button[data-route="Sammlung"]").click();
+      await page.locator('#nav button[data-route="Sammlung"]').click();
       const reopenedNote=page.locator("#library-feed-list .library-entry-tools").first();
       await reopenedNote.locator("summary").click();
       assert.equal(await reopenedNote.locator("textarea[data-note]").inputValue(),"Merke ich mir");
