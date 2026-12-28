@@ -1,0 +1,55 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+
+const root = process.cwd();
+const html = readFileSync(join(root, "index.html"), "utf8");
+const sw = readFileSync(join(root, "sw.js"), "utf8");
+const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
+
+function mainInlineScript(source) {
+  const start = source.lastIndexOf("<script>");
+  assert.notEqual(start, -1, "main inline script must exist");
+  const contentStart = start + "<script>".length;
+  const end = source.indexOf("</script>", contentStart);
+  assert.notEqual(end, -1, "main inline script must be closed");
+  return source.slice(contentStart, end);
+}
+
+test("main application JavaScript parses", () => {
+  assert.doesNotThrow(() => new Function(mainInlineScript(html)));
+});
+
+test("service worker JavaScript parses", () => {
+  assert.doesNotThrow(() => new Function(sw));
+});
+
+test("PWA manifest is valid and scoped to the app directory", () => {
+  assert.equal(manifest.name, "Mindlessly");
+  assert.equal(manifest.start_url, "./index.html");
+  assert.equal(manifest.scope, "./");
+  assert.ok(Array.isArray(manifest.icons) && manifest.icons.length >= 2);
+});
+
+test("all locally referenced library assets exist", () => {
+  const refs = new Set();
+  for (const match of html.matchAll(/(?:src|href)=["'](lib\/[^"']+)["']/g)) refs.add(match[1]);
+  for (const match of html.matchAll(/url\(["']?(lib\/[^'")]+)["']?\)/g)) refs.add(match[1]);
+  assert.ok(refs.size > 0, "expected local library references");
+  for (const ref of refs) assert.ok(existsSync(join(root, ref)), `Missing local asset: ${ref}`);
+});
+
+test("offline persistence and backup entry points remain present", () => {
+  assert.match(html, /indexedDB\.open\(['"]mindlessly['"]/);
+  assert.match(html, /id="imp"/);
+  assert.match(html, /data-u="exp"/);
+  assert.match(sw, /addAll\(F\)/);
+});
+
+test("learning areas and Czech mixed practice remain wired", () => {
+  assert.match(html, /views\.Studium/);
+  assert.match(html, /views\.Wissen/);
+  assert.match(html, /data-czmix-start/);
+  assert.match(html, /data-czgcard/);
+});
