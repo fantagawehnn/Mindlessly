@@ -171,6 +171,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#czword").fill("zkouška");await page.locator("#czmeaning").fill("Prüfung");
       await page.locator("#czpron").fill("skouschka");await page.locator("#czexample").fill("Zkouška je zítra.");
       await page.locator("#czadd button[type=submit]").click();
+      await page.locator('#cz-words > summary').click();
       await page.locator("[data-czdel=\"zkouška\"]").waitFor();
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
       await page.locator('#nav button[data-route="Lernen"]').click();
@@ -178,6 +179,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#cz-words > summary').click();
       await page.locator("[data-czdel=\"zkouška\"]").waitFor();
       page.once("dialog",dialog=>dialog.accept());await page.locator('[data-czdel="zkouška"]').click();
+      await page.locator('#cz-words > summary').click();
       await page.getByText("Du hast noch keine eigenen Wörter hinzugefügt.").waitFor();
     });
     await t.test("Czech grammar answer is stored",async()=>{
