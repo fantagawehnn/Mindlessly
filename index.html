@@ -1431,7 +1431,7 @@ function discoverFeedGrammarQuestion(q){
 function renderUnifiedDiscoverFeed(){
  const filter=S.unifiedFeedFilter||'Alle';
  const items=order().filter(c=>!S.save[c.i]&&S.weight[c.t]!==0);
- const visible=items.filter(c=>filter==='Alle'||filter==='Wissen'||filter===c.t);
+ const visible=items.filter(c=>filter==='Alle'||filter==='Wissen'||filter==='Quiz'||filter===c.t);
  const blocks=[];
  if(filter!=='Tschechisch'){
   const picked=visible.slice(0,filter==='Quiz'?8:12);
@@ -1454,9 +1454,6 @@ function renderUnifiedDiscoverFeed(){
   const grammar=pending.length?pending:czGrammarQuestions;
   const g=grammar[day%grammar.length];
   if(g)blocks.push(discoverFeedGrammarQuestion(g));
- }
- if(filter==='Quiz'&&visible.length){
-  visible.slice(0,5).forEach(c=>blocks.push(quiz(c)));
  }
  const topicButtons=['Alle','Wissen','Tschechisch','Quiz',...T].map(t=>'<button type="button" data-feed-filter="'+esc(t)+'" class="'+(filter===t?'active':'')+'" aria-pressed="'+(filter===t?'true':'false')+'">'+esc(t)+'</button>').join('');
  return '<div class="discover-feed">'+discoverModeSwitch()+
