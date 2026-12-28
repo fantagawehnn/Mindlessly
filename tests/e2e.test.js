@@ -141,7 +141,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Deine Bibliothek."}).waitFor();
       await page.locator("#library-search").waitFor();
       await page.locator('#nav button[data-route="Profil"]').click();
-      await page.getByRole("heading",{name:"Profil und Fortschritt"}).waitFor();
+      await page.getByRole("heading",{name:"Dein Profil."}).waitFor();
     });
     await t.test("Czech daily learning appears across the app",async()=>{
       await page.locator('#nav button[data-route="Feed"]').click();
@@ -161,7 +161,9 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Sammlung"]').click();
       assert.equal(await page.locator(".czech-bridge").count(),0,"The library must not repeat Czech learning progress");
       await page.locator('#nav button[data-route="Profil"]').click();
-      await page.locator(".czech-bridge").waitFor();
+      await page.getByRole("heading",{name:"Dein Profil."}).waitFor();
+      assert.equal(await page.locator(".czech-bridge").count(),0,"Profile should not repeat the Czech learning bridge");
+      await page.locator(".profile-section").filter({hasText:"Lern-Einstellungen"}).waitFor();
     });
     await t.test("Czech vocabulary create, persist and delete",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
@@ -243,6 +245,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#library-add > summary').click();
       await page.locator("#ktitle").fill("Sicherungs-Testeintrag");await page.locator("#kform button[type=submit]").click();
       await page.locator('#nav button[data-route="Profil"]').click();
+      await page.locator(".profile-section").filter({hasText:"Datensicherung & Wiederherstellung"}).locator("> summary").click();
       const downloadPromise=page.waitForEvent("download");await page.getByRole("button",{name:"Sicherung herunterladen"}).click();
       const download=await downloadPromise,path=await download.path();assert.ok(path,"Backup download should produce a file");
       const backup=await readFile(path,"utf8"),parsed=JSON.parse(backup);
@@ -255,6 +258,7 @@ test("Mindlessly browser end-to-end",async t=>{
       const failedContext=await browser.newContext(),failedPage=await failedContext.newPage();
       await failedPage.goto(origin,{waitUntil:"domcontentloaded"});await failedPage.locator("#boot").waitFor({state:"hidden"});
       await failedPage.locator("nav button").filter({hasText:"Profil"}).click();
+      await failedPage.locator(".profile-section").filter({hasText:"Datensicherung & Wiederherstellung"}).locator("> summary").click();
       await failedPage.evaluate(()=>{const original=window.fetch;window.fetch=async(url,...args)=>String(url).startsWith("data:")?Promise.reject(new Error("simulierter Dateifehler")):original(url,...args)});
       await failedPage.locator("#imp").setInputFiles({name:"broken-mindlessly-backup.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(failedBackup))});
       await failedPage.locator("#pop").waitFor({state:"visible",timeout:5000});
@@ -267,6 +271,7 @@ test("Mindlessly browser end-to-end",async t=>{
       const other=await browser.newContext(),restorePage=await other.newPage();
       await restorePage.goto(origin,{waitUntil:"domcontentloaded"});await restorePage.locator("#boot").waitFor({state:"hidden"});
       await restorePage.locator("nav button").filter({hasText:"Profil"}).click();
+      await restorePage.locator(".profile-section").filter({hasText:"Datensicherung & Wiederherstellung"}).locator("> summary").click();
       await restorePage.locator("#imp").setInputFiles({name:"mindlessly-test-backup.json",mimeType:"application/json",buffer:Buffer.from(backup)});
       await restorePage.locator("#pop").waitFor({state:"visible",timeout:5000});
       await restorePage.locator("#pop [data-u=\"impok\"]").click();

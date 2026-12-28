@@ -30,7 +30,7 @@ test("social editorial design is active and installed PWAs receive a fresh app s
   assert.match(html, /class="social-feature"/);
   assert.match(html, /--coral:#FF735F/);
   assert.match(html, /\.md-card:nth-child\(5n\+1\)/);
-  assert.match(sw, /mindlessly-v15-unified-library/);
+  assert.match(sw, /mindlessly-v16-profile-hub/);
   assert.match(html, /navigator\.serviceWorker\.register\('\.\/sw\.js'.*\.then\(reg=>reg\.update\(\)\)/);
   assert.match(html, /controllerchange/);
 });
@@ -104,6 +104,13 @@ test("Bibliothek unifies saved feed cards and personal knowledge in one searchab
   assert.doesNotMatch(html, /return libraryLanguageBridge\(\)/);
   assert.match(html, /library-optional-fields/);
   assert.match(html, /const noResults=!feedItems\.length&&!knowledgeItems\.length/);
+});
+
+test("Profile separates progress, learning preferences, offline tools and backup", () => {
+  assert.match(html, /function renderProfileHub\(\)/);
+  assert.match(html, /profile-section.*Lern-Einstellungen/);
+  assert.match(html, /Datensicherung & Wiederherstellung/);
+  assert.match(html, /views\.Ich=renderProfileHub/);
 });
 
 test("learning areas and Czech mixed practice remain wired", () => {

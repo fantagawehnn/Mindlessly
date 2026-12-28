@@ -138,6 +138,35 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;m
 .library-add-form .library-optional-fields summary{cursor:pointer;color:var(--mute);font-weight:600;padding:8px 0}
 .library-add-form .library-optional-fields .fields{padding-top:8px}
 .library-add-form form>label{margin-top:10px}
+/* Profile hub: separate progress, learning preferences, app and backup */
+.profile-hub{max-width:900px;margin:0 auto;padding:8px 0 48px}
+.profile-hero{padding:24px;border-radius:26px;background:var(--coral);color:#24232d;margin:8px 0 18px}
+.profile-hero .eyebrow{font-size:.72rem;letter-spacing:.12em;font-weight:700;opacity:.72}
+.profile-hero h1{font-size:clamp(2rem,7vw,3rem);line-height:1.04;letter-spacing:-.045em;margin:10px 0}
+.profile-hero p{color:#24232d;opacity:.8;max-width:560px;margin:0}
+.profile-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0 20px}
+.profile-metric{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;min-width:0}
+.profile-metric b{display:block;font:1.8rem 'Young Serif';line-height:1.1;margin-bottom:4px}
+.profile-metric span{font-size:.78rem;color:var(--mute)}
+.profile-section{border:1px solid var(--line);border-radius:20px;background:var(--card);margin:10px 0;overflow:hidden}
+.profile-section>summary{cursor:pointer;list-style:none;padding:17px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
+.profile-section>summary::-webkit-details-marker{display:none}
+.profile-section>summary:after{content:"＋";font-size:1.2rem;color:var(--mute)}
+.profile-section[open]>summary:after{content:"−"}
+.profile-section-body{padding:0 18px 20px}
+.profile-setting-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.profile-setting{display:flex;flex-direction:column;gap:6px;min-width:0}
+.profile-setting label{font-size:.86rem;font-weight:600}
+.profile-setting select{margin:0;width:100%}
+.profile-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:128px;margin:16px 0 8px}
+.profile-day{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;height:100%;min-width:0}
+.profile-day i{display:block;width:100%;max-width:30px;min-height:3px;border-radius:9px 9px 4px 4px;background:var(--coral)}
+.profile-day small{font-size:.68rem;color:var(--mute)}
+.profile-section .profile-status{font-size:.84rem;color:var(--mute);margin:10px 0}
+.profile-actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.profile-actions button{margin:0}
+.profile-hub .meter{margin:4px 0 12px}
+@media(max-width:480px){.profile-setting-grid{grid-template-columns:1fr}.profile-metrics{gap:7px}.profile-metric{padding:10px}.profile-metric b{font-size:1.45rem}.profile-section>summary{padding:15px}}
 </style>
 <style>@font-face{font-family:'Young Serif';src:url(lib/YoungSerif-Regular.ttf)}@font-face{font-family:Figtree;src:url(lib/InstrumentSans-Regular.ttf)}@font-face{font-family:Figtree;font-weight:600;src:url(lib/InstrumentSans-Bold.ttf)}</style><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><script src="lib/jszip.min.js"></script>
 <script type="module">window.pdfReady=import('./lib/pdf.min.mjs').then(p=>{p.GlobalWorkerOptions.workerSrc=new URL('./lib/pdf.worker.min.mjs',import.meta.url).href;window.pdfjsLib=p;return p}).catch(e=>{console.error('Mindlessly: PDF-Modul konnte nicht geladen werden.',e);throw e})</script>
@@ -1659,6 +1688,34 @@ document.addEventListener('click',e=>{
  const edit=e.target.closest('[data-kedit]');
  if(edit){const add=document.getElementById('library-add');if(add)add.open=true;}
 });
+
+/* ---- Profil: Fortschritt, Präferenzen, App und Datensicherung ---- */
+function renderProfileHub(){
+ const read=Object.keys(S.read||{}),accuracy=S.asked?Math.round(S.right/S.asked*100):0;
+ const todayKey=new Date().toLocaleDateString('sv');
+ const week=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));const key=d.toLocaleDateString('sv');return{label:d.toLocaleDateString('de-DE',{weekday:'short'}),minutes:Math.round((S.time?.[key]||0)/60)}});
+ const maxMinutes=Math.max(1,...week.map(x=>x.minutes));
+ const weeklyTotal=week.reduce((n,x)=>n+x.minutes,0);
+ const sel=(key,items)=>'<select data-set="'+key+'">'+items.map(([v,l])=>'<option value="'+v+'" '+(String(S[key])===String(v)?'selected':'')+'>'+l+'</option>').join('')+'</select>';
+ const pref=(key,items)=>'<select data-pref="'+key+'">'+items.map(([v,l])=>'<option value="'+v+'" '+(S[key]===v?'selected':'')+'>'+l+'</option>').join('')+'</select>';
+ return '<div class="profile-hub">'+
+ '<header class="profile-hero"><div class="eyebrow">MINDLESSLY · DEIN BEREICH</div><h1>Dein Profil.</h1><p>Behalte deine Entwicklung im Blick und passe Mindlessly so an, wie du lernen möchtest.</p></header>'+
+ '<div class="profile-metrics"><div class="profile-metric"><b>'+level()+'</b><span>Dein Level</span></div><div class="profile-metric"><b>'+S.pts+'</b><span>Gesammelte Punkte</span></div><div class="profile-metric"><b>'+accuracy+' %</b><span>Quiz-Trefferquote</span></div></div>'+
+ '<details class="profile-section" open><summary>Deine Lernentwicklung</summary><div class="profile-section-body"><p><b>'+weeklyTotal+' Minuten</b> Lernzeit in den letzten sieben Tagen</p><div class="profile-week">'+week.map(d=>'<div class="profile-day" title="'+d.minutes+' Minuten"><i style="height:'+Math.max(3,d.minutes/maxMinutes*82)+'px"></i><small>'+d.label+'</small></div>').join('')+'</div><p class="profile-status">'+read.length+' gelesene Wissenskarten · '+S.right+' richtige Antworten von '+S.asked+' Quizfragen</p><details><summary>Fortschritt nach Themen anzeigen</summary>'+bars(read)+'</details></div></details>'+
+ '<details class="profile-section"><summary>Lern-Einstellungen</summary><div class="profile-section-body"><div class="profile-setting-grid">'+
+ '<div class="profile-setting"><label>Tagesziel</label>'+sel('goal',[[5,'5 Lernschritte'],[10,'10 Lernschritte'],[15,'15 Lernschritte'],[20,'20 Lernschritte']])+'</div>'+
+ '<div class="profile-setting"><label>Tschechisch-Anteil im Feed</label>'+sel('cz',[[1,'Sanft'],[2,'Mittel'],[3,'Intensiv']])+'</div>'+
+ '<div class="profile-setting"><label>Quiz-Häufigkeit</label>'+sel('quiz',[[0,'Aus'],[6,'Selten'],[4,'Normal'],[2,'Oft']])+'</div>'+
+ '<div class="profile-setting"><label>Studienkarten im Feed</label>'+sel('share',[[0,'Keine'],[6,'Wenige'],[3,'Mittel'],[2,'Viele']])+'</div>'+
+ '<div class="profile-setting"><label>Darstellung</label>'+sel('theme',[['','System'],['light','Hell'],['dark','Dunkel']])+'</div>'+
+ '<div class="profile-setting"><label>Anzeigesprache</label>'+pref('ui',[['de','Deutsch'],['en','English'],['cs','Čeština']])+'</div>'+
+ '<div class="profile-setting"><label>Lernsprache</label>'+pref('learn',[['de','Deutsch'],['cs','Čeština']])+'</div>'+
+ '</div><label class="profile-original"><input type="checkbox" id="orig" style="width:auto;min-height:0" '+(S.orig?'checked':'')+'> Originalbegriffe zusätzlich zeigen</label></div></details>'+
+ '<details class="profile-section"><summary>App & Offline-Funktionen</summary><div class="profile-section-body"><p class="profile-status">'+(matchMedia('(display-mode: standalone)').matches?'Mindlessly läuft als installierte App.':'Mindlessly ist noch nicht als App installiert.')+'</p><div class="profile-actions">'+(matchMedia('(display-mode: standalone)').matches?'':btn('install','','App installieren'))+'</div><p id="store-status" role="status" class="profile-status">'+esc(storeMsg)+'</p><h3>Texterkennung auf diesem Gerät</h3><p class="profile-status">Die lokale Texterkennung hilft beim Einlesen von Unterlagen. Der Download erfolgt einmalig und benötigt Internet.</p><div class="profile-actions">'+btn('jsocr','',localStorage.getItem('jsocr')==='1'?'Texterkennung erneut prüfen':'Texterkennung laden')+'</div><p role="status" class="profile-status">'+esc(ocrState)+'</p></div></details>'+
+ '<details class="profile-section"><summary>Datensicherung & Wiederherstellung</summary><div class="profile-section-body"><p id="sync" role="status" class="profile-status">'+esc(state)+'</p><p class="profile-status">Sichere deine persönlichen Inhalte, Lernstände und Originaldateien oder stelle eine vorhandene Sicherung wieder her.</p><div class="profile-actions">'+btn('exp','','Sicherung herunterladen')+'</div><label>Sicherung einlesen<input type="file" id="imp" accept=".json"></label></div></details>'+
+ '</div>';
+}
+views.Ich=renderProfileHub;
 
 hd();let initialView='Feed';try{const candidate=decodeURIComponent(location.hash.slice(1));if(views[candidate])initialView=candidate}catch{}show(initialView,{replace:true});
 </script><script src="lib/discover.js"></script></body></html>
