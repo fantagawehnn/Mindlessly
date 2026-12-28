@@ -102,15 +102,15 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
       await page.locator('[data-read="wiki-12345"]').click();
       await page.getByText("Superkompensation beschreibt eine Anpassungsreaktion").first().waitFor();
-      await page.locator('[data-save="wiki-12345"]').click();
+      await page.locator('[data-save="wiki-12345"]').first().click();
       await page.locator('[data-search]').fill("training recovery");
       await page.locator('[data-research-go]').click();
       await page.getByRole("heading",{name:"Training adaptation and recovery"}).waitFor();
       await page.getByText("Forschung · Crossref").waitFor();
-      await page.locator('[data-save="crossref-10-1000-test-doi"]').click();
+      await page.locator('[data-save="crossref-10-1000-test-doi"]').first().click();
       await page.locator('[data-tab="Impulse"]').click();
       await page.getByRole("heading",{name:"Wissen für zwischendurch."}).waitFor();
-      await page.locator('[data-save="imp-03"]').click();
+      await page.locator('[data-save="imp-03"]').first().click();
       await page.locator('[data-tab="Bücher"]').click();
       await page.getByRole("heading",{name:"Ideen, die bleiben."}).waitFor();
       await page.getByText("Wissenswerte Zusammenfassung lesen").first().click();
@@ -118,7 +118,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('[data-book-search]').fill("Test Book");
       await page.locator('[data-book-go]').click();
       await page.getByRole("heading",{name:"Test Book"}).waitFor();
-      await page.locator('[data-save="ol--works-OL123W"]').click();
+      await page.locator('[data-save="ol--works-OL123W"]').first().click();
       await page.locator('[data-tab="Gespeichert"]').click();
       await page.getByRole("heading",{name:"Deine Merkliste"}).waitFor();
       await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
@@ -136,6 +136,19 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Wissensbibliothek"}).waitFor();
       await page.locator('#nav button[data-route="Profil"]').click();
       await page.getByRole("heading",{name:"Profil und Fortschritt"}).waitFor();
+    });
+    await t.test("Czech daily learning appears across the app",async()=>{
+      await page.locator('#nav button[data-route="Feed"]').click();
+      await page.locator(".czech-bridge").waitFor();
+      await page.locator('#nav button[data-route="Entdecken"]').click();
+      await page.locator(".czech-bridge").waitFor();
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator('.subnav button[data-subview="Studium"]').click();
+      await page.locator(".czech-bridge").waitFor();
+      await page.locator('#nav button[data-route="Sammlung"]').click();
+      await page.locator(".czech-bridge").waitFor();
+      await page.locator('#nav button[data-route="Profil"]').click();
+      await page.locator(".czech-bridge").waitFor();
     });
     await t.test("Czech vocabulary create, persist and delete",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
