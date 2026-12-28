@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
+import vm from "node:vm";
 import { chromium } from "playwright";
 
 const root = process.cwd();
@@ -46,6 +47,11 @@ function makePdf(){
   for(const offset of offsets.slice(1))pdf+=String(offset).padStart(10,"0")+" 00000 n \n";
   pdf+=`trailer\n<< /Size ${objects.length+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;return pdf;
 }
+
+test("Discover module has valid JavaScript syntax",async()=>{
+  const source=await readFile(resolve(root,"lib/discover.js"),"utf8");
+  assert.doesNotThrow(()=>new vm.Script(source,{filename:"lib/discover.js"}));
+});
 
 test("Mindlessly browser end-to-end",async t=>{
   const{context,page,errors}=await freshPage();
