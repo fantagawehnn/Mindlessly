@@ -4,7 +4,7 @@
   "private": true,
   "description": "Offline-first personal learning and knowledge app",
   "scripts": {
-    "test": "node --test",
+    "test": "node --test tests/smoke.test.js",
     "test:e2e": "node --test tests/e2e.test.js",
     "test:all": "npm test && npm run test:e2e"
   },
