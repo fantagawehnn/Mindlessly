@@ -186,7 +186,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#library-search").waitFor();
       await page.locator('#nav button[data-route="Profil"]').click();
       await page.getByRole("heading",{name:"Profil"}).waitFor();
-    });\n    await t.test("Czech daily learning is integrated into Start without duplication",async()=>{
+    });
+    await t.test("Czech daily learning is integrated into Start without duplication",async()=>{
       await page.locator('#nav button[data-route="Feed"]').click();
       await page.locator(".home-word-card").waitFor();
       assert.equal(await page.locator(".home-word-card").count(),1);
@@ -203,7 +204,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Profil"]').click();
       assert.equal(await page.locator(".czech-bridge").count(),0);
       await page.locator(".profile-section").filter({hasText:"Einstellungen"}).waitFor();
-    });\n    await t.test("Czech vocabulary create, persist and delete",async()=>{
+    });
+    await t.test("Czech vocabulary create, persist and delete",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('.subnav button[data-subview="Čeština"]').click();
       await page.locator('#cz-words > summary').click();
@@ -284,7 +286,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await reopenedNote.locator("summary").click();
       assert.equal(await reopenedNote.locator("textarea[data-note]").inputValue(),"Merke ich mir");
       assert.equal(await reopenedNote.locator("input[data-tag]").inputValue(),"Lernen");
-    });\n    await t.test("study project creation and deletion",async()=>{
+    });
+    await t.test("study project creation and deletion",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('.subnav button[data-subview="Studium"]').click();await page.locator("#pn").fill("Browser-Testprojekt");
       await page.locator('[data-u="new"]').click();await page.getByRole("heading",{name:"Browser-Testprojekt"}).waitFor();
