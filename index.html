@@ -429,7 +429,7 @@ return`<h2>Mein Wissen</h2><div class="hero"><span><b>${level()}</b>Level</span>
 let activeView='Feed';const viewScroll={};
 const routeGroup=v=>v==='Feed'?'Feed':v==='Entdecken'?'Entdecken':['Čeština','Studium'].includes(v)?'Lernen':['Gemerkt','Wissen'].includes(v)?'Sammlung':'Profil';
 const routeDefault={Start:'Feed',Entdecken:'Entdecken',Lernen:'Čeština',Sammlung:'Gemerkt',Profil:'Ich'};
-const routeNames={Feed:'Start',Entdecken:'Entdecken',Čeština:'Tschechisch',Studium:'Lernprojekte',Gemerkt:'Gespeicherte Inhalte',Wissen:'Wissensarchiv',Ich:'Profil'};
+const routeNames={Feed:'Start',Entdecken:'Entdecken',Čeština:'Tschechisch',Studium:'Lernprojekte',Gemerkt:'Merkliste',Wissen:'Wissensarchiv',Ich:'Profil'};
 function subnav(v){const group=routeGroup(v);if(group!=='Lernen'&&group!=='Sammlung')return'';const items=group==='Lernen'?[['Čeština','Tschechisch'],['Studium','Lernprojekte']]:[['Gemerkt','Merkliste'],['Wissen','Wissensarchiv']];return'<nav class="subnav" aria-label="Unterbereiche">'+items.map(([id,label])=>'<button type="button" data-subview="'+id+'" aria-current="'+(v===id?'page':'false')+'" class="'+(v===id?'on':'')+'">'+label+'</button>').join('')+'</nav>'}
 function show(v,options={}){
  const aliases={Start:'Feed',Lernen:'Čeština',Sammlung:'Gemerkt',Profil:'Ich'};v=aliases[v]||v;if(!views[v])v='Feed';
