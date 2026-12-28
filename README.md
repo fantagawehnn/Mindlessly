@@ -1,6 +1,6 @@
 # Mindlessly
 
-Mindlessly is an offline-first, mobile-friendly learning and personal knowledge app. The current development version is maintained on the `mindlessly-development` branch.
+Mindlessly is an offline-first, mobile-friendly learning and personal knowledge app. The current stable development target is `main`; ongoing work is isolated on feature branches and merged after checks.
 
 ## Main areas
 
@@ -22,7 +22,7 @@ The local server is used for document handling and optional OCR integration. The
 
 ## Install as an app
 
-The project includes a web app manifest and service worker. For installation on a phone, serve the repository over HTTPS (for example, GitHub Pages) and use the browser's install option. A local Python server is not a native Android package.
+The project includes a web app manifest and service worker. The service worker precaches the app shell, fonts, JSZip and the local PDF.js module/worker. For installation on a phone, serve the repository over HTTPS (for example, GitHub Pages) and use the browser's install option. A local Python server is not a native Android package.
 
 ## Development checks
 
