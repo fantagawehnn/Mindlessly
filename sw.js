@@ -1,6 +1,6 @@
 // Mindlessly service worker v20
 const CORE=["./","index.html","manifest.json","icon.png","icon192.png","maskable.png","lib/InstrumentSans-Bold.ttf","lib/InstrumentSans-Regular.ttf","lib/YoungSerif-Regular.ttf","lib/jszip.min.js","lib/pdf.min.mjs","lib/pdf.worker.min.mjs","lib/discover.js"];
-const VERSION="mindlessly-v20-discover-feed";
+const VERSION="mindlessly-v20-final-redesign";
 self.addEventListener("install",event=>event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{const names=await caches.keys();await Promise.all(names.filter(name=>name.startsWith("mindlessly-")&&name!==VERSION&&name!=="mindlessly-ocr").map(name=>caches.delete(name)));await self.clients.claim()})()));
 self.addEventListener("fetch",event=>{
