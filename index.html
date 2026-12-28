@@ -1122,7 +1122,7 @@ show=function(v,options={}){
  if(resolved==='Feed'){
   if(activeView&&activeView!=='Feed')viewScroll[activeView]=m.scrollTop;
   $('pop').hidden=true;obs?.disconnect();activeView='Feed';
-  [...$('nav').querySelectorAll('[data-route]')].forEach(b=>{const on=b.dataset.route==='Start';b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  [...$('nav').querySelectorAll('[data-route]')].forEach(b=>{const on=b.dataset.route==='Feed';b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   m.className='';m.innerHTML='<div class="pad">'+dashboard()+'</div>';m.scrollTop=viewScroll.Feed||0;
   const hash='#Feed';if(options.replace)history.replaceState({mindlesslyView:'Feed'},'',hash);else if(options.pop!==true&&history.state?.mindlesslyView!=='Feed')history.pushState({mindlesslyView:'Feed'},'',hash);
   return;
