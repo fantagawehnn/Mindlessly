@@ -73,8 +73,6 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(await page.locator(".cz-hub-progress-grid > div").count(),3,"Learning progress should show only three non-duplicated metrics");
       assert.equal(await page.locator(".cz-hub-achievements").count(),0,"Duplicate achievement copy should be removed");
       await page.locator(".cz-hub-review [data-cz-open=\"words\"]").waitFor();
-      assert.equal(await page.locator(".cz-hub-progress-grid > div").count(),3,"Learning progress should show only three non-duplicated metrics");
-      assert.equal(await page.locator(".cz-hub-achievements").count(),0,"Duplicate achievement copy should be removed");
       assert.equal(await page.locator(".cz-hub-review h2").count(),0,"The next action should not be surrounded by explanatory text");
       await page.locator("#cz-words").waitFor();
       await page.locator("#cz-theory").waitFor();
