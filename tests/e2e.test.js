@@ -90,7 +90,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('[data-search-go]').click();
       await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
       await page.locator('[data-read="wiki-12345"]').click();
-      await page.getByText("Superkompensation beschreibt eine Anpassungsreaktion").waitFor();
+      await page.getByText("Superkompensation beschreibt eine Anpassungsreaktion").first().waitFor();
       await page.locator('[data-save="wiki-12345"]').click();
       await page.locator('[data-tab="Impulse"]').click();
       await page.getByRole("heading",{name:"Wissen für zwischendurch."}).waitFor();
