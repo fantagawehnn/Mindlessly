@@ -149,6 +149,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#globalSearch").fill("Genitiv");
       await page.getByRole("button",{name:/Genitiv/}).first().waitFor();
       await page.locator('#nav button[data-route="Entdecken"]').click();
+      const feedMode=page.locator('[data-discover-mode="feed"]');
+      if(await feedMode.count())await feedMode.evaluate(el=>el.click());
       await page.locator(".discover-feed").waitFor();
       await page.locator(".language-feed-card").waitFor();
       await page.locator('[data-discover-mode="archive"]').click();
