@@ -1658,7 +1658,7 @@ function showUnifiedDiscover(options={}){
  $('pop').hidden=true;obs?.disconnect();activeView='Entdecken';
  [...$('nav').querySelectorAll('[data-route]')].forEach(b=>{const on=b.dataset.route==='Entdecken';b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  if(S.discoverMode==='archive'){m.className='';m.innerHTML=renderUnifiedDiscoverArchive();}
- else{m.className='feed';m.innerHTML=renderUnifiedDiscoverFeed();m.scrollTop=0;}
+ else{m.className='discover-mode';m.innerHTML=renderUnifiedDiscoverFeed();m.scrollTop=0;}
  const hash='#Entdecken';if(options.replace)history.replaceState({mindlesslyView:'Entdecken'},'',hash);else if(options.pop!==true&&history.state?.mindlesslyView!=='Entdecken')history.pushState({mindlesslyView:'Entdecken'},'',hash);
 }
 const showBeforeDiscoverFeed=show;
