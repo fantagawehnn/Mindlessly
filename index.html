@@ -746,6 +746,69 @@ const st9=views.Studium;views.Studium=()=>{const h=st9(),p=proj();if(!p||R||T2)r
 return h.replace('<h3>Study Guide</h3>',()=>`${local?`<h3>Lokale KI (nur Computer)</h3>${btn('kifind','','Ollama suchen')}${kiModels.length?`<label>Modell <select id="model">${kiModels.map(m=>{const[n,s]=m.split('|');return`<option value="${esc(n)}" ${S.model===n?'selected':''}>${esc(n)} (${s})</option>`}).join('')}</select></label>${btn('kicards','','1. KI-Karten erstellen')}${btn('kiguide','','2. Study Guide erstellen')}${btn('kitrans','','3. Deutsch und Tschechisch')}`:''}`:''}<p>${btn('pexport','','Projekt exportieren')}</p>${p.guide?.length?'<h3>KI-Study-Guide</h3>'+guideView(p):''}<h3>Study Guide</h3>`)};
 document.addEventListener('click',e=>{const u=e.target.closest('[data-u]')?.dataset.u,p=proj();if(!p)return;const run={kifind:findModels,kicards:()=>withAI(()=>aiCards(p)),kiguide:()=>withAI(()=>aiGuide(p)),kitrans:()=>withAI(()=>aiTranslate(p)),pexport:()=>exportProject(p)}[u];if(run)setTimeout(run)},true);
 document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.target.value;save()}});
+
+ // ---- Wissenswelt: eigene Buch- und Artikelsammlung ----
+ S.knowledge??={items:[]};
+ I.Wissenswelt='M4 4h16v16H4zM8 8h8M8 12h8M8 16h5';
+ const kSafe=u=>{try{const x=new URL(u);return ['http:','https:'].includes(x.protocol)?x.href:''}catch{return''}};
+ const kItems=()=>S.knowledge.items||[];
+ const kCard=x=>{const link=kSafe(x.url);return `<article class="hero" style="display:block;margin:12px 0;padding:16px;border:1px solid var(--line);border-radius:16px">
+ <small>${x.type==='book'?'BUCH':'WISSENSCHAFTLICHER ARTIKEL'} · ${esc(x.year||'Jahr nicht angegeben')}</small>
+ <h3 style="margin-top:6px">${esc(x.title)}</h3><p><small>${esc(x.author||'Autor/in nicht angegeben')}</small></p>
+ ${x.summary?'<p>'+esc(x.summary)+'</p>':''}
+ ${x.central?'<p><b>Kernaussage</b><br>'+esc(x.central)+'</p>':''}
+ ${x.method?'<p><b>Methodik / Aufbau</b><br>'+esc(x.method)+'</p>':''}
+ ${x.results?'<p><b>Erkenntnisse</b><br>'+esc(x.results)+'</p>':''}
+ ${x.limits?'<p><b>Limitationen / kritische Einordnung</b><br>'+esc(x.limits)+'</p>':''}
+ ${x.notes?'<p><b>Meine Notizen</b><br>'+esc(x.notes)+'</p>':''}
+ <p><small>${link?'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Originalquelle öffnen ↗</a>':'Keine Quellen-URL hinterlegt'}</small></p>
+ <button type="button" data-kdel="${esc(x.id)}" aria-label="Eintrag löschen">Eintrag löschen</button></article>`};
+ function knowledgeView(){
+ const items=kItems(),books=items.filter(x=>x.type==='book'),papers=items.filter(x=>x.type==='article');
+ return `<h2>Wissenswelt</h2><p>Deine persönliche Sammlung aus Büchern, Forschung und eigenen Gedanken. Alles wird zunächst auf diesem Gerät gespeichert.</p>
+ <div class="hero"><span><b>${books.length}</b>Bücher</span><span><b>${papers.length}</b>Artikel</span><span><b>${items.length}</b>Einträge</span></div>
+ <h3>Neuen Inhalt sammeln</h3>
+ <form id="kform">
+ <label>Art des Inhalts<select id="ktype"><option value="book">Buch</option><option value="article">Wissenschaftlicher Artikel</option></select></label>
+ <label>Titel<input id="ktitle" required maxlength="240" placeholder="Titel des Buchs oder Artikels"></label>
+ <label>Autor/in<input id="kauthor" maxlength="180" placeholder="Autorinnen und Autoren"></label>
+ <label>Jahr<input id="kyear" maxlength="20" placeholder="Erscheinungsjahr"></label>
+ <label>Quelle, DOI oder URL<input id="kurl" type="url" placeholder="https://doi.org/..."></label>
+ <label>Zusammenfassung<textarea id="ksummary" rows="3" placeholder="Worum geht es? Nur Inhalte eintragen, die du belegen kannst."></textarea></label>
+ <label>Kernaussage / wichtigste Idee<textarea id="kcentral" rows="2"></textarea></label>
+ <label>Methodik / Aufbau<textarea id="kmeth" rows="2" placeholder="Bei Artikeln: Studiendesign, Stichprobe und Methode."></textarea></label>
+ <label>Erkenntnisse / zentrale Inhalte<textarea id="kresults" rows="2"></textarea></label>
+ <label>Limitationen / kritische Einordnung<textarea id="klimits" rows="2"></textarea></label>
+ <label>Meine Notizen<textarea id="knotes" rows="2"></textarea></label>
+ <button type="submit">In Bibliothek speichern</button>
+ </form>
+ <h3 style="margin-top:28px">Meine Sammlung</h3>
+ <input id="ksearch" placeholder="Titel, Autor oder Inhalt suchen" aria-label="Wissenssammlung durchsuchen">
+ <div id="klist">${items.slice().reverse().map(kCard).join('')||'<p>Noch keine Einträge. Füge oben dein erstes Buch oder deinen ersten Artikel hinzu.</p>'}</div>`;
+ }
+ views.Wissenswelt=knowledgeView;
+ document.addEventListener('submit',e=>{
+ if(e.target.id!=='kform')return;
+ e.preventDefault();
+ const val=id=>$(id)?.value.trim()||'';
+ const title=val('ktitle');if(!title)return;
+ const url=val('kurl');
+ if(url&&!kSafe(url)){alert('Bitte eine gültige http- oder https-Quellenadresse eingeben.');return}
+ S.knowledge.items.push({id:uid(),type:val('ktype'),title,author:val('kauthor'),year:val('kyear'),url,summary:val('ksummary'),central:val('kcentral'),method:val('kmeth'),results:val('kresults'),limits:val('klimits'),notes:val('knotes'),created:Date.now()});
+ save();show('Wissenswelt');
+ });
+ document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-kdel]');if(!b)return;
+ if(!confirm('Diesen Eintrag wirklich löschen?'))return;
+ S.knowledge.items=kItems().filter(x=>x.id!==b.dataset.kdel);save();show('Wissenswelt');
+ });
+ document.addEventListener('input',e=>{
+ if(e.target.id!=='ksearch')return;
+ const q=e.target.value.toLocaleLowerCase();
+ const found=kItems().filter(x=>[x.title,x.author,x.summary,x.central,x.method,x.results,x.limits,x.notes].join(' ').toLocaleLowerCase().includes(q));
+ $('klist').innerHTML=found.slice().reverse().map(kCard).join('')||'<p>Keine passenden Einträge gefunden.</p>';
+ });
+
 $('nav').innerHTML=Object.keys(views).map(v=>`<button>${ic(v)}${v}</button>`).join('');
 $('nav').onclick=e=>{const b=e.target.closest('button');b&&show(Object.keys(views)[[...$('nav').children].indexOf(b)])};
 function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='cs-CZ';speechSynthesis.speak(u)}catch(e){}}
