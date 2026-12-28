@@ -91,6 +91,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#globalSearchResults").getByRole("button",{name:/Superkompensation/}).waitFor();
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await page.getByRole("heading",{name:"Neugier in Bewegung."}).waitFor();
+      assert.equal(await page.locator(".czech-bridge").count(),0,"Discover should not repeat the separate Czech learning bridge; Czech practice is integrated into the feed");
       await page.locator(".language-feed-card").waitFor();
       await page.locator('[data-discover-mode="archive"]').evaluate(el=>el.click());
       await page.locator('#discover-root [data-tab="Magazin"]').waitFor();

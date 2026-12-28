@@ -1370,7 +1370,7 @@ function renderDiscoverResults(){
  const items=discoverPool($('find')?.value||'');
  el.innerHTML=items.length?list(items.slice(0,40)):'<div class="empty-note">Keine passenden Inhalte. Ändere die Filter oder suche nach einem anderen Begriff.</div>';
 }
-views.Entdecken=()=>czechBridge()+'<div id="discover-root" aria-live="polite"></div>';
+views.Entdecken=()=>'<div id="discover-root" aria-live="polite"></div>';
 function czechBridge(){
  const words=Object.keys(W).sort(),index=Math.floor(Date.now()/DAY)%Math.max(1,words.length),word=words[index],entry=W[word]||{};
  const due=words.filter(w=>S.w[w]?.due<=Date.now()).length,known=words.filter(w=>(S.w[w]?.box||0)>=3).length;
