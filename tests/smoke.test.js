@@ -43,7 +43,7 @@ test("all locally referenced library assets exist", () => {
 test("offline persistence and backup entry points remain present", () => {
   assert.match(html, /indexedDB\.open\(['"]mindlessly['"]/);
   assert.match(html, /id="imp"/);
-  assert.match(html, /btn\\('exp'/);
+  assert.ok(html.includes("btn('exp'"));
   assert.match(sw, /addAll\(F\)/);
 });
 
