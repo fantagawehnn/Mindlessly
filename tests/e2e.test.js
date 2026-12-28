@@ -88,6 +88,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('.subnav button[data-subview="Čeština"]').click();
       await page.locator(".cz-hub-progress").waitFor();
       assert.ok(await page.locator(".cz-hub-progress").evaluate(el=>el.getBoundingClientRect().height>100),"Learning progress should be visible as a real section");
+      assert.equal(await page.locator(".cz-hub-hero").evaluate(el=>el.tagName),"DIV","The learning hero must use valid, unambiguous layout markup");
+      await page.locator(".cz-hub-achievements").waitFor();
       await page.goBack();
       await page.goBack();
       await page.goBack();
@@ -229,6 +231,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#cz-practice > summary').click();
       await page.locator('[data-czg="byt1"][data-choice="0"]').click();
       assert.match(await page.locator('[data-czgcard="byt1"] .fb').textContent(),/Richtig/);
+      assert.match(await page.locator(".cz-hub-progress-grid b").nth(2).textContent(),/1\s*\/\s*\d+/,"Learning progress should update immediately after a correct answer");
+      await page.locator(".cz-hub-achievements").getByText("Erste Grammatikfrage richtig").waitFor();
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
       await page.locator('.subnav button[data-subview="Čeština"]').click();
       await page.locator('#cz-practice > summary').click();
