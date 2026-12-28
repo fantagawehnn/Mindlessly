@@ -48,7 +48,12 @@ test("offline persistence and backup entry points remain present", () => {
   assert.match(html, /indexedDB\.open\(['"]mindlessly['"]/);
   assert.match(html, /id="imp"/);
   assert.ok(html.includes("btn('exp'"));
-  assert.match(sw, /addAll\(F\)/);
+  assert.match(sw, /addAll\(CORE\)/);
+  assert.match(html, /navigator\\.serviceWorker\\.register\\('\.\\/sw\\.js'/);
+  assert.match(sw, /lib\\/pdf\\.worker\\.min\\.mjs/);
+  assert.match(sw, /lib\\/pdf\\.min\\.mjs/);
+  assert.match(html, /pdfjsLib\\.getDocument/);
+  assert.doesNotMatch(html, /cdnjs\\.cloudflare\\.com\\/ajax\\/libs\\/pdf\\.js\\/3\\.11\\.174/);
 });
 
 test("learning areas and Czech mixed practice remain wired", () => {
@@ -62,6 +67,7 @@ test("backup restore includes personal learning areas and OCR is connected", () 
   assert.match(html, /S\.czCustom=both/);
   assert.match(html, /S\.knowledge=\{/);
   assert.match(html, /S\.czGrammar=\{/);
+  for (const key of ["czCustom","czGrammar","czMixed","knowledge","learn","model","orig","ui"]) assert.ok(html.includes("'" + key + "'"), `Backup preview should recognize ${key}`);
   assert.match(html, /fetch\('ocr\?lang=deu&psm=11'/);
   assert.match(html, /Import fehlgeschlagen:/);
 });
