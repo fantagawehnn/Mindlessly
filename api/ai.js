@@ -89,6 +89,7 @@ async function bookSearch(query) {
 async function newsSources(topic) {
   const queries = {
     Sport: 'Sportwissenschaft Training Leistungssport Forschung',
+    Psychologie: 'Psychologie Verhalten Kognition Forschung Studien',
     Magazine: 'Wissenschaft Psychologie Gesellschaft Kultur Forschung',
     Wissen: 'Wissenschaft Entdeckungen Forschung erklärt',
     Management: 'Management Führung Organisation Forschung',
