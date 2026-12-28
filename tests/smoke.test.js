@@ -48,7 +48,7 @@ test("offline persistence and backup entry points remain present", () => {
   assert.match(html, /indexedDB\.open\(['"]mindlessly['"]/);
   assert.match(html, /id="imp"/);
   assert.ok(html.includes("btn('exp'"));
-  assert.match(sw, /addAll\\(CORE\\)/);
+  assert.ok(sw.includes("cache.addAll(CORE)"));
   assert.ok(html.includes("navigator.serviceWorker.register('./sw.js'"));
   assert.ok(sw.includes("lib/pdf.worker.min.mjs"));
   assert.ok(sw.includes("lib/pdf.min.mjs"));
