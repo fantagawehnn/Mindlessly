@@ -106,6 +106,12 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
       await page.getByRole("heading",{name:"Test Book"}).waitFor();
       await page.getByRole("heading",{name:"Warum Wiederholung allein nicht genügt"}).waitFor();
+      await context.setOffline(true);
+      await page.locator('[data-tab="Bücher"]').click();
+      await page.getByRole("heading",{name:"Test Book"}).waitFor();
+      await page.locator('[data-tab="Magazin"]').click();
+      await page.getByText("Superkompensation beschreibt eine Anpassungsreaktion").first().waitFor();
+      await context.setOffline(false);
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.getByRole("heading",{name:"Gespeicherte Inhalte"}).waitFor();
       await page.locator('.subnav button[data-subview="Wissen"]').click();
