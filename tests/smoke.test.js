@@ -19,7 +19,7 @@ function mainInlineScript(source) {
 }
 
 test("main application JavaScript parses", () => {
-  assert.doesNotThrow(() => new vm.Script(mainInlineScript(html), {filename:"index-inline.js"}));
+  try { new vm.Script(mainInlineScript(html), {filename:"index-inline.js"}); } catch (error) { throw new Error(error.stack || error.message); }
 });
 
 test("service worker JavaScript parses", () => {
