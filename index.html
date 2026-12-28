@@ -1043,7 +1043,19 @@ function renderDiscoverResults(){
  const items=discoverPool($('find')?.value||'');
  el.innerHTML=items.length?list(items.slice(0,40)):'<div class="empty-note">Keine passenden Inhalte. Ändere die Filter oder suche nach einem anderen Begriff.</div>';
 }
-views.Entdecken=()=>'<div id="discover-root" aria-live="polite"></div>';
+views.Entdecken=()=>czechBridge()+'<div id="discover-root" aria-live="polite"></div>';
+function czechBridge(){
+ const words=Object.keys(W).sort(),index=Math.floor(Date.now()/DAY)%Math.max(1,words.length),word=words[index],entry=W[word]||{};
+ const due=words.filter(w=>S.w[w]?.due<=Date.now()).length,known=words.filter(w=>(S.w[w]?.box||0)>=3).length;
+ const grammar=[
+  ['Genus erkennen','Substantive sind maskulin, feminin oder neutrum. Bei maskulinen Wörtern ist zusätzlich die Belebtheit wichtig.','student (belebt) · hrad (unbelebt) · žena · město'],
+  ['Adjektive angleichen','Adjektive passen sich in Genus, Numerus und Kasus an.','nový muž · nová žena · nové město'],
+  ['Akkusativ feminin','Bei vielen femininen Substantiven auf -a wird im Akkusativ -u daraus.','žena → ženu · kniha → knihu'],
+  ['Akkusativ maskulin belebt','Bei vielen maskulinen belebten Substantiven entspricht der Akkusativ dem Genitiv.','student → studenta · vidím studenta']
+ ];
+ const g=grammar[Math.floor(Date.now()/DAY)%grammar.length];
+ return '<aside class="czech-bridge"><div class="czech-bridge-head"><small>TScheCHISCH · DEIN TÄGLICHER SPRACHIMPULS</small><span>'+due+' fällig</span></div><div class="czech-bridge-grid"><div><small>WORT DES TAGES</small><h3 lang="cs">'+esc(word||'')+'</h3><details><summary>Bedeutung und Beispiel aufdecken</summary><p><b>'+esc(entry.d||'')+'</b> · '+esc(entry.a||'')+'</p><p lang="cs">'+esc(entry.s||'')+'</p></details></div><div><small>GRAMMATIK IN 30 SEKUNDEN</small><h3>'+g[0]+'</h3><p>'+g[1]+'</p><p lang="cs">'+g[2]+'</p></div></div><div class="czech-bridge-foot"><span>'+known+' Wörter sicher · '+words.length+' im Grundwortschatz</span><button type="button" data-go-view="Čeština">Weiter Tschechisch lernen ↗</button></div></aside>';
+}
 function dashboard(){
  roll();
  const dueWords=Object.keys(S.w).filter(w=>W[w]&&S.w[w].due<=Date.now()).length;
@@ -1057,7 +1069,7 @@ function dashboard(){
  const pct=Math.min(100,Math.round((S.n/Math.max(1,S.goal))*100));
  const projectCount=Y.projects.length;
  return '<div class="dash"><div class="dash-intro"><small>'+new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'}).toUpperCase()+'</small><h2>Was möchtest du heute entdecken?</h2><p>Ein kleiner Schritt reicht. Dein Wissen wächst mit jeder bewussten Lerneinheit.</p></div>'+
- '<div class="dash-search"><input id="globalSearch" placeholder="Alles durchsuchen: Wissen, Bücher, Wörter, Lernprojekte …" aria-label="Mindlessly durchsuchen"><div id="globalSearchResults" class="search-results" hidden></div></div>'+
+ czechBridge()+'<div class="dash-search"><input id="globalSearch" placeholder="Alles durchsuchen: Wissen, Bücher, Wörter, Lernprojekte …" aria-label="Mindlessly durchsuchen"><div id="globalSearchResults" class="search-results" hidden></div></div>'+
  '<div class="dash-grid">'+
  '<article class="dash-card dash-wide"><small>DEIN TAGESZIEL</small><span class="metric">'+S.n+' / '+S.goal+'</span><div class="progress-line"><i style="width:'+pct+'%"></i></div><p class="muted-note">'+(pct>=100?'Tagesziel erreicht – gönn dir eine Pause.':(S.goal-S.n)+' kleine Lernschritte bis zu deinem Ziel.')+'</p><div class="dash-actions"><button type="button" data-feed-open>Wissensfeed öffnen</button><button type="button" data-go-view="Entdecken">Etwas Neues entdecken</button></div></article>'+
  '<article class="dash-card"><small>WIEDERHOLEN</small><span class="metric">'+(dueWords+dueStudy)+'</span><p>Fällige Lerninhalte'+(dueWords?' · '+dueWords+' Wörter':'')+(dueStudy?' · '+dueStudy+' Lernkarten':'')+'</p><button type="button" data-go-view="Čeština">Jetzt lernen</button></article>'+
@@ -1072,18 +1084,18 @@ function dashboard(){
 const oldCzechView=views['Čeština'];
 views['Čeština']=()=>'<div class="dash-card" style="margin-bottom:18px"><small>SPRACHLERNEN</small><h3>Tschechisch Schritt für Schritt</h3><p>Wortschatz aufbauen, Grammatik verstehen und Wörter aktiv abrufen.</p><div class="collection-stats"><div><b>'+Object.keys(S.w).length+'</b><small>Wörter gesammelt</small></div><div><b>'+Object.keys(S.w).filter(w=>S.w[w].box>=3).length+'</b><small>Relativ sicher</small></div><div><b>'+Object.keys(S.w).filter(w=>S.w[w].due<=Date.now()).length+'</b><small>Wiederholen</small></div></div></div>'+oldCzechView();
 const oldStudyView=views.Studium;
-views.Studium=()=>'<div class="dash-card" style="margin-bottom:18px"><small>AKTIVES LERNEN</small><h3>Deine Lernprojekte</h3><p>Arbeite mit deinen Unterlagen, prüfe dein Wissen und erkenne offene Wissenslücken.</p><div class="collection-stats"><div><b>'+Y.projects.length+'</b><small>Projekte</small></div><div><b>'+Y.cards.filter(c=>c.ok).length+'</b><small>Aktive Karten</small></div><div><b>'+Y.cards.filter(c=>c.ok&&Y.st[c.id]?.due<=Date.now()).length+'</b><small>Fällig</small></div></div></div>'+oldStudyView();
+views.Studium=()=>czechBridge()+'<div class="dash-card" style="margin-bottom:18px"><small>AKTIVES LERNEN</small><h3>Deine Lernprojekte</h3><p>Arbeite mit deinen Unterlagen, prüfe dein Wissen und erkenne offene Wissenslücken.</p><div class="collection-stats"><div><b>'+Y.projects.length+'</b><small>Projekte</small></div><div><b>'+Y.cards.filter(c=>c.ok).length+'</b><small>Aktive Karten</small></div><div><b>'+Y.cards.filter(c=>c.ok&&Y.st[c.id]?.due<=Date.now()).length+'</b><small>Fällig</small></div></div></div>'+oldStudyView();
 const oldSavedView=views.Gemerkt;
-views.Gemerkt=()=>'<div class="dash"><div class="dash-intro"><small>DEIN PERSÖNLICHES ARCHIV</small><h2>Gespeicherte Inhalte</h2><p>Bewahre Erkenntnisse auf, ergänze eigene Gedanken und finde sie später wieder.</p></div><div class="collection-stats"><div><b>'+C.filter(c=>S.save[c.i]).length+'</b><small>Wissenskarten</small></div><div><b>'+kItems().filter(x=>x.type==='book').length+'</b><small>Bücher</small></div><div><b>'+kItems().filter(x=>x.type==='article').length+'</b><small>Artikel</small></div></div><div class="dash-actions"><button type="button" data-go-view="Wissen">Zur Wissensbibliothek</button><button type="button" data-go-view="Entdecken">Neue Inhalte finden</button></div>'+oldSavedView()+'</div>';
+views.Gemerkt=()=>czechBridge()+'<div class="dash"><div class="dash-intro"><small>DEIN PERSÖNLICHES ARCHIV</small><h2>Gespeicherte Inhalte</h2><p>Bewahre Erkenntnisse auf, ergänze eigene Gedanken und finde sie später wieder.</p></div><div class="collection-stats"><div><b>'+C.filter(c=>S.save[c.i]).length+'</b><small>Wissenskarten</small></div><div><b>'+kItems().filter(x=>x.type==='book').length+'</b><small>Bücher</small></div><div><b>'+kItems().filter(x=>x.type==='article').length+'</b><small>Artikel</small></div></div><div class="dash-actions"><button type="button" data-go-view="Wissen">Zur Wissensbibliothek</button><button type="button" data-go-view="Entdecken">Neue Inhalte finden</button></div>'+oldSavedView()+'</div>';
 const oldKnowledgeView=views.Wissen;
-views.Wissen=()=>oldKnowledgeView().replace('<h2>Wissenswelt</h2>','<h2>Wissensbibliothek</h2><p class="muted-note">Bücher und wissenschaftliche Artikel mit eigenen Zusammenfassungen, Erkenntnissen und kritischer Einordnung.</p>');
+views.Wissen=()=>czechBridge()+oldKnowledgeView().replace('<h2>Wissenswelt</h2>','<h2>Wissensbibliothek</h2><p class="muted-note">Bücher und wissenschaftliche Artikel mit eigenen Zusammenfassungen, Erkenntnissen und kritischer Einordnung.</p>');
 const oldProfileView=views.Ich;
 views.Ich=()=>{
  const activeDays=(S.days||[]).filter(d=>{const dt=new Date(d+'T12:00:00');return (Date.now()-dt.getTime())<=7*DAY}).length;
  const words=Object.keys(S.w).length,mastered=Object.keys(S.w).filter(w=>S.w[w].box>=3).length;
  const accuracy=S.asked?Math.round(S.right/S.asked*100):0;
  const extra='<div class="dash-card" style="margin-bottom:18px"><small>DEINE ENTWICKLUNG</small><h3>Lernen statt nur konsumieren</h3><div class="collection-stats"><div><b>'+Object.keys(S.read).length+'</b><small>Gelesene Karten</small></div><div><b>'+words+'</b><small>Tschechische Wörter</small></div><div><b>'+activeDays+'</b><small>Aktive Tage · 7 Tage</small></div></div><p class="muted-note">'+(S.asked?accuracy+' % richtige Antworten in bisherigen Quizfragen.':'Noch keine Quizdaten vorhanden. Starte mit einer kurzen Übung.')+'</p><div class="dash-actions"><button type="button" data-go-view="Gemerkt">Sammlung ansehen</button><button type="button" data-go-view="Entdecken">Interessen entdecken</button></div></div>';
- return oldProfileView().replace('<h2>Mein Wissen</h2>', '<h2>Profil und Fortschritt</h2>'+extra);
+ return czechBridge()+oldProfileView().replace('<h2>Mein Wissen</h2>', '<h2>Profil und Fortschritt</h2>'+extra);
 };
 function globalSearchRender(value){
  const host=$('globalSearchResults');if(!host)return;
