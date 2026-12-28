@@ -109,6 +109,26 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(await page.evaluate(()=>!!window.pdfjsLib?.getDocument),true,"PDF.js must initialize");
       assert.equal(await page.evaluate(()=>!!window.JSZip?.loadAsync),true,"JSZip must initialize");
     });
+    await t.test("responsive layout stays inside the viewport on every main tab",async()=>{
+      for(const width of [360,390,768,1280]){
+        await page.setViewportSize({width,height:900});
+        for(const [route,label] of [["Feed","Start"],["Entdecken","Entdecken"],["Lernen","Lernen"],["Sammlung","Bibliothek"],["Profil","Profil"]]){
+          await page.locator('#nav button[data-route="'+route+'"]').click();
+          await page.waitForTimeout(80);
+          const layout=await page.evaluate(()=>({
+            viewport:window.innerWidth,
+            document:document.documentElement.scrollWidth,
+            body:document.body.scrollWidth,
+            nav:(()=>{const r=document.querySelector("#nav").getBoundingClientRect();return{left:r.left,right:r.right,width:r.width}})()
+          }));
+          assert.ok(layout.document<=layout.viewport+1&&layout.body<=layout.viewport+1,
+            `${label} should not create horizontal overflow at ${width}px (document ${layout.document}px, body ${layout.body}px)`);
+          assert.ok(layout.nav.left>=-1&&layout.nav.right<=width+1,
+            `Primary navigation should stay within the viewport at ${width}px`);
+          assert.equal(await page.locator('#nav button[data-route="'+route+'"]').getAttribute("aria-current"),"page");
+        }
+      }
+    });
     await t.test("new tab experience: dashboard, magazine, impulses and book catalogue",async()=>{
       await page.route("https://de.wikipedia.org/w/api.php**",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({query:{search:[{pageid:12345,title:"Superkompensation",snippet:"Ein Begriff aus der Trainingswissenschaft."}]}})}));
       await page.route("https://de.wikipedia.org/api/rest_v1/page/summary/**",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({extract:"Superkompensation beschreibt eine Anpassungsreaktion nach einer Belastung.",content_urls:{desktop:{page:"https://de.wikipedia.org/wiki/Superkompensation"}}})}));
