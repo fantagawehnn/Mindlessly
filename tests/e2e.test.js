@@ -207,9 +207,9 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#ksummary").fill("Zusammenfassung für den Browser-Test");
       await page.locator("#kform button[type=submit]").click();await page.getByRole("heading",{name:"E2E Testbuch"}).waitFor();
       await page.locator("#library-search").fill("Testbuch");await page.getByRole("heading",{name:"E2E Testbuch"}).waitFor();
-      assert.match(await page.locator("#library-results-summary").textContent(),/1 von \\d+ Einträgen gefunden/);
+      assert.match(await page.locator("#library-results-summary").textContent(),/1 von \d+ Einträgen gefunden/);
       await page.locator("#library-filter").selectOption("book");
-      await page.locator("#library-results-summary").getByText(/1 von \\d+ Einträgen gefunden/).waitFor();
+      assert.match(await page.locator("#library-results-summary").textContent(),/1 von \d+ Einträgen gefunden/);
       await page.locator("#library-search").fill("does-not-exist");
       await page.getByText("Keine passenden Einträge gefunden. Prüfe Suchbegriff oder Filter.").waitFor();
       await page.locator("#library-clear").click();
