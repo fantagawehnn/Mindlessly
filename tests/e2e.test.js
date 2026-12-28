@@ -87,6 +87,11 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.route("https://api.crossref.org/works**",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({message:{items:[{DOI:"10.1000/test-doi",title:["Training adaptation and recovery"],author:[{given:"Alex",family:"Example"}],published:{"date-parts":[[2025]]}, "container-title":["Journal of Sport Science"],URL:"https://doi.org/10.1000/test-doi"}]}})}));
       await page.locator('#nav button[data-route="Feed"]').click();
       await page.getByRole("heading",{name:"Was inspiriert dich heute?"}).waitFor();
+      assert.equal(await page.locator(".social-topics").count(),0,"Start should not show topic chips that all lead to the same destination");
+      assert.equal(await page.locator(".social-stats").count(),0,"Start should not repeat a dashboard of zero or profile metrics");
+      await page.locator(".social-feature").waitFor();
+      await page.locator(".social-quick.word").waitFor();
+      await page.locator(".social-search #globalSearch").waitFor();
       await page.locator("#globalSearch").fill("Superkompensation");
       await page.locator("#globalSearchResults").getByRole("button",{name:/Superkompensation/}).waitFor();
       await page.locator('#nav button[data-route="Entdecken"]').click();
