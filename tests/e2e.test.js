@@ -128,7 +128,11 @@ test("Mindlessly browser end-to-end",async t=>{
     await t.test("offline reload works after service-worker installation",async()=>{
       await page.goto(origin,{waitUntil:"domcontentloaded"});await page.evaluate(async()=>{await navigator.serviceWorker.ready});
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
+      await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+      await page.evaluate(()=>window.pdfReady);
+      await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
       await context.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden",timeout:10000});
+      await page.evaluate(()=>window.pdfReady);
       assert.equal(await page.title(),"Mindlessly");assert.equal(await page.evaluate(()=>!!window.pdfjsLib?.getDocument),true);
       await context.setOffline(false);
     });
