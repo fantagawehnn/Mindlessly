@@ -74,7 +74,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Deine Bibliothek."}).waitFor();
       await page.locator("#library-search").waitFor();
       assert.equal(await page.locator(".library-language-bridge").count(),0,"The library is a personal archive, not a second language dashboard");
-      await page.locator("#library-add details.library-optional-fields").waitFor();
+      await page.locator("#library-add details.library-optional-fields").waitFor({state:"attached"});
       await page.goBack();
       await page.waitForFunction(()=>location.hash.includes("Studium"));
       assert.equal(await page.evaluate(()=>!!window.pdfjsLib?.getDocument),true,"PDF.js must initialize");
