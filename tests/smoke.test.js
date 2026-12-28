@@ -103,7 +103,10 @@ test("Bibliothek unifies saved feed cards and personal knowledge in one searchab
   assert.match(html, /function renderUnifiedLibraryLists\(\)/);
   assert.doesNotMatch(html, /return libraryLanguageBridge\(\)/);
   assert.match(html, /library-optional-fields/);
-  assert.match(html, /const noResults=!feedItems\.length&&!knowledgeItems\.length/);
+  assert.match(html, /const noResults=!matched/);
+  assert.match(html, /id="library-results-summary"/);
+  assert.match(html, /data-library-clear/);
+  assert.match(html, /Suche & Filter zurücksetzen/);
 });
 
 test("Profile separates progress, learning preferences, offline tools and backup", () => {
