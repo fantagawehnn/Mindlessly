@@ -223,6 +223,23 @@ body.immersive-feed #nav button.on{background:rgba(255,255,255,.16);color:#fff;}
 @media(prefers-reduced-motion:reduce){.home-learning-feed .feed-photo{transition:none;}#m.discover-mode{scroll-behavior:auto;}}
 
 @media(min-width:900px){body.immersive-feed main{height:100dvh;margin:0;}}
+
+/* Feed formats: one visual system, distinct learning patterns. */
+.home-learning-feed section.feed-format-insight .cover{background:linear-gradient(145deg,#344d59,#151d27 78%)!important;}
+.home-learning-feed section.feed-format-insight .cover:before{content:"AHA-MOMENT";position:absolute;z-index:2;top:calc(118px + env(safe-area-inset-top,0px));left:24px;font:700 .68rem/1 Figtree,system-ui,sans-serif;letter-spacing:.16em;color:#d4f0e7;}
+.home-learning-feed section.feed-format-insight .cover h2{font-size:clamp(2.25rem,9vw,3.7rem);max-width:680px;}
+.home-learning-feed section.feed-format-insight .body .lead{font-size:1.2rem;}
+.home-learning-feed section.feed-format-transfer .cover{background:linear-gradient(145deg,#72513d,#211b1b 80%)!important;}
+.home-learning-feed section.feed-format-transfer .cover:before{content:"TRANSFER IN DEN ALLTAG";position:absolute;z-index:2;top:calc(118px + env(safe-area-inset-top,0px));left:24px;font:700 .68rem/1 Figtree,system-ui,sans-serif;letter-spacing:.13em;color:#ffe1c7;}
+.home-learning-feed section.feed-format-transfer .body .more{border-top-color:rgba(255,225,199,.35);}
+.home-learning-feed section.feed-format-transfer .body .lead{font-size:1.15rem;}
+.home-learning-feed section[data-czgcard]{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,8vw,56px);background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.2),transparent 36%),linear-gradient(145deg,#536b58,#18221d 78%);color:#fff;}
+.home-learning-feed section[data-czgcard] small{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#d9f0d7;}
+.home-learning-feed section[data-czgcard] h2{font-size:clamp(1.9rem,7.5vw,2.8rem);line-height:1.08;margin:20px 0 28px;color:#fff;}
+.home-learning-feed section[data-czgcard] button{width:100%;text-align:left;padding:16px 18px;margin:0 0 11px;border:1px solid rgba(255,255,255,.24);border-radius:16px;background:rgba(255,255,255,.1);color:#fff;}
+.home-learning-feed section[data-czgcard] button:disabled{opacity:.7;}
+.home-learning-feed section[data-czgcard] .fb{margin-top:12px;color:#e0f2d9;}
+.home-learning-feed section.home-knowledge-story.feed-format-deepdive .library-entry-list:before{content:"DEEP DIVE";display:block;color:#fff;font-size:.7rem;letter-spacing:.16em;font-weight:700;margin:0 0 12px 4px;}
 </style>
 <style>@font-face{font-family:'Young Serif';src:url(lib/YoungSerif-Regular.ttf)}@font-face{font-family:Figtree;src:url(lib/InstrumentSans-Regular.ttf)}@font-face{font-family:Figtree;font-weight:600;src:url(lib/InstrumentSans-Bold.ttf)}</style><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><script src="lib/jszip.min.js"></script>
 <script type="module">window.pdfReady=import('./lib/pdf.min.mjs').then(p=>{p.GlobalWorkerOptions.workerSrc=new URL('./lib/pdf.worker.min.mjs',import.meta.url).href;window.pdfjsLib=p;return p}).catch(e=>{console.error('Mindlessly: PDF-Modul konnte nicht geladen werden.',e);throw e})</script>
@@ -1700,7 +1717,18 @@ m.addEventListener('scroll',()=>{
 },{passive:true});
 function homeKnowledgeStory(item){
  const query=String(item.title||'')+' '+String(item.subject||item.type||'Wissen');
- return '<section class="home-knowledge-story"><img class="feed-photo" data-feed-image data-image-query="'+esc(query)+'" alt="" aria-hidden="true" loading="lazy"><small class="feed-image-credit" hidden></small><div class="library-entry-list">'+kCard(item)+'</div></section>';
+ return '<section class="home-knowledge-story feed-format-deepdive"><img class="feed-photo" data-feed-image data-image-query="'+esc(query)+'" alt="" aria-hidden="true" loading="lazy"><small class="feed-image-credit" hidden></small><div class="library-entry-list">'+kCard(item)+'</div></section>';
+}
+function feedFormatCard(item,format){
+ const html=card(item);
+ return html.replace('<section data-c=','<section class="feed-format-'+format+'" data-c=');
+}
+function feedInsightCard(item){return feedFormatCard(item,'insight');}
+function feedTransferCard(item){return feedFormatCard(item,'transfer');}
+function feedKnowledgeCard(item,index){
+ if(index%4===0)return feedInsightCard(item);
+ if(index%4===2&&String(item.m||'').trim())return feedTransferCard(item);
+ return card(item);
 }
 function renderUnifiedHomeFeed(){
  const cards=order().filter(c=>!S.no[c.i]&&S.weight[c.t]!==0);
@@ -1712,7 +1740,7 @@ function renderUnifiedHomeFeed(){
  const blocks=[];
  let extraIndex=0;
  cards.forEach((c,index)=>{
-  blocks.push(card(c));
+  blocks.push(feedKnowledgeCard(c,index));
   if((index+1)%3===0&&quizPool.length){
    const q=quizPool[homeFeedGrammarIndex++%quizPool.length];
    blocks.push(discoverFeedGrammarQuestion(q));
@@ -1735,7 +1763,7 @@ function appendHomeFeedBatch(){
  const quizPool=grammar.length?grammar:czGrammarQuestions;
  let html='';
  next.forEach((c,index)=>{
-  html+=card(c);
+  html+=feedKnowledgeCard(c,index);
   if((index+1)%3===0&&quizPool.length){
    const q=quizPool[homeFeedGrammarIndex++%quizPool.length];
    html+=discoverFeedGrammarQuestion(q);
