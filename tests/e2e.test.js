@@ -143,7 +143,11 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(startScroll.overflow,"auto");
       await page.locator(".home-feed-end").scrollIntoViewIfNeeded();
       assert.ok(await page.locator("#m").evaluate(el=>el.scrollTop>0),"The end of the Start feed should be reachable");
-      assert.equal(await page.locator(".home-word-card").count(),1,"The daily Czech word appears once on Start");
+      assert.equal(await page.locator(".home-word-card").count(),0,"Czech words should be woven into knowledge posts, not shown as a separate language card");
+      assert.ok(await page.locator(".home-learning-feed .cz").count()>0,"Czech vocabulary should appear inline inside knowledge posts");
+      assert.ok(await page.locator(".home-learning-feed img[data-feed-image]").count()>0,"Knowledge posts should include contextual image slots");
+      const firstStory=await page.locator(".home-learning-feed section[data-c]").first().evaluate(el=>({height:el.getBoundingClientRect().height,feed:document.querySelector("#m").clientHeight}));
+      assert.ok(Math.abs(firstStory.height-firstStory.feed)<2,"Each knowledge post should occupy one full feed viewport");
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await page.locator(".md-topic-grid").waitFor();
       for(const topic of ["Magazin","Sport","Bücher","Wissen"])await page.locator('[data-topic="'+topic+'"]').waitFor();
