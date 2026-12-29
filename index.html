@@ -11,8 +11,10 @@ box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-b
 h2,h3,.big,.brand{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.12;margin:0 0 8px}h2{font-size:2rem}p{margin:0 0 16px}a{color:inherit}small{display:block;font-size:.875rem;color:var(--mute)}
 #hd{display:flex;justify-content:space-between;align-items:center;padding:10px 24px;font-size:.875rem;position:relative}.brand{font-size:1.25rem;margin:0}
 #hd i{position:absolute;left:0;bottom:0;height:3px;background:var(--buoy);transition:width .5s}
-main{flex:1;min-height:0;overflow:hidden auto}main.feed{scroll-snap-type:y mandatory}
-section{min-height:100%;height:auto;overflow:visible;scroll-snap-align:start;scroll-snap-stop:always;padding:32px 24px;max-width:600px;margin:auto}main.feed>section{height:100%;min-height:100%;overflow-y:auto;overscroll-behavior:contain}
+main{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+main.feed{scroll-snap-type:none;scroll-behavior:auto}
+section{min-height:100%;height:auto;overflow:visible;scroll-snap-align:none;scroll-snap-stop:normal;padding:32px 24px;max-width:600px;margin:auto}
+main.feed>section{height:auto;min-height:100%;overflow:visible;overscroll-behavior: auto}
 .pad{max-width:600px;margin:auto;padding:24px;animation:in .25s}@keyframes in{from{opacity:0;transform:translateY(8px)}}@keyframes pop{50%{transform:scale(1.3)}}
 button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:0 8px 8px 0;min-height:44px;cursor:pointer;transition:background .2s,color .2s}
 input,textarea{width:100%}:focus-visible{outline:3px solid var(--buoy);outline-offset:2px}button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
@@ -300,6 +302,12 @@ body.immersive-feed #hd .header-progress-label{display:none;}
 
 
 
+
+/* Scroll reliability: keep one scroll owner (main), never trap gestures inside a card. */
+main,main.feed{touch-action:pan-y;overscroll-behavior-y:auto}
+main.feed>section,.home-learning-feed section.home-knowledge-story{overflow:visible;overscroll-behavior:visible}
+.home-learning-feed .home-knowledge-story .library-entry-list,
+.home-learning-feed .home-knowledge-story .library-entry-list>article.library-media-card{max-height:none;overflow:visible}
 </style>
 <style>@font-face{font-family:'Young Serif';src:url(lib/YoungSerif-Regular.ttf)}@font-face{font-family:Figtree;src:url(lib/InstrumentSans-Regular.ttf)}@font-face{font-family:Figtree;font-weight:600;src:url(lib/InstrumentSans-Bold.ttf)}</style><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><script src="lib/jszip.min.js"></script>
 <script type="module">window.pdfReady=import('./lib/pdf.min.mjs').then(p=>{p.GlobalWorkerOptions.workerSrc=new URL('./lib/pdf.worker.min.mjs',import.meta.url).href;window.pdfjsLib=p;return p}).catch(e=>{console.error('Mindlessly: PDF-Modul konnte nicht geladen werden.',e);throw e})</script>
