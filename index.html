@@ -834,6 +834,78 @@ body.immersive-feed #nav{
   .home-learning-feed section[data-c] .cover{border-radius:0;}
   .home-learning-feed section[data-c] .body{border-radius:0;}
 }
+
+/* Feed cards: title and complete text belong to one scrollable card surface. */
+body.immersive-feed .home-learning-feed section[data-c]{
+  display:flex;
+  flex-direction:column;
+  height:calc(100dvh - var(--feed-header-space) - var(--feed-nav-space));
+  min-height:calc(100dvh - var(--feed-header-space) - var(--feed-nav-space));
+  max-height:calc(100dvh - var(--feed-header-space) - var(--feed-nav-space));
+  flex:0 0 calc(100dvh - var(--feed-header-space) - var(--feed-nav-space));
+  margin:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior-y:contain;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+  scrollbar-width:none;
+}
+body.immersive-feed .home-learning-feed section[data-c]::-webkit-scrollbar{display:none}
+body.immersive-feed .home-learning-feed section[data-c] .cover{
+  position:relative;
+  inset:auto;
+  flex:0 0 auto;
+  min-height:clamp(190px,34dvh,330px);
+  height:auto;
+  padding:clamp(72px,12dvh,112px) 24px 24px;
+  overflow:hidden;
+}
+body.immersive-feed .home-learning-feed section[data-c] .cover h2{
+  position:relative;
+  inset:auto;
+  left:auto;
+  right:auto;
+  bottom:auto;
+  margin:auto 0 0;
+}
+body.immersive-feed .home-learning-feed section[data-c] .body{
+  position:relative;
+  inset:auto;
+  flex:0 0 auto;
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  overflow:visible;
+  overscroll-behavior: auto;
+  padding:22px 82px 28px 24px;
+  background:linear-gradient(180deg,rgba(17,16,20,.88),rgba(17,16,20,.98));
+}
+body.immersive-feed .home-learning-feed section[data-c] .body .actions{
+  position:static;
+  display:flex;
+  flex-direction:row;
+  justify-content:flex-end;
+  margin-top:18px;
+}
+body.immersive-feed .home-learning-feed section[data-c] .body .more{padding-bottom:8px}
+body.immersive-feed .home-learning-feed section.home-knowledge-story{
+  height:calc(100dvh - var(--feed-header-space) - var(--feed-nav-space));
+  min-height:calc(100dvh - var(--feed-header-space) - var(--feed-nav-space));
+  max-height:calc(100dvh - var(--feed-header-space) - var(--feed-nav-space));
+  flex:0 0 calc(100dvh - var(--feed-header-space) - var(--feed-nav-space));
+  overflow-y:auto;
+}
+body.immersive-feed .home-learning-feed .home-knowledge-story .library-entry-list,
+body.immersive-feed .home-learning-feed .home-knowledge-story .library-entry-list>article.library-media-card{
+  max-height:none;
+  overflow:visible;
+}
+@media(max-height:700px){
+  body.immersive-feed .home-learning-feed section[data-c] .cover{min-height:170px;padding-top:68px}
+  body.immersive-feed .home-learning-feed section[data-c] .body{padding-top:16px;padding-bottom:22px}
+}
 </style>
 </head><body>
 <header id="hd"></header><main id="m"></main><div id="pop" hidden></div><nav id="nav"></nav><div id="boot" role="status">Deine Daten werden geladen …</div>
