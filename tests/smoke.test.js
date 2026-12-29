@@ -31,7 +31,7 @@ test("social editorial design is active and installed PWAs receive a fresh app s
   assert.match(html, /class="social-feature"/);
   assert.match(html, /--coral:#FF735F/);
   assert.match(html, /\.md-card:nth-child\(5n\+1\)/);
-  assert.match(sw, /mindlessly-v21-topic-worlds/);
+  assert.match(sw, /const VERSION="mindlessly-v24-immersive-start"/);
   assert.match(html, /navigator\.serviceWorker\.register\('\.\/sw\.js'.*\.then\(reg=>reg\.update\(\)\)/);
   assert.match(html, /controllerchange/);
 });
@@ -177,7 +177,9 @@ test("quiet visual redesign keeps learning content primary and Study untouched",
 
 test("Start is a continuous mixed feed and Discover opens separate topic worlds", () => {
   assert.match(html, /function renderUnifiedHomeFeed\(\)/);
-  assert.match(html, /home-word-card/);
+  assert.match(html, /home-learning-feed/);
+  assert.doesNotMatch(html, /home-word-card/);
+  assert.match(html, /function cz\(text,c\)/);
   assert.match(html, /discoverFeedWordQuestion/);
   assert.match(html, /S\.discoverMode\?\?='archive'/);
   assert.match(html, /data-topic=/);

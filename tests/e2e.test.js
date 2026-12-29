@@ -93,18 +93,17 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator(".library-media-card.book .library-cover").waitFor();
       assert.equal(await page.locator(".library-media-card.book h3").textContent(),"Test Book Cover","Books should appear as cover-led library cards");
       await page.locator('#nav button[data-route="Profil"]').click();
-      await page.locator(".profile-hero").waitFor();
-      assert.ok(await page.locator(".profile-hero").evaluate(el=>el.getBoundingClientRect().height<80),"Profile heading should stay compact");
-      assert.equal(await page.locator(".profile-section").filter({hasText:"App & Offline"}).locator("h3").count(),0,"App settings should not include redundant explanations");
-      assert.equal(await page.locator(".profile-section").filter({hasText:"App & Offline"}).locator(".profile-tool-row").first().isVisible(),false,"App actions should stay inside the collapsed section");
+      await page.locator(".pr-head").waitFor();
+      assert.match(await page.locator(".pr-head h1").textContent(),/Profil/);
+      const appOffline=page.locator(".pr-settings details").filter({hasText:"App & Offline"});
+      assert.equal(await appOffline.locator("h3").count(),0,"App settings should not include redundant explanations");
+      assert.equal(await appOffline.locator(".profile-tool-row").first().isVisible(),false,"App actions should stay inside the collapsed section");
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('.subnav button[data-subview="Čeština"]').click();
       await page.locator(".cz-hub-progress").waitFor();
       assert.ok(await page.locator(".cz-hub-progress").evaluate(el=>el.getBoundingClientRect().height>100),"Learning progress should be visible as a real section");
       assert.equal(await page.locator(".cz-hub-hero").count(),0,"Learning should start with the actual learning controls, not an explanatory hero");
-      await page.goBack();
-      await page.goBack();
-      await page.goBack();
+      await page.locator('.subnav button[data-subview="Studium"]').click();
       await page.waitForFunction(()=>location.hash.includes("Studium"));
       assert.equal(await page.evaluate(()=>!!window.pdfjsLib?.getDocument),true,"PDF.js must initialize");
       assert.equal(await page.evaluate(()=>!!window.JSZip?.loadAsync),true,"JSZip must initialize");
@@ -136,14 +135,21 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.route("https://api.crossref.org/works**",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({message:{items:[{DOI:"10.1000/test-doi",title:["Training adaptation and recovery"],author:[{given:"Alex",family:"Example"}],published:{"date-parts":[[2025]]},"container-title":["Journal of Sport Science"],URL:"https://doi.org/10.1000/test-doi"}]}})}));
       await page.locator('#nav button[data-route="Feed"]').click();
       await page.locator(".home-learning-feed").waitFor();
-      await page.locator(".home-word-card").waitFor();
+      assert.equal(await page.locator(".home-word-card").count(),0,"Czech words should not appear as a separate feed card");
       await page.locator(".grammar-feed-card").first().waitFor();
       const startScroll=await page.locator("#m").evaluate(el=>({height:el.scrollHeight,client:el.clientHeight,overflow:getComputedStyle(el).overflowY}));
       assert.ok(startScroll.height>startScroll.client,"Start should be a scrollable long-form feed");
       assert.equal(startScroll.overflow,"auto");
+      const firstBatchCount=await page.locator(".home-learning-feed section[data-c]").count();
       await page.locator(".home-feed-end").scrollIntoViewIfNeeded();
       assert.ok(await page.locator("#m").evaluate(el=>el.scrollTop>0),"The end of the Start feed should be reachable");
-      assert.equal(await page.locator(".home-word-card").count(),1,"The daily Czech word appears once on Start");
+      await page.waitForFunction(count=>document.querySelectorAll(".home-learning-feed section[data-c]").length>count,firstBatchCount,{timeout:5000});
+      assert.equal(await page.locator(".home-learning-feed .grammar-feed-card small").first().textContent(),"Kurze Frage","Questions should feel like part of the feed, not a language lesson");
+      assert.equal(await page.locator(".home-word-card").count(),0,"Czech words should be woven into knowledge posts, not shown as a separate language card");
+      assert.ok(await page.locator(".home-learning-feed .cz").count()>0,"Czech vocabulary should appear inline inside knowledge posts");
+      assert.ok(await page.locator(".home-learning-feed img[data-feed-image]").count()>0,"Knowledge posts should include contextual image slots");
+      const firstStory=await page.locator(".home-learning-feed section[data-c]").first().evaluate(el=>({height:el.getBoundingClientRect().height,feed:document.querySelector("#m").clientHeight}));
+      assert.ok(Math.abs(firstStory.height-firstStory.feed)<2,"Each knowledge post should occupy one full feed viewport");
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await page.locator(".md-topic-grid").waitFor();
       for(const topic of ["Magazin","Sport","Bücher","Wissen"])await page.locator('[data-topic="'+topic+'"]').waitFor();
@@ -171,7 +177,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Training adaptation and recovery"}).waitFor();
       await page.locator('[data-save="crossref-10-1000-test-doi"]').first().click();
       await page.locator('#nav button[data-route="Profil"]').click();
-      await page.locator(".profile-hub").waitFor();
+      await page.locator(".profile-redesign").waitFor();
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await page.locator("#discover-root .md-topic-grid").waitFor();
       await page.locator('[data-tab="Gespeichert"]').click();
@@ -201,8 +207,9 @@ test("Mindlessly browser end-to-end",async t=>{
     });
     await t.test("Czech daily learning is integrated into Start without duplication",async()=>{
       await page.locator('#nav button[data-route="Feed"]').click();
-      await page.locator(".home-word-card").waitFor();
-      assert.equal(await page.locator(".home-word-card").count(),1);
+      await page.locator(".home-learning-feed").waitFor();
+      assert.equal(await page.locator(".home-word-card").count(),0);
+      assert.ok(await page.locator(".home-learning-feed .cz").count()>0);
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await page.locator(".md-topic-grid").waitFor();
       assert.equal(await page.locator(".home-word-card").count(),0);
@@ -215,7 +222,7 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(await page.locator(".czech-bridge").count(),0);
       await page.locator('#nav button[data-route="Profil"]').click();
       assert.equal(await page.locator(".czech-bridge").count(),0);
-      await page.locator(".profile-section").filter({hasText:"Einstellungen"}).waitFor();
+      await page.locator(".pr-settings").waitFor();
     });
     await t.test("Czech vocabulary create, persist and delete",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
@@ -237,6 +244,7 @@ test("Mindlessly browser end-to-end",async t=>{
     });
     await t.test("Czech grammar answer is stored",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator('.subnav button[data-subview="Čeština"]').click();
       await page.locator('#cz-practice > summary').click();
       await page.locator('[data-czg="byt1"][data-choice="0"]').click();
       assert.match(await page.locator('[data-czgcard="byt1"] .fb').textContent(),/Richtig/);
@@ -320,7 +328,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#library-add > summary').click();
       await page.locator("#ktitle").fill("Sicherungs-Testeintrag");await page.locator("#kform button[type=submit]").click();
       await page.locator('#nav button[data-route="Profil"]').click();
-      await page.locator(".profile-section").filter({hasText:"Backup"}).locator("> summary").click();
+      await page.locator(".pr-settings details").filter({hasText:"Datensicherung"}).locator("> summary").click();
       const downloadPromise=page.waitForEvent("download");await page.getByRole("button",{name:"Sicherung herunterladen"}).click();
       const download=await downloadPromise,path=await download.path();assert.ok(path,"Backup download should produce a file");
       const backup=await readFile(path,"utf8"),parsed=JSON.parse(backup);
@@ -333,7 +341,7 @@ test("Mindlessly browser end-to-end",async t=>{
       const failedContext=await browser.newContext(),failedPage=await failedContext.newPage();
       await failedPage.goto(origin,{waitUntil:"domcontentloaded"});await failedPage.locator("#boot").waitFor({state:"hidden"});
       await failedPage.locator("nav button").filter({hasText:"Profil"}).click();
-      await failedPage.locator(".profile-section").filter({hasText:"Backup"}).locator("> summary").click();
+      await failedPage.locator(".pr-settings details").filter({hasText:"Datensicherung"}).locator("> summary").click();
       await failedPage.evaluate(()=>{const original=window.fetch;window.fetch=async(url,...args)=>String(url).startsWith("data:")?Promise.reject(new Error("simulierter Dateifehler")):original(url,...args)});
       await failedPage.locator("#imp").setInputFiles({name:"broken-mindlessly-backup.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(failedBackup))});
       await failedPage.locator("#pop").waitFor({state:"visible",timeout:5000});
@@ -346,7 +354,7 @@ test("Mindlessly browser end-to-end",async t=>{
       const other=await browser.newContext(),restorePage=await other.newPage();
       await restorePage.goto(origin,{waitUntil:"domcontentloaded"});await restorePage.locator("#boot").waitFor({state:"hidden"});
       await restorePage.locator("nav button").filter({hasText:"Profil"}).click();
-      await restorePage.locator(".profile-section").filter({hasText:"Backup"}).locator("> summary").click();
+      await restorePage.locator(".pr-settings details").filter({hasText:"Datensicherung"}).locator("> summary").click();
       await restorePage.locator("#imp").setInputFiles({name:"mindlessly-test-backup.json",mimeType:"application/json",buffer:Buffer.from(backup)});
       await restorePage.locator("#pop").waitFor({state:"visible",timeout:5000});
       await restorePage.locator("#pop [data-u=\"impok\"]").click();
