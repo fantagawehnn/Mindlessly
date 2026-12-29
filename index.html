@@ -927,6 +927,97 @@ body.immersive-feed .home-learning-feed section[data-c] .feed-topic-label{
 body.immersive-feed .home-learning-feed section[data-c] .cover{
   padding-top:calc(76px + env(safe-area-inset-top,0px));
 }
+
+/* Final feed sizing: cards use the actual space left between app chrome. */
+body.immersive-feed{
+  --feed-header-space:calc(54px + env(safe-area-inset-top,0px));
+  --feed-nav-space:calc(74px + env(safe-area-inset-bottom,0px));
+}
+body.immersive-feed #hd{
+  flex:0 0 var(--feed-header-space);
+  height:var(--feed-header-space);
+  min-height:var(--feed-header-space);
+  padding:calc(8px + env(safe-area-inset-top,0px)) 24px 8px;
+}
+body.immersive-feed main.discover-mode{
+  flex:1 1 auto;
+  height:auto;
+  min-height:0;
+  padding:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+  scroll-snap-type:y mandatory;
+  scroll-padding:0;
+}
+body.immersive-feed #nav{
+  flex:0 0 var(--feed-nav-space);
+  height:var(--feed-nav-space);
+  min-height:var(--feed-nav-space);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));
+}
+body.immersive-feed .home-learning-feed{
+  height:auto;
+  min-height:0;
+}
+body.immersive-feed .home-learning-feed>section[data-c],
+body.immersive-feed .home-learning-feed>section[data-q],
+body.immersive-feed .home-learning-feed>section[data-wq],
+body.immersive-feed .home-learning-feed>section[data-czgcard],
+body.immersive-feed .home-learning-feed>section.home-knowledge-story{
+  box-sizing:border-box;
+  height:calc(100dvh - var(--feed-header-space) - var(--feed-nav-space));
+  min-height:calc(100dvh - var(--feed-header-space) - var(--feed-nav-space));
+  max-height:calc(100dvh - var(--feed-header-space) - var(--feed-nav-space));
+  flex:0 0 calc(100dvh - var(--feed-header-space) - var(--feed-nav-space));
+  margin:0;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+}
+body.immersive-feed .home-learning-feed>section[data-c],
+body.immersive-feed .home-learning-feed>section.home-knowledge-story{
+  overflow:hidden;
+}
+body.immersive-feed .home-learning-feed>section[data-q],
+body.immersive-feed .home-learning-feed>section[data-wq],
+body.immersive-feed .home-learning-feed>section[data-czgcard]{
+  overflow:hidden;
+}
+@media(min-width:900px){
+  body.immersive-feed{
+    --feed-header-space:68px;
+    --feed-nav-space:0px;
+  }
+  body.immersive-feed #hd{
+    flex:none;
+    height:68px;
+    min-height:68px;
+    margin-left:196px;
+    padding:10px 24px;
+  }
+  body.immersive-feed #nav{
+    flex:none;
+    width:180px;
+    height:100dvh;
+    min-height:0;
+    padding:28px 12px;
+  }
+  body.immersive-feed main.discover-mode{
+    height:calc(100dvh - 68px);
+    min-height:0;
+    margin-left:196px;
+    overflow-y:auto;
+  }
+  body.immersive-feed .home-learning-feed>section[data-c],
+  body.immersive-feed .home-learning-feed>section[data-q],
+  body.immersive-feed .home-learning-feed>section[data-wq],
+  body.immersive-feed .home-learning-feed>section[data-czgcard],
+  body.immersive-feed .home-learning-feed>section.home-knowledge-story{
+    height:calc(100dvh - 68px);
+    min-height:calc(100dvh - 68px);
+    max-height:calc(100dvh - 68px);
+    flex-basis:calc(100dvh - 68px);
+  }
+}
 </style>
 </head><body>
 <header id="hd"></header><main id="m"></main><div id="pop" hidden></div><nav id="nav"></nav><div id="boot" role="status">Deine Daten werden geladen …</div>
