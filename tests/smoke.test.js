@@ -179,7 +179,7 @@ test("Start is a continuous mixed feed and Discover opens separate topic worlds"
   assert.match(html, /function renderUnifiedHomeFeed\(\)/);
   assert.match(html, /home-learning-feed/);
   assert.doesNotMatch(html, /home-word-card/);
-  assert.match(html, /function cz\\(text,c\\)/);
+  assert.match(html, /function cz\(text,c\)/);
   assert.match(html, /discoverFeedWordQuestion/);
   assert.match(html, /S\.discoverMode\?\?='archive'/);
   assert.match(html, /data-topic=/);
