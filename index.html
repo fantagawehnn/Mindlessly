@@ -1678,7 +1678,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.openProject){P=b.dataset.openProject;R=null;show('Studium');return}
 });
 const oldShow=show;
-let homeFeedRecent=[],homeFeedGrammarIndex=0,homeFeedMoreObserver;
+let homeFeedRecent=[],homeFeedGrammarIndex=0,homeFeedMoreObserver,homeStudyQueue=[],homeStudyIndex=0;
 let homeScrollIntent=false,homeLastScrollTop=0,homeScrollTimer=0;
 function markPassedHomeCards(){
  const top=m.getBoundingClientRect().top;
@@ -1702,9 +1702,30 @@ function homeKnowledgeStory(item){
  const query=String(item.title||'')+' '+String(item.subject||item.type||'Wissen');
  return '<section class="home-knowledge-story"><img class="feed-photo" data-feed-image data-image-query="'+esc(query)+'" alt="" aria-hidden="true" loading="lazy"><small class="feed-image-credit" hidden></small><div class="library-entry-list">'+kCard(item)+'</div></section>';
 }
+function homeStudyReview(card){
+ const project=Y.projects.find(p=>p.id===card.p);
+ return '<section class="home-study-review" data-home-study-card="'+esc(card.id)+'"><small class="home-study-kicker">DEIN STUDIUM · WIEDERHOLUNG</small>'+
+  '<p class="home-study-meta">'+esc(project?.name||'Klausurwissen')+(card.ch?' · '+esc(card.ch):'')+'</p>'+
+  '<h2>'+esc(card.q)+'</h2><button type="button" class="home-study-reveal" data-home-study-reveal>Antwort aufdecken</button>'+
+  '<div class="home-study-answer" hidden><p>'+esc(card.a)+'</p>'+(card.why?'<p class="home-study-why">'+esc(card.why)+'</p>':'')+
+  '<small>Wie sicher konntest du die Antwort abrufen?</small><div class="home-study-ratings">'+
+  '<button type="button" data-home-study-rate="0" data-card="'+esc(card.id)+'">Nicht gewusst</button>'+
+  '<button type="button" data-home-study-rate="1" data-card="'+esc(card.id)+'">Schwer</button>'+
+  '<button type="button" data-home-study-rate="2" data-card="'+esc(card.id)+'">Gut</button>'+
+  '<button type="button" data-home-study-rate="3" data-card="'+esc(card.id)+'">Leicht</button></div></div><p class="fb" role="status"></p></section>';
+}
+function nextHomeStudyReview(){
+ while(homeStudyIndex<homeStudyQueue.length){
+  const card=homeStudyQueue[homeStudyIndex++];
+  if(card&&isDue(card))return homeStudyReview(card);
+ }
+ return '';
+}
 function renderUnifiedHomeFeed(){
  const cards=order().filter(c=>!S.no[c.i]&&S.weight[c.t]!==0);
  homeFeedRecent=cards.slice(-8).map(c=>c.i);
+ homeStudyQueue=Y.cards.filter(c=>c.ok&&isDue(c)).sort((a,b)=>(Y.st[a.id]?.due||0)-(Y.st[b.id]?.due||0));
+ homeStudyIndex=0;
  homeFeedGrammarIndex=0;
  const grammar=czGrammarQuestions.filter(q=>!S.czGrammar?.answers?.[q.id]);
  const quizPool=grammar.length?grammar:czGrammarQuestions;
@@ -1717,6 +1738,7 @@ function renderUnifiedHomeFeed(){
    const q=quizPool[homeFeedGrammarIndex++%quizPool.length];
    blocks.push(discoverFeedGrammarQuestion(q));
   }
+  if((index+1)%5===0){const review=nextHomeStudyReview();if(review)blocks.push(review);}
   if((index+1)%5===0&&extraIndex<knowledge.length)blocks.push(homeKnowledgeStory(knowledge[extraIndex++]));
  });
  while(extraIndex<knowledge.length)blocks.push(homeKnowledgeStory(knowledge[extraIndex++]));
@@ -1736,6 +1758,7 @@ function appendHomeFeedBatch(){
  let html='';
  next.forEach((c,index)=>{
   html+=card(c);
+  if((index+1)%5===0){const review=nextHomeStudyReview();if(review)html+=review;}
   if((index+1)%3===0&&quizPool.length){
    const q=quizPool[homeFeedGrammarIndex++%quizPool.length];
    html+=discoverFeedGrammarQuestion(q);
@@ -1757,6 +1780,26 @@ function watchHomeFeedEnd(){
  },{root:m,rootMargin:'150% 0px'});
  homeFeedMoreObserver.observe(sentinel);
 }
+
+document.addEventListener('click',e=>{
+ const reveal=e.target.closest('[data-home-study-reveal]');
+ if(reveal){
+  const section=reveal.closest('[data-home-study-card]');
+  const answer=section?.querySelector('.home-study-answer');
+  if(answer){answer.hidden=false;reveal.hidden=true;}
+  return;
+ }
+ const rating=e.target.closest('[data-home-study-rate]');
+ if(!rating)return;
+ const section=rating.closest('[data-home-study-card]');
+ const card=Y.cards.find(c=>c.id===rating.dataset.card);
+ if(!section||!card)return;
+ const grade=Number(rating.dataset.homeStudyRate);
+ rate(card,grade,true);
+ section.querySelectorAll('[data-home-study-rate]').forEach(button=>button.disabled=true);
+ const feedback=section.querySelector('.fb');
+ if(feedback)feedback.textContent=grade===0?'Für die nächste Runde vorgemerkt.':grade===1?'Kommt bald wieder.':grade===2?'Gut abgerufen. Die nächste Wiederholung ist geplant.':'Sicher abgerufen. Das Wiederholungsintervall wird verlängert.';
+});
 
 function loadFeedImages(){
  const images=[...m.querySelectorAll('img[data-feed-image]')];
