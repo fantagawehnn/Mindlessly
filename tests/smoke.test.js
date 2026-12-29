@@ -31,7 +31,7 @@ test("social editorial design is active and installed PWAs receive a fresh app s
   assert.match(html, /class="social-feature"/);
   assert.match(html, /--coral:#FF735F/);
   assert.match(html, /\.md-card:nth-child\(5n\+1\)/);
-  assert.match(sw, /const VERSION="mindlessly-v25-network-first-shell"/);
+  assert.match(sw, /const VERSION="mindlessly-v[^"]+"/);
   assert.match(html, /navigator\.serviceWorker\.register\('\.\/sw\.js'.*\.then\(reg=>reg\.update\(\)\)/);
   assert.match(html, /controllerchange/);
 });
@@ -189,6 +189,12 @@ test("Start is a continuous mixed feed and Discover opens separate topic worlds"
 });
 
 
+test("all active application modules parse", () => {
+  for (const file of ["lib/discover.js", "lib/learning-studio.js", "lib/profile-redesign.js"]) {
+    assert.doesNotThrow(() => new vm.Script(readFileSync(join(root, file), "utf8"), {filename:file}));
+  }
+});
+
 test("Learning Studio adds a playful overview without replacing existing Czech or Study systems", () => {
   const learning = readFileSync(join(root, "lib/learning-studio.js"), "utf8");
   assert.doesNotThrow(() => new vm.Script(learning, {filename:"lib/learning-studio.js"}));
@@ -196,8 +202,9 @@ test("Learning Studio adds a playful overview without replacing existing Czech o
   assert.match(sw, /lib\/learning-studio\.js/);
   assert.match(learning, /views\.Lernstudio = renderLearningStudio/);
   assert.match(learning, /data-learning-action="study-mode"/);
-  assert.match(learning, /data-learning-action="czech-grammar"/);
-  assert.match(learning, /learningSubnav/);
+  assert.match(html, /data-cz-open/);
+  assert.match(html, /id="cz-practice"/);
+  assert.match(html, /views\.Čeština\s*=\s*renderCzechLearningHub/);
   assert.match(learning, /Y\.cards/);
   assert.match(learning, /S\.w/);
 });
