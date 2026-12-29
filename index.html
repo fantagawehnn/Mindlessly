@@ -1679,6 +1679,25 @@ document.addEventListener('click',e=>{
 });
 const oldShow=show;
 let homeFeedRecent=[],homeFeedGrammarIndex=0,homeFeedMoreObserver;
+let homeScrollIntent=false,homeLastScrollTop=0,homeScrollTimer=0;
+function markPassedHomeCards(){
+ const top=m.getBoundingClientRect().top;
+ m.querySelectorAll('.home-learning-feed section[data-c]').forEach(el=>{
+  const id=el.dataset.c;
+  if(id&&el.getBoundingClientRect().bottom<=top+24)seen(id);
+ });
+}
+m.addEventListener('touchstart',()=>{homeScrollIntent=true},{passive:true});
+m.addEventListener('wheel',()=>{homeScrollIntent=true},{passive:true});
+m.addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' ','End'].includes(e.key))homeScrollIntent=true});
+m.addEventListener('scroll',()=>{
+ const next=m.scrollTop;
+ const forward=next>homeLastScrollTop+2;
+ homeLastScrollTop=next;
+ if(!forward||!homeScrollIntent||!document.body.classList.contains('immersive-feed'))return;
+ clearTimeout(homeScrollTimer);
+ homeScrollTimer=setTimeout(()=>{if(homeScrollIntent)markPassedHomeCards();homeScrollIntent=false;},140);
+},{passive:true});
 function homeKnowledgeStory(item){
  const query=String(item.title||'')+' '+String(item.subject||item.type||'Wissen');
  return '<section class="home-knowledge-story"><img class="feed-photo" data-feed-image data-image-query="'+esc(query)+'" alt="" aria-hidden="true" loading="lazy"><small class="feed-image-credit" hidden></small><div class="library-entry-list">'+kCard(item)+'</div></section>';
@@ -1723,9 +1742,6 @@ function appendHomeFeedBatch(){
   }
  });
  sentinel.insertAdjacentHTML('beforebegin',html);
- m.querySelectorAll('section[data-c]:not([data-home-observed])').forEach(el=>{
-  el.dataset.homeObserved='1';obs?.observe(el);
- });
  loadFeedImages();
 }
 function watchHomeFeedEnd(){
@@ -1787,7 +1803,7 @@ show=function(v,options={}){
   if(activeView&&activeView!=='Feed')viewScroll[activeView]=m.scrollTop;
   $('pop').hidden=true;obs?.disconnect();activeView='Feed';
   [...$('nav').querySelectorAll('[data-route]')].forEach(b=>{const on=b.dataset.route==='Feed';b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  m.className='discover-mode';m.innerHTML=renderUnifiedHomeFeed();m.scrollTop=viewScroll.Feed||0;loadFeedImages();const homeObserver={};obs?.disconnect();obs=new IntersectionObserver(entries=>entries.forEach(entry=>{const id=entry.target.dataset.c;if(!id)return;clearTimeout(homeObserver[id]);if(entry.isIntersecting)homeObserver[id]=setTimeout(()=>seen(id),5000)}),{threshold:.6});m.querySelectorAll('[data-c]').forEach(el=>{el.dataset.homeObserved='1';obs.observe(el)});
+  m.className='discover-mode';m.innerHTML=renderUnifiedHomeFeed();m.scrollTop=viewScroll.Feed||0;loadFeedImages();obs?.disconnect();obs=null;homeLastScrollTop=m.scrollTop;homeScrollIntent=false;
   watchHomeFeedEnd();
   const hash='#Feed';if(options.replace)history.replaceState({mindlesslyView:'Feed'},'',hash);else if(options.pop!==true&&history.state?.mindlesslyView!=='Feed')history.pushState({mindlesslyView:'Feed'},'',hash);
   return;
