@@ -81,6 +81,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator(".ls-study-entry").click();
       await page.getByRole("heading",{name:"Studium"}).waitFor();
+      assert.equal(await page.locator(".subnav").count(),1,"The Studium hub must not render a duplicate learning navigation");
       assert.equal(await page.locator(".subnav button").count(),2);
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.getByRole("heading",{name:"Bibliothek"}).waitFor();
