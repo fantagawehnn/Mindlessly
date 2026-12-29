@@ -117,6 +117,7 @@ test("book search ignores stale responses and generated cards are quality-checke
   assert.match(html, /data-book-cards/);
   assert.match(html, /bookRecordId:record\.id/);
   assert.match(html, /data-book-overview/);
+  assert.match(html, /v==='Feed'\|\|v==='Entdecken'\)activeBookId=null/);
 });
 
 test("private access is restricted to two verified Google accounts", () => {
