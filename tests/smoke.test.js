@@ -22,6 +22,13 @@ test("main application JavaScript parses", () => {
   try { new vm.Script(mainInlineScript(html), {filename:"index-inline.js"}); } catch (error) { throw new Error(error.stack || error.message); }
 });
 
+test("all active application modules parse", () => {
+  for (const file of ["discover.js", "learning-studio.js", "profile-redesign.js"]) {
+    const source = readFileSync(join(root, "lib", file), "utf8");
+    assert.doesNotThrow(() => new vm.Script(source, {filename: "lib/" + file}), file + " must contain valid JavaScript");
+  }
+});
+
 test("service worker JavaScript parses", () => {
   assert.doesNotThrow(() => new Function(sw));
 });
