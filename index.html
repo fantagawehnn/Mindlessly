@@ -172,6 +172,38 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;m
 .profile-actions button{margin:0}
 .profile-hub .meter{margin:4px 0 12px}
 @media(max-width:480px){.profile-setting-grid{grid-template-columns:1fr}.profile-metrics{gap:7px}.profile-metric{padding:10px}.profile-metric b{font-size:1.45rem}.profile-section>summary{padding:15px}}
+
+
+/* Immersive social feed: one story per viewport, with optional deeper reading. */
+#m.discover-mode{scroll-snap-type:y mandatory;scroll-behavior:smooth;padding:0;background:#111014;}
+.home-learning-feed{max-width:none;width:100%;margin:0;padding:0 0 0;}
+.home-learning-feed section[data-c],.home-learning-feed section[data-q],.home-learning-feed section[data-wq],.home-learning-feed section[data-czgcard]{position:relative;width:100%;max-width:none;height:100%;min-height:100%;margin:0;border:0;border-radius:0;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;}
+.home-learning-feed section[data-c]{background:#17151b;color:#fff;}
+.home-learning-feed section[data-c] .cover{position:absolute;inset:0;height:100%;min-height:100%;padding:28px 24px 42%;border-radius:0;background:var(--c,#34313a);color:var(--t,#fff);display:flex;justify-content:flex-end;overflow:hidden;}
+.home-learning-feed section[data-c] .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08) 8%,rgba(0,0,0,.02) 35%,rgba(0,0,0,.82) 100%);pointer-events:none;z-index:1;}
+.home-learning-feed .feed-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease;z-index:0;}
+.home-learning-feed .feed-photo.is-loaded{opacity:1;}
+.home-learning-feed section[data-c] .cover .ill{position:absolute;inset:12% 0 auto;width:100%;height:42%;opacity:.28;z-index:0;}
+.home-learning-feed section[data-c] .cover h2{position:absolute;z-index:2;left:24px;right:24px;bottom:42%;font-size:clamp(2rem,8vw,3.3rem);line-height:1.04;text-shadow:0 2px 18px rgba(0,0,0,.28);margin:0;}
+.home-learning-feed section[data-c] .cover small{position:absolute;z-index:2;left:24px;bottom:calc(42% - 28px);color:rgba(255,255,255,.82);font-size:.76rem;letter-spacing:.04em;}
+.home-learning-feed section[data-c] .body{position:absolute;z-index:3;inset:auto 0 0;width:100%;max-height:46%;overflow-y:auto;padding:28px 88px calc(22px + env(safe-area-inset-bottom,0px)) 24px;color:#fff;background:linear-gradient(180deg,rgba(17,16,20,0),rgba(17,16,20,.88) 22%,rgba(17,16,20,.98) 100%);}
+.home-learning-feed section[data-c] .body p{color:rgba(255,255,255,.92);margin:0 0 10px;line-height:1.48;}
+.home-learning-feed section[data-c] .body .lead{font-size:1.08rem;font-weight:650;color:#fff;}
+.home-learning-feed section[data-c] .body .cs{color:#ffd2e4;}
+.home-learning-feed section[data-c] .body .actions{position:absolute;right:12px;bottom:26px;display:flex;flex-direction:column;gap:12px;padding:0;background:none;margin:0;white-space:normal;}
+.home-learning-feed section[data-c] .body .actions button{width:48px;height:48px;min-width:48px;border:0;border-radius:50%;padding:10px;margin:0;background:rgba(255,255,255,.17);color:#fff;backdrop-filter:blur(14px);}
+.home-learning-feed section[data-c] .body .actions button[data-a=more]{width:48px;height:48px;padding:6px;font-size:0;}
+.home-learning-feed section[data-c] .body .actions button[data-a=more]:after{content:"↗";font-size:1.25rem;}
+.home-learning-feed section[data-c] .body .more{border-top:1px solid rgba(255,255,255,.24);padding-top:14px;margin-top:12px;}
+.home-learning-feed section[data-c] .body .more button{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.22);}
+.home-learning-feed section[data-q],.home-learning-feed section[data-wq],.home-learning-feed section[data-czgcard]{display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,7vw,56px);background:radial-gradient(circle at 82% 18%,rgba(255,255,255,.16),transparent 36%),linear-gradient(145deg,#3b3155,#17151b 78%);color:#fff;}
+.home-learning-feed section[data-q] h2,.home-learning-feed section[data-wq] h2,.home-learning-feed section[data-czgcard] h2{font-size:clamp(1.8rem,7vw,2.7rem);line-height:1.08;margin:18px 0 26px;color:#fff;}
+.home-learning-feed section[data-q] small,.home-learning-feed section[data-wq] small,.home-learning-feed section[data-czgcard] small{color:#e4d7ff;letter-spacing:.1em;font-size:.72rem;}
+.home-learning-feed section[data-q] button,.home-learning-feed section[data-wq] button,.home-learning-feed section[data-czgcard] button{width:100%;text-align:left;padding:15px 17px;margin:0 0 10px;border:1px solid rgba(255,255,255,.2);border-radius:16px;background:rgba(255,255,255,.1);color:#fff;}
+.home-learning-feed .fb{min-height:24px;color:#d9f3c1;}
+.home-learning-feed .home-feed-end{height:64px;display:grid;place-items:center;background:#111014;}
+@media(min-width:760px){.home-learning-feed section[data-c]{max-width:760px;margin:0 auto;border-radius:28px;height:calc(100% - 20px);min-height:calc(100% - 20px);}.home-learning-feed section[data-c] .cover{border-radius:28px;}.home-learning-feed section[data-c] .body{border-radius:0 0 28px 28px;}.home-learning-feed section[data-q],.home-learning-feed section[data-wq],.home-learning-feed section[data-czgcard]{max-width:760px;margin:0 auto;border-radius:28px;height:calc(100% - 20px);min-height:calc(100% - 20px);}}
+@media(prefers-reduced-motion:reduce){.home-learning-feed .feed-photo{transition:none;}#m.discover-mode{scroll-behavior:auto;}}
 </style>
 <style>@font-face{font-family:'Young Serif';src:url(lib/YoungSerif-Regular.ttf)}@font-face{font-family:Figtree;src:url(lib/InstrumentSans-Regular.ttf)}@font-face{font-family:Figtree;font-weight:600;src:url(lib/InstrumentSans-Bold.ttf)}</style><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><script src="lib/jszip.min.js"></script>
 <script type="module">window.pdfReady=import('./lib/pdf.min.mjs').then(p=>{p.GlobalWorkerOptions.workerSrc=new URL('./lib/pdf.worker.min.mjs',import.meta.url).href;window.pdfjsLib=p;return p}).catch(e=>{console.error('Mindlessly: PDF-Modul konnte nicht geladen werden.',e);throw e})</script>
@@ -612,7 +644,7 @@ if(t==='vs')return`<div class="vs"><b>${a[0]}</b><b>${a[1]}</b></div>`;
 if(t==='bar'){const d=a.map(x=>x.split(':')),mx=Math.max(...d.map(x=>+x[1]));return d.map(x=>`<span class="bar">${x[0]} (${x[1]})<em style="width:${x[1]/mx*100}%"></em></span>`).join('')}
 if(t==='art')return`<svg class="ill" viewBox="0 0 400 200" aria-hidden="true"><circle cx="${70+i*67%260}" cy="56" r="40"/>${[0,1,2,3,4].map(n=>`<path d="M-10 ${100+n*22}C80 ${50+n*22+i%4*12} 150 ${160+n*18} 240 ${105+n*20}S370 ${80+n*22} 410 ${100+n*18}"/>`).join('')}</svg>`;
 return t==='myth'?'<div class="big">Mythos?</div>':''}
-function card(c){const u={used:0},i=c.i,t=(V[i]||['art','edit','story'][i%3]).split('~')[0],secs=Math.min(45,Math.max(20,Math.round((String(c.q||'')+String(c.x||'')+String(c.e||'')+String(c.m||'')).split(' ').length/2.5)));const q=cz(c.q,u),x=cz(c.x,u),e=cz(c.e,u),known=[...(String(c.x||'')+String(c.e||'')).matchAll(/\{(.+?)\}/g)].map(r=>r[1]).find(w=>S.w[w]?.box>=2);const rel=C.filter(o=>o.t===c.t&&o.i!==i).sort(()=>Math.random()-.5).slice(0,2);return`<section data-c="${esc(i)}" data-topic="${esc(c.t)}" style="${COL[T.indexOf(c.t)]||''}"><div class="cover ${t}">${visual(i)}<h2>${esc(c.h)}</h2><small>${esc(c.t)}, ${esc(c.k)}, ${secs} Sek.</small></div><div class="body"><p class="lead">${q}</p><p>${x}</p><p>${e}</p>${known&&W[known]?`<p class="cs" lang="cs">${esc(W[known].s)}</p>`:''}<div class="actions">${[['like','Gefällt mir'],['save','Speichern'],['share','Teilen']].map(([a,l])=>`<button data-a="${a}" aria-label="${l}" title="${l}" class="${S[a]?.[i]?'on':''}">${ic(a)}</button>`).join('')}<button data-a="more">Mehr entdecken</button></div><div class="more" hidden><p>${cz(c.m,u)}</p>${c.ai?`<small>${esc(c.s)}</small>`:`<small>Quelle: <a target="_blank" rel="noopener" href="https://scholar.google.com/scholar?q=${encodeURIComponent(String(c.s||''))}">${esc(c.s)}</a></small>`}<p>${rel.map(o=>`<button data-open="${esc(o.i)}">${esc(o.h)}</button>`).join('')}</p>${[['quiz','Quiz'],['mark','Interessiert mich'],['less','Weniger davon'],['no','Karte ausblenden']].map(([a,l])=>`<button data-a="${a}">${l}</button>`).join('')}</div></div></section>`}
+function card(c){const u={used:0},i=c.i,t=(V[i]||['art','edit','story'][i%3]).split('~')[0],secs=Math.min(45,Math.max(20,Math.round((String(c.q||'')+String(c.x||'')+String(c.e||'')+String(c.m||'')).split(' ').length/2.5)));const q=cz(c.q,u),x=cz(c.x,u),e=cz(c.e,u),known=[...(String(c.x||'')+String(c.e||'')).matchAll(/\{(.+?)\}/g)].map(r=>r[1]).find(w=>S.w[w]?.box>=2);const rel=C.filter(o=>o.t===c.t&&o.i!==i).sort(()=>Math.random()-.5).slice(0,2);return`<section data-c="${esc(i)}" data-topic="${esc(c.t)}" style="${COL[T.indexOf(c.t)]||''}"><div class="cover ${t}"><img class="feed-photo" data-feed-image data-image-query="${esc(c.h+" "+c.t)}" alt="${esc(c.h)}" loading="lazy">${visual(i)}<h2>${esc(c.h)}</h2><small>${esc(c.t)}, ${esc(c.k)}, ${secs} Sek.</small></div><div class="body"><p class="lead">${q}</p><p>${x}</p><p>${e}</p>${known&&W[known]?`<p class="cs" lang="cs">${esc(W[known].s)}</p>`:''}<div class="actions">${[['like','Gefällt mir'],['save','Speichern'],['share','Teilen']].map(([a,l])=>`<button data-a="${a}" aria-label="${l}" title="${l}" class="${S[a]?.[i]?'on':''}">${ic(a)}</button>`).join('')}<button data-a="more">Mehr entdecken</button></div><div class="more" hidden><p>${cz(c.m,u)}</p>${c.ai?`<small>${esc(c.s)}</small>`:`<small>Quelle: <a target="_blank" rel="noopener" href="https://scholar.google.com/scholar?q=${encodeURIComponent(String(c.s||''))}">${esc(c.s)}</a></small>`}<p>${rel.map(o=>`<button data-open="${esc(o.i)}">${esc(o.h)}</button>`).join('')}</p>${[['quiz','Quiz'],['mark','Interessiert mich'],['less','Weniger davon'],['no','Karte ausblenden']].map(([a,l])=>`<button data-a="${a}">${l}</button>`).join('')}</div></div></section>`}
 function quiz(c){const o=[...(Array.isArray(c.a)?c.a:[])].sort(()=>Math.random()-.5);return`<section data-q="${esc(c.i)}"><small>Kurz nachgefragt</small><h2>${esc(c.f)}</h2>${o.map(v=>`<button style="display:block;width:100%;text-align:left" data-ans="${v===c.a[0]?1:0}">${esc(v)}</button>`).join('')}<p class="fb"></p></section>`}
 function wquiz(){const due=Object.keys(S.w).filter(w=>S.w[w].due<=Date.now()&&W[w]);if(!due.length)return'';const w=due[0],o=[W[w].d,...Object.values(W).map(x=>x.d).filter(d=>d!==W[w].d).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);return`<section data-wq="${esc(w)}"><small>Tschechisch wiederholen</small><h2>Was heißt „${esc(w)}“?</h2>${o.map(v=>`<button data-ans="${v===W[w].d?1:0}">${esc(v)}</button>`).join('')}<p class="fb"></p></section>`}
 function order(){const score=c=>(S.weight[c.t]??1)*2+Object.keys(S.like).filter(i=>C[i]?.t===c.t).length*.3-(S.read[c.i]?4:0)+Math.random()*3;
@@ -1628,30 +1660,46 @@ document.addEventListener('click',e=>{
 const oldShow=show;
 function renderUnifiedHomeFeed(){
  const cards=order().filter(c=>!S.no[c.i]&&S.weight[c.t]!==0);
- const words=Object.keys(W).filter(w=>W[w]).sort();
- const day=Math.floor(Date.now()/DAY);
- const word=words.length?words[day%words.length]:null;
- const entry=word?W[word]:null;
  const grammar=czGrammarQuestions.filter(q=>!S.czGrammar?.answers?.[q.id]);
- const mixed=[];
+ const blocks=[];
  cards.forEach((c,index)=>{
-  mixed.push(card(c));
+  blocks.push(card(c));
   if((index+1)%3===0){
-   const wordIndex=(day+Math.floor((index+1)/3))%Math.max(1,words.length);
-   const quizWord=words[wordIndex];
-   if(quizWord)mixed.push(discoverFeedWordQuestion(quizWord));
    const q=grammar.length?grammar[(Math.floor((index+1)/3)-1)%grammar.length]:null;
-   if(q)mixed.push(discoverFeedGrammarQuestion(q));
+   if(q)blocks.push(discoverFeedGrammarQuestion(q));
+   else if(S.quiz) {
+    const due=C.filter(item=>S.q[item.i]&&S.q[item.i].due<=Date.now());
+    if(due.length)blocks.push(quiz(due[(Math.floor((index+1)/3)-1)%due.length]));
+   }
   }
  });
- const knowledge=kItems().filter(x=>['book','article','impulse'].includes(x.type));
- const extras=knowledge.map(k=>kCard(k));
- const blocks=[...mixed];
- extras.forEach((html,index)=>{const at=Math.min(blocks.length,index*5+4);blocks.splice(at,0,html)});
- if(entry&&word){
-  blocks.splice(1,0,'<section class="language-feed-card home-word-card"><small>ČEŠTISCH</small><h2 lang="cs">'+esc(word)+'</h2><details><summary>Bedeutung</summary><p><b>'+esc(entry.d)+'</b></p><p lang="cs">'+esc(entry.s)+'</p></details><button type="button" data-go-view="Čeština" aria-label="Wortschatz öffnen" title="Wortschatz öffnen">↗</button></section>');
- }
- return '<div class="discover-feed home-learning-feed">'+blocks.join('')+'<div class="home-feed-end"><button type="button" data-home-refresh aria-label="Feed neu mischen" title="Feed neu mischen">↻</button></div></div>';
+ return '<div class="discover-feed home-learning-feed">'+blocks.join('')+
+  '<div class="home-feed-end"><button type="button" data-home-refresh aria-label="Feed neu mischen" title="Feed neu mischen">↻</button></div></div>';
+}
+async function loadFeedImages(){
+ const images=[...m.querySelectorAll('img[data-feed-image]')];
+ const skipped=new Set();
+ await Promise.all(images.map(async img=>{
+  const query=img.dataset.imageQuery;
+  if(!query||skipped.has(query))return;
+  try{
+   const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(query+' filetype:bitmap')+'&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=1600&format=json&origin=*';
+   const response=await fetch(url,{mode:'cors'});
+   if(!response.ok)throw new Error('Image search unavailable');
+   const data=await response.json();
+   const pages=Object.values(data.query?.pages||{});
+   const match=pages.find(page=>{
+    const title=String(page.title||'');
+    const thumb=page.imageinfo?.[0]?.thumburl;
+    return thumb&&!/(logo|icon|flag|coat.of.arms|map|diagram)/i.test(title)&&/\.(jpe?g|png|webp)(\?|$)/i.test(thumb);
+   });
+   if(match?.imageinfo?.[0]?.thumburl){
+    img.src=match.imageinfo[0].thumburl;
+    img.addEventListener('load',()=>img.classList.add('is-loaded'),{once:true});
+    img.addEventListener('error',()=>img.removeAttribute('src'),{once:true});
+   }
+  }catch(_){/* Offline: keep the editorial colour and illustration fallback. */}
+ }));
 }
 show=function(v,options={}){
  const aliases={Start:'Feed',Lernen:'Čeština',Sammlung:'Gemerkt',Profil:'Ich'};const resolved=aliases[v]||v;
@@ -1659,7 +1707,7 @@ show=function(v,options={}){
   if(activeView&&activeView!=='Feed')viewScroll[activeView]=m.scrollTop;
   $('pop').hidden=true;obs?.disconnect();activeView='Feed';
   [...$('nav').querySelectorAll('[data-route]')].forEach(b=>{const on=b.dataset.route==='Feed';b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  m.className='discover-mode';m.innerHTML=renderUnifiedHomeFeed();m.scrollTop=viewScroll.Feed||0;const homeObserver={};obs?.disconnect();obs=new IntersectionObserver(entries=>entries.forEach(entry=>{const id=entry.target.dataset.c;if(!id)return;clearTimeout(homeObserver[id]);if(entry.isIntersecting)homeObserver[id]=setTimeout(()=>seen(id),5000)}),{threshold:.6});m.querySelectorAll('[data-c]').forEach(el=>obs.observe(el));
+  m.className='discover-mode';m.innerHTML=renderUnifiedHomeFeed();m.scrollTop=viewScroll.Feed||0;loadFeedImages();const homeObserver={};obs?.disconnect();obs=new IntersectionObserver(entries=>entries.forEach(entry=>{const id=entry.target.dataset.c;if(!id)return;clearTimeout(homeObserver[id]);if(entry.isIntersecting)homeObserver[id]=setTimeout(()=>seen(id),5000)}),{threshold:.6});m.querySelectorAll('[data-c]').forEach(el=>obs.observe(el));
   const hash='#Feed';if(options.replace)history.replaceState({mindlesslyView:'Feed'},'',hash);else if(options.pop!==true&&history.state?.mindlesslyView!=='Feed')history.pushState({mindlesslyView:'Feed'},'',hash);
   return;
  }
