@@ -73,6 +73,7 @@ test("backup restore includes personal learning areas and OCR is connected", () 
 test("book search endpoint parses and does not run paid cloud generation", () => {
   assert.doesNotThrow(() => new Function(api));
   assert.match(api, /book-search/);
+  assert.doesNotMatch(api, /ai-gateway\\.vercel\\.sh|AI_GATEWAY_API_KEY|VERCEL_OIDC_TOKEN/);
   assert.match(api, /Diese Funktion wird nicht über die Cloud ausgeführt/);
   assert.doesNotMatch(html, /AI_GATEWAY_API_KEY|VERCEL_OIDC_TOKEN/);
 });
