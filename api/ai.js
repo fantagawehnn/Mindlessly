@@ -30,33 +30,6 @@ function parseBody(body) {
   try { return JSON.parse(body || '{}'); } catch { throw fail(400, 'Ungültige Anfrage.'); }
 }
 
-async function gateway(prompt, json = true, maxTokens = 4500) {
-  const token = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN;
-  const model = process.env.AI_GATEWAY_MODEL || 'google/gemini-3.1-flash-lite';
-  if (!token) throw fail(503, 'Die Cloud-KI ist noch nicht verbunden. Der Gateway-Schlüssel muss serverseitig eingerichtet werden.');
-  const response = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
-    method: 'POST',
-    headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      model,
-      messages: [{ role: 'user', content: prompt }],
-      temperature: 0.25,
-      max_tokens: maxTokens,
-      ...(json ? { response_format: { type: 'json_object' } } : {})
-    })
-  });
-  const payload = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    const message = payload.error?.message || 'Die KI-Anfrage ist fehlgeschlagen (' + response.status + ').';
-    throw fail(response.status === 429 ? 429 : 502, message.slice(0, 300));
-  }
-  const text = payload.choices?.[0]?.message?.content;
-  if (!text) throw fail(502, 'Die KI hat keine Antwort geliefert.');
-  if (!json) return text;
-  try { return JSON.parse(text.replace(/^\s*```(?:json)?/i, '').replace(/```\s*$/, '').trim()); }
-  catch { throw fail(502, 'Die KI-Antwort war nicht als gültiges JSON lesbar. Bitte erneut versuchen.'); }
-}
-
 async function bookSearch(query) {
   const q = String(query || '').trim().slice(0, 140);
   if (q.length < 2) throw fail(400, 'Bitte gib mindestens zwei Zeichen ein.');
