@@ -1167,7 +1167,7 @@ function subnav(v){const group=routeGroup(v);if(group==='Sammlung')return'';if(g
 function show(v,options={}){
  const aliases={Start:'Feed',Lernen:'Lernstudio',Sammlung:'Gemerkt',Profil:'Ich'};v=aliases[v]||v;if(!views[v])v='Feed';
  if(activeView&&activeView!==v)viewScroll[activeView]=m.scrollTop;
- $('pop').hidden=true;obs?.disconnect();activeView=v;
+ $('pop').hidden=true;$('pop').classList.remove('word-pop');$('pop').style.removeProperty('top');$('pop').style.removeProperty('left');$('pop').style.removeProperty('width');obs?.disconnect();activeView=v;
  [...$('nav').querySelectorAll('[data-route]')].forEach(b=>{const on=b.dataset.route===routeGroup(v);b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  if(v==='Feed'){feed()}else{m.className='';m.innerHTML='<div class="pad">'+subnav(v)+views[v]().replace(/^/,'')+'</div>'}
  m.scrollTop=viewScroll[v]||0;
