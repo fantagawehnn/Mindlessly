@@ -174,7 +174,13 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;m
 @media(max-width:480px){.profile-setting-grid{grid-template-columns:1fr}.profile-metrics{gap:7px}.profile-metric{padding:10px}.profile-metric b{font-size:1.45rem}.profile-section>summary{padding:15px}}
 
 
-/* Immersive social feed: one story per viewport, with optional deeper reading. */
+
+body.immersive-feed #hd{position:absolute;top:0;left:0;right:0;z-index:20;padding-top:calc(10px + env(safe-area-inset-top,0px));background:linear-gradient(180deg,rgba(12,11,15,.58),transparent);color:#fff;}
+body.immersive-feed #hd .header-progress-label{color:rgba(255,255,255,.86);}
+body.immersive-feed #nav{position:absolute;left:0;right:0;bottom:0;z-index:20;border:0;background:linear-gradient(0deg,rgba(12,11,15,.86),rgba(12,11,15,0));color:#fff;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));}
+body.immersive-feed #nav button{color:rgba(255,255,255,.74);}
+body.immersive-feed #nav button.on{background:rgba(255,255,255,.16);color:#fff;}
+\n/* Immersive social feed: one story per viewport, with optional deeper reading. */
 #m.discover-mode{scroll-snap-type:y mandatory;scroll-behavior:smooth;padding:0;background:#111014;}
  .home-learning-feed{max-width:none;width:100%;height:100%;display:flex;flex-direction:column;margin:0;padding:0;}
 .home-learning-feed section[data-c],.home-learning-feed section[data-q],.home-learning-feed section[data-wq],.home-learning-feed section[data-czgcard]{position:relative;width:100%;max-width:none;height:100%;min-height:100%;flex:0 0 100%;margin:0;border:0;border-radius:0;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;}
@@ -1717,6 +1723,7 @@ function loadFeedImages(){
 show=function(v,options={}){
  const aliases={Start:'Feed',Lernen:'Čeština',Sammlung:'Gemerkt',Profil:'Ich'};const resolved=aliases[v]||v;
  if(resolved==='Feed'){
+  document.body.classList.add('immersive-feed');
   if(activeView&&activeView!=='Feed')viewScroll[activeView]=m.scrollTop;
   $('pop').hidden=true;obs?.disconnect();activeView='Feed';
   [...$('nav').querySelectorAll('[data-route]')].forEach(b=>{const on=b.dataset.route==='Feed';b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
@@ -1724,6 +1731,7 @@ show=function(v,options={}){
   const hash='#Feed';if(options.replace)history.replaceState({mindlesslyView:'Feed'},'',hash);else if(options.pop!==true&&history.state?.mindlesslyView!=='Feed')history.pushState({mindlesslyView:'Feed'},'',hash);
   return;
  }
+ document.body.classList.remove('immersive-feed');
  return oldShow(v,options);
 };
 
