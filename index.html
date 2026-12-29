@@ -1042,9 +1042,42 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  document.addEventListener('input',e=>{if(e.target.id==='ksearch')renderKnowledgeList()});
 document.addEventListener('input',e=>{if(e.target.id!=='discoverSearch')return;const q=e.target.value.trim().toLocaleLowerCase('de'),box=$('discoverResults');if(!q){box.hidden=true;box.innerHTML='';return}const hits=C.filter(c=>(c.h+' '+c.t+' '+c.q+' '+c.x+' '+c.e).toLocaleLowerCase('de').includes(q)).slice(0,8);const books=kItems().filter(x=>x.type==='book'&&(x.title+' '+x.author).toLocaleLowerCase('de').includes(q)).slice(0,4);box.hidden=false;box.innerHTML=(hits.length?'<small>PASSENDE INHALTE</small>'+hits.map(c=>'<button data-open="'+c.i+'"><b>'+esc(c.h)+'</b><small>'+esc(c.t)+'</small></button>').join(''):'')+(books.length?'<small>DEINE BÜCHER</small>'+books.map(x=>'<article><b>'+esc(x.title)+'</b><small>'+esc(x.author||'')+'</small></article>').join(''):'')||'<p>Keine passenden Inhalte gefunden.</p>'});
  document.addEventListener('change',e=>{if(e.target.id==='kfilter')renderKnowledgeList()});
-let bookSearchResults=[];
-async function searchBookTitles(){const q=$('bookSearch')?.value.trim(),box=$('bookResults');if(!q||q.length<2){if(box)box.innerHTML='<p>Bitte mindestens zwei Zeichen eingeben.</p>';return}if(!box)return;box.innerHTML='<p role="status">Suche nach passenden Büchern …</p>';try{const r=await cloudRequest('book-search',{query:q});bookSearchResults=r.books||[];box.innerHTML=bookSearchResults.length?bookSearchResults.map((x,i)=>'<article class="book-result">'+(x.image?'<img src="'+esc(x.image)+'" alt="" loading="lazy">':'')+'<div><b>'+esc(x.title)+'</b><small>'+esc((x.authors||[]).join(', '))+' · '+esc(x.publishedDate||'Jahr unbekannt')+'</small><p>'+esc((x.description||'Keine ausführliche Beschreibung verfügbar.').slice(0,420))+'</p><button type="button" data-book-add="'+i+'">Karten erstellen</button></div></article>').join(''):'<p>Kein passender Titel gefunden. Prüfe die Schreibweise oder ergänze den Autor.</p>'}catch(e){box.innerHTML='<p>'+esc(e.message)+'</p>'}}
-async function addBookAndGenerate(index){const book=bookSearchResults[index];if(!book)return;const box=$('bookResults');if(!box)return;const existing=kItems().find(x=>x.type==='book'&&x.googleId===book.id);if(existing){box.innerHTML='<p>Dieses Buch ist bereits in deiner Bibliothek. Die vorhandenen Karten bleiben erhalten.</p>';return}box.innerHTML='<p role="status">Buch wird ausgewertet und längere Lernkarten werden erstellt …</p>';try{const result=await cloudRequest('generate-book',{book});if(!result.cards?.length)throw Error('Aus der verfügbaren Beschreibung konnten keine ausreichend belegten Lernkarten erstellt werden.');const record={id:uid(),type:'book',title:book.title,author:(book.authors||[]).join(', '),year:book.publishedDate||'',url:book.infoLink||book.previewLink||'',image:book.image||'',summary:result.summary||book.description||'',central:result.central||'',limits:result.limitations||'',notes:'Automatisch erstellte Lernkarten. Grundlage: verfügbare Buchbeschreibung und Verlags-/Bibliotheksmetadaten.',googleId:book.id,created:Date.now(),generatedCards:[]};S.knowledge.items.push(record);const top=Math.max(1000,...C.filter(Boolean).map(c=>(c.i||0)+1),...S.gen.map(c=>c.i+1));const rows=(result.cards||[]).filter(x=>x.title&&x.explanation&&x.question);const cards=rows.map((x,k)=>({i:top+k,ai:1,t:'Bücher',k:'Buch · KI-generiert',n:3,h:clean(x.title),q:clean(x.intro||''),x:clean(x.explanation),e:clean(x.example||''),m:clean(x.deepDive||''),s:book.infoLink||book.previewLink||('Google Books: '+book.title),f:clean(x.question),a:[x.answer,...(x.distractors||[])].map(clean)}));record.generatedCards=cards.map(c=>c.i);S.gen.push(...cards);loadGen();save();box.innerHTML='<p><b>'+esc(book.title)+'</b> wurde deiner Bibliothek hinzugefügt. '+cards.length+' längere Lernkarten sind jetzt im Bücher-Feed und im Start-Feed verfügbar.</p><button type="button" data-topic="Bücher">Zum Bücher-Feed</button>'}catch(e){box.innerHTML='<p>'+esc(e.message)+' Bitte später erneut versuchen.</p>'}}
+let bookSearchResults=[],bookSearchSequence=0;
+const bookGenerationInProgress=new Set();
+function validatedBookCards(result){
+ const seen=new Set(C.filter(Boolean).map(c=>norm(c.h)));
+ const rows=Array.isArray(result?.cards)?result.cards:[];
+ return rows.map(x=>{
+  const card={title:clean(x?.title||'').trim().slice(0,180),intro:clean(x?.intro||'').trim().slice(0,700),explanation:clean(x?.explanation||'').trim().slice(0,2600),example:clean(x?.example||'').trim().slice(0,1200),deepDive:clean(x?.deepDive||'').trim().slice(0,1800),question:clean(x?.question||'').trim().slice(0,500),answer:clean(x?.answer||'').trim().slice(0,1200),distractors:Array.isArray(x?.distractors)?x.distractors.map(v=>clean(v||'').trim().slice(0,500)):[]};
+  const key=norm(card.title),answer=norm(card.answer);
+  card.distractors=[...new Map(card.distractors.filter(v=>v.length>=5&&norm(v)!==answer).map(v=>[norm(v),v])).values()].slice(0,3);
+  if(card.title.length<5||card.intro.length<25||card.explanation.length<140||card.example.length<25||card.deepDive.length<60||card.question.length<12||card.answer.length<20||card.distractors.length<2||!key||seen.has(key))return null;
+  seen.add(key);return card;
+ }).filter(Boolean);
+}
+async function searchBookTitles(){
+ const q=$('bookSearch')?.value.trim(),box=$('bookResults');if(!q||q.length<2){if(box)box.innerHTML='<p>Bitte mindestens zwei Zeichen eingeben.</p>';return}if(!box)return;
+ const sequence=++bookSearchSequence;box.innerHTML='<p role="status">Suche nach passenden Büchern …</p>';
+ try{const r=await cloudRequest('book-search',{query:q});if(sequence!==bookSearchSequence||!box.isConnected)return;bookSearchResults=r.books||[];
+ box.innerHTML=bookSearchResults.length?bookSearchResults.map((x,i)=>'<article class="book-result">'+(x.image?'<img src="'+esc(x.image)+'" alt="" loading="lazy">':'')+'<div><b>'+esc(x.title)+'</b><small>'+esc((x.authors||[]).join(', '))+' · '+esc(x.publishedDate||'Jahr unbekannt')+'</small><p>'+esc((x.description||'Keine ausführliche Beschreibung verfügbar.').slice(0,420))+'</p><button type="button" data-book-add="'+i+'" '+(bookGenerationInProgress.has(x.id)?'disabled':'')+'>Karten erstellen</button></div></article>').join(''):'<p>Kein passender Titel gefunden. Prüfe die Schreibweise oder ergänze den Autor.</p>';
+ }catch(e){if(sequence===bookSearchSequence&&box.isConnected)box.innerHTML='<p>'+esc(e.message)+'</p>'}
+}
+async function addBookAndGenerate(index){
+ const book=bookSearchResults[index];if(!book||bookGenerationInProgress.has(book.id))return;const box=$('bookResults');if(!box)return;
+ const author=(book.authors||[]).join(', '),existing=kItems().find(x=>x.type==='book'&&(x.googleId===book.id||(norm(x.title)===norm(book.title)&&norm(x.author||'')===norm(author))));
+ if(existing){box.innerHTML='<p>Dieses Buch ist bereits in deiner Bibliothek. Die vorhandenen Karten bleiben erhalten.</p>';return}
+ bookGenerationInProgress.add(book.id);box.innerHTML='<p role="status">Buch wird ausgewertet und längere Lernkarten werden erstellt …</p>';
+ try{
+  const result=await cloudRequest('generate-book',{book}),rows=validatedBookCards(result);
+  if(!rows.length)throw Error('Die KI-Antwort enthielt keine ausreichend ausgearbeiteten, unterscheidbaren Karten. Es wurde nichts gespeichert. Bitte versuche es später erneut.');
+  const record={id:uid(),type:'book',title:book.title,author,year:book.publishedDate||'',url:book.infoLink||book.previewLink||'',image:book.image||'',summary:clean(result.summary||book.description||''),central:clean(result.central||''),limits:clean(result.limitations||''),notes:'Automatisch erstellte Lernkarten. Grundlage: verfügbare Buchbeschreibung und Verlags-/Bibliotheksmetadaten; die Karten sind keine vollständige Wiedergabe des Buches.',googleId:book.id,created:Date.now(),generatedCards:[]};
+  const top=Math.max(1000,...C.filter(Boolean).map(c=>(c.i||0)+1),...S.gen.map(c=>c.i+1));
+  const cards=rows.map((x,k)=>({i:top+k,ai:1,t:'Bücher',k:'Buch · KI-generiert',n:3,h:x.title,q:x.intro,x:x.explanation,e:x.example,m:x.deepDive,s:book.infoLink||book.previewLink||('Google Books: '+book.title),f:x.question,a:[x.answer,...x.distractors]}));
+  record.generatedCards=cards.map(c=>c.i);S.knowledge.items.push(record);S.gen.push(...cards);loadGen();save();
+  box.innerHTML='<p><b>'+esc(book.title)+'</b> wurde deiner Bibliothek hinzugefügt. '+cards.length+' ausführliche, auf Vollständigkeit geprüfte Lernkarten sind jetzt im Bücher-Feed und im Start-Feed verfügbar.</p><button type="button" data-topic="Bücher">Zum Bücher-Feed</button>';
+ }catch(e){box.innerHTML='<p>'+esc(e.message)+' Bitte später erneut versuchen.</p>'}
+ finally{bookGenerationInProgress.delete(book.id)}
+}
 document.addEventListener('submit',e=>{if(e.target.id!=='bookSearchForm')return;e.preventDefault();searchBookTitles()});
 
 
