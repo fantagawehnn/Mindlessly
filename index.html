@@ -907,6 +907,10 @@ body.immersive-feed .home-learning-feed .home-knowledge-story .library-entry-lis
   body.immersive-feed .home-learning-feed section[data-c] .body{padding-top:16px;padding-bottom:22px}
 }
 
+/* Remove legacy pseudo-labels; the new header already renders category and topic. */
+body.immersive-feed .home-learning-feed section.feed-format-insight .cover:before,
+body.immersive-feed .home-learning-feed section.feed-format-transfer .cover:before{content:none!important;display:none!important;}
+
 /* Editorial card header: category left, topic right; no duration label. */
 body.immersive-feed .home-learning-feed section[data-c] .feed-format-kicker{
   position:absolute;z-index:5;top:calc(22px + env(safe-area-inset-top,0px));
