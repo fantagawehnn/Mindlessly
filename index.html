@@ -255,6 +255,26 @@ body.immersive-feed #nav button.on{background:rgba(255,255,255,.16);color:#fff;}
 .home-learning-feed section[data-czgcard] button:disabled{opacity:.7;}
 .home-learning-feed section[data-czgcard] .fb{margin-top:12px;color:#e0f2d9;}
 .home-learning-feed section.home-knowledge-story.feed-format-deepdive .library-entry-list:before{content:"DEEP DIVE";display:block;color:#fff;font-size:.7rem;letter-spacing:.16em;font-weight:700;margin:0 0 12px 4px;}
+
+/* Feed layout correction: keep the header, card identity and content in separate zones. */
+body.immersive-feed #hd{height:76px;min-height:76px;padding:calc(10px + env(safe-area-inset-top,0px)) 24px 10px;align-items:center;pointer-events:none;}
+body.immersive-feed #hd .brand{position:relative;z-index:2;line-height:1.05;}
+body.immersive-feed #hd .header-progress-label{display:none;}
+.home-learning-feed section[data-c] .cover{padding-top:calc(150px + env(safe-area-inset-top,0px));}
+.home-learning-feed section[data-c] .cover .ill{display:none;}
+.home-learning-feed section[data-c] .cover h2{bottom:50%;max-width:calc(100% - 48px);}
+.home-learning-feed section[data-c] .body{height:50%;max-height:50%;padding-top:24px;padding-bottom:calc(132px + env(safe-area-inset-bottom,0px));}
+.home-learning-feed section.feed-format-insight .feed-format-kicker{display:none;}
+.home-learning-feed section.feed-format-insight .cover:before{top:calc(112px + env(safe-area-inset-top,0px));left:24px;max-width:calc(100% - 48px);white-space:nowrap;line-height:1.2;}
+.home-learning-feed section.feed-format-insight .cover h2{bottom:50%;max-width:calc(100% - 48px);}
+.home-learning-feed section.feed-format-insight .body{height:50%;max-height:50%;}
+.home-learning-feed section[data-c] .body .actions{bottom:calc(20px + env(safe-area-inset-bottom,0px));}
+@media(max-height:700px){
+ .home-learning-feed section[data-c] .cover h2{bottom:52%;font-size:clamp(1.8rem,7vw,2.7rem);}
+ .home-learning-feed section[data-c] .body{height:52%;max-height:52%;padding-top:18px;}
+ .home-learning-feed section.feed-format-insight .cover:before{top:calc(96px + env(safe-area-inset-top,0px));}
+}
+
 </style>
 <style>@font-face{font-family:'Young Serif';src:url(lib/YoungSerif-Regular.ttf)}@font-face{font-family:Figtree;src:url(lib/InstrumentSans-Regular.ttf)}@font-face{font-family:Figtree;font-weight:600;src:url(lib/InstrumentSans-Bold.ttf)}</style><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><script src="lib/jszip.min.js"></script>
 <script type="module">window.pdfReady=import('./lib/pdf.min.mjs').then(p=>{p.GlobalWorkerOptions.workerSrc=new URL('./lib/pdf.worker.min.mjs',import.meta.url).href;window.pdfjsLib=p;return p}).catch(e=>{console.error('Mindlessly: PDF-Modul konnte nicht geladen werden.',e);throw e})</script>
