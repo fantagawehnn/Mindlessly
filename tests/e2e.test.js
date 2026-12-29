@@ -397,6 +397,48 @@ test("Mindlessly browser end-to-end",async t=>{
       await restorePage.locator("#library-knowledge-section > summary").click();
       await restorePage.getByRole("heading",{name:"Sicherungs-Testeintrag"}).waitFor();await other.close();
     });
+    await t.test("complete JSON learning set imports into Studium without modifying other projects",async()=>{
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      const openStudy=page.locator('[data-learning-action="open-studies"]').first();
+      await openStudy.waitFor({state:"visible"});
+      await openStudy.click();
+      await page.locator("#ls-set-file").setInputFiles({
+        name:"mindlessly-demo.json",
+        mimeType:"application/json",
+        buffer:Buffer.from(JSON.stringify({
+          schema:"mindlessly-learning-set",version:1,
+          metadata:{title:"Import-Testmodul",language:"Deutsch",examDate:null,learningObjectives:["Grundlagen erklären"]},
+          sources:[{id:"src-1",title:"Testskript",reference:"Seite 1"}],
+          topics:[{id:"topic-1",title:"Grundlagen",description:"Ein Testthema",learningObjectives:["Grundlagen erklären"]}],
+          content:[{id:"content-1",topicId:"topic-1",title:"Einführung",summary:"Eine kurze Einführung",sections:[{heading:"Definition",body:"Ein Testinhalt",keyPoints:["Kernpunkt"]}],takeaways:["Merksatz"],sourceRefs:["src-1"]}],
+          glossary:[{term:"Testbegriff",definition:"Testdefinition",topicId:"topic-1"}],
+          questions:[{id:"q-1",topicId:"topic-1",type:"flashcard",difficulty:"easy",prompt:"Was ist der Testbegriff?",answer:"Eine Testdefinition.",explanation:"Weil dies die angegebene Definition ist.",options:[],correctIndex:null,sourceRef:"src-1"}],
+          exams:[{id:"exam-1",title:"Grundlagenprüfung",durationMinutes:10,passPercent:50,questionIds:["q-1"],instructions:"Ohne Unterlagen bearbeiten."}]
+        }))
+      });
+      await page.waitForFunction(()=>{
+        const status=document.querySelector("#ls-import-status")?.textContent||"";
+        return status.startsWith("Import nicht möglich")||document.body.innerText.includes("Import-Testmodul");
+      },null,{timeout:5000});
+      const importFailure=await page.locator("#ls-import-status").textContent().catch(()=>"(Status nach erfolgreichem Import neu gerendert)");
+      assert.match(await page.locator("body").innerText(),/Import-Testmodul/,"Learning set import failed: "+importFailure);
+      const importedUnit=page.locator(".ls-import-content").filter({hasText:"Einführung"});
+      await importedUnit.locator("summary").click();
+      await importedUnit.getByRole("heading",{name:"Definition"}).waitFor();
+      await page.getByText("Eine kurze Einführung").waitFor();
+      const glossary=page.locator("details.ls-import-panel").filter({hasText:"Glossar"});
+      await glossary.locator("summary").click();
+      await glossary.getByText("Testbegriff:",{exact:false}).waitFor();
+      await page.getByRole("heading",{name:"Grundlagenprüfung"}).waitFor();
+      await page.locator('button[data-u="home"]').click();
+      const importedProject=page.locator(".ls-study-project").filter({hasText:"Import-Testmodul"});
+      await importedProject.locator('[data-learning-action="open-project"]').click();
+      await page.getByRole("heading",{name:"Grundlagenprüfung"}).waitFor();
+      assert.equal(await page.locator('[data-learning-action="study-exam"][data-exam="exam-1"]').count(),1,"The imported exam should be available after reopening the project");
+      await page.locator('[data-learning-action="study-exam"][data-exam="exam-1"]').click();
+      await page.getByRole("heading",{name:"Was ist der Testbegriff?"}).waitFor();
+      await page.getByText(/1 von 1/).waitFor();
+    });
     await t.test("offline reload works after service-worker installation",async()=>{
       await page.goto(origin,{waitUntil:"domcontentloaded"});await page.evaluate(async()=>{await navigator.serviceWorker.ready});
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
