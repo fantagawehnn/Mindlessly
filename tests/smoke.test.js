@@ -214,5 +214,6 @@ test("Profile redesign preserves learning metrics, preferences and backup contro
 test("immersive feed metadata, text and action rail do not overlap", () => {
   assert.match(html, /\.home-learning-feed section\[data-c\] \.cover small:not\(\.feed-image-credit\)\{[^}]*top:calc\(76px \+ env\(safe-area-inset-top,0px\)\);bottom:auto/);
   assert.match(html, /\.home-learning-feed section\[data-c\] \.body\{[^}]*padding:28px 88px calc\(132px \+ env\(safe-area-inset-bottom,0px\)\) 24px/);
-  assert.match(html, /\.home-learning-feed section\[data-c\] \.body \.actions\{[^}]*position:fixed;right:12px;bottom:calc\(112px \+ env\(safe-area-inset-bottom,0px\)\)/);
+  assert.match(html, /\.home-learning-feed section\[data-c\] \.body\{[^}]*position:absolute/);
+  assert.match(html, /\.home-learning-feed section\[data-c\] \.body \.actions\{[^}]*position:absolute;right:12px;bottom:calc\(18px \+ env\(safe-area-inset-bottom,0px\)\)/);
 });
