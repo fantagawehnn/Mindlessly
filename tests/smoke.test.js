@@ -104,6 +104,17 @@ test("book search and long-form AI cards are connected to the UI", () => {
   assert.match(html, /cloudRequest\('generate-feed'/);
 });
 
+test("book search ignores stale responses and generated cards are quality-checked", () => {
+  assert.match(html, /bookSearchSequence/);
+  assert.match(html, /sequence!==bookSearchSequence/);
+  assert.match(html, /bookGenerationInProgress/);
+  assert.match(html, /function validatedBookCards\(result\)/);
+  assert.match(html, /card\.explanation\.length<140/);
+  assert.match(html, /card\.deepDive\.length<60/);
+  assert.match(html, /card\.distractors\.length<2/);
+  assert.match(html, /Es wurde nichts gespeichert/);
+});
+
 test("private access is restricted to two verified Google accounts", () => {
   const edgeCompatible = middleware.replace("export async function middleware", "async function middleware").replace("export const config", "const config");
   assert.doesNotThrow(() => new Function(edgeCompatible));
