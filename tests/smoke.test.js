@@ -215,3 +215,16 @@ test("immersive feed card metadata and action rail stay clear of overlapping con
   assert.match(html, /\.home-learning-feed section\[data-c\] \.body\{[^}]*padding:28px 88px calc\(132px \+ env\(safe-area-inset-bottom,0px\)\) 24px/);
   assert.match(html, /\.home-learning-feed section\[data-c\] \.body \.actions\{[^}]*position:fixed;right:12px;bottom:calc\(112px \+ env\(safe-area-inset-bottom,0px\)\)/);
 });
+
+test("immersive home feed uses distinct knowledge, insight, transfer, quiz and deep-dive formats", () => {
+  assert.match(html, /function feedFormatCard\(item,format\)/);
+  assert.match(html, /function feedInsightCard\(item\)/);
+  assert.match(html, /function feedTransferCard\(item\)/);
+  assert.match(html, /function feedKnowledgeCard\(item,index\)/);
+  assert.match(html, /feed-format-insight/);
+  assert.match(html, /feed-format-transfer/);
+  assert.match(html, /feed-format-deepdive/);
+  assert.match(html, /home-learning-feed section\[data-czgcard\]/);
+  assert.match(html, /function renderUnifiedHomeFeed\(\)/);
+  assert.match(html, /blocks\.push\(feedKnowledgeCard\(c,index\)\)/);
+});
