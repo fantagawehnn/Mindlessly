@@ -205,7 +205,7 @@ test("Learning Studio adds a playful overview without replacing existing Czech o
   assert.match(learning, /data-learning-action="study-mode"/);
   assert.match(html, /data-cz-open/);
   assert.match(html, /id="cz-practice"/);
-  assert.match(learning, /views\.Čeština = renderCzechLearningHub/);
+  assert.match(learning, /views\.Čeština\s*=\s*renderCzechLearningHub/);
   assert.match(learning, /Y\.cards/);
   assert.match(learning, /S\.w/);
 });
