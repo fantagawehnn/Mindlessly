@@ -1,7 +1,7 @@
 const http = require('node:http');
 const crypto = require('node:crypto');
 const PORT = Number(process.env.PORT || 8766);
-const HOST = process.env.HOST || '0.0.0.0';
+const HOST = process.env.HOST || '127.0.0.1';
 const OLLAMA_URL = (process.env.OLLAMA_URL || 'http://127.0.0.1:11434').replace(/\/$/, '');
 const MODEL = process.env.OLLAMA_MODEL || 'qwen2.5:7b';
 const TOKEN = process.env.MINDLESSLY_AI_TOKEN || crypto.randomBytes(24).toString('hex');
