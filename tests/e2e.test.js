@@ -416,6 +416,12 @@ test("Mindlessly browser end-to-end",async t=>{
           exams:[{id:"exam-1",title:"Grundlagenprüfung",durationMinutes:10,passPercent:50,questionIds:["q-1"],instructions:"Ohne Unterlagen bearbeiten."}]
         }))
       });
+      await page.waitForFunction(()=>{
+        const status=document.querySelector("#ls-import-status")?.textContent||"";
+        return status.startsWith("Import nicht möglich")||document.body.innerText.includes("Import-Testmodul");
+      },null,{timeout:5000});
+      const importFailure=await page.locator("#ls-import-status").textContent().catch(()=>"(Status nach erfolgreichem Import neu gerendert)");
+      assert.match(await page.locator("body").innerText(),/Import-Testmodul/,"Learning set import failed: "+importFailure);
       await page.getByRole("heading",{name:"Einführung"}).waitFor({timeout:5000});
       await page.getByText("Eine kurze Einführung").waitFor();
       await page.getByText("Testbegriff:",{exact:false}).waitFor();
