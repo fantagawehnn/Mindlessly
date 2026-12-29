@@ -173,7 +173,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Profil"]').click();
       await page.locator(".profile-hub").waitFor();
       await page.locator('#nav button[data-route="Entdecken"]').click();
-      await page.locator("#discover-root .md-back").waitFor();
+      await page.locator("#discover-root .md-topic-grid").waitFor();
       await page.locator('[data-tab="Gespeichert"]').click();
       await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
       await page.getByRole("heading",{name:"Test Book"}).waitFor();
