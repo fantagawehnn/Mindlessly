@@ -622,7 +622,7 @@ let obs,extra=false;
 function feed(start){roll();m.className='feed';const left=extra?99:S.goal-S.n;
 const done=`<section><h2>Tagesziel geschafft 🎉</h2><p>Gut gemacht. Dein Kopf darf jetzt Pause haben.</p><button data-a="extra">Freiwillig weiterlesen</button></section>`;
 if(left<=0&&start==null){m.innerHTML=done;return}
-let list=order();if(start!=null)list=[C[start],...list.filter(c=>c.i!=start)];list=list.slice(0,Math.max(1,left));
+let list=order();if(start!=null)list=[C[start],...list.filter(c=>c.i!=start)];// Start bleibt ein durchgehender Feed; das Tagesziel stoppt das Lesen nicht.
 const due=C.filter(c=>S.q[c.i]&&S.q[c.i].due<=Date.now());let h='';
 list.forEach((c,i)=>{h+=card(c);if(S.quiz&&(i+1)%S.quiz===0){const d=due.shift();h+=d?quiz(d):wquiz()}});
 m.innerHTML=h+(extra?'<section><h2>Alles durchgesehen</h2><p>Für jetzt war’s das.</p></section>':done);m.scrollTop=0;
@@ -1626,13 +1626,40 @@ document.addEventListener('click',e=>{
  if(b.dataset.openProject){P=b.dataset.openProject;R=null;show('Studium');return}
 });
 const oldShow=show;
+function renderUnifiedHomeFeed(){
+ const cards=order().filter(c=>!S.no[c.i]&&S.weight[c.t]!==0);
+ const words=Object.keys(W).filter(w=>W[w]).sort();
+ const day=Math.floor(Date.now()/DAY);
+ const word=words.length?words[day%words.length]:null;
+ const entry=word?W[word]:null;
+ const grammar=czGrammarQuestions.filter(q=>!S.czGrammar?.answers?.[q.id]);
+ const mixed=[];
+ cards.forEach((c,index)=>{
+  mixed.push(card(c));
+  if((index+1)%3===0){
+   const wordIndex=(day+Math.floor((index+1)/3))%Math.max(1,words.length);
+   const quizWord=words[wordIndex];
+   if(quizWord)mixed.push(discoverFeedWordQuestion(quizWord));
+   const q=grammar.length?grammar[(Math.floor((index+1)/3)-1)%grammar.length]:null;
+   if(q)mixed.push(discoverFeedGrammarQuestion(q));
+  }
+ });
+ const knowledge=kItems().filter(x=>['book','article','impulse'].includes(x.type));
+ const extras=knowledge.map(k=>kCard(k));
+ const blocks=[...mixed];
+ extras.forEach((html,index)=>{const at=Math.min(blocks.length,index*5+4);blocks.splice(at,0,html)});
+ if(entry&&word){
+  blocks.splice(1,0,'<section class="language-feed-card home-word-card"><small>ČEŠTISCH</small><h2 lang="cs">'+esc(word)+'</h2><details><summary>Bedeutung</summary><p><b>'+esc(entry.d)+'</b></p><p lang="cs">'+esc(entry.s)+'</p></details><button type="button" data-go-view="Čeština" aria-label="Wortschatz öffnen" title="Wortschatz öffnen">↗</button></section>');
+ }
+ return '<div class="discover-feed home-learning-feed">'+blocks.join('')+'<div class="home-feed-end"><button type="button" data-home-refresh aria-label="Feed neu mischen" title="Feed neu mischen">↻</button></div></div>';
+}
 show=function(v,options={}){
  const aliases={Start:'Feed',Lernen:'Čeština',Sammlung:'Gemerkt',Profil:'Ich'};const resolved=aliases[v]||v;
  if(resolved==='Feed'){
   if(activeView&&activeView!=='Feed')viewScroll[activeView]=m.scrollTop;
   $('pop').hidden=true;obs?.disconnect();activeView='Feed';
   [...$('nav').querySelectorAll('[data-route]')].forEach(b=>{const on=b.dataset.route==='Feed';b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  m.className='';m.innerHTML='<div class="pad">'+dashboard()+'</div>';m.scrollTop=viewScroll.Feed||0;
+  m.className='discover-mode';m.innerHTML=renderUnifiedHomeFeed();m.scrollTop=viewScroll.Feed||0;const homeObserver={};obs?.disconnect();obs=new IntersectionObserver(entries=>entries.forEach(entry=>{const id=entry.target.dataset.c;if(!id)return;clearTimeout(homeObserver[id]);if(entry.isIntersecting)homeObserver[id]=setTimeout(()=>seen(id),5000)}),{threshold:.6});m.querySelectorAll('[data-c]').forEach(el=>obs.observe(el));
   const hash='#Feed';if(options.replace)history.replaceState({mindlesslyView:'Feed'},'',hash);else if(options.pop!==true&&history.state?.mindlesslyView!=='Feed')history.pushState({mindlesslyView:'Feed'},'',hash);
   return;
  }
@@ -1689,7 +1716,7 @@ dashboard=function(){
 
 
 /* ---- Entdecken v2: ein redaktioneller Scroll-Feed statt paralleler Sammlungen ---- */
-S.discoverMode??='feed';
+S.discoverMode??='archive';
 S.unifiedFeedFilter??='Alle';
 function discoverModeSwitch(){
  return '<div class="discover-feed-switch" aria-label="Entdecken-Modus">'+
@@ -1750,15 +1777,14 @@ function renderUnifiedDiscoverFeed(){
  (blocks.length?blocks.join(''):'<div class="discover-empty">Keine Inhalte</div>')+'</div>';
 }
 function renderUnifiedDiscoverArchive(){
- return '<div class="pad">'+discoverModeSwitch()+'<div id="discover-root" aria-live="polite"></div></div>';
+ return '<div class="pad"><div id="discover-root" aria-live="polite"></div></div>';
 }
 const discoverScroll={feed:0,archive:0};
 function showUnifiedDiscover(options={}){
  if(activeView&&activeView!=='Entdecken')viewScroll[activeView]=m.scrollTop;
  $('pop').hidden=true;obs?.disconnect();activeView='Entdecken';
  [...$('nav').querySelectorAll('[data-route]')].forEach(b=>{const on=b.dataset.route==='Entdecken';b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
- if(S.discoverMode==='archive'){m.className='';m.innerHTML=renderUnifiedDiscoverArchive();}
- else{m.className='discover-mode';m.innerHTML=renderUnifiedDiscoverFeed();}
+ m.className='';m.innerHTML=renderUnifiedDiscoverArchive();
  const mode=S.discoverMode||'feed',restore=discoverScroll[mode]||0;
  m.scrollTop=restore;
  // The archive is mounted by a MutationObserver; restore again after its content has rendered.
@@ -1773,7 +1799,8 @@ show=function(v,options={}){
  return showBeforeDiscoverFeed(v,options);
 };
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-discover-mode],[data-feed-filter]');if(!b)return;
+ const b=e.target.closest('[data-discover-mode],[data-feed-filter],[data-home-refresh]');if(!b)return;
+ if(b.hasAttribute('data-home-refresh')){viewScroll.Feed=0;show('Feed');return;}
  if(b.dataset.discoverMode){discoverScroll[S.discoverMode||'feed']=m.scrollTop;S.discoverMode=b.dataset.discoverMode;save();show('Entdecken');return;}
  if(b.dataset.feedFilter){discoverScroll[S.discoverMode||'feed']=m.scrollTop;S.unifiedFeedFilter=b.dataset.feedFilter;save();show('Entdecken');return;}
 });
