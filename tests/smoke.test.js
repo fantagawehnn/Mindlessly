@@ -203,7 +203,7 @@ test("Learning Studio adds a playful overview without replacing existing Czech o
   assert.match(sw, /lib\/learning-studio\.js/);
   assert.match(learning, /views\.Lernstudio = renderLearningStudio/);
   assert.match(learning, /data-learning-action="study-mode"/);
-  assert.match(learning, /data-learning-action="czech-review"/);
+  assert.match(learning, /action === 'czech-review'/);
   assert.match(learning, /action === 'czech-grammar'/);
   assert.match(learning, /learningSubnav/);
   assert.match(learning, /Y\.cards/);
