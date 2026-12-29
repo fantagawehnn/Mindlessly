@@ -141,8 +141,11 @@ test("Mindlessly browser end-to-end",async t=>{
       const startScroll=await page.locator("#m").evaluate(el=>({height:el.scrollHeight,client:el.clientHeight,overflow:getComputedStyle(el).overflowY}));
       assert.ok(startScroll.height>startScroll.client,"Start should be a scrollable long-form feed");
       assert.equal(startScroll.overflow,"auto");
+      const firstBatchCount=await page.locator(".home-learning-feed section[data-c]").count();
       await page.locator(".home-feed-end").scrollIntoViewIfNeeded();
       assert.ok(await page.locator("#m").evaluate(el=>el.scrollTop>0),"The end of the Start feed should be reachable");
+      await page.waitForFunction(count=>document.querySelectorAll(".home-learning-feed section[data-c]").length>count,firstBatchCount,{timeout:5000});
+      assert.equal(await page.locator(".home-learning-feed .grammar-feed-card small").first().textContent(),"Kurze Frage","Questions should feel like part of the feed, not a language lesson");
       assert.equal(await page.locator(".home-word-card").count(),0,"Czech words should be woven into knowledge posts, not shown as a separate language card");
       assert.ok(await page.locator(".home-learning-feed .cz").count()>0,"Czech vocabulary should appear inline inside knowledge posts");
       assert.ok(await page.locator(".home-learning-feed img[data-feed-image]").count()>0,"Knowledge posts should include contextual image slots");
