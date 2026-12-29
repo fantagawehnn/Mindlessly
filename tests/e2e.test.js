@@ -426,7 +426,9 @@ test("Mindlessly browser end-to-end",async t=>{
       await importedUnit.locator("summary").click();
       await importedUnit.getByRole("heading",{name:"Definition"}).waitFor();
       await page.getByText("Eine kurze Einführung").waitFor();
-      await page.getByText("Testbegriff:",{exact:false}).waitFor();
+      const glossary=page.locator("details.ls-import-panel").filter({hasText:"Glossar"});
+      await glossary.locator("summary").click();
+      await glossary.getByText("Testbegriff:",{exact:false}).waitFor();
       await page.getByRole("heading",{name:"Grundlagenprüfung"}).waitFor();
       assert.equal(await page.locator(".ls-study-project").filter({hasText:"Import-Testmodul"}).count(),1);
       await page.locator('[data-learning-action="study-exam"][data-exam="exam-1"]').click();
