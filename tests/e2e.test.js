@@ -103,9 +103,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator(".cz-hub-progress").waitFor();
       assert.ok(await page.locator(".cz-hub-progress").evaluate(el=>el.getBoundingClientRect().height>100),"Learning progress should be visible as a real section");
       assert.equal(await page.locator(".cz-hub-hero").count(),0,"Learning should start with the actual learning controls, not an explanatory hero");
-      await page.goBack();
-      await page.goBack();
-      await page.goBack();
+      await page.locator('.subnav button[data-subview="Studium"]').click();
       await page.waitForFunction(()=>location.hash.includes("Studium"));
       assert.equal(await page.evaluate(()=>!!window.pdfjsLib?.getDocument),true,"PDF.js must initialize");
       assert.equal(await page.evaluate(()=>!!window.JSZip?.loadAsync),true,"JSZip must initialize");
@@ -330,7 +328,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#library-add > summary').click();
       await page.locator("#ktitle").fill("Sicherungs-Testeintrag");await page.locator("#kform button[type=submit]").click();
       await page.locator('#nav button[data-route="Profil"]').click();
-      await page.locator(".profile-section").filter({hasText:"Backup"}).locator("> summary").click();
+      await page.locator(".pr-settings details").filter({hasText:"Datensicherung"}).locator("> summary").click();
       const downloadPromise=page.waitForEvent("download");await page.getByRole("button",{name:"Sicherung herunterladen"}).click();
       const download=await downloadPromise,path=await download.path();assert.ok(path,"Backup download should produce a file");
       const backup=await readFile(path,"utf8"),parsed=JSON.parse(backup);
@@ -343,7 +341,7 @@ test("Mindlessly browser end-to-end",async t=>{
       const failedContext=await browser.newContext(),failedPage=await failedContext.newPage();
       await failedPage.goto(origin,{waitUntil:"domcontentloaded"});await failedPage.locator("#boot").waitFor({state:"hidden"});
       await failedPage.locator("nav button").filter({hasText:"Profil"}).click();
-      await failedPage.locator(".profile-section").filter({hasText:"Backup"}).locator("> summary").click();
+      await failedPage.locator(".pr-settings details").filter({hasText:"Datensicherung"}).locator("> summary").click();
       await failedPage.evaluate(()=>{const original=window.fetch;window.fetch=async(url,...args)=>String(url).startsWith("data:")?Promise.reject(new Error("simulierter Dateifehler")):original(url,...args)});
       await failedPage.locator("#imp").setInputFiles({name:"broken-mindlessly-backup.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(failedBackup))});
       await failedPage.locator("#pop").waitFor({state:"visible",timeout:5000});
