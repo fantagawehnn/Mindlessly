@@ -78,8 +78,11 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#cz-theory").waitFor();
       await page.locator("#cz-practice").waitFor();
       assert.match(await page.locator("#cz-practice summary").textContent(),/\d+\s*\/\s*\d+/);
-      await page.locator('.subnav button[data-subview="Studium"]').click();
-      assert.equal(await page.locator('.subnav button[aria-current="page"]').textContent(),"Lernprojekte");
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator(".ls-study-entry").click();
+      await page.getByRole("heading",{name:"Studium"}).waitFor();
+      assert.equal(await page.locator(".subnav").count(),1,"The Studium hub must not render a duplicate learning navigation");
+      assert.equal(await page.locator(".subnav button").count(),2);
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.getByRole("heading",{name:"Bibliothek"}).waitFor();
       await page.locator("#library-search").waitFor();
@@ -103,7 +106,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator(".cz-hub-progress").waitFor();
       assert.ok(await page.locator(".cz-hub-progress").evaluate(el=>el.getBoundingClientRect().height>100),"Learning progress should be visible as a real section");
       assert.equal(await page.locator(".cz-hub-hero").count(),0,"Learning should start with the actual learning controls, not an explanatory hero");
-      await page.locator('.subnav button[data-subview="Studium"]').click();
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator(".ls-study-entry").click();
       await page.waitForFunction(()=>location.hash.includes("Studium"));
       assert.equal(await page.evaluate(()=>!!window.pdfjsLib?.getDocument),true,"PDF.js must initialize");
       assert.equal(await page.evaluate(()=>!!window.JSZip?.loadAsync),true,"JSZip must initialize");
@@ -202,7 +206,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator(".cz-hub-progress").waitFor();
       await page.locator('.subnav button[data-subview="Lernstudio"]').click();
       await page.locator(".learning-studio").waitFor();
-      await page.locator('.subnav button[data-subview="Studium"]').click();
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator(".ls-study-entry").click();
       await page.locator("#pn").waitFor();
     });
     await t.test("Czech daily learning is integrated into Start without duplication",async()=>{
@@ -216,13 +221,39 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('[data-topic="Sport"]').click();
       assert.equal(await page.locator(".home-word-card").count(),0);
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator('.subnav button[data-subview="Studium"]').click();
-      await page.locator(".czech-bridge").waitFor();
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator(".ls-study-entry").click();
+      await page.locator(".ls-study-hub").waitFor();
       await page.locator('#nav button[data-route="Sammlung"]').click();
       assert.equal(await page.locator(".czech-bridge").count(),0);
       await page.locator('#nav button[data-route="Profil"]').click();
       assert.equal(await page.locator(".czech-bridge").count(),0);
       await page.locator(".pr-settings").waitFor();
+    });
+    await t.test("study reviews appear in Start and update spaced repetition only after active recall",async()=>{
+      await page.evaluate(()=>{
+        const state=JSON.parse(localStorage.getItem("mindlessly1")||"{}");
+        state.study={projects:[{id:"feed-project",name:"Feed-Klausur"}],cards:[{id:"feed-card",p:"feed-project",ok:true,q:"Was bedeutet aktiver Abruf?",a:"Wissen wird ohne vorheriges Nachlesen aus dem Gedächtnis abgerufen.",ch:"Lernpsychologie",src:"Testmaterial",quote:"Aktiver Abruf"}],st:{ "feed-card":{box:2,due:Date.now()-60000,right:2,wrong:0,days:[]} }};
+        localStorage.setItem("mindlessly1",JSON.stringify(state));
+      });
+      await page.reload({waitUntil:"domcontentloaded"});
+      await page.locator("#boot").waitFor({state:"hidden",timeout:10000});
+      await page.locator('#nav button[data-route="Feed"]').click();
+      const review=page.locator(".home-study-review").first();
+      await review.waitFor();
+      assert.equal(await review.locator(".home-study-answer").isVisible(),false,"The answer must start hidden");
+      await review.locator("[data-home-study-reveal]").click();
+      assert.equal(await review.locator(".home-study-answer").isVisible(),true,"The answer is shown only after an active reveal");
+      await review.locator('[data-home-study-rate="2"]').click();
+      assert.match(await review.locator(".fb").textContent(),/Gut abgerufen/);
+      const due=await page.evaluate(()=>JSON.parse(localStorage.getItem("mindlessly1")).study.st["feed-card"].due);
+      assert.ok(due>Date.now(),"A successful recall schedules the next repetition");
+      assert.equal(await review.locator('[data-home-study-rate]:disabled').count(),4,"A completed review cannot be rated twice");
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator(".ls-study-entry").click();
+      await page.locator(".ls-study-project-actions").waitFor();
+      await page.locator('.ls-study-project-actions [data-mode="exam"]').click();
+      await page.getByRole("heading",{name:"Was bedeutet aktiver Abruf?"}).waitFor();
     });
     await t.test("Czech vocabulary create, persist and delete",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
@@ -309,7 +340,8 @@ test("Mindlessly browser end-to-end",async t=>{
     });
     await t.test("study project creation and deletion",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator('.subnav button[data-subview="Studium"]').click();await page.locator("#pn").fill("Browser-Testprojekt");
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator(".ls-study-entry").click();await page.locator("#pn").fill("Browser-Testprojekt");
       await page.locator('[data-u="new"]').click();await page.getByRole("heading",{name:"Browser-Testprojekt"}).waitFor();
       assert.equal(await page.locator("#up").count(),1,"Study document upload must be available");
       await page.locator('[data-u="drop"]').click();await page.locator('[data-u="drop"]').click();await page.locator("#pn").waitFor();
@@ -348,7 +380,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await failedPage.locator('#pop [data-u="impok"]').click();
       await failedPage.getByText(/Wiederherstellung abgebrochen/).waitFor({timeout:5000});
       await failedPage.locator('#nav button[data-route="Lernen"]').click();
-      await failedPage.locator('.subnav button[data-subview="Studium"]').click();
+      await failedPage.locator('#nav button[data-route="Lernen"]').click();
+      await failedPage.locator(".ls-study-entry").click();
       assert.equal(await failedPage.getByRole("button",{name:"Darf nicht übernommen werden"}).count(),0,"A failed file read must not merge any part of the backup");
       await failedContext.close();
       const other=await browser.newContext(),restorePage=await other.newPage();
