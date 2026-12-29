@@ -67,7 +67,7 @@ test("Mindlessly browser end-to-end",async t=>{
       }
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('.ls-feed-area-language[data-learning-action="open-czech"]').click();
-      assert.equal(await page.locator('.subnav button[aria-current="page"]').textContent(),"Tschechisch");
+      assert.equal(await page.locator(".ls-workspace-nav span").textContent(),"Tschechisch");
       await page.locator(".cz-hub-progress").waitFor();
       assert.equal(await page.locator(".cz-hub-stats").count(),0,"Repeated progress tiles should be removed");
       assert.equal(await page.locator(".cz-hub-progress-grid > div").count(),3,"Learning progress should show only three non-duplicated metrics");
