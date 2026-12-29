@@ -71,6 +71,15 @@ details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;m
 .discover-feed .feed-source-note{font-size:.75rem;color:var(--mute);padding:12px 4px}
 @media(min-width:900px){.discover-feed{padding:16px 24px 56px}.discover-feed section[data-c],.discover-feed section[data-q],.discover-feed section[data-wq],.discover-feed section[data-czgcard]{min-height:620px}}
 
+
+.home-learning-feed section.home-knowledge-story{display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,36px);}
+.home-learning-feed section.home-knowledge-story:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.78));z-index:1;pointer-events:none;}
+.home-learning-feed .home-knowledge-story .library-entry-list{position:relative;z-index:2;width:min(100%,760px);max-height:88%;overflow:auto;}
+.home-learning-feed .home-knowledge-story .library-entry-list>article.library-media-card{display:grid;grid-template-columns:minmax(108px,32%) minmax(0,1fr);width:100%;max-height:100%;overflow:auto;margin:0;background:rgba(248,247,251,.96);color:#24232d;border:0;border-radius:24px;box-shadow:0 18px 60px rgba(0,0,0,.22);}
+.home-learning-feed .home-knowledge-story .library-cover{height:100%;min-height:300px;}
+.home-learning-feed .home-knowledge-story .library-media-content{padding:18px;}
+.home-learning-feed .home-knowledge-story .library-media-content p{color:#45404f;}
+@media(max-width:480px){.home-learning-feed .home-knowledge-story .library-entry-list>article.library-media-card{grid-template-columns:104px minmax(0,1fr);}.home-learning-feed .home-knowledge-story .library-cover{min-height:320px;}}
 /* Czech learning hub: compact overview with progressive disclosure */
 .cz-hub{max-width:900px;margin:0 auto;padding:8px 0 42px}
 .cz-hub-hero{padding:24px;border-radius:26px;background:var(--lavender);color:#24232d;margin:8px 0 18px}
@@ -184,8 +193,8 @@ body.immersive-feed #nav button.on{background:rgba(255,255,255,.16);color:#fff;}
 \n/* Immersive social feed: one story per viewport, with optional deeper reading. */
 #m.discover-mode{scroll-snap-type:y mandatory;scroll-behavior:smooth;padding:0;background:#111014;}
  .home-learning-feed{max-width:none;width:100%;height:100%;display:flex;flex-direction:column;margin:0;padding:0;}
-.home-learning-feed section[data-c],.home-learning-feed section[data-q],.home-learning-feed section[data-wq],.home-learning-feed section[data-czgcard]{position:relative;width:100%;max-width:none;height:100%;min-height:100%;flex:0 0 100%;margin:0;border:0;border-radius:0;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;}
-.home-learning-feed section[data-c]{background:#17151b;color:#fff;}
+ .home-learning-feed section[data-c],.home-learning-feed section[data-q],.home-learning-feed section[data-wq],.home-learning-feed section[data-czgcard],.home-learning-feed section.home-knowledge-story{position:relative;width:100%;max-width:none;height:100%;min-height:100%;flex:0 0 100%;margin:0;border:0;border-radius:0;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;}
+ .home-learning-feed section[data-c],.home-learning-feed section.home-knowledge-story{background:#17151b;color:#fff;}
 .home-learning-feed section[data-c] .cover{position:absolute;inset:0;height:100%;min-height:100%;padding:28px 24px 42%;border-radius:0;background:var(--c,#34313a);color:#fff;display:flex;justify-content:flex-end;overflow:hidden;}
 .home-learning-feed section[data-c] .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08) 8%,rgba(0,0,0,.02) 35%,rgba(0,0,0,.82) 100%);pointer-events:none;z-index:1;}
 .home-learning-feed .feed-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease;z-index:0;}
@@ -1657,6 +1666,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-home-refresh')){show('Feed',{replace:true});return}
  if(b.dataset.goView){show(b.dataset.goView);return}
  if(b.hasAttribute('data-feed-open')){feed();return}
  if(b.dataset.randomDiscover){const a=discoverPool();if(a.length) {show('Feed');feed(a[Math.floor(Math.random()*a.length)].i)}return}
@@ -1665,24 +1675,70 @@ document.addEventListener('click',e=>{
  if(b.dataset.openProject){P=b.dataset.openProject;R=null;show('Studium');return}
 });
 const oldShow=show;
+let homeFeedRecent=[],homeFeedGrammarIndex=0,homeFeedMoreObserver;
+function homeKnowledgeStory(item){
+ const query=String(item.title||'')+' '+String(item.subject||item.type||'Wissen');
+ return '<section class="home-knowledge-story"><img class="feed-photo" data-feed-image data-image-query="'+esc(query)+'" alt="" aria-hidden="true" loading="lazy"><small class="feed-image-credit" hidden></small><div class="library-entry-list">'+kCard(item)+'</div></section>';
+}
 function renderUnifiedHomeFeed(){
  const cards=order().filter(c=>!S.no[c.i]&&S.weight[c.t]!==0);
+ homeFeedRecent=cards.slice(-8).map(c=>c.i);
+ homeFeedGrammarIndex=0;
  const grammar=czGrammarQuestions.filter(q=>!S.czGrammar?.answers?.[q.id]);
+ const quizPool=grammar.length?grammar:czGrammarQuestions;
+ const knowledge=kItems().filter(x=>['book','article','impulse'].includes(x.type));
  const blocks=[];
+ let extraIndex=0;
  cards.forEach((c,index)=>{
   blocks.push(card(c));
-  if((index+1)%3===0){
-   const q=grammar.length?grammar[(Math.floor((index+1)/3)-1)%grammar.length]:null;
-   if(q)blocks.push(discoverFeedGrammarQuestion(q));
-   else if(S.quiz) {
-    const due=C.filter(item=>S.q[item.i]&&S.q[item.i].due<=Date.now());
-    if(due.length)blocks.push(quiz(due[(Math.floor((index+1)/3)-1)%due.length]));
-   }
+  if((index+1)%3===0&&quizPool.length){
+   const q=quizPool[homeFeedGrammarIndex++%quizPool.length];
+   blocks.push(discoverFeedGrammarQuestion(q));
   }
+  if((index+1)%5===0&&extraIndex<knowledge.length)blocks.push(homeKnowledgeStory(knowledge[extraIndex++]));
  });
+ while(extraIndex<knowledge.length)blocks.push(homeKnowledgeStory(knowledge[extraIndex++]));
  return '<div class="discover-feed home-learning-feed">'+blocks.join('')+
   '<div class="home-feed-end"><button type="button" data-home-refresh aria-label="Feed neu mischen" title="Feed neu mischen">↻</button></div></div>';
 }
+function appendHomeFeedBatch(){
+ const feed=m.querySelector('.home-learning-feed'),sentinel=feed?.querySelector('.home-feed-end');
+ if(!feed||!sentinel)return;
+ const recent=new Set(homeFeedRecent);
+ let next=order().filter(c=>!recent.has(c.i)).slice(0,8);
+ if(next.length<8)next=order().slice(0,8);
+ if(!next.length)return;
+ homeFeedRecent=[...homeFeedRecent,...next.map(c=>c.i)].slice(-8);
+ const grammar=czGrammarQuestions.filter(q=>!S.czGrammar?.answers?.[q.id]);
+ const quizPool=grammar.length?grammar:czGrammarQuestions;
+ let html='';
+ next.forEach((c,index)=>{
+  html+=card(c);
+  if((index+1)%3===0&&quizPool.length){
+   const q=quizPool[homeFeedGrammarIndex++%quizPool.length];
+   html+=discoverFeedGrammarQuestion(q);
+  }
+ });
+ sentinel.insertAdjacentHTML('beforebegin',html);
+ m.querySelectorAll('section[data-c]:not([data-home-observed])').forEach(el=>{
+  el.dataset.homeObserved='1';obs?.observe(el);
+ });
+ loadFeedImages();
+}
+function watchHomeFeedEnd(){
+ homeFeedMoreObserver?.disconnect();
+ const sentinel=m.querySelector('.home-feed-end');
+ if(!sentinel||!('IntersectionObserver' in window))return;
+ homeFeedMoreObserver=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){
+   homeFeedMoreObserver.unobserve(sentinel);
+   appendHomeFeedBatch();
+   homeFeedMoreObserver.observe(sentinel);
+  }
+ },{root:m,rootMargin:'150% 0px'});
+ homeFeedMoreObserver.observe(sentinel);
+}
+
 function loadFeedImages(){
  const images=[...m.querySelectorAll('img[data-feed-image]')];
  const load=async img=>{
@@ -1728,10 +1784,12 @@ show=function(v,options={}){
   if(activeView&&activeView!=='Feed')viewScroll[activeView]=m.scrollTop;
   $('pop').hidden=true;obs?.disconnect();activeView='Feed';
   [...$('nav').querySelectorAll('[data-route]')].forEach(b=>{const on=b.dataset.route==='Feed';b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  m.className='discover-mode';m.innerHTML=renderUnifiedHomeFeed();m.scrollTop=viewScroll.Feed||0;loadFeedImages();const homeObserver={};obs?.disconnect();obs=new IntersectionObserver(entries=>entries.forEach(entry=>{const id=entry.target.dataset.c;if(!id)return;clearTimeout(homeObserver[id]);if(entry.isIntersecting)homeObserver[id]=setTimeout(()=>seen(id),5000)}),{threshold:.6});m.querySelectorAll('[data-c]').forEach(el=>obs.observe(el));
+  m.className='discover-mode';m.innerHTML=renderUnifiedHomeFeed();m.scrollTop=viewScroll.Feed||0;loadFeedImages();const homeObserver={};obs?.disconnect();obs=new IntersectionObserver(entries=>entries.forEach(entry=>{const id=entry.target.dataset.c;if(!id)return;clearTimeout(homeObserver[id]);if(entry.isIntersecting)homeObserver[id]=setTimeout(()=>seen(id),5000)}),{threshold:.6});m.querySelectorAll('[data-c]').forEach(el=>{el.dataset.homeObserved='1';obs.observe(el)});
+  watchHomeFeedEnd();
   const hash='#Feed';if(options.replace)history.replaceState({mindlesslyView:'Feed'},'',hash);else if(options.pop!==true&&history.state?.mindlesslyView!=='Feed')history.pushState({mindlesslyView:'Feed'},'',hash);
   return;
  }
+ homeFeedMoreObserver?.disconnect();
  document.body.classList.remove('immersive-feed');
  return oldShow(v,options);
 };
