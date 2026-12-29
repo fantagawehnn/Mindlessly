@@ -83,6 +83,7 @@ test("optional local Ollama bridge parses and exposes authenticated generation",
   assert.match(localAI, /generate-book/);
   assert.match(localAI, /generate-feed/);
   assert.match(localAI, /OLLAMA_URL/);
+  assert.ok(localAI.includes("process.env.HOST || '127.0.0.1'"));
   assert.match(html, /mindlessly-ai-bridge/);
   assert.match(html, /localAIRequest/);
   assert.match(html, /ai-config/);
