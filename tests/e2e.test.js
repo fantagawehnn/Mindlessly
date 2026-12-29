@@ -93,10 +93,11 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator(".library-media-card.book .library-cover").waitFor();
       assert.equal(await page.locator(".library-media-card.book h3").textContent(),"Test Book Cover","Books should appear as cover-led library cards");
       await page.locator('#nav button[data-route="Profil"]').click();
-      await page.locator(".profile-hero").waitFor();
-      assert.ok(await page.locator(".profile-hero").evaluate(el=>el.getBoundingClientRect().height<80),"Profile heading should stay compact");
-      assert.equal(await page.locator(".profile-section").filter({hasText:"App & Offline"}).locator("h3").count(),0,"App settings should not include redundant explanations");
-      assert.equal(await page.locator(".profile-section").filter({hasText:"App & Offline"}).locator(".profile-tool-row").first().isVisible(),false,"App actions should stay inside the collapsed section");
+      await page.locator(".pr-head").waitFor();
+      assert.match(await page.locator(".pr-head h1").textContent(),/Profil/);
+      const appOffline=page.locator(".pr-settings details").filter({hasText:"App & Offline"});
+      assert.equal(await appOffline.locator("h3").count(),0,"App settings should not include redundant explanations");
+      assert.equal(await appOffline.locator(".profile-tool-row").first().isVisible(),false,"App actions should stay inside the collapsed section");
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('.subnav button[data-subview="Čeština"]').click();
       await page.locator(".cz-hub-progress").waitFor();
@@ -136,7 +137,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.route("https://api.crossref.org/works**",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({message:{items:[{DOI:"10.1000/test-doi",title:["Training adaptation and recovery"],author:[{given:"Alex",family:"Example"}],published:{"date-parts":[[2025]]},"container-title":["Journal of Sport Science"],URL:"https://doi.org/10.1000/test-doi"}]}})}));
       await page.locator('#nav button[data-route="Feed"]').click();
       await page.locator(".home-learning-feed").waitFor();
-      await page.locator(".home-word-card").waitFor();
+      assert.equal(await page.locator(".home-word-card").count(),0,"Czech words should not appear as a separate feed card");
       await page.locator(".grammar-feed-card").first().waitFor();
       const startScroll=await page.locator("#m").evaluate(el=>({height:el.scrollHeight,client:el.clientHeight,overflow:getComputedStyle(el).overflowY}));
       assert.ok(startScroll.height>startScroll.client,"Start should be a scrollable long-form feed");
@@ -208,8 +209,9 @@ test("Mindlessly browser end-to-end",async t=>{
     });
     await t.test("Czech daily learning is integrated into Start without duplication",async()=>{
       await page.locator('#nav button[data-route="Feed"]').click();
-      await page.locator(".home-word-card").waitFor();
-      assert.equal(await page.locator(".home-word-card").count(),1);
+      await page.locator(".home-learning-feed").waitFor();
+      assert.equal(await page.locator(".home-word-card").count(),0);
+      assert.ok(await page.locator(".home-learning-feed .cz").count()>0);
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await page.locator(".md-topic-grid").waitFor();
       assert.equal(await page.locator(".home-word-card").count(),0);
@@ -222,7 +224,7 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(await page.locator(".czech-bridge").count(),0);
       await page.locator('#nav button[data-route="Profil"]').click();
       assert.equal(await page.locator(".czech-bridge").count(),0);
-      await page.locator(".profile-section").filter({hasText:"Einstellungen"}).waitFor();
+      await page.locator(".pr-settings").waitFor();
     });
     await t.test("Czech vocabulary create, persist and delete",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
@@ -353,7 +355,7 @@ test("Mindlessly browser end-to-end",async t=>{
       const other=await browser.newContext(),restorePage=await other.newPage();
       await restorePage.goto(origin,{waitUntil:"domcontentloaded"});await restorePage.locator("#boot").waitFor({state:"hidden"});
       await restorePage.locator("nav button").filter({hasText:"Profil"}).click();
-      await restorePage.locator(".profile-section").filter({hasText:"Backup"}).locator("> summary").click();
+      await restorePage.locator(".pr-settings details").filter({hasText:"Datensicherung"}).locator("> summary").click();
       await restorePage.locator("#imp").setInputFiles({name:"mindlessly-test-backup.json",mimeType:"application/json",buffer:Buffer.from(backup)});
       await restorePage.locator("#pop").waitFor({state:"visible",timeout:5000});
       await restorePage.locator("#pop [data-u=\"impok\"]").click();
