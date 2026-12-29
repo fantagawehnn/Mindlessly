@@ -403,11 +403,11 @@ section[data-c]{max-width:none;padding:0;scroll-snap-align:start}
 #hd{display:flex;justify-content:space-between;align-items:center;gap:12px;height:64px;padding:10px clamp(16px,3vw,32px);font-size:.875rem;position:relative;flex:none}
 #hd .brand{margin:0}
 .header-progress-label{font-size:.76rem;color:var(--mute);white-space:nowrap}
-main.discover-mode{overflow-x:hidden;overflow-y:auto;scroll-snap-type:none;overscroll-behavior:contain}
-main.discover-mode .discover-feed{overflow:visible;min-height:0;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
-main.discover-mode .discover-feed section{height:auto;min-height:0;max-height:none;overflow:visible;scroll-snap-align:none;scroll-snap-stop:normal}
-main.discover-mode .discover-feed section[data-c] .cover{min-height:190px}
-@media(min-width:900px){main.discover-mode .discover-feed section[data-c],main.discover-mode .discover-feed section[data-q],main.discover-mode .discover-feed section[data-wq],main.discover-mode .discover-feed section[data-czgcard]{min-height:0}}
+body:not(.immersive-feed) main.discover-mode{overflow-x:hidden;overflow-y:auto;scroll-snap-type:none;overscroll-behavior:contain}
+body:not(.immersive-feed) main.discover-mode .discover-feed{overflow:visible;min-height:0;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+body:not(.immersive-feed) main.discover-mode .discover-feed section{height:auto;min-height:0;max-height:none;overflow:visible;scroll-snap-align:none;scroll-snap-stop:normal}
+body:not(.immersive-feed) main.discover-mode .discover-feed section[data-c] .cover{min-height:190px}
+@media(min-width:900px){body:not(.immersive-feed) main.discover-mode .discover-feed section[data-c],body:not(.immersive-feed) main.discover-mode .discover-feed section[data-q],body:not(.immersive-feed) main.discover-mode .discover-feed section[data-wq],body:not(.immersive-feed) main.discover-mode .discover-feed section[data-czgcard]{min-height:0}}
 .cz-hub-progress{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin:12px 0 20px}
 .cz-hub-progress-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .cz-hub-progress-head small{font-size:.68rem;letter-spacing:.1em;color:var(--mute);font-weight:700}
