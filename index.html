@@ -308,6 +308,17 @@ main,main.feed{touch-action:pan-y;overscroll-behavior-y:auto}
 main.feed>section,.home-learning-feed section.home-knowledge-story{overflow:visible;overscroll-behavior:visible}
 .home-learning-feed .home-knowledge-story .library-entry-list,
 .home-learning-feed .home-knowledge-story .library-entry-list>article.library-media-card{max-height:none;overflow:visible}
+
+/* Start cards fit exactly in the usable area between the persistent header and navigation bars. */
+body.immersive-feed{--home-header-space:calc(54px + env(safe-area-inset-top,0px));--home-nav-space:calc(70px + env(safe-area-inset-bottom,0px));}
+body.immersive-feed main.discover-mode{height:100dvh;min-height:100dvh;padding-top:var(--home-header-space);padding-bottom:var(--home-nav-space);scroll-padding-top:var(--home-header-space);scroll-padding-bottom:var(--home-nav-space);}
+body.immersive-feed .home-learning-feed{height:auto;min-height:0;}
+body.immersive-feed .home-learning-feed>section[data-c],
+body.immersive-feed .home-learning-feed>section[data-q],
+body.immersive-feed .home-learning-feed>section[data-wq],
+body.immersive-feed .home-learning-feed>section[data-czgcard],
+body.immersive-feed .home-learning-feed>section.home-knowledge-story{height:calc(100dvh - var(--home-header-space) - var(--home-nav-space));min-height:calc(100dvh - var(--home-header-space) - var(--home-nav-space));max-height:calc(100dvh - var(--home-header-space) - var(--home-nav-space));flex:0 0 calc(100dvh - var(--home-header-space) - var(--home-nav-space));scroll-margin-top:var(--home-header-space);scroll-margin-bottom:var(--home-nav-space);}
+body.immersive-feed .home-learning-feed>section[data-c] .cover{height:100%;min-height:100%;}
 </style>
 <style>@font-face{font-family:'Young Serif';src:url(lib/YoungSerif-Regular.ttf)}@font-face{font-family:Figtree;src:url(lib/InstrumentSans-Regular.ttf)}@font-face{font-family:Figtree;font-weight:600;src:url(lib/InstrumentSans-Bold.ttf)}</style><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><script src="lib/jszip.min.js"></script>
 <script type="module">window.pdfReady=import('./lib/pdf.min.mjs').then(p=>{p.GlobalWorkerOptions.workerSrc=new URL('./lib/pdf.worker.min.mjs',import.meta.url).href;window.pdfjsLib=p;return p}).catch(e=>{console.error('Mindlessly: PDF-Modul konnte nicht geladen werden.',e);throw e})</script>
