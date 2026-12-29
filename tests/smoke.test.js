@@ -8,6 +8,11 @@ const html = readFileSync(join(root, "index.html"), "utf8");
 const sw = readFileSync(join(root, "sw.js"), "utf8");
 const api = readFileSync(join(root, "api", "ai.js"), "utf8");
 const localAI = readFileSync(join(root, "local-ai", "server.js"), "utf8");
+const middleware = readFileSync(join(root, "middleware.js"), "utf8");
+const authLogin = readFileSync(join(root, "api", "auth", "login.js"), "utf8");
+const authCallback = readFileSync(join(root, "api", "auth", "callback.js"), "utf8");
+const authLogout = readFileSync(join(root, "api", "auth", "logout.js"), "utf8");
+const loginPage = readFileSync(join(root, "login.html"), "utf8");
 const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
 
 function mainInlineScript(source) {
@@ -97,4 +102,21 @@ test("book search and long-form AI cards are connected to the UI", () => {
   assert.match(html, /generate-book/);
   assert.match(html, /googleId/);
   assert.match(html, /cloudRequest\('generate-feed'/);
+});
+
+test("private access is restricted to two verified Google accounts", () => {
+  const edgeCompatible = middleware.replace("export async function middleware", "async function middleware").replace("export const config", "const config");
+  assert.doesNotThrow(() => new Function(edgeCompatible));
+  assert.doesNotThrow(() => new Function(authLogin));
+  assert.doesNotThrow(() => new Function(authCallback));
+  assert.doesNotThrow(() => new Function(authLogout));
+  assert.match(middleware, /MINDLESSLY_ALLOWED_EMAILS/);
+  assert.match(middleware, /emails\.length === 2/);
+  assert.match(middleware, /crypto\.subtle\.verify/);
+  assert.match(authCallback, /email_verified !== true/);
+  assert.match(authCallback, /emails\.includes\(email\)/);
+  assert.match(authCallback, /MINDLESSLY_SESSION_SECRET/);
+  assert.match(loginPage, /api\/auth\/login/);
+  assert.match(loginPage, /Mit Google anmelden/);
+  assert.match(html, /api\/auth\/logout/);
 });
