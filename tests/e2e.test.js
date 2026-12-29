@@ -397,6 +397,32 @@ test("Mindlessly browser end-to-end",async t=>{
       await restorePage.locator("#library-knowledge-section > summary").click();
       await restorePage.getByRole("heading",{name:"Sicherungs-Testeintrag"}).waitFor();await other.close();
     });
+    await t.test("complete JSON learning set imports into Studium without modifying other projects",async()=>{
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      const openStudy=page.locator('[data-learning-action="open-studies"]').first();
+      await openStudy.waitFor({state:"visible"});
+      await openStudy.click();
+      await page.locator("#ls-set-file").setInputFiles({
+        name:"mindlessly-demo.json",
+        mimeType:"application/json",
+        buffer:Buffer.from(JSON.stringify({
+          schema:"mindlessly-learning-set",version:1,
+          metadata:{title:"Import-Testmodul",language:"Deutsch",examDate:null,learningObjectives:["Grundlagen erklären"]},
+          sources:[{id:"src-1",title:"Testskript",reference:"Seite 1"}],
+          topics:[{id:"topic-1",title:"Grundlagen",description:"Ein Testthema",learningObjectives:["Grundlagen erklären"]}],
+          content:[{id:"content-1",topicId:"topic-1",title:"Einführung",summary:"Eine kurze Einführung",sections:[{heading:"Definition",body:"Ein Testinhalt",keyPoints:["Kernpunkt"]}],takeaways:["Merksatz"],sourceRefs:["src-1"]}],
+          glossary:[{term:"Testbegriff",definition:"Testdefinition",topicId:"topic-1"}],
+          questions:[{id:"q-1",topicId:"topic-1",type:"flashcard",difficulty:"easy",prompt:"Was ist der Testbegriff?",answer:"Eine Testdefinition.",explanation:"Weil dies die angegebene Definition ist.",options:[],correctIndex:null,sourceRef:"src-1"}],
+          exams:[{id:"exam-1",title:"Grundlagenprüfung",durationMinutes:10,passPercent:50,questionIds:["q-1"],instructions:"Ohne Unterlagen bearbeiten."}]
+        }))
+      });
+      await page.getByText(/Import erfolgreich: Import-Testmodul/).waitFor({timeout:5000});
+      await page.getByRole("heading",{name:"Einführung"}).waitFor();
+      await page.getByText("Eine kurze Einführung").waitFor();
+      await page.getByText("Testbegriff:",{exact:false}).waitFor();
+      await page.getByRole("heading",{name:"Grundlagenprüfung"}).waitFor();
+      assert.equal(await page.locator(".ls-study-project").filter({hasText:"Import-Testmodul"}).count(),1);
+    });
     await t.test("offline reload works after service-worker installation",async()=>{
       await page.goto(origin,{waitUntil:"domcontentloaded"});await page.evaluate(async()=>{await navigator.serviceWorker.ready});
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
