@@ -177,7 +177,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Training adaptation and recovery"}).waitFor();
       await page.locator('[data-save="crossref-10-1000-test-doi"]').first().click();
       await page.locator('#nav button[data-route="Profil"]').click();
-      await page.locator(".profile-hub").waitFor();
+      await page.locator(".profile-redesign").waitFor();
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await page.locator("#discover-root .md-topic-grid").waitFor();
       await page.locator('[data-tab="Gespeichert"]').click();
