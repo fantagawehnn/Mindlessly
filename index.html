@@ -319,6 +319,56 @@ body.immersive-feed .home-learning-feed>section[data-wq],
 body.immersive-feed .home-learning-feed>section[data-czgcard],
 body.immersive-feed .home-learning-feed>section.home-knowledge-story{height:calc(100dvh - var(--home-header-space) - var(--home-nav-space));min-height:calc(100dvh - var(--home-header-space) - var(--home-nav-space));max-height:calc(100dvh - var(--home-header-space) - var(--home-nav-space));flex:0 0 calc(100dvh - var(--home-header-space) - var(--home-nav-space));scroll-margin-top:var(--home-header-space);scroll-margin-bottom:var(--home-nav-space);}
 body.immersive-feed .home-learning-feed>section[data-c] .cover{height:100%;min-height:100%;}
+
+/* Library redesign: calm archive layout with clear hierarchy and compact controls. */
+.library-page{max-width:980px;padding:12px 0 42px}
+.library-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 22px;padding:0;background:none;color:var(--fg)}
+.library-hero>div{min-width:0}
+.library-hero .library-eyebrow{display:block;color:var(--mute);font-size:.68rem;font-weight:800;letter-spacing:.14em}
+.library-hero h2{font-size:clamp(2rem,6vw,2.7rem);letter-spacing:-.04em;margin:5px 0 6px}
+.library-hero p{margin:0;color:var(--mute);font-size:.84rem;line-height:1.4;opacity:1}
+.library-total{display:grid;place-items:center;flex:0 0 58px;height:58px;border-radius:18px;background:var(--card);border:1px solid var(--line);font-size:1.35rem;font-weight:750;font-variant-numeric:tabular-nums}
+.library-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,190px);gap:9px;margin:0 0 8px}
+.library-tools input,.library-tools select{width:100%;max-width:none;min-height:48px;margin:0;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 14px}
+.library-search-meta{min-height:34px;margin:0 0 12px;font-size:.76rem}
+.library-notes-toggle{gap:7px}
+.library-topics{gap:7px;margin:0 0 18px}
+.library-topics button{min-height:32px;padding:5px 12px;border:1px solid var(--line);background:transparent}
+.library-topics button.on{background:var(--fg);color:var(--bg)}
+.library-section{margin:16px 0;border:0;border-radius:0;background:transparent;overflow:visible}
+.library-section>summary{padding:10px 0;border-bottom:1px solid var(--line);font-size:1rem}
+.library-section>summary:after{font-size:1rem}
+.library-section-body{padding:8px 0 0}
+#library-feed-list,#library-knowledge-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.library-entry-list>article.library-media-card{margin:0;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 5px 18px rgba(0,0,0,.045)}
+.library-cover{height:142px;padding:14px}
+.library-media-content{padding:13px}
+.library-media-content h3{font-size:1.08rem}
+.library-media-content>p{font-size:.82rem}
+.library-feed-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:126px;padding:15px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.library-feed-card .library-entry-meta{font-size:.7rem;margin:0 0 10px}
+.library-feed-title{width:100%;padding:0;margin:0;text-align:left;background:none;border:0;border-radius:0;font:1.12rem/1.25 'Young Serif',Georgia,serif;color:var(--fg);min-height:0}
+.library-feed-title:hover{text-decoration:underline;text-underline-offset:3px}
+.library-entry-tools{align-self:flex-end;margin-top:auto}
+.library-entry-tools>summary{width:30px;height:30px}
+.library-entry-tool-fields{width:100%;min-width:0}
+.library-entry-tool-fields textarea,.library-entry-tool-fields input{width:100%;font-size:.8rem}
+.library-add{margin-top:22px;border:1px dashed var(--line);border-radius:16px;padding:0 14px}
+.library-add>summary{border:0;color:var(--fg)}
+.library-add .library-add-form{padding:0 0 16px}
+.library-empty{padding:22px;border:1px dashed var(--line);border-radius:16px;text-align:center}
+@media(max-width:600px){
+ .library-page{padding-top:8px}
+ .library-hero{margin-bottom:16px}
+ .library-total{flex-basis:50px;height:50px;border-radius:15px}
+ .library-tools{grid-template-columns:1fr}
+ .library-tools select{width:100%;max-width:none}
+ #library-feed-list,#library-knowledge-list{grid-template-columns:1fr;gap:9px}
+ .library-feed-card{min-height:108px;padding:13px}
+ .library-cover{height:132px}
+ .library-media-content>p{display:block}
+}
+
 </style>
 <style>@font-face{font-family:'Young Serif';src:url(lib/YoungSerif-Regular.ttf)}@font-face{font-family:Figtree;src:url(lib/InstrumentSans-Regular.ttf)}@font-face{font-family:Figtree;font-weight:600;src:url(lib/InstrumentSans-Bold.ttf)}</style><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><script src="lib/jszip.min.js"></script>
 <script type="module">window.pdfReady=import('./lib/pdf.min.mjs').then(p=>{p.GlobalWorkerOptions.workerSrc=new URL('./lib/pdf.worker.min.mjs',import.meta.url).href;window.pdfjsLib=p;return p}).catch(e=>{console.error('Mindlessly: PDF-Modul konnte nicht geladen werden.',e);throw e})</script>
@@ -2334,7 +2384,7 @@ function unifiedLibraryView(){
  const books=items.filter(x=>x.type==='book').length,papers=items.filter(x=>x.type==='article').length,impulses=items.filter(x=>x.type==='impulse').length;
  const hasFeed=feedCount>0,hasKnowledge=items.length>0;
  return '<div class="library-page">'+
- '<header class="library-hero"><h2>Bibliothek</h2></header>'+
+ '<header class="library-hero"><div><span class="library-eyebrow">DEIN PERSÖNLICHES ARCHIV</span><h2>Bibliothek</h2><p>'+((feedCount+items.length)===0?'Gespeicherte Gedanken, Wissen und Quellen an einem Ort.':(feedCount+items.length)+' Einträge · '+feedCount+' Karten · '+books+' Bücher · '+papers+' Artikel')+'</p></div><span class="library-total" aria-label="'+(feedCount+items.length)+' Einträge">'+(feedCount+items.length)+'</span></header>'+
  '<div class="library-tools"><input id="library-search" placeholder="Suchen" aria-label="Bibliothek durchsuchen"><select id="library-filter" aria-label="Bibliothek nach Inhalt filtern"><option value="all">Alle Inhalte</option><option value="feed">Feed-Beiträge</option><option value="book">Bücher ('+books+')</option><option value="article">Artikel ('+papers+')</option><option value="impulse">Impulse ('+impulses+')</option></select></div><div class="library-search-meta"><span id="library-results-summary" role="status" aria-live="polite"></span><label class="library-notes-toggle"><input type="checkbox" id="library-notes-only"> Nur Einträge mit Notizen</label><button type="button" id="library-clear" data-library-clear hidden>Zurücksetzen</button></div><div id="library-topics" class="library-topics" hidden></div>'+
  '<p id="library-filter-empty" class="library-empty library-filter-empty" hidden>Für diesen Filter sind noch keine Einträge vorhanden.</p>'+
  (hasFeed?'<details class="library-section" id="library-feed-section" open><summary>Feed · '+feedCount+'</summary><div class="library-section-body library-entry-list"><div id="library-feed-list"></div></div></details>':'')+
