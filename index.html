@@ -369,6 +369,18 @@ body.immersive-feed .home-learning-feed>section[data-c] .cover{height:100%;min-h
  .library-media-content>p{display:block}
 }
 
+
+/* Saved knowledge: title-only index grouped by content topic. */
+#library-knowledge-list{display:block}
+.library-topic-group{margin:8px 0 22px}
+.library-topic-group h3{display:flex;align-items:center;gap:9px;margin:0 0 8px;padding:0 0 9px;border-bottom:1px solid var(--line);font-size:.88rem;font-weight:750}
+.library-topic-group h3 span{color:var(--mute);font: .72rem/1 system-ui,sans-serif}
+.library-title-list{display:flex;flex-direction:column}
+.library-title-item{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:11px 2px;border-bottom:1px solid var(--line)}
+.library-title-open{flex:1;min-width:0;margin:0;padding:0;text-align:left;background:none;border:0;color:var(--fg);font:1rem/1.3 'Young Serif',Georgia,serif;white-space:normal}
+.library-title-item>div{display:flex;gap:5px;flex:none}
+.library-title-item>div button{width:30px;height:30px;min-height:30px;margin:0;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--mute)}
+
 </style>
 <style>@font-face{font-family:'Young Serif';src:url(lib/YoungSerif-Regular.ttf)}@font-face{font-family:Figtree;src:url(lib/InstrumentSans-Regular.ttf)}@font-face{font-family:Figtree;font-weight:600;src:url(lib/InstrumentSans-Bold.ttf)}</style><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><script src="lib/jszip.min.js"></script>
 <script type="module">window.pdfReady=import('./lib/pdf.min.mjs').then(p=>{p.GlobalWorkerOptions.workerSrc=new URL('./lib/pdf.worker.min.mjs',import.meta.url).href;window.pdfjsLib=p;return p}).catch(e=>{console.error('Mindlessly: PDF-Modul konnte nicht geladen werden.',e);throw e})</script>
@@ -2375,7 +2387,13 @@ function renderUnifiedLibraryLists(){
  const noResults=!matched;
  if(empty){empty.hidden=!noResults;empty.textContent=searching?'Keine passenden Einträge gefunden. Prüfe Suchbegriff oder Filter.':'Deine Bibliothek ist noch leer. Speichere Beiträge im Feed oder übernimm Inhalte aus Entdecken.';}
  if($('library-feed-list'))$('library-feed-list').innerHTML=feedItems.map(c=>'<article class="library-feed-card"><div class="library-entry-meta"><span>'+esc(c.t)+'</span><span>·</span><span>'+esc(c.k)+'</span></div><button type="button" class="library-feed-title" data-open="'+esc(c.i)+'">'+esc(c.h)+'</button><details class="library-entry-tools"><summary aria-label="Notiz und Tags" title="Notiz und Tags">✎</summary><div class="library-entry-tool-fields"><textarea data-note="'+esc(c.i)+'" aria-label="Notiz zu '+esc(c.h)+'" placeholder="Eigene Notiz">'+esc(S.note[c.i]||'')+'</textarea><input data-tag="'+esc(c.i)+'" aria-label="Tags zu '+esc(c.h)+'" placeholder="Tags" value="'+esc(S.tags?.[c.i]||'')+'"></div></details></article>').join('');
- if($('library-knowledge-list'))$('library-knowledge-list').innerHTML=knowledgeItems.slice().reverse().map(kCard).join('');
+ if($('library-knowledge-list')){
+  const groups=[['book','Bücher'],['article','Wissenschaftliche Artikel'],['impulse','Wissensimpulse']];
+  $('library-knowledge-list').innerHTML=groups.map(([type,label])=>{
+   const entries=knowledgeItems.filter(x=>x.type===type).slice().reverse();
+   return entries.length?'<section class="library-topic-group"><h3>'+label+' <span>'+entries.length+'</span></h3><div class="library-title-list">'+entries.map(x=>'<article class="library-title-item"><button type="button" class="library-title-open" data-kedit="'+esc(x.id)+'" aria-label="Eintrag bearbeiten: '+esc(x.title)+'">'+esc(x.title)+'</button><div><button type="button" data-kedit="'+esc(x.id)+'" aria-label="Bearbeiten" title="Bearbeiten">✎</button><button type="button" data-kdel="'+esc(x.id)+'" aria-label="Löschen" title="Löschen">×</button></div></article>').join('')+'</div></section>':'';
+  }).join('');
+ }
 }
 
 function unifiedLibraryView(){
