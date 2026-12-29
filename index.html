@@ -844,9 +844,8 @@ body.immersive-feed .home-learning-feed section[data-c]{
   max-height:calc(100dvh - var(--feed-header-space) - var(--feed-nav-space));
   flex:0 0 calc(100dvh - var(--feed-header-space) - var(--feed-nav-space));
   margin:0;
-  overflow-x:hidden;
-  overflow-y:auto;
-  overscroll-behavior-y:contain;
+  overflow:hidden;
+  overscroll-behavior:initial;
   scroll-snap-align:start;
   scroll-snap-stop:always;
   scrollbar-width:none;
