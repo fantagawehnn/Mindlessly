@@ -192,7 +192,7 @@ body.immersive-feed #nav button{color:rgba(255,255,255,.74);}
 body.immersive-feed #nav button.on{background:rgba(255,255,255,.16);color:#fff;}
 \n/* Immersive social feed: one story per viewport, with optional deeper reading. */
 #m.discover-mode{scroll-snap-type:y mandatory;scroll-behavior:smooth;padding:0;background:#111014;}
- .home-learning-feed{max-width:none;width:100%;height:100%;display:flex;flex-direction:column;margin:0;padding:0;}
+ body.immersive-feed main.discover-mode{height:100dvh;min-height:100dvh;flex:none;margin:0;padding:0;overflow-x:hidden;overflow-y:auto;}\n.home-learning-feed{max-width:none;width:100%;height:100%;min-height:100%;display:flex;flex-direction:column;margin:0;padding:0;}
  .home-learning-feed section[data-c],.home-learning-feed section[data-q],.home-learning-feed section[data-wq],.home-learning-feed section[data-czgcard],.home-learning-feed section.home-knowledge-story{position:relative;width:100%;max-width:none;height:100%;min-height:100%;flex:0 0 100%;margin:0;border:0;border-radius:0;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;}
  .home-learning-feed section[data-c],.home-learning-feed section.home-knowledge-story{background:#17151b;color:#fff;}
 .home-learning-feed section[data-c] .cover{position:absolute;inset:0;height:100%;min-height:100%;padding:28px 24px 42%;border-radius:0;background:var(--c,#34313a);color:#fff;display:flex;justify-content:flex-end;overflow:hidden;}
