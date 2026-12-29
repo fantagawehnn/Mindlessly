@@ -113,6 +113,10 @@ test("book search ignores stale responses and generated cards are quality-checke
   assert.match(html, /card\.deepDive\.length<60/);
   assert.match(html, /card\.distractors\.length<2/);
   assert.match(html, /Es wurde nichts gespeichert/);
+  assert.match(html, /activeBookId/);
+  assert.match(html, /data-book-cards/);
+  assert.match(html, /bookRecordId:record\.id/);
+  assert.match(html, /data-book-overview/);
 });
 
 test("private access is restricted to two verified Google accounts", () => {
