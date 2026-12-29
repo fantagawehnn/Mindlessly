@@ -275,6 +275,47 @@ body.immersive-feed #hd .header-progress-label{display:none;}
  .home-learning-feed section.feed-format-insight .cover:before{top:calc(96px + env(safe-area-inset-top,0px));}
 }
 
+
+/* Instagram-inspired Start feed: post rhythm, image-first stories, no dashboard tiles */
+.home-learning-feed{width:100%;max-width:680px;margin:0 auto;padding:0 0 64px;display:flex;flex-direction:column;gap:0}
+.home-learning-feed .ig-post{width:100%;margin:0;padding:0 0 22px;border-bottom:1px solid var(--line);background:transparent}
+.home-learning-feed .ig-post-head{display:flex;align-items:center;gap:11px;padding:14px 16px 12px}
+.home-learning-feed .ig-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--lavender);color:#24232d;font:1.15rem 'Young Serif';box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--line)}
+.home-learning-feed .ig-head-copy{min-width:0;flex:1}
+.home-learning-feed .ig-head-copy strong{display:block;font-size:.9rem;line-height:1.2}
+.home-learning-feed .ig-head-copy small{font-size:.75rem;line-height:1.3}
+.home-learning-feed .ig-post-kind{font-size:.67rem;letter-spacing:.11em;font-weight:800;color:var(--buoy);text-transform:uppercase}
+.home-learning-feed .ig-post>section{width:100%;max-width:none;min-height:0;height:auto;margin:0;border:0;border-radius:0;overflow:visible;scroll-snap-align:none;scroll-snap-stop:normal}
+.home-learning-feed .ig-post>section[data-c]{padding:0;background:transparent}
+.home-learning-feed .ig-post>section[data-c] .cover{position:relative;isolation:isolate;display:flex;justify-content:flex-end;min-height:clamp(340px,62svh,540px);height:auto;padding:24px 22px;border-radius:0;overflow:hidden}
+.home-learning-feed .ig-post>section[data-c] .cover:after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(0,0,0,.03) 20%,rgba(0,0,0,.72) 100%);pointer-events:none}
+.home-learning-feed .ig-post>section[data-c] .cover .feed-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:0;transition:opacity .3s}
+.home-learning-feed .ig-post>section[data-c] .cover .feed-photo.is-loaded{opacity:1}
+.home-learning-feed .ig-post>section[data-c] .cover .ill{position:absolute;inset:12% 8% auto;width:84%;height:45%;max-height:none;opacity:.32;z-index:0}
+.home-learning-feed .ig-post>section[data-c] .cover h2,.home-learning-feed .ig-post>section[data-c] .cover>small{position:relative;z-index:1;color:#fff;text-shadow:0 2px 14px #0005}
+.home-learning-feed .ig-post>section[data-c] .cover h2{font-size:clamp(2rem,8vw,3.15rem);max-width:590px;line-height:1.04;letter-spacing:-.035em}
+.home-learning-feed .ig-post>section[data-c] .cover .feed-format-kicker{position:absolute;z-index:2;top:18px;left:18px;padding:7px 11px;border-radius:99px;background:rgba(20,18,28,.52);color:#fff;font-size:.68rem;letter-spacing:.12em;font-weight:800}
+.home-learning-feed .ig-post>section[data-c] .body{padding:14px 17px 0}
+.home-learning-feed .ig-post>section[data-c] .body .lead{font-size:1.08rem;line-height:1.45;margin:4px 0 9px}
+.home-learning-feed .ig-post>section[data-c] .body>p:not(.lead){font-size:.96rem;line-height:1.55;margin-bottom:9px}
+.home-learning-feed .ig-post .actions{position:static;display:flex;gap:8px;margin:10px 0 0;padding:4px 0;background:transparent}
+.home-learning-feed .ig-post .actions button{min-width:42px;min-height:42px;border:0;background:transparent;padding:9px}
+.home-learning-feed .ig-post .actions button[data-a=more]{margin-left:auto;border:1px solid var(--line);padding:8px 15px;font-size:.82rem}
+.home-learning-feed .ig-post .more{border-top:1px solid var(--line);margin-top:12px}
+.home-learning-feed .ig-post>section[data-q],.home-learning-feed .ig-post>section[data-wq],.home-learning-feed .ig-post>section[data-czgcard],.home-learning-feed .ig-post>section.home-study-review{padding:20px 17px 8px;background:transparent;border-radius:0;min-height:0;display:block}
+.home-learning-feed .ig-post>section[data-q] h2,.home-learning-feed .ig-post>section[data-wq] h2,.home-learning-feed .ig-post>section[data-czgcard] h2,.home-learning-feed .ig-post>section.home-study-review h2{font-size:clamp(1.55rem,6vw,2.1rem);line-height:1.16;margin:9px 0 18px}
+.home-learning-feed .ig-post>section[data-q] button,.home-learning-feed .ig-post>section[data-wq] button,.home-learning-feed .ig-post>section[data-czgcard] button,.home-learning-feed .ig-post>section.home-study-review button{width:100%;text-align:left;margin:5px 0;border-radius:14px}
+.home-learning-feed .ig-post>section.home-knowledge-story{position:relative;isolation:isolate;min-height:clamp(340px,62svh,540px);padding:22px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.home-learning-feed .ig-post>section.home-knowledge-story:after{z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.78))}
+.home-learning-feed .ig-post>section.home-knowledge-story .library-entry-list{width:100%;max-height:88%;overflow:auto}
+.home-learning-feed .ig-post>section.home-knowledge-story .library-entry-list>article.library-media-card{grid-template-columns:104px minmax(0,1fr);max-height:100%;border-radius:18px}
+.home-learning-feed .ig-post>section.home-knowledge-story .library-cover{min-height:230px}
+.home-learning-feed .ig-post>section.home-knowledge-story .home-deepdive-kicker{position:absolute;top:18px;left:18px;z-index:2;color:#fff;font-size:.68rem;letter-spacing:.12em;font-weight:800}
+.home-learning-feed .home-feed-end{padding:20px;text-align:center}
+.home-learning-feed .home-feed-end button{border:0;background:transparent;font-size:1.6rem}
+@media(min-width:900px){.home-learning-feed{padding:8px 0 72px}.home-learning-feed .ig-post{padding-bottom:26px}.home-learning-feed .ig-post>section[data-c] .cover{min-height:440px;max-height:560px;border-radius:18px}.home-learning-feed .ig-post>section.home-knowledge-story{border-radius:18px}.home-learning-feed .ig-post>section[data-q],.home-learning-feed .ig-post>section[data-wq],.home-learning-feed .ig-post>section[data-czgcard],.home-learning-feed .ig-post>section.home-study-review{padding:24px 6px 12px}}
+@media(prefers-reduced-motion:reduce){.home-learning-feed *{transition:none!important;animation:none!important}}
+
 </style>
 <style>@font-face{font-family:'Young Serif';src:url(lib/YoungSerif-Regular.ttf)}@font-face{font-family:Figtree;src:url(lib/InstrumentSans-Regular.ttf)}@font-face{font-family:Figtree;font-weight:600;src:url(lib/InstrumentSans-Bold.ttf)}</style><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><script src="lib/jszip.min.js"></script>
 <script type="module">window.pdfReady=import('./lib/pdf.min.mjs').then(p=>{p.GlobalWorkerOptions.workerSrc=new URL('./lib/pdf.worker.min.mjs',import.meta.url).href;window.pdfjsLib=p;return p}).catch(e=>{console.error('Mindlessly: PDF-Modul konnte nicht geladen werden.',e);throw e})</script>
@@ -2370,4 +2411,30 @@ function renderProfileHub(){
 views.Ich=renderProfileHub;
 
 hd();let initialView='Feed';try{const candidate=decodeURIComponent(location.hash.slice(1));if(views[candidate])initialView=candidate}catch{}show(initialView,{replace:true});
+</script><script>
+/* Start feed post wrappers: preserve all existing card actions and learning handlers */
+(function(){
+ const wrapHomePost=(html,kind,title,sub)=>{
+  if(!html)return '';
+  return '<article class="ig-post"><header class="ig-post-head"><span class="ig-avatar" aria-hidden="true">m</span><div class="ig-head-copy"><strong>mindlessly</strong><small>'+esc(title||'Dein Lernfeed')+(sub?' · '+esc(sub):'')+'</small></div><span class="ig-post-kind">'+esc(kind||'IMPULS')+'</span></header>'+html+'</article>';
+ };
+ const baseKnowledge=feedKnowledgeCard;
+ feedKnowledgeCard=function(item,index){
+  const html=baseKnowledge(item,index);
+  const label=index%4===0?'Wissensimpuls':index%4===2&&String(item.m||'').trim()?'Transfer':'Wissen';
+  return wrapHomePost(html,label,item.t||'Wissen',item.k||'Kurz lernen');
+ };
+ const baseQuiz=feedQuizCard;
+ feedQuizCard=function(question){
+  return wrapHomePost(baseQuiz(question),'QUIZ','Tschechisch','Aktiv abrufen');
+ };
+ const baseStudy=homeStudyReview;
+ homeStudyReview=function(card){
+  return wrapHomePost(baseStudy(card),'STUDIUM','Dein Lernprojekt',card.ch||'Wiederholung');
+ };
+ const baseStory=homeKnowledgeStory;
+ homeKnowledgeStory=function(item){
+  return wrapHomePost(baseStory(item),'VERTIEFUNG',item.title||'Wissen',item.type==='book'?'Buch':item.type==='article'?'Artikel':'Wissensimpuls');
+ };
+})();
 </script><script src="lib/discover.js"></script><script src="lib/learning-studio.js"></script><script src="lib/profile-redesign.js"></script></body></html>
