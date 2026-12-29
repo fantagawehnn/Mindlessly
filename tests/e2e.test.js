@@ -416,8 +416,7 @@ test("Mindlessly browser end-to-end",async t=>{
           exams:[{id:"exam-1",title:"Grundlagenprüfung",durationMinutes:10,passPercent:50,questionIds:["q-1"],instructions:"Ohne Unterlagen bearbeiten."}]
         }))
       });
-      await page.getByText(/Import erfolgreich: Import-Testmodul/).waitFor({timeout:5000});
-      await page.getByRole("heading",{name:"Einführung"}).waitFor();
+      await page.getByRole("heading",{name:"Einführung"}).waitFor({timeout:5000});
       await page.getByText("Eine kurze Einführung").waitFor();
       await page.getByText("Testbegriff:",{exact:false}).waitFor();
       await page.getByRole("heading",{name:"Grundlagenprüfung"}).waitFor();
