@@ -249,6 +249,11 @@ test("Mindlessly browser end-to-end",async t=>{
       const due=await page.evaluate(()=>JSON.parse(localStorage.getItem("mindlessly1")).study.st["feed-card"].due);
       assert.ok(due>Date.now(),"A successful recall schedules the next repetition");
       assert.equal(await review.locator('[data-home-study-rate]:disabled').count(),4,"A completed review cannot be rated twice");
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator(".ls-study-entry").click();
+      await page.locator(".ls-study-project-actions").waitFor();
+      await page.locator('.ls-study-project-actions [data-mode="exam"]').click();
+      await page.getByRole("heading",{name:"Was bedeutet aktiver Abruf?"}).waitFor();
     });
     await t.test("Czech vocabulary create, persist and delete",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
