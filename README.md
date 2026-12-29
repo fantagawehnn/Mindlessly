@@ -33,16 +33,16 @@ Requirements: Node.js 20+, Ollama, and a model that fits the computer.
 2. Download a model, for example: `ollama pull qwen2.5:7b`.
 3. In the repository root, start the bridge: `node local-ai/server.js`.
 4. Copy the access token printed in the terminal.
-5. In Mindlessly open **Profil → Lokale KI → Rechner verbinden / ändern** and enter `http://127.0.0.1:8766) and the token.
+5. In Mindlessly open **Profil → Lokale KI → Rechner verbinden / ändern** and enter `http://127.0.0.1:8766` and the token.
 6. Use **Verbindung testen** to check Ollama and the selected model.
 
-The model can be changed with the `OLLAMA_MODEL` environment variable. The bridge listens on port 8766 and connects to Ollama on port 11434 by default. Keep the token private.
+The model can be changed with the `OLLAMA_MODEL` environment variable. The bridge listens on port 8766 and connects to Ollama on port 11434 by default. It binds to `127.0.0.1` so the AI endpoint is not exposed to the local network by default; a tunnel running on the same computer can still reach it. Keep the token private. The randomly generated token changes when the bridge restarts unless you set `MINDLESSLY_AI_TOKEN` yourself.
 
 ### Use the AI computer from a phone
 
 A phone cannot normally reach `127.0.0.1` on a different computer. To connect from another device, create a private HTTPS tunnel to port 8766 (for example with Cloudflare Tunnel), then enter the HTTPS tunnel URL and the same token in Mindlessly on that device. The bridge requires the token for both health checks and generation requests. Do not share the tunnel URL or token publicly. A temporary tunnel URL may change when the tunnel restarts.
 
-If the AI computer is switched off or disconnected, the app still opens and all already stored content remains available.
+If the AI computer is switched off or disconnected, the app still opens and all already stored content remains available. Only new AI generation is paused until the computer is reachable again. The bridge token protects AI generation, but it is not a two-person login system for the app itself; restricting the entire app to two named people requires a separate private access layer before public deployment.
 
 ## Install as an app
 
