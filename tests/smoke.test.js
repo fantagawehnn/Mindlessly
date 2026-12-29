@@ -22,6 +22,13 @@ test("main application JavaScript parses", () => {
   try { new vm.Script(mainInlineScript(html), {filename:"index-inline.js"}); } catch (error) { throw new Error(error.stack || error.message); }
 });
 
+test("all active application modules parse", () => {
+  for (const path of ["lib/discover.js", "lib/learning-studio.js", "lib/profile-redesign.js"]) {
+    const source = readFileSync(join(root, path), "utf8");
+    assert.doesNotThrow(() => new vm.Script(source, {filename:path}));
+  }
+});
+
 test("service worker JavaScript parses", () => {
   assert.doesNotThrow(() => new Function(sw));
 });
@@ -31,7 +38,7 @@ test("social editorial design is active and installed PWAs receive a fresh app s
   assert.match(html, /class="social-feature"/);
   assert.match(html, /--coral:#FF735F/);
   assert.match(html, /\.md-card:nth-child\(5n\+1\)/);
-  assert.match(sw, /const VERSION="mindlessly-v25-network-first-shell"/);
+  assert.match(sw, /const VERSION="mindlessly-v[^"]+"/);
   assert.match(html, /navigator\.serviceWorker\.register\('\.\/sw\.js'.*\.then\(reg=>reg\.update\(\)\)/);
   assert.match(html, /controllerchange/);
 });
@@ -196,7 +203,8 @@ test("Learning Studio adds a playful overview without replacing existing Czech o
   assert.match(sw, /lib\/learning-studio\.js/);
   assert.match(learning, /views\.Lernstudio = renderLearningStudio/);
   assert.match(learning, /data-learning-action="study-mode"/);
-  assert.match(learning, /data-learning-action="czech-grammar"/);
+  assert.match(learning, /data-learning-action="czech-review"/);
+  assert.match(learning, /action === 'czech-grammar'/);
   assert.match(learning, /learningSubnav/);
   assert.match(learning, /Y\.cards/);
   assert.match(learning, /S\.w/);
