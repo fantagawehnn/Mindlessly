@@ -2439,7 +2439,7 @@ hd();let initialView='Feed';try{const candidate=decodeURIComponent(location.hash
 })();
  /* The first render happens in the preceding script; render the active view again
     now that the Instagram-style wrappers are installed. */
- let activeView='Feed';
+ activeView='Feed';
  try{const candidate=decodeURIComponent(location.hash.slice(1));if(typeof views!=='undefined'&&views[candidate])activeView=candidate}catch{}
  if(typeof show==='function')show(activeView,{replace:true});
 </script><script src="lib/discover.js"></script><script src="lib/learning-studio.js"></script><script src="lib/profile-redesign.js"></script></body></html>
