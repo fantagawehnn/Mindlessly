@@ -2,7 +2,7 @@ const crypto = require('node:crypto');
 const cookie = (name, value, maxAge) => `${name}=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`;
 const redirect = (res, url, headers = {}) => { res.writeHead(302, { Location: url, 'Cache-Control': 'no-store', ...headers }); res.end(); };
 const cookies = req => Object.fromEntries(String(req.headers.cookie || '').split(';').map(x => { const i=x.indexOf('='); return i<0?['','']:[x.slice(0,i).trim(),decodeURIComponent(x.slice(i+1).trim())]; }));
-const allowed = () => (process.env.MINDLESSLY_ALLOWED_EMAILS || '').split(/[;,]/).map(x => x.trim().toLowerCase()).filter(Boolean);
+const allowed = () => [...new Set((process.env.MINDLESSLY_ALLOWED_EMAILS || '').split(/[;,]/).map(x => x.trim().toLowerCase()).filter(Boolean))];
 function sign(value, secret) { return crypto.createHmac('sha256', secret).update(value).digest('base64url'); }
 module.exports = async function handler(req, res) {
   const clearState = cookie('mindlessly_oauth_state', '', 0);
@@ -15,7 +15,7 @@ module.exports = async function handler(req, res) {
   if (!GOOGLE_CLIENT_ID || !GOOGLE_CLIENT_SECRET || !MINDLESSLY_APP_URL || !MINDLESSLY_SESSION_SECRET || MINDLESSLY_SESSION_SECRET.length < 32 || emails.length !== 2) return fail('setup');
   const state = String(req.query?.state || '');
   const code = String(req.query?.code || '');
-  if (!state || !code || !stateCookie || !crypto.timingSafeEqual(Buffer.from(state), Buffer.from(stateCookie))) return fail('state');
+  if (!state || !code || !stateCookie || state.length !== stateCookie.length || !crypto.timingSafeEqual(Buffer.from(state), Buffer.from(stateCookie))) return fail('state');
   try {
     const callback = MINDLESSLY_APP_URL.replace(/\/$/, '') + '/api/auth/callback';
     const tokenResponse = await fetch('https://oauth2.googleapis.com/token', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams({ code, client_id:GOOGLE_CLIENT_ID, client_secret:GOOGLE_CLIENT_SECRET, redirect_uri:callback, grant_type:'authorization_code' }) });
