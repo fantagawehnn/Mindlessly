@@ -1,6 +1,6 @@
 const COOKIE = 'mindlessly_session';
 const enc = new TextEncoder();
-const allowed = () => (process.env.MINDLESSLY_ALLOWED_EMAILS || '').split(/[;,]/).map(x => x.trim().toLowerCase()).filter(Boolean);
+const allowed = () => [...new Set((process.env.MINDLESSLY_ALLOWED_EMAILS || '').split(/[;,]/).map(x => x.trim().toLowerCase()).filter(Boolean))];
 function decode(value) {
   try {
     const normalized = value.replace(/-/g, '+').replace(/_/g, '/');
