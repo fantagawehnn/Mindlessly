@@ -130,6 +130,11 @@ test("Mindlessly browser end-to-end",async t=>{
             `Primary navigation should stay within the viewport at ${width}px`);
           assert.equal(await page.locator('#nav button[data-route="'+route+'"]').getAttribute("aria-current"),"page");
         }
+        await page.locator('#nav button[data-route="Lernen"]').click();
+        await page.locator(".ls-study-entry").click();
+        const studyLayout=await page.evaluate(()=>({viewport:window.innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
+        assert.ok(studyLayout.document<=studyLayout.viewport+1&&studyLayout.body<=studyLayout.viewport+1,
+          "Studium should not create horizontal overflow at "+width+"px (document "+studyLayout.document+"px, body "+studyLayout.body+"px)");
       }
     });
     await t.test("new Start feed and Discover topic worlds",async()=>{
