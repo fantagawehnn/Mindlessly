@@ -275,6 +275,28 @@ body.immersive-feed #hd .header-progress-label{display:none;}
  .home-learning-feed section.feed-format-insight .cover:before{top:calc(96px + env(safe-area-inset-top,0px));}
 }
 
+/* Contrast guard: pastel surfaces always use a dark foreground in both themes. */
+.social-topics button,
+.social-quick.word,.social-quick.challenge,
+.md-card:nth-child(5n+1),.md-card:nth-child(5n+2),.md-card:nth-child(5n+3),.md-card:nth-child(5n+4),.md-card:nth-child(5n),
+.md-impulse,.md-impulse:nth-child(4n+2),.md-impulse:nth-child(4n+3),.md-impulse:nth-child(4n),
+.czech-bridge,.cz-hub-hero,.cz-hub-review,.library-hero,
+.discover-feed .feed-intro,.discover-feed .language-feed-card,.discover-feed .grammar-feed-card,
+.library-cover,.social-quick.word *,.social-quick.challenge * {
+ color:#24232D;
+}
+.social-quick.word p,.social-quick.challenge p,
+.md-card .md-meta,.md-impulse .md-meta,.md-impulse .md-source,
+.cz-hub-hero p,.cz-hub-review p,.library-hero p,
+.discover-feed .feed-intro p,.discover-feed .language-feed-card p {
+ color:#45404F;
+ opacity:1;
+}
+.social-feature{background:#24232D;color:#FFFFFF}
+.social-feature h3,.social-feature p,.social-feature .social-label,.social-feature-meta{color:#FFFFFF}
+.md-card,.md-impulse,.social-quick,.czech-bridge,.cz-hub-hero,.cz-hub-review,.library-hero,.discover-feed .feed-intro,.discover-feed .language-feed-card,.discover-feed .grammar-feed-card{background-clip:padding-box}
+
+
 
 
 
