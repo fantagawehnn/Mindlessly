@@ -1803,7 +1803,7 @@ function discoverFeedWordQuestion(word){
 }
 function discoverFeedGrammarQuestion(q){
  const answer=S.czGrammar?.answers?.[q.id];
- return '<section class="grammar-feed-card" data-czgcard="'+esc(q.id)+'"><small>ČEŠTINA · GRAMMATIK</small><h2>'+esc(q.prompt)+'</h2>'+
+ return '<section class="grammar-feed-card" data-czgcard="'+esc(q.id)+'"><small>Kurze Frage</small><h2>'+esc(q.prompt)+'</h2>'+
  q.options.map((o,i)=>'<button type="button" data-czg="'+esc(q.id)+'" data-choice="'+i+'" '+(answer?'disabled':'')+'>'+esc(o)+'</button>').join('')+
  '<p class="fb" role="status">'+(answer?(answer.ok?'✓':'→ '+esc(q.options[q.answer])):'')+'</p></section>';
 }
