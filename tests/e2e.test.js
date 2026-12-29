@@ -421,6 +421,9 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByText("Testbegriff:",{exact:false}).waitFor();
       await page.getByRole("heading",{name:"Grundlagenprüfung"}).waitFor();
       assert.equal(await page.locator(".ls-study-project").filter({hasText:"Import-Testmodul"}).count(),1);
+      await page.locator('[data-learning-action="study-exam"][data-exam="exam-1"]').click();
+      await page.getByRole("heading",{name:"Was ist der Testbegriff?"}).waitFor();
+      await page.getByText(/1 von 1/).waitFor();
     });
     await t.test("offline reload works after service-worker installation",async()=>{
       await page.goto(origin,{waitUntil:"domcontentloaded"});await page.evaluate(async()=>{await navigator.serviceWorker.ready});
