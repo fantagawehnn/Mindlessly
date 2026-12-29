@@ -199,3 +199,12 @@ test("Learning Studio adds a playful overview without replacing existing Czech o
   assert.match(learning, /Y\.cards/);
   assert.match(learning, /S\.w/);
 });
+
+
+test("Profile redesign preserves learning metrics, preferences and backup controls", () => {
+ const profile=readFileSync(join(root,"lib/profile-redesign.js"),"utf8");
+ assert.doesNotThrow(()=>new vm.Script(profile,{filename:"lib/profile-redesign.js"}));
+ assert.match(html,/lib\/profile-redesign\.js/);
+ assert.match(sw,/lib\/profile-redesign\.js/);
+ for(const token of ["views.Ich=renderProfileRedesign","data-set=","data-pref=","data-u=\"exp\"","id=\"imp\"","id=\"orig\"","S.time","S.w"]) assert.ok(profile.includes(token),token);
+});
