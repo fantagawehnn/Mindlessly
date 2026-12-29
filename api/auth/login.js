@@ -3,7 +3,7 @@ const redirect = (res, url, headers = {}) => { res.writeHead(302, { Location: ur
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).end();
   const { GOOGLE_CLIENT_ID, MINDLESSLY_APP_URL, MINDLESSLY_ALLOWED_EMAILS, MINDLESSLY_SESSION_SECRET } = process.env;
-  const emails = (MINDLESSLY_ALLOWED_EMAILS || '').split(/[;,]/).map(x => x.trim()).filter(Boolean);
+  const emails = [...new Set((MINDLESSLY_ALLOWED_EMAILS || '').split(/[;,]/).map(x => x.trim().toLowerCase()).filter(Boolean))];
   if (!GOOGLE_CLIENT_ID || !MINDLESSLY_APP_URL || !MINDLESSLY_SESSION_SECRET || MINDLESSLY_SESSION_SECRET.length < 32 || emails.length !== 2) {
     return redirect(res, '/login.html?error=setup');
   }
