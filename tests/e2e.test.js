@@ -422,7 +422,9 @@ test("Mindlessly browser end-to-end",async t=>{
       },null,{timeout:5000});
       const importFailure=await page.locator("#ls-import-status").textContent().catch(()=>"(Status nach erfolgreichem Import neu gerendert)");
       assert.match(await page.locator("body").innerText(),/Import-Testmodul/,"Learning set import failed: "+importFailure);
-      await page.getByRole("heading",{name:"Einführung"}).waitFor({timeout:5000});
+      const importedUnit=page.locator(".ls-import-content").filter({hasText:"Einführung"});
+      await importedUnit.locator("summary").click();
+      await importedUnit.getByRole("heading",{name:"Definition"}).waitFor();
       await page.getByText("Eine kurze Einführung").waitFor();
       await page.getByText("Testbegriff:",{exact:false}).waitFor();
       await page.getByRole("heading",{name:"Grundlagenprüfung"}).waitFor();
