@@ -430,7 +430,11 @@ test("Mindlessly browser end-to-end",async t=>{
       await glossary.locator("summary").click();
       await glossary.getByText("Testbegriff:",{exact:false}).waitFor();
       await page.getByRole("heading",{name:"Grundlagenprüfung"}).waitFor();
-      assert.equal(await page.locator('[data-learning-action="study-exam"][data-exam="exam-1"]').count(),1,"The imported exam should be available in the project details");
+      await page.locator('button[data-u="home"]').click();
+      const importedProject=page.locator(".ls-study-project").filter({hasText:"Import-Testmodul"});
+      await importedProject.locator('[data-learning-action="open-project"]').click();
+      await page.getByRole("heading",{name:"Grundlagenprüfung"}).waitFor();
+      assert.equal(await page.locator('[data-learning-action="study-exam"][data-exam="exam-1"]').count(),1,"The imported exam should be available after reopening the project");
       await page.locator('[data-learning-action="study-exam"][data-exam="exam-1"]').click();
       await page.getByRole("heading",{name:"Was ist der Testbegriff?"}).waitFor();
       await page.getByText(/1 von 1/).waitFor();
