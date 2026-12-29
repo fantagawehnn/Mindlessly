@@ -185,3 +185,17 @@ test("Start is a continuous mixed feed and Discover opens separate topic worlds"
   assert.match(discover, /md-topic-grid/);
   assert.match(discover, /md-topic-header/);
 });
+
+
+test("Learning Studio adds a playful overview without replacing existing Czech or Study systems", () => {
+  const learning = readFileSync(join(root, "lib/learning-studio.js"), "utf8");
+  assert.doesNotThrow(() => new vm.Script(learning, {filename:"lib/learning-studio.js"}));
+  assert.match(html, /lib\/learning-studio\.js/);
+  assert.match(sw, /lib\/learning-studio\.js/);
+  assert.match(learning, /views\.Lernstudio = renderLearningStudio/);
+  assert.match(learning, /data-learning-action="study-mode"/);
+  assert.match(learning, /data-learning-action="czech-grammar"/);
+  assert.match(learning, /learningSubnav/);
+  assert.match(learning, /Y\.cards/);
+  assert.match(learning, /S\.w/);
+});

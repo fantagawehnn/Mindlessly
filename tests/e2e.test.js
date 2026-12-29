@@ -187,6 +187,18 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Profil"]').click();
       await page.getByRole("heading",{name:"Profil"}).waitFor();
     });
+    await t.test("Learning Studio overview connects playful modes with the existing Czech and Study areas",async()=>{
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator(".learning-studio").waitFor();
+      assert.equal(await page.locator(".subnav").count(),1,"Learning navigation should appear only once");
+      for(const label of ["Spielerisch lernen","Čeština – Tschechisch","Deine Lernprojekte"]) await page.getByRole("heading",{name:label}).waitFor();
+      await page.locator('.ls-czech [data-learning-action="open-czech"]').click();
+      await page.locator(".cz-hub-progress").waitFor();
+      await page.locator('.subnav button[data-subview="Lernstudio"]').click();
+      await page.locator(".learning-studio").waitFor();
+      await page.locator('.subnav button[data-subview="Studium"]').click();
+      await page.locator("#pn").waitFor();
+    });
     await t.test("Czech daily learning is integrated into Start without duplication",async()=>{
       await page.locator('#nav button[data-route="Feed"]').click();
       await page.locator(".home-word-card").waitFor();
