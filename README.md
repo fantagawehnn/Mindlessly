@@ -15,6 +15,22 @@ Mindlessly is an offline-first, mobile-friendly learning and personal knowledge 
 
 The app stores learning data in the browser's IndexedDB. Opening the app, reading existing cards, reviewing learning material, and using locally saved progress do not require the AI computer to be online. If the local AI computer is unavailable, generation is unavailable temporarily; the app continues to work and the user can retry later. Do not clear browser data before exporting a backup.
 
+## Private two-person access (Vercel)
+
+The hosted app is protected by Google sign-in. Only the two exact, verified email addresses in `MINDLESSLY_ALLOWED_EMAILS` can open the app or call its hosted API. No user database or paid authentication service is needed; sessions are signed and stored in an HttpOnly cookie for seven days.
+
+1. Create a Google OAuth 2.0 Web application in Google Cloud Console.
+2. Add the authorized redirect URI `https://YOUR-DOMAIN/api/auth/callback`.
+3. Set these Vercel environment variables for Production (and Preview only if needed):
+   - `GOOGLE_CLIENT_ID`
+   - `GOOGLE_CLIENT_SECRET`
+   - `MINDLESSLY_APP_URL` (canonical HTTPS origin, without a trailing slash)
+   - `MINDLESSLY_ALLOWED_EMAILS` (exactly two email addresses, separated by a comma)
+   - `MINDLESSLY_SESSION_SECRET` (random secret with at least 32 characters)
+4. Deploy the branch. Visit the app and sign in with one of the two allowed Google accounts.
+
+Generate a session secret with `openssl rand -base64 48`. Never commit these values to Git. The app does not become private until all five environment variables are set and the protected deployment is live. Local development on `localhost:8765` remains available without the hosted sign-in layer. Each person's browser keeps its own learning data; this access restriction does not synchronize data between the two people.
+
 ## Run locally
 
 Requirements: Python 3 and a modern browser.
