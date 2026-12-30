@@ -7,6 +7,7 @@ import { join } from "node:path";
 const root = process.cwd();
 const html = readFileSync(join(root, "index.html"), "utf8");
 const sw = readFileSync(join(root, "sw.js"), "utf8");
+const startFeedV6 = readFileSync(join(root, "lib/start-feed-redesign-v6.js"), "utf8");
 const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
 
 function mainInlineScript(source) {
@@ -269,4 +270,19 @@ test("Start feed uses compact teasers and keeps full content in Entdecken", () =
   assert.match(design, /home-study-review/);
   assert.match(design, /grammar-feed-card/);
   assert.match(start, /function appendHomeFeedBatch\(\)/);
+});
+
+
+test("Start uses the semantic Today discovered feed without the old overview", () => {
+  assert.ok(html.includes('lib/start-feed-redesign-v6.js'));
+  assert.ok(sw.includes('"lib/start-feed-redesign-v6.js"'));
+  assert.match(sw, /mindlessly-v44-today-discovered-start/);
+  assert.match(startFeedV6, /Heute entdeckt/);
+  assert.match(startFeedV6, /--start-lavender:#b8a7f5/);
+  assert.match(startFeedV6, /--start-lime:#c8e879/);
+  assert.match(startFeedV6, /--start-sky:#8dc9ed/);
+  assert.match(startFeedV6, /--start-coral:#ff735f/);
+  assert.match(startFeedV6, /--start-butter:#f4d77c/);
+  assert.match(startFeedV6, /max-width:640px/);
+  assert.doesNotMatch(startFeedV6, /min-height:100vh|height:100vh|scroll-snap-type/);
 });
