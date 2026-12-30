@@ -54,7 +54,7 @@ test("social editorial design is active and installed PWAs receive a fresh app s
 test("Social Knowledge v4 is loaded app-wide and precached for offline use", () => {
   assert.ok(html.includes('lib/social-knowledge-design-v4.js'));
   assert.ok(sw.includes('"lib/social-knowledge-design-v4.js"'));
-  assert.match(sw, /mindlessly-v35-social-knowledge-start-fix/);
+  assert.match(sw, /mindlessly-v36-start-immersive-feed/);
 });
 
 test("PWA manifest is valid and scoped to the app directory", () => {
