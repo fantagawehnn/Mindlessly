@@ -45,3 +45,38 @@ Neutral surfaces dominate. Violet, crimson and blue are used for focused labels,
 - Preserve existing navigation, local-first data, offline behavior, imports, exports and learning workflows.
 - Save and like actions remain available; no comments, public profiles or follower mechanics.
 - Mobile-first, responsive desktop expansion, reduced-motion support and visible focus states.
+
+
+## Start Feed — Today discovered (binding specification, 2026-12-30)
+
+The Start screen is a dedicated, single-column, vertically scrolling feed headed only by **Heute entdeckt**. It replaces the former overview/dashboard. Keep the existing app navigation. Use a centered feed with `max-width: 640px` on desktop, 20px top and 16px side page padding, 12px vertical card gaps, 22px card radius, 18px card padding and 8px internal gaps. Cards use natural content height only: no fixed/minimum heights and no full-screen panels. A pair of short cards may share a row, with a 10px gap; otherwise use one column.
+
+### Start tokens
+| Token | Light | Purpose |
+| --- | --- | --- |
+| `--start-bg` | `#eef2ee` | Page background |
+| `--start-ink` | `#172b3a` | Text and dark quiz |
+| `--start-white` | `#ffffff` | Image/media cards |
+| `--start-lavender` | `#b8a7f5` | Graphics |
+| `--start-lime` | `#c8e879` | Reveal cards |
+| `--start-sky` | `#8dc9ed` | Numeric facts/fact cards |
+| `--start-coral` | `#ff735f` | Czech word quiz |
+| `--start-butter` | `#f4d77c` | Audio |
+
+Color is determined by semantic card type, never by order or random assignment. Colored cards use `--start-ink`; the dark quiz uses white. No shadows, gradients or visible borders. Start typography: Young Serif 26px heading, 21px card title (19px for media), 36px large number; Instrument Sans 15px body at 1.4 line height. Both local font assets already exist in `lib/`.
+
+Dark mode uses `#0f1c27` page background and `#1b2d3b` media cards with light text. Semantic colored cards retain their specified colors and dark quiz remains dark.
+
+### Card semantics
+- Graphic: existing knowledge cards with numeric, bar or comparison visualizations.
+- Image/media: saved books and articles only when a real cover/image exists; tap opens summary and source.
+- Fact: existing knowledge cards; tap opens full content. Missing media/graphics always falls back to a fact card, never a placeholder.
+- Reveal: due Study card; reveal answer inline, then `Nochmal` or `Gewusst`.
+- Language quiz: existing Czech vocabulary, answered inline.
+- Knowledge quiz: existing `quiz()` question for a read knowledge card, dark surface.
+- Audio: only existing read-aloud or a real audio file; start/stop in detail view.
+- Video: only a real video asset; player in detail view.
+
+Insert a question after two or three content cards when a real app question is available. Avoid consecutive questions or identical adjacent card types whenever enough different items exist. Due reviews come first; items rated `Nochmal` may return after becoming due. The entire feed card is tappable. No feed action buttons other than answer/reveal/rating controls. Save, share, like and read-aloud controls remain in the detail view. Detail view has Back, preserves scroll position and supports browser back. Czech word tokens remain independently tappable and open only their definition. Interactive targets are at least 44px and keyboard accessible.
+
+The feed uses existing app content and existing state/learning logic only. Do not copy example copy, numbers or drawings from a prototype. Do not add a backend, database or API. Preserve all existing data and offline behavior. Update `DESIGN_GUIDE.md` whenever this system changes.
