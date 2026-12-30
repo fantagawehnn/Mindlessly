@@ -301,6 +301,7 @@ test("Mindlessly browser end-to-end",async t=>{
     await t.test("Czech placement test assigns a level and course lessons persist",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('[data-learning-action="open-czech"]').first().click();
+      await page.locator('[data-cz2-tab="home"]').click();
       await page.locator('[data-cz2-action="start"]').first().click();
       for(let i=0;i<12;i++){
         await page.locator('[data-cz2-answer]').first().click();
