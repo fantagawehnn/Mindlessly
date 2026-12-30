@@ -113,7 +113,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('[data-learning-action="open-czech"]').first().click();
       await page.locator(".cz2-shell").waitFor();
-      assert.ok(await page.locator(".cz2-home-hero").evaluate(el=>el.getBoundingClientRect().height>100),"The redesigned Czech start should render as a full learning dashboard");
+      assert.equal(await page.locator("[data-cz2-tab]").count(),6,"The Czech learning navigation should persist when the user returns");
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator(".ls-feed-area-study").click();
       await page.waitForFunction(()=>location.hash.includes("Studium"));
