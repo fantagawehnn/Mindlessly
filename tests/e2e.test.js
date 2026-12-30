@@ -174,7 +174,7 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.ok(Math.abs(firstStory.height-firstStory.feed)<2,"Each knowledge post should occupy one full feed viewport");
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await openDiscoverArchive(page);
-      for(const topic of ["Magazin","Sport","Bücher","Wissen"])await page.locator('[data-topic="'+topic+'"]').waitFor();
+      for(const topic of ["Magazin","Sport","Bücher","Wissen"])await page.locator('#discover-root .md-topic-tile[data-topic="'+topic+'"]').waitFor();
       assert.equal(await page.locator(".home-word-card").count(),0,"The daily word must not be duplicated in Discover");
       await page.locator('#discover-root .md-topic-tile[data-topic="Sport"]').click();
       await page.getByRole("heading",{name:"Sport",exact:true}).waitFor();
@@ -236,8 +236,7 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(await page.locator(".home-word-card").count(),0);
       assert.ok(await page.locator(".home-learning-feed .cz").count()>0);
       await page.locator('#nav button[data-route="Entdecken"]').click();
-      await page.locator('[data-discover-mode="archive"]').click();
-      await page.locator(".md-topic-grid").waitFor();
+      await openDiscoverArchive(page);
       assert.equal(await page.locator(".home-word-card").count(),0);
       await page.locator('#discover-root .md-topic-tile[data-topic="Sport"]').click();
       assert.equal(await page.locator(".home-word-card").count(),0);
@@ -398,7 +397,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#discover-root .md-topic-tile[data-topic="Wissen"]').click();
       await page.locator('#discover-root [data-save="imp-01"]').click();
       await page.locator("#discover-root .md-back").first().click();
-      await page.locator('[data-topic="Bücher"]').click();
+      await page.locator('#discover-root .md-topic-tile[data-topic="Bücher"]').click();
       await page.locator('#discover-root [data-save="seed-atomic-habits"]').click();
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.locator("#library-search").waitFor();
