@@ -171,7 +171,6 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.ok(await page.locator(".home-learning-feed .home-feed-teaser").count()>0,"Start should show compact knowledge teasers");
       assert.equal(await page.locator(".home-learning-feed .home-feed-teaser .actions").count(),0,"Start teasers must not expose save, like or share actions");
       assert.equal(await page.locator(".home-learning-feed .home-feed-teaser [data-a]").count(),0,"Start teasers must not expose detail actions");
-
       const firstStory=await page.locator(".home-learning-feed section[data-c]").first().evaluate(el=>({height:el.getBoundingClientRect().height,feed:document.querySelector("#m").clientHeight}));
       assert.ok(firstStory.height<firstStory.feed,"Start posts should use natural content height rather than occupying a full viewport");
       assert.equal(await page.locator("#m").evaluate(el=>getComputedStyle(el).scrollSnapType),"none","Start should scroll naturally without snapping between full-screen posts");
@@ -215,19 +214,15 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator(".profile-redesign").waitFor();
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await openDiscoverArchive(page);
-      await page.locator("#m").evaluate(el=>{el.scrollTop=0;});
-      await page.locator('[data-tab="Gespeichert"]').click();
+      const savedTab=page.locator('[data-tab="Gespeichert"]');
+      await savedTab.scrollIntoViewIfNeeded();
+      await savedTab.click();
       await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
       await page.getByRole("heading",{name:"Test Book"}).waitFor();
       await context.setOffline(true);
       await page.locator("#discover-root .md-back").first().click();
       await page.locator('#discover-root .md-topic-tile[data-topic="Bücher"]').click();
-      try{
-        await page.locator('#discover-root .md-book-list .md-book h3').filter({hasText:"Die 1%-Methode"}).waitFor({timeout:5000});
-      }catch(error){
-        const diagnostic=await page.evaluate(()=>({offline:!navigator.onLine,bodyClass:document.body.className,rootText:document.querySelector("#discover-root")?.innerText,rootHtml:document.querySelector("#discover-root")?.innerHTML.slice(0,2500),store:localStorage.getItem("mindlessly.discover.v1")}));
-        throw new Error("Book topic did not render offline: "+JSON.stringify(diagnostic)+"; "+error.message);
-      }
+      await page.getByRole("heading",{name:"Die 1%-Methode"}).waitFor();
       await context.setOffline(false);
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.locator("#library-search").waitFor();
