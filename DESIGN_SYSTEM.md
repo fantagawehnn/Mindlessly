@@ -64,3 +64,7 @@ The approved Start feed visual specification also governs the Lernen overview. T
 - Single centered column, max-width 640 px, natural content height; no fixed/minimum card heights, shadows or visible borders.
 - Neutral white cards dominate. Accent colors are semantic by content type, never randomly assigned.
 - Dark surface proposal: canvas `#0f1c27`, cards `#1b2d3b`, light text, accents unchanged.
+
+
+## Library visual pattern
+The Library is a personal visual knowledge archive, not a file manager or metrics dashboard. It shares the same global visual variant used by Start and Lernen: `#eef2ee` canvas, `#172b3a` ink, white neutral cards, semantic lavender/lime/sky/coral/butter accents, Young Serif editorial headings and Instrument Sans UI/body. Use a responsive two-column masonry layout on phones and controlled additional columns on wider screens. Cards use natural content height, 22 px radius, 18 px padding and 12 px gaps; avoid shadows and visible borders. Keep the title, concise description and search immediately accessible. Use compact filters for all items, genuinely timestamped recent items, collections and content types. Collections are many-to-many assignments to existing saved entries, never duplicated content. Feed cards, books, articles and knowledge impulses share one archive. Preserve existing save, edit, delete, notes, tags, source links and offline/local persistence. Do not invent dates for legacy entries; timestamp only future save actions.
