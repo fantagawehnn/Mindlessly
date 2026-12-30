@@ -2302,7 +2302,7 @@ function appendHomeFeedContent(cards,quizPool,knowledge=[]){
  while(extraIndex<knowledge.length)blocks.push(homeKnowledgeStory(knowledge[extraIndex++]));
  return blocks.join('');
 }
-function renderUnifiedHomeFeed(){
+function renderUnifiedHomeFeedLegacy(){
  const cards=order().filter(c=>!S.no[c.i]&&S.weight[c.t]!==0),initial=cards.slice(0,8);
  homeFeedRecent=initial.map(c=>c.i);
  const approvedStudyCards=Y.cards.filter(c=>c.ok),cutoff=new Date(Date.now()-14*DAY).toLocaleDateString('sv');
@@ -2413,10 +2413,9 @@ function appendHomeFeedContent(cards,quizPool,knowledge=[]){
  while(libraryIndex<libraryCount){const item=available[libraryIndex++];homeLibraryRecent.push(item.id);blocks.push(homeKnowledgeStory(item));}
  return blocks.join('');
 }
-const renderUnifiedHomeFeedV5=renderUnifiedHomeFeed;
 function renderUnifiedHomeFeed(){
  homeLibraryRecent=[];
- return renderUnifiedHomeFeedV5();
+ return renderUnifiedHomeFeedLegacy();
 }
 function appendHomeFeedBatch(){
  const feed=m.querySelector('.home-learning-feed'),sentinel=feed?.querySelector('.home-feed-end');if(!feed||!sentinel)return;
