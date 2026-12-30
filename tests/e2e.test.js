@@ -330,6 +330,12 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('[data-cz2-action="mixed-next"]').click();
       await page.locator('[data-cz2-mixed-answer]').first().waitFor();
     });
+    await t.test("Czech learning opens correctly from a direct app link",async()=>{
+      await page.goto(origin+"#"+encodeURIComponent("Čeština"),{waitUntil:"domcontentloaded"});
+      await page.locator("#boot").waitFor({state:"hidden"});
+      await page.locator(".cz2-shell").waitFor();
+      assert.equal(await page.locator("[data-cz2-tab]").count(),6);
+    });
     await t.test("knowledge library create, search, edit and delete",async()=>{
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.locator('#library-add > summary').click();
