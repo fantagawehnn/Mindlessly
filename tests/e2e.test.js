@@ -208,7 +208,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator(".learning-studio").waitFor();
       assert.equal(await page.locator(".subnav").count(),0,"The Learning Studio overview should not add a second navigation row");
       await page.locator(".ls-feed-section-head").first().waitFor();
-      assert.deepEqual((await page.locator(".ls-feed-section-head h2").allTextContents()).map(x=>x.trim()),["Klausuren","Wiederholungen","Abgaben","Lernbereiche"]);
+      assert.deepEqual((await page.locator(".ls-feed-section-head h2").allTextContents()).map(x=>x.trim()),["Klausuren","Weitermachen","Abgaben","Deine Lernbereiche"]);
       await page.locator(".ls-feed-area-language").click();
       await page.locator(".cz-hub-progress").waitFor();
       await page.locator('#nav button[data-route="Lernen"]').click();
