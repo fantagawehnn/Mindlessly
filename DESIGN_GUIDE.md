@@ -140,3 +140,18 @@ Die freigegebene Startfeed-Vorlage „B mit Medien, antippbar“ ist die visuell
 - Neutrale weiße Karten dominieren. Akzentfarben sind semantisch an den Inhaltstyp gebunden und werden nicht zufällig verteilt.
 - Mobile-first; auf Desktop bleibt der Feed als zentrierte Spalte mit maximal 640 px Breite.
 - Dark-Mode-Vorschlag für diese Feed-Oberfläche: Hintergrund `#0f1c27), Karten `#1b2d3b`, helle Schrift; Akzentfarben bleiben unverändert.
+
+
+## 11. Bibliothek — visuelle Wissenssammlung
+
+- Die Bibliothek ist ein persönliches, visuelles Archiv und kein Datei-Manager oder Kennzahlen-Dashboard.
+- Mobile-first Masonry-/Pinterest-Anordnung mit zwei Spalten auf Smartphones; auf breiteren Ansichten wächst die Spaltenzahl kontrolliert. Karten behalten ihre natürliche Inhaltshöhe.
+- Die Bibliothek verwendet dieselbe globale Mindlessly-Oberfläche wie Start und Lernen: Canvas `#eef2ee`, Tinte `#172b3a`, weiße Karten und semantische Akzentfarben; Young Serif für redaktionelle Titel, Instrument Sans für UI und Lesetext.
+- Kartenradius 22 px, 18 px Innenabstand, 12 px Abstand; keine Schatten und keine sichtbaren Rahmen. Bilder und Cover dürfen die Kartenfläche prägen, wenn sie zum gespeicherten Inhalt gehören.
+- Kopfbereich: Titel „Bibliothek“, kurze erklärende Zeile und eine unmittelbar erreichbare Suche. Keine große Statistik- oder Hero-Kachel.
+- Filter bleiben kompakt: Alle Inhalte, zuletzt gemerkt, eigene Sammlungen und Inhaltstypen. Sammlungen werden als leichte Chips bzw. kurze Karten angeboten.
+- Eigene Sammlungen sind benannte Zuordnungen zu bestehenden gespeicherten Einträgen. Ein Eintrag kann mehreren Sammlungen zugeordnet werden, wird aber nur einmal gespeichert.
+- Feed-Beiträge, Bücher, Artikel und Wissensimpulse bleiben in einer gemeinsamen Bibliothek. Der Inhaltstyp wird dezent markiert; Medienvorschauen werden nur gezeigt, wenn echte Cover-/Bilddaten vorhanden sind.
+- Neue und bestehende Inhalte müssen durch Suche und Sammlungsfilter auffindbar sein. Leere Zustände erklären das Speichern, ohne Beispieldaten zu erzeugen.
+- Bestehende Merken-, Bearbeiten-, Löschen-, Notiz-, Tag- und Quellenfunktionen bleiben erhalten. Sammlungen ergänzen diese Funktionen, ersetzen keine vorhandenen Tags.
+- Historische Einträge ohne verlässlichen Speicherzeitpunkt erhalten kein erfundenes Datum; neue Speicheraktionen können einen Zeitstempel erfassen.
