@@ -98,7 +98,7 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(await page.locator(".subnav button").count(),1);
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.getByRole("heading",{name:"Bibliothek"}).waitFor();
-      await page.locator("#library-search-v1").waitFor();
+      await page.locator("#library-search-v1-v1").waitFor();
       assert.equal(await page.locator(".library-stats").count(),0,"The archive should not repeat counts already shown by the result summary");
       assert.equal(await page.locator(".library-language-bridge").count(),0,"The library is a personal archive, not a second language dashboard");
       await page.locator("[data-library-add]").click();
@@ -252,7 +252,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Die 1%-Methode"}).waitFor();
       await context.setOffline(false);
       await page.locator('#nav button[data-route="Sammlung"]').click();
-      await page.locator("#library-search").waitFor();
+      await page.locator("#library-search-v1").waitFor();
       await page.locator('#nav button[data-route="Profil"]').click();
       await page.getByRole("heading",{name:"Profil"}).waitFor();
     });
@@ -451,7 +451,7 @@ test("Mindlessly browser end-to-end",async t=>{
     });
     await t.test("knowledge library create, search, edit and delete",async()=>{
       await page.locator('#nav button[data-route="Sammlung"]').click();
-      await page.locator("#library-search-v1").waitFor();
+      await page.locator("#library-search-v1-v1").waitFor();
       await page.locator('#library-add > summary').click();
       await page.locator("#ktitle").fill("E2E Testbuch");await page.locator("#kauthor").fill("Test Author");
       await page.locator("#kyear").fill("2026");await page.locator("#kurl").fill("https://example.com/book");
@@ -459,13 +459,13 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#kform button[type=submit]").click();
       let testBook=page.locator("#library-content .library-masonry-item").filter({hasText:"E2E Testbuch"});
       await testBook.waitFor();
-      await page.locator("#library-search-v1").fill("Testbuch");
+      await page.locator("#library-search-v1-v1").fill("Testbuch");
       await testBook.waitFor();
       await page.locator("#library-type").selectOption("book");
       assert.ok(await page.locator("#library-content .library-masonry-item").filter({hasText:"E2E Testbuch"}).count()>0,"The type filter should retain matching books");
-      await page.locator("#library-search-v1").fill("does-not-exist");
+      await page.locator("#library-search-v1-v1").fill("does-not-exist");
       await page.locator(".library-empty").filter({hasText:"Keine passenden Inhalte"}).waitFor();
-      await page.locator("#library-search-v1").fill("");
+      await page.locator("#library-search-v1-v1").fill("");
       await page.locator("#library-type").selectOption("all");
       testBook=page.locator("#library-content .library-masonry-item").filter({hasText:"E2E Testbuch"});
       await testBook.waitFor();
@@ -487,7 +487,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#discover-root .md-topic-tile[data-topic="Bücher"]').click();
       await page.locator('#discover-root [data-save="seed-atomic-habits"]').click();
       await page.locator('#nav button[data-route="Sammlung"]').click();
-      await page.locator("#library-search-v1").waitFor();
+      await page.locator("#library-search-v1-v1").waitFor();
       await page.locator("#library-content .library-masonry-item").filter({hasText:"Warum Wiederholung allein nicht genügt"}).waitFor();
       await page.locator("#library-content .library-masonry-item").filter({hasText:"Die 1%-Methode"}).waitFor();
       await page.locator('#nav button[data-route="Feed"]').click();
@@ -575,9 +575,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await restorePage.locator("#pop [data-u=\"impok\"]").click();
       await restorePage.waitForFunction(()=>document.querySelector("#sync")?.textContent.includes("Sicherung eingelesen"),null,{timeout:10000});
       await restorePage.locator('#nav button[data-route="Sammlung"]').click();
-      await restorePage.locator("#library-search").waitFor();
-      await restorePage.locator("#library-knowledge-section > summary").click();
-      await restorePage.locator("#library-knowledge-list .library-title-item").filter({hasText:"Sicherungs-Testeintrag"}).waitFor();
+      await restorePage.locator("#library-search-v1").waitFor();
+      await restorePage.locator("#library-content .library-masonry-item").filter({hasText:"Sicherungs-Testeintrag"}).waitFor();
       const restoredCzech=await restorePage.evaluate(()=>JSON.parse(localStorage.getItem("mindlessly1")).czLearningV2);
       assert.ok(restoredCzech.completedLessons.includes("A1-0"),"Restored backup must retain completed Czech course lessons");
       assert.ok(restoredCzech.lessonReviews["A1-0"].dueAt,"Restored backup must retain Czech review dates");
