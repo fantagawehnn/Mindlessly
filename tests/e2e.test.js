@@ -356,7 +356,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Browser-Testprojekt"}).waitFor();
       assert.equal(await page.locator("#up").count(),1,"Study document upload must be available");
       await page.locator('[data-u="drop"]').click();await page.locator('[data-u="drop"]').click();
-      await page.locator(".ls-study-project").filter({hasText:"Browser-Testprojekt"}).waitFor({state:"detached"});
+      await page.getByRole("heading",{name:"Browser-Testprojekt"}).waitFor({state:"detached"});
     });
     await t.test("PDF.js extracts text from an in-memory PDF",async()=>{
       const bytes=[...Buffer.from(makePdf(),"binary")];
