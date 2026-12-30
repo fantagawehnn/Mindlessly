@@ -66,8 +66,8 @@ test("Mindlessly browser end-to-end",async t=>{
         assert.equal(await nav.getAttribute("aria-current"),"page");
       }
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator('.subnav button[data-subview="Čeština"]').click();
-      assert.equal(await page.locator('.subnav button[aria-current="page"]').textContent(),"Tschechisch");
+      await page.locator('[data-learning-action="open-czech"]').first().click();
+      assert.equal(await page.locator(".subnav span").textContent(),"Tschechisch");
       await page.locator(".cz-hub-progress").waitFor();
       assert.equal(await page.locator(".cz-hub-stats").count(),0,"Repeated progress tiles should be removed");
       assert.equal(await page.locator(".cz-hub-progress-grid > div").count(),3,"Learning progress should show only three non-duplicated metrics");
@@ -79,10 +79,10 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#cz-practice").waitFor();
       assert.match(await page.locator("#cz-practice summary").textContent(),/\d+\s*\/\s*\d+/);
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator(".ls-study-entry").click();
+      await page.locator(".ls-feed-area-study").click();
       await page.getByRole("heading",{name:"Studium"}).waitFor();
       assert.equal(await page.locator(".subnav").count(),1,"The Studium hub must not render a duplicate learning navigation");
-      assert.equal(await page.locator(".subnav button").count(),2);
+      assert.equal(await page.locator(".subnav button").count(),1);
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.getByRole("heading",{name:"Bibliothek"}).waitFor();
       await page.locator("#library-search").waitFor();
@@ -93,8 +93,9 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#ktitle").fill("Test Book Cover");
       await page.locator("#kauthor").fill("Test Author");
       await page.locator("#kform button[type=submit]").click();
-      await page.locator(".library-media-card.book .library-cover").waitFor();
-      assert.equal(await page.locator(".library-media-card.book h3").textContent(),"Test Book Cover","Books should appear as cover-led library cards");
+      const testBook=page.locator("#library-knowledge-list .library-title-item").filter({hasText:"Test Book Cover"});
+      await testBook.waitFor();
+      assert.equal(await testBook.locator(".library-title-open").textContent(),"Test Book Cover","Saved books should appear in the personal archive");
       await page.locator('#nav button[data-route="Profil"]').click();
       await page.locator(".pr-head").waitFor();
       assert.match(await page.locator(".pr-head h1").textContent(),/Profil/);
@@ -102,12 +103,12 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(await appOffline.locator("h3").count(),0,"App settings should not include redundant explanations");
       assert.equal(await appOffline.locator(".profile-tool-row").first().isVisible(),false,"App actions should stay inside the collapsed section");
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator('.subnav button[data-subview="Čeština"]').click();
+      await page.locator('[data-learning-action="open-czech"]').first().click();
       await page.locator(".cz-hub-progress").waitFor();
       assert.ok(await page.locator(".cz-hub-progress").evaluate(el=>el.getBoundingClientRect().height>100),"Learning progress should be visible as a real section");
       assert.equal(await page.locator(".cz-hub-hero").count(),0,"Learning should start with the actual learning controls, not an explanatory hero");
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator(".ls-study-entry").click();
+      await page.locator(".ls-feed-area-study").click();
       await page.waitForFunction(()=>location.hash.includes("Studium"));
       assert.equal(await page.evaluate(()=>!!window.pdfjsLib?.getDocument),true,"PDF.js must initialize");
       assert.equal(await page.evaluate(()=>!!window.JSZip?.loadAsync),true,"JSZip must initialize");
@@ -131,7 +132,7 @@ test("Mindlessly browser end-to-end",async t=>{
           assert.equal(await page.locator('#nav button[data-route="'+route+'"]').getAttribute("aria-current"),"page");
         }
         await page.locator('#nav button[data-route="Lernen"]').click();
-        await page.locator(".ls-study-entry").click();
+        await page.locator(".ls-feed-area-study").click();
         const studyLayout=await page.evaluate(()=>({viewport:window.innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
         assert.ok(studyLayout.document<=studyLayout.viewport+1&&studyLayout.body<=studyLayout.viewport+1,
           "Studium should not create horizontal overflow at "+width+"px (document "+studyLayout.document+"px, body "+studyLayout.body+"px)");
@@ -205,15 +206,16 @@ test("Mindlessly browser end-to-end",async t=>{
     await t.test("Learning Studio overview connects playful modes with the existing Czech and Study areas",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator(".learning-studio").waitFor();
-      assert.equal(await page.locator(".subnav").count(),1,"Learning navigation should appear only once");
-      for(const label of ["Spielerisch lernen","Čeština – Tschechisch","Deine Lernprojekte"]) await page.getByRole("heading",{name:label}).waitFor();
-      await page.locator('.ls-czech [data-learning-action="open-czech"]').click();
+      assert.equal(await page.locator(".subnav").count(),0,"The Learning Studio overview should not add a second navigation row");
+      await page.locator(".ls-feed-section-head").first().waitFor();
+      assert.deepEqual((await page.locator(".ls-feed-section-head h2").allTextContents()).map(x=>x.trim()),["Klausuren","Weitermachen","Abgaben","Deine Lernbereiche"]);
+      await page.locator(".ls-feed-area-language").click();
       await page.locator(".cz-hub-progress").waitFor();
-      await page.locator('.subnav button[data-subview="Lernstudio"]').click();
+      await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator(".learning-studio").waitFor();
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator(".ls-study-entry").click();
-      await page.locator("#pn").waitFor();
+      await page.locator(".ls-feed-area-study").click();
+      await page.locator(".ls-study-hub").waitFor();
     });
     await t.test("Czech daily learning is integrated into Start without duplication",async()=>{
       await page.locator('#nav button[data-route="Feed"]').click();
@@ -227,7 +229,7 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(await page.locator(".home-word-card").count(),0);
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator(".ls-study-entry").click();
+      await page.locator(".ls-feed-area-study").click();
       await page.locator(".ls-study-hub").waitFor();
       await page.locator('#nav button[data-route="Sammlung"]').click();
       assert.equal(await page.locator(".czech-bridge").count(),0);
@@ -255,14 +257,14 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.ok(due>Date.now(),"A successful recall schedules the next repetition");
       assert.equal(await review.locator('[data-home-study-rate]:disabled').count(),4,"A completed review cannot be rated twice");
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator(".ls-study-entry").click();
+      await page.locator(".ls-feed-area-study").click();
       await page.locator(".ls-study-project-actions").waitFor();
       await page.locator('.ls-study-project-actions [data-mode="exam"]').click();
       await page.getByRole("heading",{name:"Was bedeutet aktiver Abruf?"}).waitFor();
     });
     await t.test("Czech vocabulary create, persist and delete",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator('.subnav button[data-subview="Čeština"]').click();
+      await page.locator('[data-learning-action="open-czech"]').first().click();
       await page.locator('#cz-words > summary').click();
       await page.locator("#czword").fill("zkouška");await page.locator("#czmeaning").fill("Prüfung");
       await page.locator("#czpron").fill("skouschka");await page.locator("#czexample").fill("Zkouška je zítra.");
@@ -271,7 +273,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("[data-czdel=\"zkouška\"]").waitFor();
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator('.subnav button[data-subview="Čeština"]').click();
+      await page.locator('[data-learning-action="open-czech"]').first().click();
       await page.locator('#cz-words > summary').click();
       await page.locator("[data-czdel=\"zkouška\"]").waitFor();
       page.once("dialog",dialog=>dialog.accept());await page.locator('[data-czdel="zkouška"]').click();
@@ -280,14 +282,15 @@ test("Mindlessly browser end-to-end",async t=>{
     });
     await t.test("Czech grammar answer is stored",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator('.subnav button[data-subview="Čeština"]').click();
+      await page.locator('[data-learning-action="open-czech"]').first().click();
       await page.locator('#cz-practice > summary').click();
       await page.locator('[data-czg="byt1"][data-choice="0"]').click();
       assert.match(await page.locator('[data-czgcard="byt1"] .fb').textContent(),/Richtig/);
       assert.equal(await page.locator(".cz-hub-progress-grid b").nth(2).textContent(),"100 %","Grammar accuracy should update immediately after a correct answer");
       assert.match(await page.locator("#cz-practice summary").textContent(),/1\s*\/\s*\d+/,"The grammar section counter should update immediately");
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
-      await page.locator('.subnav button[data-subview="Čeština"]').click();
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator('[data-learning-action="open-czech"]').first().click();
       await page.locator('#cz-practice > summary').click();
       assert.match(await page.locator('[data-czgcard="byt1"] .fb').textContent(),/Richtig/);
     });
@@ -297,8 +300,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#ktitle").fill("E2E Testbuch");await page.locator("#kauthor").fill("Test Author");
       await page.locator("#kyear").fill("2026");await page.locator("#kurl").fill("https://example.com/book");
       await page.locator("#ksummary").fill("Zusammenfassung für den Browser-Test");await page.locator("#knotes").fill("Persönliche Testnotiz");
-      await page.locator("#kform button[type=submit]").click();await page.getByRole("heading",{name:"E2E Testbuch"}).waitFor();
-      await page.locator("#library-search").fill("Testbuch");await page.getByRole("heading",{name:"E2E Testbuch"}).waitFor();
+      await page.locator("#kform button[type=submit]").click();await page.locator("#library-knowledge-list .library-title-item").filter({hasText:"E2E Testbuch"}).waitFor();
+      await page.locator("#library-search").fill("Testbuch");await page.locator("#library-knowledge-list .library-title-item").filter({hasText:"E2E Testbuch"}).waitFor();
       assert.match(await page.locator("#library-results-summary").textContent(),/1 von \d+ Einträgen gefunden/);
       await page.locator("#library-filter").selectOption("book");
       await page.locator("#library-notes-only").check();
@@ -308,12 +311,12 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#library-search").fill("does-not-exist");
       await page.getByText("Keine passenden Einträge gefunden. Prüfe Suchbegriff oder Filter.").waitFor();
       await page.locator("#library-clear").click();
-      await page.getByRole("heading",{name:"E2E Testbuch"}).waitFor();
+      await page.locator("#library-knowledge-list .library-title-item").filter({hasText:"E2E Testbuch"}).waitFor();
       await page.locator("#library-search").fill("Testbuch");
-      await page.getByRole("article").filter({hasText:"E2E Testbuch"}).locator("[data-kedit]").click();await page.locator("#ktitle").fill("E2E Testbuch bearbeitet");
-      await page.locator("#kform button[type=submit]").click();await page.getByRole("heading",{name:"E2E Testbuch bearbeitet"}).waitFor();
-      const testEntry=page.getByRole("article").filter({hasText:"E2E Testbuch bearbeitet"});page.once("dialog",dialog=>dialog.accept());await testEntry.getByLabel("Eintrag löschen").click();
-      await page.getByRole("heading",{name:"E2E Testbuch bearbeitet"}).waitFor({state:"detached"});
+      await page.getByRole("article").filter({hasText:"E2E Testbuch"}).locator("[data-kedit]").first().click();await page.locator("#ktitle").fill("E2E Testbuch bearbeitet");
+      await page.locator("#kform button[type=submit]").click();await page.locator("#library-knowledge-list .library-title-item").filter({hasText:"E2E Testbuch bearbeitet"}).waitFor();
+      const testEntry=page.locator("#library-knowledge-list .library-title-item").filter({hasText:"E2E Testbuch bearbeitet"});page.once("dialog",dialog=>dialog.accept());await testEntry.getByLabel("Löschen").click();
+      await testEntry.waitFor({state:"detached"});
     });
     await t.test("topic content and saved items connect to the personal library",async()=>{
       await page.locator('#nav button[data-route="Entdecken"]').click();
@@ -325,8 +328,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#discover-root [data-save="seed-atomic-habits"]').click();
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.locator("#library-search").waitFor();
-      await page.getByRole("heading",{name:"Warum Wiederholung allein nicht genügt"}).waitFor();
-      await page.getByRole("heading",{name:"Die 1%-Methode"}).waitFor();
+      await page.locator("#library-knowledge-list .library-title-item").filter({hasText:"Warum Wiederholung allein nicht genügt"}).waitFor();
+      await page.locator("#library-knowledge-list .library-title-item").filter({hasText:"Die 1%-Methode"}).waitFor();
       await page.locator('#nav button[data-route="Feed"]').click();
       await page.locator(".home-learning-feed section[data-c]").first().locator('[data-a="save"]').click();
       await page.locator('#nav button[data-route="Sammlung"]').click();
@@ -345,12 +348,15 @@ test("Mindlessly browser end-to-end",async t=>{
     });
     await t.test("study project creation and deletion",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator(".ls-study-entry").click();await page.locator("#pn").fill("Browser-Testprojekt");
-      await page.locator('[data-u="new"]').click();await page.getByRole("heading",{name:"Browser-Testprojekt"}).waitFor();
+      await page.locator(".ls-feed-area-study").click();
+      const studyHome=page.locator('[data-u="home"]');if(await studyHome.count())await studyHome.click();
+      await page.locator('[data-learning-action="create-project-open"]').click();
+      await page.locator("#ls-create-name").fill("Browser-Testprojekt");
+      await page.locator("#ls-create-form button[type=submit]").click();
+      await page.getByRole("heading",{name:"Browser-Testprojekt"}).waitFor();
       assert.equal(await page.locator("#up").count(),1,"Study document upload must be available");
-      await page.locator('[data-u="drop"]').click();await page.locator('[data-u="drop"]').click();await page.locator("#pn").waitFor();
-      assert.equal(await page.getByRole("heading",{name:"Browser-Testprojekt"}).count(),0);
+      await page.locator('[data-u="drop"]').click();await page.locator('[data-u="drop"]').click();
+      await page.getByRole("heading",{name:"Browser-Testprojekt"}).waitFor({state:"detached"});
     });
     await t.test("PDF.js extracts text from an in-memory PDF",async()=>{
       const bytes=[...Buffer.from(makePdf(),"binary")];
@@ -386,7 +392,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await failedPage.getByText(/Wiederherstellung abgebrochen/).waitFor({timeout:5000});
       await failedPage.locator('#nav button[data-route="Lernen"]').click();
       await failedPage.locator('#nav button[data-route="Lernen"]').click();
-      await failedPage.locator(".ls-study-entry").click();
+      await failedPage.locator(".ls-feed-area-study").click();
       assert.equal(await failedPage.getByRole("button",{name:"Darf nicht übernommen werden"}).count(),0,"A failed file read must not merge any part of the backup");
       await failedContext.close();
       const other=await browser.newContext(),restorePage=await other.newPage();
@@ -400,7 +406,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await restorePage.locator('#nav button[data-route="Sammlung"]').click();
       await restorePage.locator("#library-search").waitFor();
       await restorePage.locator("#library-knowledge-section > summary").click();
-      await restorePage.getByRole("heading",{name:"Sicherungs-Testeintrag"}).waitFor();await other.close();
+      await restorePage.locator("#library-knowledge-list .library-title-item").filter({hasText:"Sicherungs-Testeintrag"}).waitFor();await other.close();
     });
     await t.test("complete JSON learning set imports into Studium without modifying other projects",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
