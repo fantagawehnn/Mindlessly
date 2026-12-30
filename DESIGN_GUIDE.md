@@ -79,9 +79,11 @@ Mindlessly verbindet die Dynamik einer persönlichen Social-App mit der visuelle
 ## 7. Hauptbereiche
 
 ### Start
-- Öffnet direkt den persönlichen Start-Feed.
-- Zeigt wichtige Aufgaben und fällige Inhalte zuerst.
-- Verbindet Alltag, Lernbedarf, Interessen und Inspiration in einem fortlaufenden Feed.
+- Öffnet direkt den persönlichen Start-Feed als zentrale Alltagsoberfläche.
+- Verbindet Beiträge aus Wissen, Studium, Tschechisch, Bibliothek und passenden Entdeckungsinhalten.
+- Fällige Lerninhalte werden abwechslungsreich und unaufdringlich zwischen andere Beiträge eingestreut.
+- Karten folgen ihrer tatsächlichen Inhaltshöhe; kein Vollbild-Snap und keine starre Einfügefrequenz.
+- Lernen soll sich wie neugieriges Scrollen anfühlen, nicht wie das Abarbeiten eines Lernplans.
 - Keine klassische Kennzahlen-Dashboard-Startseite.
 
 ### Entdecken
