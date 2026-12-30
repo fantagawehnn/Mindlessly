@@ -328,4 +328,5 @@ test("visual library uses shared design tokens and persistent multi-collection a
   assert.match(library, /library-masonry/);
   assert.match(library, /library-collection-form/);
   assert.match(library, /librarySavedAt/);
+  assert.match(library, /Zeitpunkt nicht erfasst/);
 });
