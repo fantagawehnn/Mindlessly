@@ -56,7 +56,7 @@ test("Social Knowledge v4 is loaded app-wide and precached for offline use", () 
   assert.ok(html.includes('lib/start-feed-design-v5.js'));
   assert.ok(sw.includes('"lib/start-feed-design-v5.js"'));
   assert.ok(sw.includes('"lib/social-knowledge-design-v4.js"'));
-  assert.match(sw, /mindlessly-v\\d+-[a-z0-9-]+/);
+  assert.match(sw, /const VERSION="mindlessly-v/);
 });
 
 test("PWA manifest is valid and scoped to the app directory", () => {
