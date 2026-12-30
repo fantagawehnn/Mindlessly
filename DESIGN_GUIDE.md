@@ -92,12 +92,14 @@ Mindlessly verbindet die Dynamik einer persönlichen Social-App mit der visuelle
 - Suche bleibt direkt erreichbar.
 
 ### Lernen
-- Persönlicher, automatisch zusammengestellter Lernfeed.
-- Fällige Wiederholungen, schwierige Themen, Prüfungen und Abgaben werden berücksichtigt.
-- Studium und Tschechisch bleiben als eigenständige Lernbereiche klar erreichbar.
-- Bestehende Lernlogik, Projekte, Spaced Repetition und Lernstände bleiben unverändert.
-- Visuelle Erklärungen und interaktive Wiederholungen werden in den Lernfluss integriert.
-- Fortschritt bleibt dezent und kontextbezogen.
+- Die Lernübersicht nutzt denselben redaktionellen Feed-Aufbau und dieselben visuellen Regeln wie der freigegebene Startfeed.
+- Eine einzelne, vertikale Spalte mit maximal 640 px Breite; keine Dashboard-Kachelübersicht und keine festen oder Mindesthöhen.
+- Reihenfolge: nächste Klausuren und Abgaben, fällige Wiederholungen, Lernprojekte, Studienplanung und der Einstieg in den separaten Tschechisch-Sprachkurs.
+- Studium bleibt innerhalb von Lernen erreichbar. Lernprojekte, Klausurtermine, Vorbereitungsschritte und Abgaben verwenden ausschließlich bestehende Datensätze.
+- Tschechisch ist ein eigenständiger Sprachkurs mit eigener Unterseite.
+- Lernprojekte zeigen nur tatsächlich vorhandene Lernkarten, Vorbereitungsschritte und Fortschrittsdaten. Keine künstlichen Kennzahlen oder Beispieldaten.
+- Kartenhöhe richtet sich nach dem Inhalt. Nur zwei kurze Wiederholungskarten dürfen sich eine Zeile teilen.
+- Lernlogik, Projekte, Spaced Repetition, Importe, Abgaben, Lernstände und Navigation bleiben erhalten.
 
 ### Bibliothek
 - Visuelle, durchsuchbare Sammlung gespeicherter Inhalte.
