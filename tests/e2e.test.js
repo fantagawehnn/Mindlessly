@@ -251,7 +251,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#ls-create-form button[type=submit]").click();
       await page.waitForFunction(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.projects?.some(project=>project.name==="Übersichts-Klausurprojekt"));
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator('[data-learning-action="assignment-add"]').click();
+      await page.locator('[data-learning-action="assignment-add"]').first().click();
       await page.locator("#ls-assignment-name").fill("Übersichts-Abgabe");
       await page.locator("#ls-assignment-subject").fill("Sportmanagement");
       await page.locator("#ls-assignment-date").fill("2027-01-15");
