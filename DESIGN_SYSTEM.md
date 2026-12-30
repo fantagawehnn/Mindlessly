@@ -35,7 +35,7 @@ Neutral surfaces dominate. Violet, crimson and blue are used for focused labels,
 - Neutral card surfaces; visual richness comes from content, not arbitrary pastel card fills.
 
 ## Navigation and page roles
-- Start: personal mixed feed with due tasks and relevant inspiration.
+- Start: continuous personal mixed feed drawing from knowledge, study, Czech, saved library content and relevant inspiration. Content-height posts flow naturally; due tasks are varied and unobtrusively interspersed, without full-screen snapping or a fixed cadence.
 - Entdecken: immersive social-first vertical knowledge feed.
 - Lernen: adaptive learning feed plus clearly accessible study and language workspaces.
 - Bibliothek: searchable, visual saved-content archive.

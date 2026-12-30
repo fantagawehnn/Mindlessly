@@ -53,8 +53,10 @@ test("social editorial design is active and installed PWAs receive a fresh app s
 
 test("Social Knowledge v4 is loaded app-wide and precached for offline use", () => {
   assert.ok(html.includes('lib/social-knowledge-design-v4.js'));
+  assert.ok(html.includes('lib/start-feed-design-v5.js'));
+  assert.ok(sw.includes('"lib/start-feed-design-v5.js"'));
   assert.ok(sw.includes('"lib/social-knowledge-design-v4.js"'));
-  assert.match(sw, /mindlessly-v37-social-discover-feed/);
+  assert.match(sw, /mindlessly-v38-personal-start-feed/);
 });
 
 test("PWA manifest is valid and scoped to the app directory", () => {
@@ -211,6 +213,13 @@ test("Start is a continuous mixed feed and Discover opens separate topic worlds"
   assert.match(discover, /md-topic-header/);
 });
 
+
+test("Start feed design v5 is presentation-only and syntactically valid", () => {
+  const startDesign = readFileSync(join(root, "lib/start-feed-design-v5.js"), "utf8");
+  assert.doesNotThrow(() => new vm.Script(startDesign, {filename:"lib/start-feed-design-v5.js"}));
+  assert.match(startDesign, /scroll-snap-type:none/);
+  assert.match(startDesign, /height:auto!important/);
+});
 
 test("all active application modules parse", () => {
   for (const file of ["lib/discover.js", "lib/learning-studio.js", "lib/profile-redesign.js"]) {
