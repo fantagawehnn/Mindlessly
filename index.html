@@ -2214,7 +2214,7 @@ function renderUnifiedHomeFeed(){
  homeStudyLimit=activeStudyDays.size>=6?3:activeStudyDays.size>=2?2:1;
  const score=(card,includeOverdue=true)=>{
   const project=Y.projects.find(p=>p.id===card.p),days=daysTo(project||{});
-  const urgency=days==null?0:Math.max(0,60-Math.max(0,days))/60;
+  const urgency=days==null||days<0?0:days===0?1:Math.max(0,60-days)/60;
   const overdue=includeOverdue?Math.max(0,Date.now()-(Y.st[card.id]?.due||Date.now()))/DAY:0;
   return overdue*2+urgency*3+(4-status(card));
  };
