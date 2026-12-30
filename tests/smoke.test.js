@@ -278,10 +278,15 @@ test("Learning overview v6 keeps study planning integrated and Czech as its own 
   assert.ok(html.includes("lib/learning-overview-v6.js"));
   assert.ok(sw.includes('"lib/learning-overview-v6.js"'));
   assert.ok(sw.includes("mindlessly-v44-learning-overview"));
-  assert.ok(overview.includes("views.Lernstudio = renderLearningOverviewV6"));
+  assert.ok(overview.includes("views.Lernstudio = renderLearningOverviewV7"));
   assert.ok(overview.includes('data-learning-action="create-project-open"'));
   assert.ok(overview.includes('data-learning-action="assignment-add"'));
   assert.ok(overview.includes('data-learning-action="open-czech"'));
   assert.ok(overview.includes('data-learning-action="open-studies"'));
   assert.ok(overview.includes("Y.assignments"));
+  assert.ok(overview.includes("#eef2ee"));
+  assert.ok(overview.includes("#172b3a"));
+  assert.ok(overview.includes("Young Serif"));
+  assert.ok(overview.includes("Instrument Sans"));
+  assert.ok(!overview.includes("box-shadow:"));
 });
