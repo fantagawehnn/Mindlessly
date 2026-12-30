@@ -124,7 +124,8 @@ test("Start and Czech learning do not duplicate navigation already provided by t
   assert.match(html, /id="cz-words"/);
   assert.match(html, /id="cz-theory"/);
   assert.match(html, /id="cz-practice"/);
-  assert.match(html, /\[\x27Studium\x27,\x27Lernprojekte\x27\]/);
+  assert.match(html, /v==='Lernstudio'\)return''/);
+  assert.match(html, /data-subview=\"Lernstudio\">← Lernen/);
 });
 
 test("Bibliothek unifies saved feed cards and personal knowledge in one searchable archive", () => {
