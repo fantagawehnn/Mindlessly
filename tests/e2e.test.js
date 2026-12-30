@@ -321,6 +321,14 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('[data-cz2-lesson-answer="0"]').click();
       const completed=await page.evaluate(()=>JSON.parse(localStorage.getItem("mindlessly1")).czLearningV2.completedLessons);
       assert.ok(completed.includes("A1-0"),"A correctly completed lesson must be stored in the shared local learning state");
+      await page.locator('[data-cz2-action="back"]').first().click();
+      await page.locator('[data-cz2-lesson="A1-1"]').click();
+      await page.locator('[data-cz2-lesson-answer="0"]').click();
+      await page.locator('[data-cz2-action="back"]').first().click();
+      await page.locator('[data-cz2-lesson="A1-2"]').click();
+      await page.locator('[data-cz2-lesson-answer="0"]').click();
+      await page.locator('[data-cz2-action="back"]').first().click();
+      assert.equal(await page.locator('[data-cz2-lesson="A2-0"]').evaluate(el=>el.classList.contains("cz2-locked")),false,"Completing all lessons at the placement level should unlock the next course level");
     });
     await t.test("Czech free mixed practice gives feedback and advances",async()=>{
       await page.locator('[data-cz2-tab="practice"]').click();
