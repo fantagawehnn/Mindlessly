@@ -330,6 +330,21 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('[data-cz2-action="back"]').first().click();
       assert.equal(await page.locator('[data-cz2-lesson="A2-0"]').evaluate(el=>el.classList.contains("cz2-locked")),false,"Completing all lessons at the placement level should unlock the next course level");
     });
+    await t.test("Czech course lessons enter spaced repetition and reschedule after active recall",async()=>{
+      await page.evaluate(()=>{
+        const state=JSON.parse(localStorage.getItem("mindlessly1"));
+        assert.ok(state.czLearningV2.lessonReviews["A1-0"],"A completed course lesson must receive a review schedule");
+        state.czLearningV2.lessonReviews["A1-0"].dueAt=Date.now()-1000;
+        localStorage.setItem("mindlessly1",JSON.stringify(state));
+      });
+      await page.locator('[data-cz2-tab="home"]').click();
+      await page.locator('[data-cz2-action="reviewStart"]').first().click();
+      await page.locator('[data-cz2-action="reviewReveal"]').click();
+      await page.locator('[data-cz2-rating="good"]').click();
+      const review=await page.evaluate(()=>JSON.parse(localStorage.getItem("mindlessly1")).czLearningV2.lessonReviews["A1-0"]);
+      assert.ok(review.dueAt>Date.now(),"A successful review must move the due date into the future");
+      assert.equal(review.lastRating,"good");
+    });
     await t.test("Czech free mixed practice gives feedback and advances",async()=>{
       await page.locator('[data-cz2-tab="practice"]').click();
       await page.locator('[data-cz2-action="mixed"]').click();
