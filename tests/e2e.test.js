@@ -443,7 +443,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Grundlagenprüfung"}).waitFor();
       await page.locator('button[data-u="home"]').click();
       const importedProject=page.locator(".ls-study-project").filter({hasText:"Import-Testmodul"});
-      await importedProject.locator('[data-learning-action="open-project"]').click();
+      await importedProject.click();
       await page.getByRole("heading",{name:"Grundlagenprüfung"}).waitFor();
       assert.equal(await page.locator('[data-learning-action="study-exam"][data-exam="exam-1"]').count(),1,"The imported exam should be available after reopening the project");
       await page.locator('[data-learning-action="study-exam"][data-exam="exam-1"]').click();
