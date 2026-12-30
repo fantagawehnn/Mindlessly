@@ -207,7 +207,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator(".learning-studio").waitFor();
       assert.equal(await page.locator(".subnav").count(),0,"The Learning Studio overview should not add a second navigation row");
-      for(const label of ["Lernen","Klausuren","Wiederholungen","Abgaben","Lernbereiche"]) await page.getByRole("heading",{name:label}).waitFor();
+      await page.locator(".ls-feed-section-head").first().waitFor();
+      assert.deepEqual((await page.locator(".ls-feed-section-head h2").allTextContents()).map(x=>x.trim()),["Klausuren","Wiederholungen","Abgaben","Lernbereiche"]);
       await page.locator(".ls-feed-area-language").click();
       await page.locator(".cz-hub-progress").waitFor();
       await page.locator('#nav button[data-route="Lernen"]').click();
@@ -312,7 +313,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#library-clear").click();
       await page.locator("#library-knowledge-list .library-title-item").filter({hasText:"E2E Testbuch"}).waitFor();
       await page.locator("#library-search").fill("Testbuch");
-      await page.getByRole("article").filter({hasText:"E2E Testbuch"}).locator("[data-kedit]").click();await page.locator("#ktitle").fill("E2E Testbuch bearbeitet");
+      await page.getByRole("article").filter({hasText:"E2E Testbuch"}).locator("[data-kedit]").first().click();await page.locator("#ktitle").fill("E2E Testbuch bearbeitet");
       await page.locator("#kform button[type=submit]").click();await page.locator("#library-knowledge-list .library-title-item").filter({hasText:"E2E Testbuch bearbeitet"}).waitFor();
       const testEntry=page.locator("#library-knowledge-list .library-title-item").filter({hasText:"E2E Testbuch bearbeitet"});page.once("dialog",dialog=>dialog.accept());await testEntry.getByLabel("Löschen").click();
       await testEntry.waitFor({state:"detached"});
@@ -348,10 +349,11 @@ test("Mindlessly browser end-to-end",async t=>{
     await t.test("study project creation and deletion",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator(".ls-feed-area-study").click();
+      const studyHome=page.locator('[data-u="home"]');if(await studyHome.count())await studyHome.click();
       await page.locator('[data-learning-action="create-project-open"]').click();
       await page.locator("#ls-create-name").fill("Browser-Testprojekt");
       await page.locator("#ls-create-form button[type=submit]").click();
-      await page.locator(".ls-study-project").filter({hasText:"Browser-Testprojekt"}).waitFor();
+      await page.getByRole("heading",{name:"Browser-Testprojekt"}).waitFor();
       assert.equal(await page.locator("#up").count(),1,"Study document upload must be available");
       await page.locator('[data-u="drop"]').click();await page.locator('[data-u="drop"]').click();
       await page.locator(".ls-study-project").filter({hasText:"Browser-Testprojekt"}).waitFor({state:"detached"});
