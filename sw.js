@@ -1,4 +1,4 @@
-// Mindlessly service worker v38
+// Mindlessly service worker v44
 const CORE=["./","index.html","manifest.json","icon.png","icon192.png","maskable.png","lib/InstrumentSans-Bold.ttf","lib/InstrumentSans-Regular.ttf","lib/YoungSerif-Regular.ttf","lib/jszip.min.js","lib/pdf.min.mjs","lib/pdf.worker.min.mjs","lib/discover.js","lib/learning-studio.js","lib/learning-process-redesign.js","lib/profile-redesign.js","lib/czech-learning.js","lib/design-evolution-v2.js","lib/experience-design-v3.js","lib/social-knowledge-design-v4.js","lib/start-feed-design-v5.js","lib/start-book-placeholder.js","lib/learning-overview-v6.js"];
 const VERSION="mindlessly-v44-learning-overview";
 self.addEventListener("install",event=>event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
