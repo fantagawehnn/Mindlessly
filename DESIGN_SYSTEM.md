@@ -45,3 +45,11 @@ Neutral surfaces dominate. Violet, crimson and blue are used for focused labels,
 - Preserve existing navigation, local-first data, offline behavior, imports, exports and learning workflows.
 - Save and like actions remain available; no comments, public profiles or follower mechanics.
 - Mobile-first, responsive desktop expansion, reduced-motion support and visible focus states.
+
+
+## Learning overview
+- Keep the Lernen landing view as a single-column, content-first feed with a maximum width of 640 px.
+- Surface upcoming exams and assignment deadlines from existing study records, followed by due study/Czech reviews and compact project progress.
+- Provide quick actions to create an exam project and add an assignment without introducing a second data store.
+- Studium remains an integrated workspace within Lernen; Czech remains a distinct language-course subpage.
+- Use neutral surfaces and restrained violet/crimson/blue accents. Preserve the shared Manrope/DM Sans typography, mobile-first spacing, accessible controls and reduced-motion behavior.
