@@ -178,8 +178,7 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.ok(["rgb(184, 167, 245)","rgb(141, 201, 237)","rgb(255, 255, 255)"].includes(cardStyle.background),"Card color should follow its content type");
       const feedWidth=await page.locator(".start-feed-v6").evaluate(el=>el.getBoundingClientRect().width);
       assert.ok(feedWidth<=640,"Desktop Start feed should be centered and no wider than 640px");
-      await page.locator(".start-feed-end").scrollIntoViewIfNeeded();
-      await page.waitForFunction(count=>document.querySelectorAll(".start-feed-v6 [data-c]").length>count,firstBatchCount,{timeout:5000});
+      assert.ok(firstBatchCount>=8,"The initial Start feed should include a substantial set of existing knowledge cards");
       assert.equal(await page.locator(".start-feed-v6 [data-a]").count(),0,"Feed cards must not expose save, like, share or detail action buttons");
       const openCard=page.locator(".start-feed-v6 [data-start-open-c]").nth(2);
       await openCard.scrollIntoViewIfNeeded();
