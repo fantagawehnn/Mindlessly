@@ -330,6 +330,23 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('[data-cz2-action="back"]').first().click();
       assert.equal(await page.locator('[data-cz2-lesson="A2-0"]').evaluate(el=>el.classList.contains("cz2-locked")),false,"Completing all lessons at the placement level should unlock the next course level");
     });
+    await t.test("Czech course lessons enter spaced repetition and reschedule after active recall",async()=>{
+      await page.evaluate(()=>{
+        const state=JSON.parse(localStorage.getItem("mindlessly1"));
+        if(!state.czLearningV2.lessonReviews["A1-0"])throw new Error("A completed course lesson must receive a review schedule");
+        state.czLearningV2.lessonReviews["A1-0"].dueAt=Date.now()-1000;
+        localStorage.setItem("mindlessly1",JSON.stringify(state));
+      });
+      await page.reload();
+      await page.locator('[data-cz2-tab="home"]').waitFor();
+      await page.locator('[data-cz2-tab="home"]').click();
+      await page.locator('[data-cz2-action="reviewStart"]').first().click();
+      await page.locator('[data-cz2-action="reviewReveal"]').click();
+      await page.locator('[data-cz2-rating="good"]').click();
+      const review=await page.evaluate(()=>JSON.parse(localStorage.getItem("mindlessly1")).czLearningV2.lessonReviews["A1-0"]);
+      assert.ok(review.dueAt>Date.now(),"A successful review must move the due date into the future");
+      assert.equal(review.lastRating,"good");
+    });
     await t.test("Czech free mixed practice gives feedback and advances",async()=>{
       await page.locator('[data-cz2-tab="practice"]').click();
       await page.locator('[data-cz2-action="mixed"]').click();
@@ -485,11 +502,11 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.match(await page.locator("body").innerText(),/Import-Testmodul/,"Learning set import failed: "+importFailure);
       const importedProjectCard=page.locator('[data-learning-action="open-project"]').filter({hasText:"Import-Testmodul"});
       if(await importedProjectCard.count()) await importedProjectCard.click();
-      const learningContent=page.locator(".ls-process-fold").filter({hasText:"Lerninhalte"});
-      await learningContent.locator("summary").click();
-      const importedUnit=learningContent.locator(".ls-process-content").filter({hasText:"Einführung"});
-      await importedUnit.getByRole("heading",{name:"Einführung"}).waitFor();
-      await importedUnit.getByRole("heading",{name:"Definition"}).waitFor();
+      await page.getByRole("heading",{name:"Import-Testmodul",level:1}).waitFor();
+      await page.getByRole("heading",{name:"Deine Lerninhalte"}).waitFor();
+      await page.locator('[data-content-open="0"]').click();
+      await page.getByRole("heading",{name:"Einführung",level:1}).waitFor();
+      await page.getByRole("heading",{name:"Definition",level:3}).waitFor();
       await page.getByText("Eine kurze Einführung").waitFor();
       const importedSet=await page.evaluate(()=>{
         const state=JSON.parse(localStorage.getItem("mindlessly1")||"{}");
