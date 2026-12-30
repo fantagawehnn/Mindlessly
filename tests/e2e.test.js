@@ -337,6 +337,8 @@ test("Mindlessly browser end-to-end",async t=>{
         state.czLearningV2.lessonReviews["A1-0"].dueAt=Date.now()-1000;
         localStorage.setItem("mindlessly1",JSON.stringify(state));
       });
+      await page.reload();
+      await page.locator('[data-cz2-tab="home"]').waitFor();
       await page.locator('[data-cz2-tab="home"]').click();
       await page.locator('[data-cz2-action="reviewStart"]').first().click();
       await page.locator('[data-cz2-action="reviewReveal"]').click();
