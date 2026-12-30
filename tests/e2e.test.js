@@ -502,11 +502,11 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.match(await page.locator("body").innerText(),/Import-Testmodul/,"Learning set import failed: "+importFailure);
       const importedProjectCard=page.locator('[data-learning-action="open-project"]').filter({hasText:"Import-Testmodul"});
       if(await importedProjectCard.count()) await importedProjectCard.click();
-      await page.getByRole("heading",{name:"Dein importiertes Lernset"}).waitFor();
-      await page.getByRole("heading",{name:"Lerninhalte"}).waitFor();
-      const importedUnit=page.locator(".ls-import-content").filter({hasText:"Einführung"});
-      await importedUnit.getByRole("heading",{name:"Einführung"}).waitFor();
-      await importedUnit.getByRole("heading",{name:"Definition"}).waitFor();
+      await page.getByRole("heading",{name:"Import-Testmodul",level:1}).waitFor();
+      await page.getByRole("heading",{name:"Deine Lerninhalte"}).waitFor();
+      await page.locator('[data-content-open="0"]').click();
+      await page.getByRole("heading",{name:"Einführung",level:1}).waitFor();
+      await page.getByRole("heading",{name:"Definition",level:3}).waitFor();
       await page.getByText("Eine kurze Einführung").waitFor();
       const importedSet=await page.evaluate(()=>{
         const state=JSON.parse(localStorage.getItem("mindlessly1")||"{}");
