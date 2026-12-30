@@ -7,6 +7,7 @@ import { join } from "node:path";
 const root = process.cwd();
 const html = readFileSync(join(root, "index.html"), "utf8");
 const sw = readFileSync(join(root, "sw.js"), "utf8");
+const library = readFileSync(join(root, "lib/library-visual-v1.js"), "utf8");
 const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
 
 function mainInlineScript(source) {
@@ -289,4 +290,17 @@ test("Learning overview v6 keeps study planning integrated and Czech as its own 
   assert.ok(overview.includes("#172b3a"));
   assert.ok(overview.includes("Young Serif"));
   assert.ok(overview.includes("Instrument Sans"));
+});
+
+test("visual library uses shared design tokens and persistent multi-collection assignments", () => {
+  assert.ok(html.includes('lib/library-visual-v1.js'));
+  assert.ok(sw.includes('"lib/library-visual-v1.js"'));
+  assert.doesNotThrow(() => new vm.Script(library, {filename:"library-visual-v1.js"}));
+  assert.match(library, /S\.libraryCollections = Array\.isArray/);
+  assert.match(library, /S\.libraryAssignments/);
+  assert.match(library, /data-library-assignment/);
+  assert.match(library, /data-library-view="recent"/);
+  assert.match(library, /library-masonry/);
+  assert.match(library, /library-collection-form/);
+  assert.match(library, /librarySavedAt/);
 });
