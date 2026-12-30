@@ -281,7 +281,7 @@ test("Start uses the semantic Today discovered feed without the old overview", (
   assert.match(sw, /mindlessly-v44-today-discovered-start/);
   assert.doesNotThrow(() => new vm.Script(startFeedV6, {filename:"lib/start-feed-redesign-v6.js"}));
   assert.doesNotMatch(experienceV3, /function startOverview/);
-  assert.match(startFeedV6, /window\\.renderUnifiedHomeFeed=renderUnifiedHomeFeed/);
+  assert.match(startFeedV6, /window\.renderUnifiedHomeFeed=renderUnifiedHomeFeed/);
   assert.match(startFeedV6, /data-start-study-reveal/);
   assert.match(startFeedV6, /Nochmal/);
   assert.match(startFeedV6, /Gewusst/);
