@@ -2631,6 +2631,7 @@ function renderUnifiedDiscoverArchive(){
 }
 const discoverScroll={feed:0,archive:0};
 function showUnifiedDiscover(options={}){
+ document.body.classList.remove('immersive-feed');
  if(activeView&&activeView!=='Entdecken')viewScroll[activeView]=m.scrollTop;
  $('pop').hidden=true;obs?.disconnect();activeView='Entdecken';
  [...$('nav').querySelectorAll('[data-route]')].forEach(b=>{const on=b.dataset.route==='Entdecken';b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
