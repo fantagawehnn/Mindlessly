@@ -173,8 +173,7 @@ test("Mindlessly browser end-to-end",async t=>{
       const firstStory=await page.locator(".home-learning-feed section[data-c]").first().evaluate(el=>({height:el.getBoundingClientRect().height,feed:document.querySelector("#m").clientHeight}));
       assert.ok(Math.abs(firstStory.height-firstStory.feed)<2,"Each knowledge post should occupy one full feed viewport");
       await page.locator('#nav button[data-route="Entdecken"]').click();
-      await page.locator('[data-discover-mode="archive"]').click();
-      await page.locator(".md-topic-grid").waitFor();
+      await openDiscoverArchive(page);
       for(const topic of ["Magazin","Sport","Bücher","Wissen"])await page.locator('[data-topic="'+topic+'"]').waitFor();
       assert.equal(await page.locator(".home-word-card").count(),0,"The daily word must not be duplicated in Discover");
       await page.locator('#discover-root .md-topic-tile[data-topic="Sport"]').click();
@@ -209,7 +208,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Test Book"}).waitFor();
       await context.setOffline(true);
       await page.locator("#discover-root .md-back").first().click();
-      await page.locator('[data-topic="Bücher"]').click();
+      await page.locator('#discover-root .md-topic-tile[data-topic="Bücher"]').click();
       await page.getByRole("heading",{name:"Die 1%-Methode"}).waitFor();
       await context.setOffline(false);
       await page.locator('#nav button[data-route="Sammlung"]').click();
@@ -240,7 +239,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('[data-discover-mode="archive"]').click();
       await page.locator(".md-topic-grid").waitFor();
       assert.equal(await page.locator(".home-word-card").count(),0);
-      await page.locator('[data-topic="Sport"]').click();
+      await page.locator('#discover-root .md-topic-tile[data-topic="Sport"]').click();
       assert.equal(await page.locator(".home-word-card").count(),0);
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('#nav button[data-route="Lernen"]').click();
