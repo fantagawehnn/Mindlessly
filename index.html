@@ -1305,7 +1305,7 @@ if(B.czMixed&&(!S.czMixed||newer))S.czMixed=B.czMixed;
 const localCz=S.czLearningV2||{},backupCz=B.czLearningV2||{},mergeProgress=(a={},b={},stamp)=>{const out={...(a||{})};for(const[k,v]of Object.entries(b||{}))if(!out[k]||stamp(v)>=stamp(out[k]))out[k]=v;return out;};
 const czAnswers=mergeProgress(newer?localCz.lessonAnswers:backupCz.lessonAnswers,newer?backupCz.lessonAnswers:localCz.lessonAnswers,x=>Number(x?.at)||0);
 const czReviews=mergeProgress(newer?localCz.lessonReviews:backupCz.lessonReviews,newer?backupCz.lessonReviews:localCz.lessonReviews,x=>Number(x?.lastReviewedAt||x?.dueAt)||0);
-const czPlacement=mergeProgress(newer?{placement:localCz.placement}:{placement:backupCz.placement},newer?{placement:backupCz.placement}:{placement:localCz.placement},x=>Number(x?.placement?.completedAt)||0).placement||null;
+const czPlacement=mergeProgress(newer?{placement:localCz.placement}:{placement:backupCz.placement},newer?{placement:backupCz.placement}:{placement:localCz.placement},x=>Number(x?.completedAt)||0).placement||null;
 const czStats={...(newer?backupCz.skillStats:localCz.skillStats),...(newer?localCz.skillStats:backupCz.skillStats)};
 const czAssessment=newer?(localCz.assessment||backupCz.assessment):(backupCz.assessment||localCz.assessment);
 S.czLearningV2={...(newer?backupCz:localCz),...(newer?localCz:backupCz),screen:'home',assessment:czAssessment||null,placement:czPlacement,completedLessons:[...new Set([...(localCz.completedLessons||[]),...(backupCz.completedLessons||[])])],lessonAnswers:czAnswers,lessonReviews:czReviews,reviewSession:null,skillStats:czStats,selectedLesson:null,mixedPractice:null};
