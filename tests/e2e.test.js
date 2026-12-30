@@ -38,6 +38,11 @@ async function freshPage(){
   await page.waitForFunction(()=>window.pdfjsLib?.getDocument);
   return{context,page,errors};
 }
+async function openDiscoverArchive(page){
+  await page.waitForFunction(()=>!!document.querySelector("#discover-root .md-topic-grid")||!!document.querySelector('[data-discover-mode="archive"]'),null,{timeout:10000});
+  if(await page.locator("#discover-root .md-topic-grid").count()===0)await page.locator('[data-discover-mode="archive"]').click();
+  await page.locator("#discover-root .md-topic-grid").waitFor();
+}
 function makePdf(){
   const stream="BT /F1 18 Tf 20 100 Td (Mindlessly PDF smoke test) Tj ET";
   const objects=["<< /Type /Catalog /Pages 2 0 R >>","<< /Type /Pages /Kids [3 0 R] /Count 1 >>","<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 144] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",`<< /Length ${Buffer.byteLength(stream)} >>\nstream\n${stream}\nendstream`];
@@ -172,18 +177,18 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator(".md-topic-grid").waitFor();
       for(const topic of ["Magazin","Sport","Bücher","Wissen"])await page.locator('[data-topic="'+topic+'"]').waitFor();
       assert.equal(await page.locator(".home-word-card").count(),0,"The daily word must not be duplicated in Discover");
-      await page.locator('[data-topic="Sport"]').click();
+      await page.locator('#discover-root .md-topic-tile[data-topic="Sport"]').click();
       await page.getByRole("heading",{name:"Sport",exact:true}).waitFor();
       await page.locator("#discover-root .md-feed-stream").waitFor();
       await page.locator("#discover-root .md-back").first().click();
-      await page.locator('[data-topic="Bücher"]').click();
+      await page.locator('#discover-root .md-topic-tile[data-topic="Bücher"]').click();
       await page.locator(".md-book-list .md-book").first().waitFor();
       await page.locator('[data-book-search]').fill("Test Book");
       await page.locator('[data-book-go]').click();
       await page.getByRole("heading",{name:"Test Book"}).waitFor();
       await page.locator('[data-save="ol--works-OL123W"]').first().click();
       await page.locator("#discover-root .md-back").first().click();
-      await page.locator('[data-topic="Magazin"]').click();
+      await page.locator('#discover-root .md-topic-tile[data-topic="Magazin"]').click();
       await page.locator('[data-search]').fill("Superkompensation");
       await page.locator('[data-search-go]').click();
       await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
@@ -390,9 +395,8 @@ test("Mindlessly browser end-to-end",async t=>{
     });
     await t.test("topic content and saved items connect to the personal library",async()=>{
       await page.locator('#nav button[data-route="Entdecken"]').click();
-            await page.locator('[data-discover-mode="archive"]').click();
-      await page.locator(".md-topic-grid").waitFor();
-      await page.locator('[data-topic="Wissen"]').click();
+      await openDiscoverArchive(page);
+      await page.locator('#discover-root .md-topic-tile[data-topic="Wissen"]').click();
       await page.locator('#discover-root [data-save="imp-01"]').click();
       await page.locator("#discover-root .md-back").first().click();
       await page.locator('[data-topic="Bücher"]').click();
