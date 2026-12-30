@@ -2281,34 +2281,35 @@ function feedKnowledgeCard(item,index){
  return feedFormatCard(item,'knowledge');
 }
 function feedQuizCard(question){return discoverFeedGrammarQuestion(question);}
+function feedPickSlots(total,count,minGap=1){
+ const candidates=Array.from({length:total},(_,i)=>i+1).sort(()=>Math.random()-.5),chosen=[];
+ for(const slot of candidates){if(chosen.every(value=>Math.abs(value-slot)>minGap)){chosen.push(slot);if(chosen.length>=count)break;}}
+ for(const slot of candidates){if(chosen.length>=count)break;if(!chosen.includes(slot))chosen.push(slot);}
+ return chosen.sort((a,b)=>a-b);
+}
+function appendHomeFeedContent(cards,quizPool,knowledge=[]){
+ const blocks=[],studyCount=Math.min(homeStudyLimit,homeStudyQueue.length);
+ const eventTypes=[...Array(studyCount).fill('study'),...(quizPool.length?['quiz']:[])].sort(()=>Math.random()-.5);
+ const eventSlots=feedPickSlots(cards.length,eventTypes.length,1),knowledgeSlots=feedPickSlots(cards.length,Math.min(knowledge.length,1),2);
+ let extraIndex=0;
+ cards.forEach((card,index)=>{
+  const position=index+1;blocks.push(feedKnowledgeCard(card,index));
+  const event=eventSlots.indexOf(position);
+  if(event>=0){if(eventTypes[event]==='study'){const review=nextHomeStudyReview();if(review){blocks.push(review);homeStudyInserted++;}}
+   else{const q=quizPool[homeFeedGrammarIndex++%quizPool.length];blocks.push(feedQuizCard(q));}}
+  if(knowledgeSlots.includes(position)&&extraIndex<knowledge.length)blocks.push(homeKnowledgeStory(knowledge[extraIndex++]));
+ });
+ while(extraIndex<knowledge.length)blocks.push(homeKnowledgeStory(knowledge[extraIndex++]));
+ return blocks.join('');
+}
 function renderUnifiedHomeFeed(){
- const cards=order().filter(c=>!S.no[c.i]&&S.weight[c.t]!==0);
- homeFeedRecent=cards.slice(-8).map(c=>c.i);
- const approvedStudyCards=Y.cards.filter(c=>c.ok);
- const cutoff=new Date(Date.now()-14*DAY).toLocaleDateString('sv');
- const activeStudyDays=new Set(approvedStudyCards.flatMap(card=>{
-  const state=Y.st[card.id]||{};
-  return (Array.isArray(state.activityDays)?state.activityDays:state.days||[]).filter(day=>day>=cutoff);
- }));
- // Das Feed-Lernpensum folgt deiner tatsächlichen Aktivität der letzten 14 Tage.
- // Nach einer Pause gibt es einen kleinen Wiedereinstieg statt eines Rückstands.
+ const cards=order().filter(c=>!S.no[c.i]&&S.weight[c.t]!==0),initial=cards.slice(0,8);
+ homeFeedRecent=initial.map(c=>c.i);
+ const approvedStudyCards=Y.cards.filter(c=>c.ok),cutoff=new Date(Date.now()-14*DAY).toLocaleDateString('sv');
+ const activeStudyDays=new Set(approvedStudyCards.flatMap(card=>{const state=Y.st[card.id]||{};return(Array.isArray(state.activityDays)?state.activityDays:state.days||[]).filter(day=>day>=cutoff)}));
  homeStudyLimit=activeStudyDays.size>=6?3:activeStudyDays.size>=2?2:1;
- const score=(card,includeOverdue=true)=>{
-  const project=Y.projects.find(p=>p.id===card.p),days=daysTo(project||{});
-  const urgency=days==null||days<0?0:days===0?1:Math.max(0,60-days)/60;
-  const overdue=includeOverdue?Math.max(0,Date.now()-(Y.st[card.id]?.due||Date.now()))/DAY:0;
-  return overdue*2+urgency*3+(4-status(card));
- };
- const diversify=items=>{
-  const pool=[...items],chosen=[],used=new Set();
-  while(pool.length&&chosen.length<homeStudyLimit){
-   let index=pool.findIndex(card=>!used.has(String(card.p)+'::'+String(card.ch||'Allgemein')));
-   if(index<0)index=0;
-   const card=pool.splice(index,1)[0];
-   chosen.push(card);used.add(String(card.p)+'::'+String(card.ch||'Allgemein'));
-  }
-  return chosen;
- };
+ const score=(card,includeOverdue=true)=>{const project=Y.projects.find(p=>p.id===card.p),days=daysTo(project||{}),urgency=days==null||days<0?0:days===0?1:Math.max(0,60-days)/60,overdue=includeOverdue?Math.max(0,Date.now()-(Y.st[card.id]?.due||Date.now()))/DAY:0;return overdue*2+urgency*3+(4-status(card));};
+ const diversify=items=>{const pool=[...items],chosen=[],used=new Set();while(pool.length&&chosen.length<homeStudyLimit){let at=pool.findIndex(card=>!used.has(String(card.p)+'::'+String(card.ch||'Allgemein')));if(at<0)at=0;const card=pool.splice(at,1)[0];chosen.push(card);used.add(String(card.p)+'::'+String(card.ch||'Allgemein'));}return chosen;};
  const weakTopics=studyTopicInsights(approvedStudyCards),weakTopicKeys=new Set(weakTopics.map(topic=>String(topic.projectId)+'::'+String(topic.topic)));
  const dueStudyCards=approvedStudyCards.filter(isDue).sort((a,b)=>score(b)-score(a));
  const targetedCards=approvedStudyCards.filter(card=>!isDue(card)&&weakTopicKeys.has(String(card.p)+'::'+String(card.ch||'Allgemein'))).sort((a,b)=>score(b,false)-score(a,false));
@@ -2316,51 +2317,17 @@ function renderUnifiedHomeFeed(){
  const selectedDue=diversify(dueStudyCards),slots=Math.max(0,homeStudyLimit-selectedDue.length),selectedTargeted=diversify(targetedCards).slice(0,slots);
  homeStudyTargetIds=new Set(selectedTargeted.map(card=>card.id));
  homeStudyQueue=[...selectedDue,...selectedTargeted,...diversify(exploratoryCards).slice(0,Math.max(0,slots-selectedTargeted.length))];
- homeStudyIndex=0;
- homeStudyInserted=0;
- homeFeedGrammarIndex=0;
- const grammar=czGrammarQuestions.filter(q=>!S.czGrammar?.answers?.[q.id]);
- const quizPool=grammar.length?grammar:czGrammarQuestions;
+ homeStudyIndex=0;homeStudyInserted=0;homeFeedGrammarIndex=0;
+ const grammar=czGrammarQuestions.filter(q=>!S.czGrammar?.answers?.[q.id]),quizPool=grammar.length?grammar:czGrammarQuestions;
  const knowledge=kItems().filter(x=>['book','article','impulse'].includes(x.type));
- const blocks=[];
- let extraIndex=0;
- cards.forEach((c,index)=>{
-  blocks.push(feedKnowledgeCard(c,index));
-  if((index+1)%3===0&&quizPool.length){
-   const q=quizPool[homeFeedGrammarIndex++%quizPool.length];
-   blocks.push(feedQuizCard(q));
-  }
-  if([3,7,11].includes(index+1)){const review=nextHomeStudyReview();if(review){blocks.push(review);homeStudyInserted++;}}
-  if((index+1)%5===0&&extraIndex<knowledge.length)blocks.push(homeKnowledgeStory(knowledge[extraIndex++]));
- });
- while(extraIndex<knowledge.length)blocks.push(homeKnowledgeStory(knowledge[extraIndex++]));
- while(homeStudyInserted<homeStudyLimit){const review=nextHomeStudyReview();if(!review)break;blocks.push(review);homeStudyInserted++;}
- return '<div class="discover-feed home-learning-feed">'+blocks.join('')+
-  '<div class="home-feed-end"><button type="button" data-home-refresh aria-label="Feed neu mischen" title="Feed neu mischen">↻</button></div></div>';
+ return '<div class="discover-feed home-learning-feed">'+appendHomeFeedContent(initial,quizPool,knowledge)+'<div class="home-feed-end"><button type="button" data-home-refresh aria-label="Feed neu mischen" title="Feed neu mischen">↻</button></div></div>';
 }
 function appendHomeFeedBatch(){
- const feed=m.querySelector('.home-learning-feed'),sentinel=feed?.querySelector('.home-feed-end');
- if(!feed||!sentinel)return;
- const recent=new Set(homeFeedRecent);
- let next=order().filter(c=>!recent.has(c.i)).slice(0,8);
- if(next.length<8)next=order().slice(0,8);
- if(!next.length)return;
+ const feed=m.querySelector('.home-learning-feed'),sentinel=feed?.querySelector('.home-feed-end');if(!feed||!sentinel)return;
+ const recent=new Set(homeFeedRecent);let next=order().filter(c=>!recent.has(c.i)).slice(0,8);if(next.length<8)next=order().slice(0,8);if(!next.length)return;
  homeFeedRecent=[...homeFeedRecent,...next.map(c=>c.i)].slice(-8);
- const grammar=czGrammarQuestions.filter(q=>!S.czGrammar?.answers?.[q.id]);
- const quizPool=grammar.length?grammar:czGrammarQuestions;
- let html='';
- homeStudyInserted=0;
- next.forEach((c,index)=>{
-  html+=feedKnowledgeCard(c,index);
-  if([3,7,11].includes(index+1)&&homeStudyInserted<homeStudyLimit){const review=nextHomeStudyReview();if(review){html+=review;homeStudyInserted++;}}
-  if((index+1)%3===0&&quizPool.length){
-   const q=quizPool[homeFeedGrammarIndex++%quizPool.length];
-   html+=feedQuizCard(q);
-  }
- });
- while(homeStudyInserted<homeStudyLimit){const review=nextHomeStudyReview();if(!review)break;html+=review;homeStudyInserted++;}
- sentinel.insertAdjacentHTML('beforebegin',html);
- loadFeedImages();
+ const grammar=czGrammarQuestions.filter(q=>!S.czGrammar?.answers?.[q.id]),quizPool=grammar.length?grammar:czGrammarQuestions;
+ homeStudyInserted=0;sentinel.insertAdjacentHTML('beforebegin',appendHomeFeedContent(next,quizPool));loadFeedImages();
 }
 function watchHomeFeedEnd(){
  homeFeedMoreObserver?.disconnect();
@@ -2788,4 +2755,4 @@ views.Ich=renderProfileHub;
 
 hd();let initialView='Feed';try{const candidate=decodeURIComponent(location.hash.slice(1));if(views[candidate])initialView=candidate}catch{}show(initialView,{replace:true});
 </script><script src="lib/discover.js"></script><script src="lib/learning-studio.js"></script><script src="lib/learning-process-redesign.js"></script><script src="lib/profile-redesign.js"></script><script src="lib/czech-learning.js"></script><script src="lib/design-evolution-v2.js"></script><script src="lib/experience-design-v3.js"></script>
-<script src="lib/social-knowledge-design-v4.js"></script></body></html>
+<script src="lib/social-knowledge-design-v4.js"></script><script src="lib/start-feed-design-v5.js"></script></body></html>
