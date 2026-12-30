@@ -275,6 +275,7 @@ test("Start feed uses compact teasers and keeps full content in Entdecken", () =
 
 test("Start uses the semantic Today discovered feed without the old overview", () => {
   assert.ok(html.includes('lib/start-feed-redesign-v6.js'));
+  assert.doesNotMatch(html, /lib\/start-book-placeholder\.js/);
   assert.ok(sw.includes('"lib/start-feed-redesign-v6.js"'));
   assert.match(sw, /mindlessly-v44-today-discovered-start/);
   assert.doesNotThrow(() => new vm.Script(startFeedV6, {filename:"lib/start-feed-redesign-v6.js"}));
