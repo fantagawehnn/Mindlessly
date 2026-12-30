@@ -1,8 +1,8 @@
 # Mindlessly — Design Guide
 
-**Version:** 1.0  
+**Version:** 1.1  
 **Status:** Verbindliche Gestaltungsgrundlage für neue und bestehende UI-Arbeiten  
-**Referenz:** `design idea/mindlessly_design_evolution_2_0_25_feed_karten_lernstudio_studio_profil (2).html` und `lib/design-evolution-v2.js`
+**Referenz:** `design idea/mindlessly_discovery_lernen.html`, `lib/design-evolution-v2.js` und `lib/experience-design-v3.js`
 
 ## 1. Gestaltungsziel
 
@@ -66,53 +66,45 @@ Farbige Statusflächen müssen weiterhin ausreichenden Textkontrast besitzen. Fa
 - Icons sind einfach, konsistent und visuell gleich gewichtet. Beschriftungen bleiben kurz.
 - Suchfunktionen werden über ein klar erkennbares Lupen-Icon erreichbar; Suche soll möglichst inline oder als bewusst gestaltete Suchansicht erscheinen, nicht als unerwartetes Browser-Popup.
 
-## 5. Start — Hauptfeed
+## 5. Start — Tagesübersicht
 
-Der Startbereich ist ein **vertikaler, inhaltszentrierter Scroll-Feed**. Er ist kein Dashboard aus vielen gleichartigen Kacheln.
+Start ist eine kompakte persönliche Übersicht, kein Content-Feed und kein klassisches Dashboard mit vielen gleichartigen Kennzahlen.
 
-### Primäre Feed-Karten
-- Eine Hauptkarte nimmt auf Mobilgeräten grundsätzlich den verfügbaren Bildschirmraum ein (abzüglich Navigation und Safe Areas).
-- Scrollen führt klar und ruhig zur nächsten Karte; für den immersiven Feed ist vertikales Scroll-Snapping vorgesehen.
-- Bild oder grafische Fläche bildet den Hintergrund. Ein dunkler, ausreichend starker Verlauf stellt Lesbarkeit sicher.
-- Titel steht im oberen bis mittleren Bereich der Karte — niemals ausschließlich am unteren Rand.
-- Ein kurzer Lead und der wichtigste Inhalt folgen in einer klaren Textzone.
-- Die rechte Aktionsleiste bündelt passende Aktionen wie Speichern, Reaktion oder Teilen. Sie darf den Text nicht überdecken.
-- Kategorie/Format wird über ein kleines Tag kenntlich gemacht.
-- Die Karte muss auch ohne Bild durch Farbfläche, Typografie und grafische Gestaltung hochwertig wirken.
+- Begrüßung und Datum ruhig und knapp halten.
+- „Anstehend“ besteht aus kleinen Karten nebeneinander: Klausuren, Abgaben und fällige Wiederholungen. Jede Karte zeigt Zahl und nächsten relevanten Eintrag.
+- Aufgaben sollen schnell scannbar sein; auf kleinen Displays drei kompakte Karten nebeneinander, ohne abgeschnittene Texte.
+- „Neue Inspirationen“ zeigt wenige visuelle Vorschauen aus dem Discovery-Bestand und führt direkt zur passenden Feed-Karte.
+- Kurze Weiterlernen-Einstiege führen in Studium & Organisation sowie Tschechisch.
+- Keine großen Tagesziel-Kacheln, langen Timeline-Listen oder künstlichen Gamification-Blöcke auf Start.
 
-### Unterschiedliche Feed-Formate
-Knowledge-Impulse, Storytelling, Buch-/Artikelinhalte, Quiz, Lernkarten, Tschechisch, Mini-Lektionen, Challenges, Reflexionen, Vergleiche und Fortschrittsinhalte dürfen eigene visuelle Akzente haben. Sie teilen jedoch dieselben Grundregeln für Typografie, Abstände, Kontrast, Navigation und Aktionen.
+## 6. Entdecken — immersiver Wissensfeed
 
-- Quiz: Antwortoptionen als große, gut antippbare Flächen; Feedback erst nach Auswahl, korrekt/falsch nicht nur farblich kennzeichnen.
-- Lernkarte: Vorder- und Rückseite klar unterscheiden; Antwort nicht vor dem aktiven Aufdecken zeigen.
-- Tschechisch: Wörter im Kontext dezent hervorheben; Worterklärung nur nach aktivem Antippen öffnen.
-- Fortschritt: Zahlen und Verläufe visuell darstellen, aber keine Kennzahl ohne nachvollziehbare Datenbasis anzeigen.
-- Zitat/Reflexion: typografisch inszenieren, nicht wie eine gewöhnliche Textkarte behandeln.
+Entdecken ist der zweite Haupttab und der zentrale vertikale Scroll-Feed. Er soll sich wie ein hochwertiger Reels-/Editorial-Feed anfühlen: Inhalte zuerst, App-Chrome zurückhaltend.
 
-### Feed-Inhalte und Priorität
-Der Start-Feed soll Inhalte verschiedener Formate organisch mischen. Wiederholungen und fällige Lerninhalte können eingestreut werden, müssen aber als solche erkennbar sein. Keine künstlich erzeugten Inhalte oder Kennzahlen.
-
-## 6. Entdecken
-
-- Content-first-Aufbau mit einem vertikalen Feed aus Impulsen, Artikeln und Büchern.
-- Inhaltstitel und Kernaussage sind früh sichtbar; Metadaten bleiben sekundär.
-- Die Discovery-Referenz nutzt vollflächige Snap-Slides, Medienhintergrund, Scrim, Format-Tag und rechte Aktionsleiste.
-- Themen und Kategorien folgen als eigener Abschnitt nach dem Content-Feed und dürfen den Feed nicht verdrängen.
-- Suche über Lupen-Icon oben rechts; Suchfeld und Ergebnisse gehören zur Oberfläche und dürfen den Lesefluss nicht unnötig unterbrechen.
-- Buchkarten können Zusammenfassung, Kerngedanken und vorhandene Kapitel anbieten. Kapitel nur anzeigen, wenn echte Kapitelinhalte vorhanden sind.
+### Feed-Prinzip
+- Der Inhalt nutzt nahezu die gesamte verfügbare Bildschirmfläche; keine schmale Kartenliste in einem Dashboard.
+- Der Blick wird zuerst im oberen und anschließend im mittleren Bildschirmbereich geführt. Titel, zentrale Frage und Kernaussage stehen deshalb oben bis mittig, niemals ausschließlich am unteren Rand.
+- Bilder und wissenschaftlich anmutende Visualisierungen sind wichtige Bestandteile. Wenn kein Bild verfügbar ist, wird eine hochwertige typografische oder grafische Fläche verwendet.
+- Unterschiedliche Kartenformate wechseln sich ab: Wissensimpulse, Buch- und Kapitelzusammenfassungen, Magazin-/Forschungsartikel, Infografiken, Quizfragen, aktive Abfragen, Lernkarten und Sprachübungen.
+- Inhalte aus Studium, Tschechisch, Allgemeinwissen und persönlichen Interessengebieten werden organisch gemischt.
+- Quizze und Abfragen sind direkt im Feed bedienbar; Feedback erscheint nach der Antwort.
+- Buchkarten bieten eine sichtbare Aktion zum Öffnen vorhandener Kapitel und Zusammenfassungen. Kapitelinhalte dürfen nicht nur als nicht anklickbare Metadaten erscheinen.
+- Visuelles und auditives Lernen unterstützen: passende Bilder/Diagramme sowie Vorleseaktionen für Textinhalte.
+- Feed-Scrollen bleibt flüssig und vertikal; Snap-Verhalten nur so einsetzen, dass es nicht das Lesen oder Interagieren behindert.
+- Suche und Filter bleiben erreichbar, dürfen aber den Inhalt nicht verdrängen.
 
 ## 7. Lernen / Lernstudio
 
-Die bestehende Informationsarchitektur und Lernlogik bleiben erhalten. Die Gestaltung übernimmt das globale Farbsystem.
+Lernen ist ein eigener Arbeitsbereich und kein zweiter Entertainment-Feed. Die bestehende Anordnung des Lernstudios bleibt die Grundlage.
 
-- Lernfortschritt und fällige Aufgaben sind schnell erfassbar.
-- „Anstehend“-Elemente kompakt und auf Mobilgeräten möglichst nebeneinander bzw. horizontal scrollbar darstellen, wenn Platz knapp ist.
-- Studien- und Sprachlernen visuell unterscheidbar, aber klar als Teil desselben Lernbereichs.
-- Lernprojekte als kompakte, eindeutig beschriftete Projektkarten.
-- Karteikarten mit echter 3D-Flip-Interaktion; Vorder- und Rückseite müssen auch ohne Animation unterscheidbar bleiben.
-- Spaced-Repetition-Antworten erst nach aktivem Aufdecken und anschließender Selbsteinschätzung.
-- Tschechisch-Lernpfad mit klarer Progressionslinie und eindeutigen Zuständen (offen, aktuell, abgeschlossen).
-- Keine neue Lernlogik allein aus Designgründen implementieren.
+- Erste Ansicht: Übersicht mit anstehenden Klausuren, Abgaben und Wiederholungen. Diese drei Dinge müssen unmittelbar erkennbar sein.
+- Danach folgen getrennte Einstiege in „Studium & Organisation“ und „Tschechisch“.
+- Studium & Organisation enthält Lernprojekte, Semesterplanung, Abgaben, Klausurvorbereitung und die vorhandenen Lernwerkzeuge.
+- Tschechisch ist ein vollständiges Sprachlernkonzept mit progressivem Lernpfad, Lektionen, Wortschatz, Grammatik, Hör-/Sprechpraxis, Wiederholungen und Fortschritt.
+- Nutzerinnen und Nutzer können eine Lernmethode auswählen und jederzeit wechseln. Methoden sollen unterschiedliche Lernzugänge abbilden (geführter Lernpfad, Dialog/Alltag, aktiver Wortschatzabruf, freies Training).
+- Die Lernoberfläche soll professionell und motivierend wirken: klare Progression und hochwertige Typografie statt kindlicher Spielmechaniken oder unnötiger XP-Dashboards.
+- Karteikarten, Quizze und Spaced Repetition behalten ihre bestehende Logik. Antworten erst nach aktivem Aufdecken anzeigen und anschließend über die vorhandene Selbsteinschätzung terminieren.
+- Keine neue Lernlogik oder neue Datenquelle allein aus Designgründen implementieren.
 
 ## 8. Bibliothek
 
