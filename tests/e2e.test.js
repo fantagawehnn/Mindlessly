@@ -171,7 +171,8 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.ok(await page.locator(".home-learning-feed .cz").count()>0,"Czech vocabulary should appear inline inside knowledge posts");
       assert.ok(await page.locator(".home-learning-feed img[data-feed-image]").count()>0,"Knowledge posts should include contextual image slots");
       const firstStory=await page.locator(".home-learning-feed section[data-c]").first().evaluate(el=>({height:el.getBoundingClientRect().height,feed:document.querySelector("#m").clientHeight}));
-      assert.ok(Math.abs(firstStory.height-firstStory.feed)<2,"Each knowledge post should occupy one full feed viewport");
+      assert.ok(firstStory.height<firstStory.feed,"Start posts should use natural content height rather than occupying a full viewport");
+      assert.equal(await page.locator("#m").evaluate(el=>getComputedStyle(el).scrollSnapType),"none","Start should scroll naturally without snapping between full-screen posts");
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await openDiscoverArchive(page);
       for(const topic of ["Magazin","Sport","Bücher","Wissen"])await page.locator('#discover-root .md-topic-tile[data-topic="'+topic+'"]').waitFor();
