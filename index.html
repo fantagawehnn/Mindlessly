@@ -2425,6 +2425,19 @@ function appendHomeFeedBatch(){
  const knowledge=kItems().filter(item=>['book','article','impulse'].includes(item.type));
  homeStudyInserted=0;sentinel.insertAdjacentHTML('beforebegin',appendHomeFeedContent(next,quizPool,knowledge));loadFeedImages();
 }
+function watchHomeFeedEnd(){
+ homeFeedMoreObserver?.disconnect();
+ const sentinel=m.querySelector('.home-feed-end');
+ if(!sentinel||!('IntersectionObserver' in window))return;
+ homeFeedMoreObserver=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){
+   homeFeedMoreObserver.unobserve(sentinel);
+   appendHomeFeedBatch();
+   homeFeedMoreObserver.observe(sentinel);
+  }
+ },{root:m,rootMargin:'500px 0px'});
+ homeFeedMoreObserver.observe(sentinel);
+}
 function openHomeContentInDiscover(item,library=false){
  if(!item)return;
  viewScroll.Feed=m.scrollTop;
