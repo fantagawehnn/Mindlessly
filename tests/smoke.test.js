@@ -277,6 +277,7 @@ test("Start uses the semantic Today discovered feed without the old overview", (
   assert.ok(html.includes('lib/start-feed-redesign-v6.js'));
   assert.ok(sw.includes('"lib/start-feed-redesign-v6.js"'));
   assert.match(sw, /mindlessly-v44-today-discovered-start/);
+  assert.doesNotThrow(() => new vm.Script(startFeedV6, {filename:"lib/start-feed-redesign-v6.js"}));
   assert.match(startFeedV6, /Heute entdeckt/);
   assert.match(startFeedV6, /--start-lavender:#b8a7f5/);
   assert.match(startFeedV6, /--start-lime:#c8e879/);
