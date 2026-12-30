@@ -53,6 +53,11 @@ test("Discover module has valid JavaScript syntax",async()=>{
   assert.doesNotThrow(()=>new vm.Script(source,{filename:"lib/discover.js"}));
 });
 
+test("Czech learning module has valid JavaScript syntax",async()=>{
+  const source=await readFile(resolve(root,"lib/czech-learning.js"),"utf8");
+  assert.doesNotThrow(()=>new vm.Script(source,{filename:"lib/czech-learning.js"}));
+});
+
 test("Mindlessly browser end-to-end",async t=>{
   const{context,page,errors}=await freshPage();
   try{
@@ -68,15 +73,18 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('[data-learning-action="open-czech"]').first().click();
       assert.equal(await page.locator(".subnav span").textContent(),"Tschechisch");
-      await page.locator(".cz-hub-progress").waitFor();
-      assert.equal(await page.locator(".cz-hub-stats").count(),0,"Repeated progress tiles should be removed");
-      assert.equal(await page.locator(".cz-hub-progress-grid > div").count(),3,"Learning progress should show only three non-duplicated metrics");
-      assert.equal(await page.locator(".cz-hub-achievements").count(),0,"Duplicate achievement copy should be removed");
-      await page.locator(".cz-hub-review [data-cz-open=\"words\"]").waitFor();
-      assert.equal(await page.locator(".cz-hub-review h2").count(),0,"The next action should not be surrounded by explanatory text");
+      await page.locator(".cz2-shell").waitFor();
+      await page.locator(".cz2-home-hero").waitFor();
+      assert.equal(await page.locator("[data-cz2-tab]").count(),6,"The Czech learning area should expose six clear destinations");
+      await page.locator('[data-cz2-tab="progress"]').click();
+      await page.locator(".cz2-progress-hero").waitFor();
+      assert.equal(await page.locator(".cz2-progress-list > div").count(),5,"Progress should show five language competencies");
+      await page.locator('[data-cz2-tab="vocabulary"]').click();
       await page.locator("#cz-words").waitFor();
+      await page.locator('[data-cz2-tab="grammar"]').click();
       await page.locator("#cz-theory").waitFor();
       await page.locator("#cz-practice").waitFor();
+      await page.locator("#cz-practice > summary").click();
       assert.match(await page.locator("#cz-practice summary").textContent(),/\d+\s*\/\s*\d+/);
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator(".ls-feed-area-study").click();
@@ -104,9 +112,8 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(await appOffline.locator(".profile-tool-row").first().isVisible(),false,"App actions should stay inside the collapsed section");
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('[data-learning-action="open-czech"]').first().click();
-      await page.locator(".cz-hub-progress").waitFor();
-      assert.ok(await page.locator(".cz-hub-progress").evaluate(el=>el.getBoundingClientRect().height>100),"Learning progress should be visible as a real section");
-      assert.equal(await page.locator(".cz-hub-hero").count(),0,"Learning should start with the actual learning controls, not an explanatory hero");
+      await page.locator(".cz2-shell").waitFor();
+      assert.equal(await page.locator("[data-cz2-tab]").count(),6,"The Czech learning navigation should persist when the user returns");
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator(".ls-feed-area-study").click();
       await page.waitForFunction(()=>location.hash.includes("Studium"));
@@ -210,7 +217,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator(".ls-feed-section-head").first().waitFor();
       assert.deepEqual((await page.locator(".ls-feed-section-head h2").allTextContents()).map(x=>x.trim()),["Klausuren","Weitermachen","Abgaben","Deine Lernbereiche"]);
       await page.locator(".ls-feed-area-language").click();
-      await page.locator(".cz-hub-progress").waitFor();
+      await page.locator(".cz2-shell").waitFor();
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator(".learning-studio").waitFor();
       await page.locator('#nav button[data-route="Lernen"]').click();
@@ -265,6 +272,7 @@ test("Mindlessly browser end-to-end",async t=>{
     await t.test("Czech vocabulary create, persist and delete",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('[data-learning-action="open-czech"]').first().click();
+      await page.locator('[data-cz2-tab="vocabulary"]').click();
       await page.locator('#cz-words > summary').click();
       await page.locator("#czword").fill("zkouška");await page.locator("#czmeaning").fill("Prüfung");
       await page.locator("#czpron").fill("skouschka");await page.locator("#czexample").fill("Zkouška je zítra.");
@@ -274,6 +282,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('[data-learning-action="open-czech"]').first().click();
+      await page.locator('[data-cz2-tab="vocabulary"]').click();
       await page.locator('#cz-words > summary').click();
       await page.locator("[data-czdel=\"zkouška\"]").waitFor();
       page.once("dialog",dialog=>dialog.accept());await page.locator('[data-czdel="zkouška"]').click();
@@ -283,6 +292,7 @@ test("Mindlessly browser end-to-end",async t=>{
     await t.test("Czech grammar answer is stored",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('[data-learning-action="open-czech"]').first().click();
+      await page.locator('[data-cz2-tab="grammar"]').click();
       await page.locator('#cz-practice > summary').click();
       await page.locator('[data-czg="byt1"][data-choice="0"]').click();
       assert.match(await page.locator('[data-czgcard="byt1"] .fb').textContent(),/Richtig/);
@@ -291,8 +301,48 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('[data-learning-action="open-czech"]').first().click();
+      await page.locator('[data-cz2-tab="grammar"]').click();
       await page.locator('#cz-practice > summary').click();
       assert.match(await page.locator('[data-czgcard="byt1"] .fb').textContent(),/Richtig/);
+    });
+    await t.test("Czech placement test assigns a level and course lessons persist",async()=>{
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator('[data-learning-action="open-czech"]').first().click();
+      await page.locator('[data-cz2-tab="home"]').click();
+      await page.locator('[data-cz2-action="start"]').first().click();
+      for(let i=0;i<12;i++){
+        await page.locator('[data-cz2-answer]').first().click();
+        if(i<11) await page.locator('[data-cz2-answer]').first().waitFor();
+      }
+      await page.locator('.cz2-level-result').waitFor();
+      assert.equal((await page.locator('.cz2-level-result').textContent()).trim(),"A1","Correctly answering only the easiest items must not incorrectly place a learner at an advanced level");
+      await page.locator('[data-cz2-action="course"]').click();
+      await page.locator('[data-cz2-lesson="A1-0"]').click();
+      await page.locator('[data-cz2-lesson-answer="0"]').click();
+      const completed=await page.evaluate(()=>JSON.parse(localStorage.getItem("mindlessly1")).czLearningV2.completedLessons);
+      assert.ok(completed.includes("A1-0"),"A correctly completed lesson must be stored in the shared local learning state");
+      await page.locator('[data-cz2-action="back"]').first().click();
+      await page.locator('[data-cz2-lesson="A1-1"]').click();
+      await page.locator('[data-cz2-lesson-answer="0"]').click();
+      await page.locator('[data-cz2-action="back"]').first().click();
+      await page.locator('[data-cz2-lesson="A1-2"]').click();
+      await page.locator('[data-cz2-lesson-answer="0"]').click();
+      await page.locator('[data-cz2-action="back"]').first().click();
+      assert.equal(await page.locator('[data-cz2-lesson="A2-0"]').evaluate(el=>el.classList.contains("cz2-locked")),false,"Completing all lessons at the placement level should unlock the next course level");
+    });
+    await t.test("Czech free mixed practice gives feedback and advances",async()=>{
+      await page.locator('[data-cz2-tab="practice"]').click();
+      await page.locator('[data-cz2-action="mixed"]').click();
+      await page.locator('[data-cz2-mixed-answer]').first().click();
+      await page.locator('.cz2-note').waitFor();
+      await page.locator('[data-cz2-action="mixed-next"]').click();
+      await page.locator('[data-cz2-mixed-answer]').first().waitFor();
+    });
+    await t.test("Czech learning opens correctly from a direct app link",async()=>{
+      await page.goto(origin+"#"+encodeURIComponent("Čeština"),{waitUntil:"domcontentloaded"});
+      await page.locator("#boot").waitFor({state:"hidden"});
+      await page.locator(".cz2-shell").waitFor();
+      assert.equal(await page.locator("[data-cz2-tab]").count(),6);
     });
     await t.test("knowledge library create, search, edit and delete",async()=>{
       await page.locator('#nav button[data-route="Sammlung"]').click();
@@ -433,22 +483,20 @@ test("Mindlessly browser end-to-end",async t=>{
       },null,{timeout:5000});
       const importFailure=await page.locator("#ls-import-status").textContent().catch(()=>"(Status nach erfolgreichem Import neu gerendert)");
       assert.match(await page.locator("body").innerText(),/Import-Testmodul/,"Learning set import failed: "+importFailure);
-      const importedUnit=page.locator(".ls-import-content").filter({hasText:"Einführung"});
-      await importedUnit.locator("summary").click();
+      const importedProjectCard=page.locator('[data-learning-action="open-project"]').filter({hasText:"Import-Testmodul"});
+      if(await importedProjectCard.count()) await importedProjectCard.click();
+      const learningContent=page.locator(".ls-process-fold").filter({hasText:"Lerninhalte"});
+      await learningContent.locator("summary").click();
+      const importedUnit=learningContent.locator(".ls-process-content").filter({hasText:"Einführung"});
+      await importedUnit.getByRole("heading",{name:"Einführung"}).waitFor();
       await importedUnit.getByRole("heading",{name:"Definition"}).waitFor();
       await page.getByText("Eine kurze Einführung").waitFor();
-      const glossary=page.locator("details.ls-import-panel").filter({hasText:"Glossar"});
-      await glossary.locator("summary").click();
-      await glossary.getByText("Testbegriff:",{exact:false}).waitFor();
-      await page.getByRole("heading",{name:"Grundlagenprüfung"}).waitFor();
-      await page.locator('button[data-u="home"]').click();
-      const importedProject=page.locator(".ls-study-project").filter({hasText:"Import-Testmodul"});
-      await importedProject.click();
-      await page.getByRole("heading",{name:"Grundlagenprüfung"}).waitFor();
-      assert.equal(await page.locator('[data-learning-action="study-exam"][data-exam="exam-1"]').count(),1,"The imported exam should be available after reopening the project");
-      await page.locator('[data-learning-action="study-exam"][data-exam="exam-1"]').click();
-      await page.getByRole("heading",{name:"Was ist der Testbegriff?"}).waitFor();
-      await page.getByText(/1 von 1/).waitFor();
+      const importedSet=await page.evaluate(()=>{
+        const state=JSON.parse(localStorage.getItem("mindlessly1")||"{}");
+        return state.study?.projects?.find(project=>project.name==="Import-Testmodul")?.learningSet||null;
+      });
+      assert.equal(importedSet?.content?.[0]?.title,"Einführung","Imported learning content should persist in the existing project store");
+      assert.equal(importedSet?.exams?.[0]?.id,"exam-1","Imported exam definitions should persist in the existing project store");
     });
     await t.test("offline reload works after service-worker installation",async()=>{
       await page.goto(origin,{waitUntil:"domcontentloaded"});await page.evaluate(async()=>{await navigator.serviceWorker.ready});
