@@ -1591,18 +1591,23 @@ const B=JSON.parse(await file.text());
 if(!B?.study||!Array.isArray(B.study.projects)||!Array.isArray(B.study.cards)||!B.study.st||typeof B.study.st!=='object'||Array.isArray(B.study.st))throw Error('Ungültige Sicherungsstruktur.');
 if(B._files!=null&&!Array.isArray(B._files))throw Error('Die Dateiliste der Sicherung ist beschädigt.');
 const files=B._files||[],names=new Set();
-for(const entry of files){if(!Array.isArray(entry)||entry.length!==2||typeof entry[0]!=='string'||!entry[0]||typeof entry[1]!=='string'||!entry[1].startsWith('data:')||names.has(entry[0]))throw Error('Die Dateiliste der Sicherung ist ungültig.');names.add(entry[0])}
+for(const entry of files){if(!Array.isArray(entry)||entry.length!==2||typeof entry[0]!=='string'||!entry[0]||entry[0]==='state'||entry[0].length>512||typeof entry[1]!=='string'||!/^data:[^,]*;base64,[A-Za-z0-9+/]*={0,2}$/.test(entry[1])||names.has(entry[0]))throw Error('Die Dateiliste der Sicherung ist ungültig.');names.add(entry[0])}
 PENDING=B;const known=['read','like','save','no','w','q','weight','days','day','n','goal','cz','quiz','pts','right','asked','theme','study','gen','del','share','t','synced','note','tags','time','rday','_files','czCustom','czGrammar','czMixed','czLearningV2','knowledge','learn','model','orig','ui'],lost=Object.keys(B).filter(k=>!known.includes(k)),dup=(a,b)=>a.filter(x=>b.some(y=>y.id===x.id)).length;
 $('pop').innerHTML=`<b style="font-size:1.3rem">Vorschau</b><p>Projekte: ${B.study.projects.length} (${dup(B.study.projects,Y.projects)} schon vorhanden)<br>Karten: ${B.study.cards.length} (${dup(B.study.cards,Y.cards)} schon vorhanden)<br>Lernstände: ${Object.keys(B.study.st||{}).length}<br>Gespeicherte Feed-Karten: ${Object.keys(B.save||{}).length}<br>Tagesziel: ${B.goal}<br>Originaldateien: ${files.length}${B._files?'':' (in Sicherungen der alten App nicht enthalten)'}<br>Nicht übernommen: ${lost.join(', ')||'nichts erkannt'}; Gelöschtes bleibt gelöscht.</p><label><input type="checkbox" id="ovr" style="width:auto"> Vorhandene Projekte, Karten und Einstellungen durch die Sicherung ersetzen</label><button data-u="impok">Importieren</button><button data-x="1">Abbrechen</button>`;$('pop').hidden=false
 }catch(x){$('sync').textContent='Sicherung konnte nicht geprüft werden: '+(x.message||'Datei beschädigt')+' Bestehende Daten wurden nicht verändert.'}},true);
 document.addEventListener('click',async e=>{if(!e.target.closest('[data-u="impok"]')||!PENDING)return;const B=PENDING,over=$('ovr').checked;PENDING=null;$('pop').hidden=true;
 const cp=x=>JSON.parse(JSON.stringify(x??null)),keep=over?null:cp({p:Y.projects,c:Y.cards,s:Y.st,set:Object.fromEntries(['goal','cz','quiz','theme','share','weight'].map(k=>[k,S[k]])),own:Y.projects.length>0});
 try{
+const before=cp(S),customBefore={...W};
+try{
 const staged=await Promise.all((B._files||[]).map(async([n,u])=>{const response=await fetch(u);if(!response.ok)throw Error('Originaldatei '+n+' konnte nicht gelesen werden.');return[n,await response.blob()]}));
-const have=await tx('readonly',s=>s.getAllKeys()),write=staged.filter(([n])=>over||!have.includes(n));
-if(write.length)await tx('readwrite',s=>{let last;for(const[n,blob]of write)last=s.put(blob,n);return last});
 merge(cp(B),true);
 if(keep){const back=(now,old)=>now.map(x=>{const o=old.find(o=>o.id===x.id);return o?{...x,...o,tr:{...x.tr,...o.tr},guide:o.guide?.length?o.guide:x.guide}:x});Y.projects=back(Y.projects,keep.p);Y.cards=back(Y.cards,keep.c);Object.assign(Y.st,keep.s);if(keep.own)Object.assign(S,keep.set)}
+const have=await tx('readonly',s=>s.getAllKeys()),write=staged.filter(([n])=>over||!have.includes(n));
+if(write.length)await tx('readwrite',s=>{let last;for(const[n,blob]of write)last=s.put(blob,n);return last});
+}catch(x){
+for(const k of Object.keys(S))delete S[k];Object.assign(S,before);Object.assign(Y,before.study||{});S.study=Y;for(const k of Object.keys(W))delete W[k];Object.assign(W,customBefore);loadGen();known=ids();throw x
+}
 save();show('Ich');$('sync').textContent='Sicherung eingelesen.';PENDING=null
 }catch(x){$('sync').textContent='Wiederherstellung abgebrochen: '+(x.message||'Fehler beim Lesen oder Speichern').replace(/[<>]/g,'')+' Bestehende Lerninhalte wurden nicht überschrieben.';draw()}
 },true);
