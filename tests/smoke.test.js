@@ -126,7 +126,7 @@ test("Start and Czech learning do not duplicate navigation already provided by t
   assert.match(html, /id="cz-words"/);
   assert.match(html, /id="cz-theory"/);
   assert.match(html, /id="cz-practice"/);
-  assert.match(html, /\[\x27Studium\x27,\x27Lernprojekte\x27\]/);
+  assert.match(html, /v==='Lernstudio'\)return''/);\n  assert.match(html, /data-subview=\\\"Lernstudio\\\">← Lernen/);
 });
 
 test("Bibliothek unifies saved feed cards and personal knowledge in one searchable archive", () => {
@@ -281,7 +281,7 @@ test("Start uses the semantic Today discovered feed without the old overview", (
   assert.ok(html.includes('lib/start-feed-redesign-v6.js'));
   assert.doesNotMatch(html, /lib\/start-book-placeholder\.js/);
   assert.ok(sw.includes('"lib/start-feed-redesign-v6.js"'));
-  assert.match(sw, /mindlessly-v44-today-discovered-start/);
+  assert.match(sw, /mindlessly-v45-start-and-learning/);
   assert.doesNotThrow(() => new vm.Script(startFeedV6, {filename:"lib/start-feed-redesign-v6.js"}));
   assert.doesNotMatch(experienceV3, /function startOverview/);
   assert.match(startFeedV6, /window\.renderUnifiedHomeFeed=renderUnifiedHomeFeed/);
