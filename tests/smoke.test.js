@@ -202,12 +202,16 @@ test("quiet visual redesign keeps learning content primary and Study untouched",
 });
 
 
-test("Start is a continuous mixed feed and Discover opens separate topic worlds", () => {
-  assert.match(html, /function renderUnifiedHomeFeed\(\)/);
-  assert.match(html, /home-learning-feed/);
-  assert.doesNotMatch(html, /home-word-card/);
+test("Start is the Today discovered feed and Discover keeps its separate topic worlds", () => {
+  assert.ok(html.includes('lib/start-feed-redesign-v6.js'));
+  assert.match(startFeedV6, /function renderUnifiedHomeFeed\(\)/);
+  assert.match(startFeedV6, /startPrepare\(\)/);
+  assert.match(startFeedV6, /startRenderBatch\(8\)/);
+  assert.match(startFeedV6, /data-start-open-c=/);
+  assert.match(startFeedV6, /start-card--reveal/);
+  assert.match(startFeedV6, /discoverFeedWordQuestion/);
+  assert.doesNotMatch(experienceV3, /function startOverview/);
   assert.match(html, /function cz\(text,c\)/);
-  assert.match(html, /discoverFeedWordQuestion/);
   assert.match(html, /S\.discoverMode\?\?='archive'/);
   assert.match(html, /data-topic=/);
   const discover = readFileSync(join(root, "lib/discover.js"), "utf8");
@@ -260,17 +264,16 @@ test("immersive feed metadata, text and action rail do not overlap", () => {
 });
 
 
-test("Start feed uses compact teasers and keeps full content in Entdecken", () => {
-  const start = readFileSync(join(root, "index.html"), "utf8");
-  const design = readFileSync(join(root, "lib/start-feed-design-v5.js"), "utf8");
-  assert.match(start, /function feedFormatCard\(item,format\)/);
-  assert.match(start, /data-home-open-card=/);
-  assert.match(start, /data-home-open-library=/);
-  assert.match(start, /function openHomeContentInDiscover/);
-  assert.match(design, /home-feed-teaser/);
-  assert.match(design, /home-study-review/);
-  assert.match(design, /grammar-feed-card/);
-  assert.match(start, /function appendHomeFeedBatch\(\)/);
+test("Start cards open a detail view and study reviews reveal inline", () => {
+  assert.match(startFeedV6, /data-start-open-library=/);
+  assert.match(startFeedV6, /startOpenDetail\('knowledge'/);
+  assert.match(startFeedV6, /start-detail-back/);
+  assert.match(startFeedV6, /mindlesslyHomeDetail/);
+  assert.match(startFeedV6, /data-start-study-reveal/);
+  assert.match(startFeedV6, /data-home-study-rate="0"/);
+  assert.match(startFeedV6, /data-home-study-rate="2"/);
+  assert.match(startFeedV6, /data-start-speak=/);
+  assert.match(startFeedV6, /start-detail-player/);
 });
 
 
