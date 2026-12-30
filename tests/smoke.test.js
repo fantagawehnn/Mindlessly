@@ -154,6 +154,8 @@ test("learning areas and Czech mixed practice remain wired", () => {
 
 test("backup restore includes personal learning areas and OCR is connected", () => {
   assert.match(html, /S\.czCustom=both/);
+  assert.match(html, /S\.czLearningV2=\{/);
+  assert.ok(html.includes("'czLearningV2'"), "Backup preview must recognize the current Czech learning state");
   assert.match(html, /S\.knowledge=\{/);
   assert.match(html, /S\.czGrammar=\{/);
   for (const key of ["czCustom","czGrammar","czMixed","knowledge","learn","model","orig","ui"]) assert.ok(html.includes("'" + key + "'"), `Backup preview should recognize ${key}`);
