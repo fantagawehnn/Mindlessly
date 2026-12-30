@@ -222,7 +222,7 @@ test("Start feed design v5 is presentation-only and syntactically valid", () => 
 });
 
 test("all active application modules parse", () => {
-  for (const file of ["lib/discover.js", "lib/learning-studio.js", "lib/profile-redesign.js"]) {
+  for (const file of ["lib/discover.js", "lib/learning-studio.js", "lib/learning-overview-v6.js", "lib/profile-redesign.js"]) {
     assert.doesNotThrow(() => new vm.Script(readFileSync(join(root, file), "utf8"), {filename:file}));
   }
 });
@@ -269,4 +269,19 @@ test("Start feed uses compact teasers and keeps full content in Entdecken", () =
   assert.match(design, /home-study-review/);
   assert.match(design, /grammar-feed-card/);
   assert.match(start, /function appendHomeFeedBatch\(\)/);
+});
+
+
+test("Learning overview v6 keeps study planning integrated and Czech as its own course", () => {
+  const overview = readFileSync(join(root, "lib/learning-overview-v6.js"), "utf8");
+  assert.doesNotThrow(() => new vm.Script(overview, {filename:"lib/learning-overview-v6.js"}));
+  assert.match(html, /lib\\/learning-overview-v6\\.js/);
+  assert.match(sw, /"lib\\/learning-overview-v6\\.js"/);
+  assert.match(sw, /mindlessly-v44-learning-overview/);
+  assert.match(overview, /views\\.Lernstudio = renderLearningOverviewV6/);
+  assert.match(overview, /data-learning-action="create-project-open"/);
+  assert.match(overview, /data-learning-action="assignment-add"/);
+  assert.match(overview, /data-learning-action="open-czech"/);
+  assert.match(overview, /data-learning-action="open-studies"/);
+  assert.match(overview, /Y\\.assignments/);
 });
