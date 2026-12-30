@@ -32,6 +32,10 @@ test("social editorial design is active and installed PWAs receive a fresh app s
   assert.match(html, /--coral:#FF735F/);
   assert.match(html, /\.md-card:nth-child\(5n\+1\)/);
   assert.match(sw, /const VERSION="mindlessly-v[^"]+"/);
+  assert.ok(sw.includes('"lib/learning-process-redesign.js"'));
+  assert.ok(sw.includes('"lib/czech-learning.js"'));
+  assert.ok(sw.includes(String.raw`const isScriptOrStyle=/\.(?:js|css)$/`));
+  assert.ok(sw.includes(String.raw`/jsdelivr\.net|projectnaptha\.com/`));
   assert.match(html, /navigator\.serviceWorker\.register\('\.\/sw\.js'.*\.then\(reg=>reg\.update\(\)\)/);
   assert.match(html, /controllerchange/);
 });
