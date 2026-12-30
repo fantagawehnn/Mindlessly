@@ -420,7 +420,14 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('[data-learning-action="create-project-open"]').click();
       await page.locator("#ls-create-name").fill("Browser-Testprojekt");
       await page.locator("#ls-create-form button[type=submit]").click();
-      await page.getByRole("heading",{name:"Browser-Testprojekt"}).waitFor();
+      await page.waitForFunction(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.projects?.some(project=>project.name==="Browser-Testprojekt"),null,{timeout:5000}).catch(async error=>{
+        const debug=await page.evaluate(()=>({body:document.body.innerText.slice(-2500),state:JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.projects?.map(project=>project.name),dialog:document.querySelector("#ls-create-dialog")?.open}));
+        throw new Error("Project creation did not persist: "+JSON.stringify(debug)+"; "+error.message);
+      });
+      await page.getByRole("heading",{name:"Browser-Testprojekt",level:1}).waitFor({timeout:5000}).catch(async error=>{
+        const debug=await page.evaluate(()=>({body:document.body.innerText.slice(-2500),state:JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.projects?.map(project=>project.name),dialog:document.querySelector("#ls-create-dialog")?.open}));
+        throw new Error("Project persisted but view did not open: "+JSON.stringify(debug)+"; "+error.message);
+      });
       assert.equal(await page.locator("#up").count(),1,"Study document upload must be available");
       await page.locator('[data-u="drop"]').click();await page.locator('[data-u="drop"]').click();
       await page.getByRole("heading",{name:"Browser-Testprojekt"}).waitFor({state:"detached"});
@@ -501,12 +508,11 @@ test("Mindlessly browser end-to-end",async t=>{
           exams:[{id:"exam-1",title:"Grundlagenprüfung",durationMinutes:10,passPercent:50,questionIds:["q-1"],instructions:"Ohne Unterlagen bearbeiten."}]
         }))
       });
-      await page.waitForFunction(()=>{
-        const status=document.querySelector("#ls-import-status")?.textContent||"";
-        return status.startsWith("Import nicht möglich")||document.body.innerText.includes("Import-Testmodul");
-      },null,{timeout:5000});
-      const importFailure=await page.locator("#ls-import-status").textContent().catch(()=>"(Status nach erfolgreichem Import neu gerendert)");
-      assert.match(await page.locator("body").innerText(),/Import-Testmodul/,"Learning set import failed: "+importFailure);
+      await page.waitForFunction(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.projects?.some(project=>project.name==="Import-Testmodul"),null,{timeout:5000}).catch(async error=>{
+        const debug=await page.evaluate(()=>({body:document.body.innerText.slice(-3000),status:document.querySelector("#ls-import-status")?.textContent,input:document.querySelector("#ls-set-file")?.outerHTML}));
+        throw new Error("Learning set import did not persist: "+JSON.stringify(debug)+"; "+error.message);
+      });
+      assert.match(await page.locator("body").innerText(),/Import-Testmodul/,"Imported project should be shown in Studium");
       const importedProjectCard=page.locator('[data-learning-action="open-project"]').filter({hasText:"Import-Testmodul"});
       if(await importedProjectCard.count()) await importedProjectCard.click();
       await page.getByRole("heading",{name:"Import-Testmodul",level:1}).waitFor();
