@@ -503,9 +503,8 @@ test("Mindlessly browser end-to-end",async t=>{
       const importedProjectCard=page.locator('[data-learning-action="open-project"]').filter({hasText:"Import-Testmodul"});
       if(await importedProjectCard.count()) await importedProjectCard.click();
       await page.getByRole("heading",{name:"Dein importiertes Lernset"}).waitFor();
-      const learningContent=page.locator(".ls-import-panel").filter({hasText:"Einführung"}).first();
-      await learningContent.getByRole("heading",{name:"Lerninhalte"}).waitFor();
-      const importedUnit=learningContent.locator(".ls-import-content").filter({hasText:"Einführung"});
+      await page.getByRole("heading",{name:"Lerninhalte"}).waitFor();
+      const importedUnit=page.locator(".ls-import-content").filter({hasText:"Einführung"});
       await importedUnit.getByRole("heading",{name:"Einführung"}).waitFor();
       await importedUnit.getByRole("heading",{name:"Definition"}).waitFor();
       await page.getByText("Eine kurze Einführung").waitFor();
