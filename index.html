@@ -1236,7 +1236,7 @@ else if(u==='ok')c.ok=true;else if(u==='okall')Y.cards.forEach(x=>{if(x.p===P&&!
 else if(u==='del'){if(!b.dataset.c){b.dataset.c=1;b.textContent='Wirklich löschen';return}Y.cards=Y.cards.filter(x=>x.id!==v)}
 else if(u==='drop'){if(!b.dataset.c){b.dataset.c=1;b.textContent='Wirklich alles löschen';return}Y.projects=Y.projects.filter(x=>x.id!==v);Y.cards=Y.cards.filter(x=>x.p!==v);try{const keys=await tx('readonly',s=>s.getAllKeys()),stale=keys.filter(k=>String(k).startsWith(v+'/')||String(k).startsWith('img/'+v+'/'));if(stale.length)await tx('readwrite',s=>{stale.forEach(k=>s.delete(k));return s.getAllKeys()})}catch(e){busy='Projekt gelöscht, aber zugehörige Dateien konnten nicht vollständig entfernt werden.'}P=null}
 else if(u==='mode')start(v);else if(u==='end')R=null;else if(u==='show')R.show=true;else if(u==='next')step()
-else if(u==='pick'){const k=R.list[R.i],ok=R.o[v][1];rate(k,ok?2:0,false);R.log.push([k.ch,+ok]);R.show=true;R.fb=ok?'Richtig.':'Noch nicht.'}
+else if(u==='pick'){const k=R.list[R.i],ok=R.o[v][1];R.selected=+v;rate(k,ok?2:0,false);R.log.push([k.ch,+ok]);R.show=true;R.fb=ok?'Richtig.':'Noch nicht.'}
 else if(u==='g'){const k=R.list[R.i];rate(k,+v,true);R.log.push([k.ch,+(v>0)]);step()}
 else if(u==='judge'){const k=R.list[R.i],ans=$('ans').value;R.show=true;R.fb='Claude liest …';draw();const r=R;try{r.fb=(await AI(`Beurteile kurz auf Deutsch, was an der Antwort stimmt und fehlt. Maßstab ist nur die Musterlösung.\nFrage: ${k.q}\nMusterlösung: ${k.a}\nAntwort der Studentin: ${ans}`)).text}catch(x){r.fb='Prüfung gerade nicht möglich.'}}
 else if(u==='feedshow'){b.nextElementSibling.hidden=false;b.hidden=true;return}
