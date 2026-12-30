@@ -1849,7 +1849,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
    : '<div class="library-cover '+kind+'"><span>'+label+'</span></div>';
   const chapters=Array.isArray(x.chapters)?x.chapters:[];
   const chapterContent=chapters.length
-   ? '<div class="library-chapters"><strong>Kapitel</strong>'+chapters.map((chapter,index)=>'<details><summary>Kapitel '+esc(chapter.nr||index+1)+' · '+esc(chapter.title||'Kapitel')+'</summary><p>'+esc(chapter.text||chapter.content||'')+'</p></details>').join('')+'</div>'
+   ? '<div class="library-chapters"><strong>Kapitel</strong>'+chapters.map((chapter,index)=>'<details><summary>Kapitel '+esc(chapter.nr||index+1)+' · '+esc(typeof chapter==='string'?chapter:(chapter.title||'Kapitel'))+'</summary><p>'+esc(typeof chapter==='string'?chapter:(chapter.text||chapter.content||''))+'</p></details>').join('')+'</div>'
    : '';
   const detailContent=
    (x.summary?'<p>'+esc(x.summary)+'</p>':'')+chapterContent+
