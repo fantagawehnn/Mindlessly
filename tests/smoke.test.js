@@ -36,6 +36,17 @@ test("social editorial design is active and installed PWAs receive a fresh app s
   assert.ok(sw.includes('"lib/czech-learning.js"'));
   assert.ok(sw.includes(String.raw`const isScriptOrStyle=/\.(?:js|css)$/`));
   assert.ok(sw.includes(String.raw`/jsdelivr\.net|projectnaptha\.com/`));
+  const scriptPattern=sw.match(/const isScriptOrStyle=(\/.*?\/)\.test\(url\.pathname\)/)?.[1];
+  assert.ok(scriptPattern, "script/style matcher must be present");
+  const isScriptOrStyle=new Function("pathname", `return ${scriptPattern}.test(pathname)`);
+  assert.equal(isScriptOrStyle("/lib/learning-studio.js"), true);
+  assert.equal(isScriptOrStyle("/styles/app.css"), true);
+  assert.equal(isScriptOrStyle("/icon.png"), false);
+  const externalPattern=sw.match(/if\((\/.*?\/)\.test\(url\.hostname\)\)/)?.[1];
+  assert.ok(externalPattern, "external host matcher must be present");
+  const isOcrHost=new Function("hostname", `return ${externalPattern}.test(hostname)`);
+  assert.equal(isOcrHost("cdn.jsdelivr.net"), true);
+  assert.equal(isOcrHost("example.com"), false);
   assert.match(html, /navigator\.serviceWorker\.register\('\.\/sw\.js'.*\.then\(reg=>reg\.update\(\)\)/);
   assert.match(html, /controllerchange/);
 });
