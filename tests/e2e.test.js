@@ -272,6 +272,7 @@ test("Mindlessly browser end-to-end",async t=>{
     await t.test("Czech vocabulary create, persist and delete",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('[data-learning-action="open-czech"]').first().click();
+      await page.locator('[data-cz2-tab="vocabulary"]').click();
       await page.locator('#cz-words > summary').click();
       await page.locator("#czword").fill("zkouška");await page.locator("#czmeaning").fill("Prüfung");
       await page.locator("#czpron").fill("skouschka");await page.locator("#czexample").fill("Zkouška je zítra.");
