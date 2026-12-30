@@ -459,6 +459,11 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#kform button[type=submit]").click();
       let testBook=page.locator("#library-content .library-masonry-item").filter({hasText:"E2E Testbuch"});
       await testBook.waitFor();
+      await page.locator("[data-library-view=recent]").click();
+      testBook=page.locator("#library-content .library-masonry-item").filter({hasText:"E2E Testbuch"});
+      await testBook.waitFor();
+      assert.doesNotMatch(await testBook.locator(".library-card-meta").textContent(),/Zeitpunkt nicht erfasst/,"Newly added items should have a real save date");
+      await page.locator("[data-library-view=all]").click();
       await page.locator("#library-search-v1").fill("Testbuch");
       await testBook.waitFor();
       await page.locator("#library-type").selectOption("book");
