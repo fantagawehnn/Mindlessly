@@ -30,7 +30,7 @@ self.addEventListener("fetch",event=>{
     throw error;
    }
   }
-  const isScriptOrStyle=/\\.(?:js|css)$/.test(url.pathname);
+  const isScriptOrStyle=/\.(?:js|css)$/.test(url.pathname);
   if(isScriptOrStyle){
    try{const response=await fetch(request);if(response.ok)await cache.put(request,response.clone());return response}
    catch(error){const cached=await cache.match(request,{ignoreSearch:true});if(cached)return cached;throw error}
