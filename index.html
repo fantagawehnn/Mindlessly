@@ -2302,7 +2302,7 @@ function appendHomeFeedContent(cards,quizPool,knowledge=[]){
  while(extraIndex<knowledge.length)blocks.push(homeKnowledgeStory(knowledge[extraIndex++]));
  return blocks.join('');
 }
-function renderUnifiedHomeFeed(){
+function renderUnifiedHomeFeedLegacy(){
  const cards=order().filter(c=>!S.no[c.i]&&S.weight[c.t]!==0),initial=cards.slice(0,8);
  homeFeedRecent=initial.map(c=>c.i);
  const approvedStudyCards=Y.cards.filter(c=>c.ok),cutoff=new Date(Date.now()-14*DAY).toLocaleDateString('sv');
@@ -2376,6 +2376,90 @@ document.addEventListener('click',e=>{
  section.querySelectorAll('[data-home-study-rate]').forEach(button=>button.disabled=true);
  if(feedback)feedback.textContent=grade===0?'Für die nächste Runde vorgemerkt.':grade===1?'Kommt bald wieder.':grade===2?'Gut abgerufen. Die nächste Wiederholung ist geplant.':'Sicher abgerufen. Das Wiederholungsintervall wird verlängert.';
 });
+
+
+/* Start v6: compact discovery-first feed. Full content is opened in Entdecken. */
+let homeLibraryRecent=[];
+const homeTeaserText=(item)=>String(item.q||item.x||item.e||item.summary||item.description||'').replace(/\s+/g,' ').trim().slice(0,142);
+function feedFormatCard(item,format){
+ const text=homeTeaserText(item);
+ return '<section class="home-feed-teaser feed-format-'+format+'" data-c="'+esc(item.i)+'" data-topic="'+esc(item.t||'')+'"><button type="button" class="home-feed-teaser-open" data-home-open-card="'+esc(item.i)+'"><span class="home-teaser-kicker">'+esc(item.t||'WISSEN')+'</span><strong>'+esc(item.h||'Wissensimpuls')+'</strong>'+(text?'<span class="home-teaser-copy">'+esc(text)+(text.length>=142?'…':'')+'</span>':'')+'<span class="home-teaser-more">Beitrag öffnen <span aria-hidden="true">→</span></span></button></section>';
+}
+function feedKnowledgeCard(item,index){return feedFormatCard(item,index%3===0?'insight':'knowledge');}
+function homeKnowledgeStory(item){
+ const kind=item.type==='book'?'BUCHZUSAMMENFASSUNG':item.type==='article'?'ARTIKEL':'WISSENSIMPULS';
+ const description=homeTeaserText(item)||'Eine Zusammenfassung zum Entdecken.';
+ return '<section class="home-feed-teaser home-library-teaser"><button type="button" class="home-feed-teaser-open" data-home-open-library="'+esc(item.id)+'"><span class="home-teaser-kicker">'+kind+'</span><strong>'+esc(item.title||'Ohne Titel')+'</strong>'+(item.author?'<span class="home-teaser-byline">'+esc(item.author)+'</span>':'')+'<span class="home-teaser-copy">'+esc(description)+(description.length>=142?'…':'')+'</span><span class="home-teaser-more">Zusammenfassung öffnen <span aria-hidden="true">→</span></span></button></section>';
+}
+function appendHomeFeedContent(cards,quizPool,knowledge=[]){
+ const blocks=[],studyCount=Math.min(homeStudyLimit,homeStudyQueue.length);
+ const eventTypes=[...Array(studyCount).fill('study'),...(quizPool.length?['quiz']:[])].sort(()=>Math.random()-.5);
+ const eventSlots=feedPickSlots(cards.length,eventTypes.length,1);
+ const available=knowledge.filter(item=>item&&item.id&&!homeLibraryRecent.includes(item.id));
+ const libraryCount=Math.min(2,available.length);
+ const librarySlots=feedPickSlots(cards.length,libraryCount,2);
+ let libraryIndex=0;
+ cards.forEach((item,index)=>{
+  const position=index+1;blocks.push(feedKnowledgeCard(item,index));
+  const event=eventSlots.indexOf(position);
+  if(event>=0){
+   if(eventTypes[event]==='study'){const review=nextHomeStudyReview();if(review){blocks.push(review);homeStudyInserted++;}}
+   else{const question=quizPool[homeFeedGrammarIndex++%quizPool.length];blocks.push(feedQuizCard(question));}
+  }
+  if(librarySlots.includes(position)&&libraryIndex<libraryCount){
+   const book=available[libraryIndex++];homeLibraryRecent.push(book.id);blocks.push(homeKnowledgeStory(book));
+  }
+ });
+ while(libraryIndex<libraryCount){const item=available[libraryIndex++];homeLibraryRecent.push(item.id);blocks.push(homeKnowledgeStory(item));}
+ return blocks.join('');
+}
+function renderUnifiedHomeFeed(){
+ homeLibraryRecent=[];
+ return renderUnifiedHomeFeedLegacy();
+}
+function appendHomeFeedBatch(){
+ const feed=m.querySelector('.home-learning-feed'),sentinel=feed?.querySelector('.home-feed-end');if(!feed||!sentinel)return;
+ const recent=new Set(homeFeedRecent);let next=order().filter(item=>!recent.has(item.i)).slice(0,8);if(next.length<8)next=order().slice(0,8);if(!next.length)return;
+ homeFeedRecent=[...homeFeedRecent,...next.map(item=>item.i)].slice(-8);
+ const grammar=czGrammarQuestions.filter(q=>!S.czGrammar?.answers?.[q.id]),quizPool=grammar.length?grammar:czGrammarQuestions;
+ const knowledge=kItems().filter(item=>['book','article','impulse'].includes(item.type));
+ homeStudyInserted=0;sentinel.insertAdjacentHTML('beforebegin',appendHomeFeedContent(next,quizPool,knowledge));loadFeedImages();
+}
+function watchHomeFeedEnd(){
+ homeFeedMoreObserver?.disconnect();
+ const sentinel=m.querySelector('.home-feed-end');
+ if(!sentinel||!('IntersectionObserver' in window))return;
+ homeFeedMoreObserver=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){
+   homeFeedMoreObserver.unobserve(sentinel);
+   appendHomeFeedBatch();
+   homeFeedMoreObserver.observe(sentinel);
+  }
+ },{root:m,rootMargin:'500px 0px'});
+ homeFeedMoreObserver.observe(sentinel);
+}
+function openHomeContentInDiscover(item,library=false){
+ if(!item)return;
+ viewScroll.Feed=m.scrollTop;
+ show('Entdecken');
+ const content=library
+  ?kCard(item).replace('<details class="library-entry-details">','<details class="library-entry-details" open>')
+  :card(item);
+ m.innerHTML='<div class="home-discover-detail"><button type="button" class="home-detail-back" data-home-detail-back>← Zurück zu Start</button>'+content+'</div>';
+ m.scrollTop=0;
+ if(!library)loadFeedImages();
+}
+document.addEventListener('click',e=>{
+ const cardButton=e.target.closest('[data-home-open-card]');
+ const libraryButton=e.target.closest('[data-home-open-library]');
+ const back=e.target.closest('[data-home-detail-back]');
+ if(!cardButton&&!libraryButton&&!back)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(back){show('Feed');return;}
+ if(cardButton){const item=C.find(entry=>String(entry.i)===cardButton.dataset.homeOpenCard);openHomeContentInDiscover(item,false);return;}
+ const item=kItems().find(entry=>String(entry.id)===libraryButton.dataset.homeOpenLibrary);
+ openHomeContentInDiscover(item,true);
+},true);
 
 function loadFeedImages(){
  const images=[...m.querySelectorAll('img[data-feed-image]')];
@@ -2755,4 +2839,4 @@ views.Ich=renderProfileHub;
 
 hd();let initialView='Feed';try{const candidate=decodeURIComponent(location.hash.slice(1));if(views[candidate])initialView=candidate}catch{}show(initialView,{replace:true});
 </script><script src="lib/discover.js"></script><script src="lib/learning-studio.js"></script><script src="lib/learning-process-redesign.js"></script><script src="lib/profile-redesign.js"></script><script src="lib/czech-learning.js"></script><script src="lib/design-evolution-v2.js"></script><script src="lib/experience-design-v3.js"></script>
-<script src="lib/social-knowledge-design-v4.js"></script><script src="lib/start-feed-design-v5.js"></script></body></html>
+<script src="lib/social-knowledge-design-v4.js"></script><script src="lib/start-feed-design-v5.js"></script><script src="lib/start-book-placeholder.js"></script></body></html>
