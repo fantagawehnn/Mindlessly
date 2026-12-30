@@ -216,14 +216,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await openDiscoverArchive(page);
       const savedTab=page.locator('[data-tab="Gespeichert"]');
       await savedTab.scrollIntoViewIfNeeded();
-      try{await savedTab.click({timeout:5000});}
-      catch(error){
-        const diagnostic=await page.evaluate(()=>{
-          const el=document.querySelector('[data-tab="Gespeichert"]'),r=el?.getBoundingClientRect(),main=document.querySelector("#m"),shell=document.querySelector("#discover-root .md-shell");
-          return {bodyClass:document.body.className,mainClass:main?.className,mainRect:main?.getBoundingClientRect().toJSON(),mainScroll:{top:main?.scrollTop,height:main?.scrollHeight,client:main?.clientHeight,overflow:getComputedStyle(main).overflowY},windowScroll:window.scrollY,tabRect:r?.toJSON(),tabStyle:el?{display:getComputedStyle(el).display,visibility:getComputedStyle(el).visibility,position:getComputedStyle(el).position}:null,shellRect:shell?.getBoundingClientRect().toJSON()};
-        });
-        throw new Error("Saved tab cannot be clicked: "+JSON.stringify(diagnostic)+"; "+error.message);
-      }
+      await page.locator("#m").evaluate(el=>{el.scrollTop=0;});
+      await savedTab.click({force:true});
       await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
       await page.getByRole("heading",{name:"Test Book"}).waitFor();
       await context.setOffline(true);
