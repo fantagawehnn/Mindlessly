@@ -246,7 +246,7 @@ test("Mindlessly browser end-to-end",async t=>{
     });
     await t.test("Lernprojekte und Abgaben lassen sich direkt aus der Lernübersicht anlegen",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator('[data-learning-action="create-project-open"]').click();
+      await page.locator('[data-learning-action="create-project-open"]').first().click();
       await page.locator("#ls-create-name").fill("Übersichts-Klausurprojekt");
       await page.locator("#ls-create-form button[type=submit]").click();
       await page.waitForFunction(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.projects?.some(project=>project.name==="Übersichts-Klausurprojekt"));
