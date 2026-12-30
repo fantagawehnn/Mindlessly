@@ -224,3 +224,14 @@ test("immersive feed metadata, text and action rail do not overlap", () => {
   assert.match(html, /\.home-learning-feed section\[data-c\] \.body\{[^}]*position:absolute/);
   assert.match(html, /\.home-learning-feed section\[data-c\] \.body \.actions\{[^}]*position:absolute;right:12px;bottom:calc\(18px \+ env\(safe-area-inset-bottom,0px\)\)/);
 });
+
+
+test("Czech audio practice exposes honest listening and speech-recognition capabilities", () => {
+  const source = readFileSync(join(root, "lib/czech-audio.js"), "utf8");
+  assert.doesNotThrow(() => new vm.Script(source, {filename:"lib/czech-audio.js"}));
+  assert.match(html, /lib\/czech-audio\.js/);
+  assert.match(source, /SpeechRecognition/);
+  assert.match(source, /cs-CZ/);
+  assert.match(source, /bewertet weder Akzent noch Aussprachequalität/);
+  assert.match(source, /Auf diesem Gerät ist aktuell keine tschechische Sprachausgabe verfügbar/);
+});
