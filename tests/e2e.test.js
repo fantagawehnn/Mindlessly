@@ -298,6 +298,21 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#cz-practice > summary').click();
       assert.match(await page.locator('[data-czgcard="byt1"] .fb').textContent(),/Richtig/);
     });
+    await t.test("Czech placement test assigns a level and course lessons persist",async()=>{
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator('[data-learning-action="open-czech"]').first().click();
+      await page.locator('[data-cz2-action="start"]').first().click();
+      for(let i=0;i<12;i++){
+        await page.locator('[data-cz2-answer]').first().click();
+        if(i<11) await page.locator('[data-cz2-answer]').first().waitFor();
+      }
+      await page.locator('.cz2-level-result').waitFor();
+      await page.locator('[data-cz2-action="course"]').click();
+      await page.locator('[data-cz2-lesson="A1-0"]').click();
+      await page.locator('[data-cz2-lesson-answer="0"]').click();
+      const completed=await page.evaluate(()=>JSON.parse(localStorage.getItem("mindlessly1")).czLearningV2.completedLessons);
+      assert.ok(completed.includes("A1-0"),"A correctly completed lesson must be stored in the shared local learning state");
+    });
     await t.test("knowledge library create, search, edit and delete",async()=>{
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.locator('#library-add > summary').click();
