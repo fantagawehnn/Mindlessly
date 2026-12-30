@@ -388,6 +388,32 @@ body.immersive-feed .home-learning-feed>section[data-c] .cover{height:100%;min-h
 .library-title-item>div button{width:30px;height:30px;min-height:30px;margin:0;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--mute)}
 
 .home-study-options{display:grid;gap:8px;margin:16px 0}.home-study-option{width:100%;padding:13px 15px;text-align:left;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink)}.home-study-option.is-correct{background:#DCEED5;border-color:#85B879}.home-study-option.is-wrong{background:#F7DEDA;border-color:#D99B91}.home-study-quiz-feedback{padding:12px;border-radius:12px;background:var(--surface);margin-top:12px}.home-study-free-answer{display:block;width:100%;min-height:110px;margin:12px 0;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink);font:inherit;line-height:1.45;resize:vertical}.home-study-answer [data-home-study-user-answer]{white-space:pre-wrap}
+
+/* Start feed viewport: header and navigation participate in layout; cards use only main's scrollport. */
+body.immersive-feed{display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:hidden;}
+body.immersive-feed #hd{position:relative;inset:auto;z-index:20;flex:0 0 76px;height:76px;min-height:76px;box-sizing:border-box;margin:0;padding:calc(10px + env(safe-area-inset-top,0px)) 24px 10px;align-items:center;pointer-events:none;background:linear-gradient(180deg,rgba(12,11,15,.58),transparent);color:#fff;}
+body.immersive-feed #hd .brand{position:relative;z-index:2;line-height:1.05;}
+body.immersive-feed #hd .header-progress{display:none;}
+body.immersive-feed #hd .header-progress-label{display:none;color:rgba(255,255,255,.86);}
+body.immersive-feed #nav{position:relative;inset:auto;z-index:20;flex:0 0 auto;width:100%;margin:0;border:0;background:linear-gradient(0deg,rgba(12,11,15,.86),rgba(12,11,15,0));color:#fff;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));}
+body.immersive-feed #nav button{color:rgba(255,255,255,.74);}
+body.immersive-feed #nav button.on{background:rgba(255,255,255,.16);color:#fff;}
+body.immersive-feed main.discover-mode{flex:1 1 0;height:auto;min-height:0;max-height:none;width:100%;margin:0;padding:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:y mandatory;scroll-snap-stop:always;scroll-behavior:smooth;touch-action:pan-y;}
+body.immersive-feed .home-learning-feed{display:flex;flex-direction:column;width:100%;height:100%;min-height:100%;flex:0 0 100%;max-width:none;margin:0;padding:0;}
+body.immersive-feed .home-learning-feed>section[data-c],
+body.immersive-feed .home-learning-feed>section[data-q],
+body.immersive-feed .home-learning-feed>section[data-wq],
+body.immersive-feed .home-learning-feed>section[data-czgcard],
+body.immersive-feed .home-learning-feed>section.home-knowledge-story{position:relative;width:100%;max-width:none;height:100%;min-height:100%;max-height:100%;flex:0 0 100%;margin:0;border:0;border-radius:0;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;scroll-margin:0;}
+body.immersive-feed .home-learning-feed>section[data-c] .cover{height:100%;min-height:100%;}
+body.immersive-feed .home-learning-feed .home-feed-end{flex:0 0 64px;height:64px;min-height:64px;}
+@media(min-width:900px){
+ body.immersive-feed{display:block;height:100dvh;min-height:0;overflow:hidden;}
+ body.immersive-feed #hd{position:relative;inset:auto;height:68px;min-height:68px;flex:none;margin-left:196px;padding:10px 24px;pointer-events:none;}
+ body.immersive-feed #nav{position:fixed;left:0;right:auto;top:0;bottom:0;width:180px;flex:0 0 180px;flex-direction:column;justify-content:flex-start;gap:8px;padding:28px 12px;border:0;border-right:1px solid var(--line);}
+ body.immersive-feed main.discover-mode{height:calc(100dvh - 68px);min-height:0;max-height:none;margin:0 0 0 196px;width:calc(100% - 196px);flex:none;}
+}
+
 </style>
 <style>@font-face{font-family:'Young Serif';src:url(lib/YoungSerif-Regular.ttf)}@font-face{font-family:Figtree;src:url(lib/InstrumentSans-Regular.ttf)}@font-face{font-family:Figtree;font-weight:600;src:url(lib/InstrumentSans-Bold.ttf)}</style><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><script src="lib/jszip.min.js"></script>
 <script type="module">window.pdfReady=import('./lib/pdf.min.mjs').then(p=>{p.GlobalWorkerOptions.workerSrc=new URL('./lib/pdf.worker.min.mjs',import.meta.url).href;window.pdfjsLib=p;return p}).catch(e=>{console.error('Mindlessly: PDF-Modul konnte nicht geladen werden.',e);throw e})</script>
