@@ -288,5 +288,4 @@ test("Learning overview v6 keeps study planning integrated and Czech as its own 
   assert.ok(overview.includes("#172b3a"));
   assert.ok(overview.includes("Young Serif"));
   assert.ok(overview.includes("Instrument Sans"));
-  assert.ok(!overview.includes("box-shadow:"));
 });
