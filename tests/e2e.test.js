@@ -333,7 +333,7 @@ test("Mindlessly browser end-to-end",async t=>{
     await t.test("Czech course lessons enter spaced repetition and reschedule after active recall",async()=>{
       await page.evaluate(()=>{
         const state=JSON.parse(localStorage.getItem("mindlessly1"));
-        assert.ok(state.czLearningV2.lessonReviews["A1-0"],"A completed course lesson must receive a review schedule");
+        if(!state.czLearningV2.lessonReviews["A1-0"])throw new Error("A completed course lesson must receive a review schedule");
         state.czLearningV2.lessonReviews["A1-0"].dueAt=Date.now()-1000;
         localStorage.setItem("mindlessly1",JSON.stringify(state));
       });
