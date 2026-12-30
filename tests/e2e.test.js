@@ -252,8 +252,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator(".learning-studio").waitFor();
       assert.equal(await page.locator(".subnav").count(),0,"The Learning Studio overview should not add a second navigation row");
-      await page.locator(".ls-feed-section-head").first().waitFor();
-      assert.deepEqual((await page.locator(".ls-feed-section-head h2").allTextContents()).map(x=>x.trim()),["Klausuren","Wiederholungen","Abgaben","Deine Lernbereiche"]);
+      await page.locator(".lo7-section-head").first().waitFor();
+      assert.deepEqual((await page.locator(".lo7-section-head h2").allTextContents()).map(x=>x.trim()),["Als Nächstes","Wiederholen","Deine Lernprojekte"]);
       await page.locator(".ls-feed-area-language").click();
       await page.locator(".cz2-shell").waitFor();
       await page.locator('#nav button[data-route="Lernen"]').click();
@@ -261,6 +261,34 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator(".ls-feed-area-study").click();
       await page.locator(".ls-study-hub").waitFor();
+    });
+    await t.test("Lernprojekte und Abgaben lassen sich direkt aus der Lernübersicht anlegen",async()=>{
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator('[data-learning-action="create-project-open"]').first().click();
+      await page.locator("#ls-create-name").fill("Übersichts-Klausurprojekt");
+      await page.locator("#ls-create-form button[type=submit]").click();
+      await page.waitForFunction(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.projects?.some(project=>project.name==="Übersichts-Klausurprojekt"));
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator('[data-learning-action="assignment-add"]').first().click();
+      await page.locator("#ls-assignment-name").fill("Übersichts-Abgabe");
+      await page.locator("#ls-assignment-subject").fill("Sportmanagement");
+      await page.locator("#ls-assignment-date").fill("2027-01-15");
+      await page.locator("#ls-assignment-form button[type=submit]").click();
+      await page.waitForFunction(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.assignments?.some(item=>item.name==="Übersichts-Abgabe"));
+    });
+    await t.test("Lernprojekte und Abgaben lassen sich direkt aus der Lernübersicht anlegen",async()=>{
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator('[data-learning-action="create-project-open"]').first().click();
+      await page.locator("#ls-create-name").fill("Übersichts-Klausurprojekt");
+      await page.locator("#ls-create-form button[type=submit]").click();
+      await page.waitForFunction(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.projects?.some(project=>project.name==="Übersichts-Klausurprojekt"));
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator('[data-learning-action="assignment-add"]').first().click();
+      await page.locator("#ls-assignment-name").fill("Übersichts-Abgabe");
+      await page.locator("#ls-assignment-subject").fill("Sportmanagement");
+      await page.locator("#ls-assignment-date").fill("2027-01-15");
+      await page.locator("#ls-assignment-form button[type=submit]").click();
+      await page.waitForFunction(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.assignments?.some(item=>item.name==="Übersichts-Abgabe"));
     });
     await t.test("Czech vocabulary review appears inline in Start without a separate word card",async()=>{
       const word=await page.evaluate(()=>{
