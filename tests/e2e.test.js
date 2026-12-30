@@ -282,6 +282,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('[data-learning-action="open-czech"]').first().click();
+      await page.locator('[data-cz2-tab="vocabulary"]').click();
       await page.locator('#cz-words > summary').click();
       await page.locator("[data-czdel=\"zkouška\"]").waitFor();
       page.once("dialog",dialog=>dialog.accept());await page.locator('[data-czdel="zkouška"]').click();
@@ -300,6 +301,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('[data-learning-action="open-czech"]').first().click();
+      await page.locator('[data-cz2-tab="grammar"]').click();
       await page.locator('#cz-practice > summary').click();
       assert.match(await page.locator('[data-czgcard="byt1"] .fb').textContent(),/Richtig/);
     });
