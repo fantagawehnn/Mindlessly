@@ -247,7 +247,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Feed"]').click();
       await page.locator(".home-learning-feed").waitFor();
       assert.equal(await page.locator(".home-word-card").count(),0);
-      assert.ok(await page.locator(".home-learning-feed .cz").count()>0);
+      assert.ok(await page.locator(".home-learning-feed .grammar-feed-card").count()>0,"Compact Czech quiz prompts should remain in the mixed Start feed");
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await openDiscoverArchive(page);
       assert.equal(await page.locator(".home-word-card").count(),0);
