@@ -80,3 +80,10 @@ Dark mode uses `#0f1c27` page background and `#1b2d3b` media cards with light te
 Insert a question after two or three content cards when a real app question is available. Avoid consecutive questions or identical adjacent card types whenever enough different items exist. Due reviews come first; items rated `Nochmal` may return after becoming due. The entire feed card is tappable. No feed action buttons other than answer/reveal/rating controls. Save, share, like and read-aloud controls remain in the detail view. Detail view has Back, preserves scroll position and supports browser back. Czech word tokens remain independently tappable and open only their definition. Interactive targets are at least 44px and keyboard accessible.
 
 The feed uses existing app content and existing state/learning logic only. Do not copy example copy, numbers or drawings from a prototype. Do not add a backend, database or API. Preserve all existing data and offline behavior. Update `DESIGN_GUIDE.md` whenever this system changes.
+
+## Learning overview
+- Keep the Lernen landing view as a single-column, content-first feed with a maximum width of 640 px.
+- Surface upcoming exams and assignment deadlines from existing study records, followed by due study/Czech reviews and compact project progress.
+- Provide quick actions to create an exam project and add an assignment without introducing a second data store.
+- Studium remains an integrated workspace within Lernen; Czech remains a distinct language-course subpage.
+- Use neutral surfaces and restrained violet/crimson/blue accents. Preserve the shared Manrope/DM Sans typography, mobile-first spacing, accessible controls and reduced-motion behavior.
