@@ -255,11 +255,24 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator(".ls-feed-area-study").click();
       await page.locator(".ls-study-hub").waitFor();
     });
-    await t.test("Czech daily learning is integrated into Start without duplication",async()=>{
+    await t.test("Czech vocabulary review appears inline in Start without a separate word card",async()=>{
+      const word=await page.evaluate(()=>{
+        const state=JSON.parse(localStorage.getItem("mindlessly1")||"{}");
+        const selected=Object.keys(W)[0];
+        if(!selected)throw new Error("The Czech base vocabulary must be available for the feed test");
+        state.w??={};state.w[selected]={box:1,due:Date.now()-1000};
+        localStorage.setItem("mindlessly1",JSON.stringify(state));return selected;
+      });
+      await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
       await page.locator('#nav button[data-route="Feed"]').click();
-      await page.locator(".home-learning-feed").waitFor();
+      await page.locator(".start-feed-v6").waitFor();
       assert.equal(await page.locator(".home-word-card").count(),0);
-      assert.ok(await page.locator(".home-learning-feed .grammar-feed-card").count()>0,"Compact Czech quiz prompts should remain in the mixed Start feed");
+      const languageCard=page.locator(".start-card--language").first();
+      await languageCard.waitFor();
+      await languageCard.locator('[data-ans="1"]').click();
+      assert.match(await languageCard.locator(".fb").textContent(),/Richtig/);
+      const due=await page.evaluate(word=>JSON.parse(localStorage.getItem("mindlessly1")).w[word].due,word);
+      assert.ok(due>Date.now(),"A correct vocabulary answer should update its existing review schedule");
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await openDiscoverArchive(page);
       assert.equal(await page.locator(".home-word-card").count(),0);
@@ -284,16 +297,17 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.reload({waitUntil:"domcontentloaded"});
       await page.locator("#boot").waitFor({state:"hidden",timeout:10000});
       await page.locator('#nav button[data-route="Feed"]').click();
-      const review=page.locator(".home-study-review").first();
+      const review=page.locator(".start-card--reveal").first();
       await review.waitFor();
       assert.equal(await review.locator(".home-study-answer").isVisible(),false,"The answer must start hidden");
-      await review.locator("[data-home-study-reveal]").click();
-      assert.equal(await review.locator(".home-study-answer").isVisible(),true,"The answer is shown only after an active reveal");
+      await review.click();
+      assert.equal(await review.locator(".home-study-answer").isVisible(),true,"The answer is shown only after tapping the card");
+      assert.equal(await review.getAttribute("aria-expanded"),"true");
       await review.locator('[data-home-study-rate="2"]').click();
       assert.match(await review.locator(".fb").textContent(),/Gut abgerufen/);
       const due=await page.evaluate(()=>JSON.parse(localStorage.getItem("mindlessly1")).study.st["feed-card"].due);
       assert.ok(due>Date.now(),"A successful recall schedules the next repetition");
-      assert.equal(await review.locator('[data-home-study-rate]:disabled').count(),4,"A completed review cannot be rated twice");
+      assert.equal(await review.locator('[data-home-study-rate]:disabled').count(),2,"A completed review cannot be rated twice");
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator(".ls-feed-area-study").click();
       await page.locator(".ls-study-project-actions").waitFor();
@@ -429,9 +443,9 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#library-knowledge-list .library-title-item").filter({hasText:"Warum Wiederholung allein nicht genügt"}).waitFor();
       await page.locator("#library-knowledge-list .library-title-item").filter({hasText:"Die 1%-Methode"}).waitFor();
       await page.locator('#nav button[data-route="Feed"]').click();
-      await page.locator(".home-learning-feed .home-feed-teaser[data-c]").first().click();
-      await page.locator(".home-discover-detail").waitFor();
-      await page.locator('.home-discover-detail [data-a="save"]').click();
+      await page.locator(".start-feed-v6 [data-start-open-c]").first().click();
+      await page.locator(".start-detail").waitFor();
+      await page.locator('.start-detail [data-a="save"]').click();
       await page.locator('#nav button[data-route="Sammlung"]').click();
       const feedNote=page.locator("#library-feed-list .library-entry-tools").first();
       await feedNote.waitFor();
