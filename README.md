@@ -2,6 +2,11 @@
 
 Mindlessly is an offline-first, mobile-friendly learning and personal knowledge app. The current stable development target is `main`; ongoing work is isolated on feature branches and merged after checks.
 
+## Product and design guidance
+
+- **[Design Guide](DESIGN_GUIDE.md):** verbindliche visuelle Regeln für alle App-Bereiche und künftige UI-Arbeiten.
+- **[Repository instructions](AGENTS.md):** verpflichtende Arbeitsregeln, damit neue Entwicklungs-Chats den Design Guide vor UI-Änderungen berücksichtigen.
+
 ## Main areas
 
 - **Feed and discovery:** short learning cards, topic preferences, saved items and spaced review.
