@@ -47,24 +47,46 @@ Neutral surfaces dominate. Violet, crimson and blue are used for focused labels,
 - Mobile-first, responsive desktop expansion, reduced-motion support and visible focus states.
 
 
+## Start Feed — Today discovered (binding specification, 2026-12-30)
+
+The Start screen is a dedicated, single-column, vertically scrolling feed headed only by **Heute entdeckt**. It replaces the former overview/dashboard. Keep the existing app navigation. Use a centered feed with `max-width: 640px` on desktop, 20px top and 16px side page padding, 12px vertical card gaps, 22px card radius, 18px card padding and 8px internal gaps. Cards use natural content height only: no fixed/minimum heights and no full-screen panels. A pair of short cards may share a row, with a 10px gap; otherwise use one column.
+
+### Start tokens
+| Token | Light | Purpose |
+| --- | --- | --- |
+| `--start-bg` | `#eef2ee` | Page background |
+| `--start-ink` | `#172b3a` | Text and dark quiz |
+| `--start-white` | `#ffffff` | Image/media cards |
+| `--start-lavender` | `#b8a7f5` | Graphics |
+| `--start-lime` | `#c8e879` | Reveal cards |
+| `--start-sky` | `#8dc9ed` | Numeric facts/fact cards |
+| `--start-coral` | `#ff735f` | Czech word quiz |
+| `--start-butter` | `#f4d77c` | Audio |
+
+Color is determined by semantic card type, never by order or random assignment. Colored cards use `--start-ink`; the dark quiz uses white. No shadows, gradients or visible borders. Start typography: Young Serif 26px heading, 21px card title (19px for media), 36px large number; Instrument Sans 15px body at 1.4 line height. Both local font assets already exist in `lib/`.
+
+Dark mode uses `#0f1c27` page background and `#1b2d3b` media cards with light text. Semantic colored cards retain their specified colors and dark quiz remains dark.
+
+### Card semantics
+- Graphic: existing knowledge cards with numeric, bar or comparison visualizations.
+- Image/media: saved books and articles only when a real cover/image exists; tap opens summary and source.
+- Fact: existing knowledge cards; tap opens full content. Missing media/graphics always falls back to a fact card, never a placeholder.
+- Reveal: due Study card; reveal answer inline, then `Nochmal` or `Gewusst`.
+- Language quiz: existing Czech vocabulary, answered inline.
+- Knowledge quiz: existing `quiz()` question for a read knowledge card, dark surface.
+- Audio: only existing read-aloud or a real audio file; start/stop in detail view.
+- Video: only a real video asset; player in detail view.
+
+Insert a question after two or three content cards when a real app question is available. Avoid consecutive questions or identical adjacent card types whenever enough different items exist. Due reviews come first; items rated `Nochmal` may return after becoming due. The entire feed card is tappable. No feed action buttons other than answer/reveal/rating controls. Save, share, like and read-aloud controls remain in the detail view. Detail view has Back, preserves scroll position and supports browser back. Czech word tokens remain independently tappable and open only their definition. Interactive targets are at least 44px and keyboard accessible.
+
+The feed uses existing app content and existing state/learning logic only. Do not copy example copy, numbers or drawings from a prototype. Do not add a backend, database or API. Preserve all existing data and offline behavior. Update `DESIGN_GUIDE.md` whenever this system changes.
+
 ## Learning overview
 - Keep the Lernen landing view as a single-column, content-first feed with a maximum width of 640 px.
 - Surface upcoming exams and assignment deadlines from existing study records, followed by due study/Czech reviews and compact project progress.
 - Provide quick actions to create an exam project and add an assignment without introducing a second data store.
 - Studium remains an integrated workspace within Lernen; Czech remains a distinct language-course subpage.
 - Use neutral surfaces and restrained violet/crimson/blue accents. Preserve the shared Manrope/DM Sans typography, mobile-first spacing, accessible controls and reduced-motion behavior.
-
-
-## Approved Start and Learning feed surface
-The approved Start feed visual specification also governs the Lernen overview. This scoped palette and typography apply to Start and Lernen only; other app areas retain their existing shared design tokens until separately redesigned:
-- Canvas `#eef2ee`; ink `#172b3a`; white `#ffffff`; lavender `#b8a7f5`; lime `#c8e879`; sky `#8dc9ed`; coral `#ff735f`; butter `#f4d77c`.
-- Young Serif for editorial headings and Instrument Sans for interface/body text.
-- 26 px page heading, 21 px card titles, 36 px key numbers, 15 px body text at 1.4 line height.
-- 20 px top / 16 px horizontal page spacing; 12 px between cards; 22 px card radius; 18 px card padding; 8 px internal rhythm.
-- Single centered column, max-width 640 px, natural content height; no fixed/minimum card heights, shadows or visible borders.
-- Neutral white cards dominate. Accent colors are semantic by content type, never randomly assigned.
-- Dark surface proposal: canvas `#0f1c27`, cards `#1b2d3b`, light text, accents unchanged.
-
 
 ## Library visual pattern
 The Library is a personal visual knowledge archive, not a file manager or metrics dashboard. It shares the same global visual variant used by Start and Lernen: `#eef2ee` canvas, `#172b3a` ink, white neutral cards, semantic lavender/lime/sky/coral/butter accents, Young Serif editorial headings and Instrument Sans UI/body. Use a responsive two-column masonry layout on phones and controlled additional columns on wider screens. Cards use natural content height, 22 px radius, 18 px padding and 12 px gaps; avoid shadows and visible borders. Keep the title, concise description and search immediately accessible. Use compact filters for all items, genuinely timestamped recent items, collections and content types. Collections are many-to-many assignments to existing saved entries, never duplicated content. Feed cards, books, articles and knowledge impulses share one archive. Preserve existing save, edit, delete, notes, tags, source links and offline/local persistence. Do not invent dates for legacy entries; timestamp only future save actions.

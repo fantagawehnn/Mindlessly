@@ -38,13 +38,12 @@ Mindlessly verbindet die Dynamik einer persönlichen Social-App mit der visuelle
 
 ## 3. Typografie
 
-- Manrope für Headlines, Navigation und UI.
-- DM Sans für Fließtexte und längere Inhalte.
-- System-Fallbacks müssen auch offline gut lesbar bleiben.
-- Keine dominante Serifenschrift als App-weite Überschriftenschrift.
-- Überschriften sind klar, prägnant und bei Wissensinhalten gerne groß.
-- Lesetexte bleiben kompakt, gut gegliedert und auf Smartphones angenehm lesbar.
-- Wenige Schriftfamilien, klare Hierarchie, keine dekorative Typografie ohne Informationswert.
+- Manrope für Headlines, Navigation und UI in den übrigen App-Bereichen.
+- DM Sans für Fließtexte und längere Inhalte in den übrigen App-Bereichen.
+- Der Start-Feed verwendet verbindlich Young Serif für Überschriften und Instrument Sans für Texte und UI.
+- Die lokal vorhandenen Schriftdateien in `lib/` werden genutzt; System-Fallbacks sichern die Offline-Darstellung.
+- Überschriften sind klar, prägnant und auf Smartphones gut lesbar.
+- Lesetexte bleiben kompakt, gut gegliedert und angenehm lesbar.
 
 ## 4. Visuelle Wissensvermittlung
 
@@ -58,8 +57,8 @@ Mindlessly verbindet die Dynamik einer persönlichen Social-App mit der visuelle
 
 ## 5. Feed, Karten und Informationsdichte
 
-- Inhalte folgen einem Social-Feed-Rhythmus mit abwechslungsreichen Größen, Medienanteilen und Layouts.
-- Beiträge dürfen kompakt, bildstark, interaktiv oder erklärend sein.
+- Entdecken und die übrigen Bereiche folgen weiterhin ihrem Social-Feed-Rhythmus.
+- Der Start folgt dem eigenständigen, verbindlichen Start-Feed-System in Abschnitt 10.
 - Nicht jeder Beitrag erhält dieselbe Kartenstruktur.
 - Große Inhalte können die verfügbare Breite nutzen; kleinere Module dürfen nebeneinanderstehen.
 - Der Blick wird zuerst zu Titel oder zentraler Visualisierung geführt, anschließend zur Erklärung und Interaktion.
@@ -128,19 +127,63 @@ Mindlessly verbindet die Dynamik einer persönlichen Social-App mit der visuelle
 - Service-Worker-Cache und Offline-Verfügbarkeit werden bei neuen Assets berücksichtigt.
 
 
-## 10. Verbindliche Feed-Oberfläche für Start und Lernen
+## 10. Start-Feed — „Heute entdeckt“ (verbindlich, 30.12.2026)
 
-Die freigegebene Startfeed-Vorlage „B mit Medien, antippbar“ ist die visuelle Referenz. Die Regeln gelten auch für die Lernübersicht, soweit dort funktionale Planungsinhalte dargestellt werden. Diese Feed-Palette und Typografie sind auf Start und Lernen begrenzt; andere App-Bereiche behalten ihre bestehende Designsprache, bis sie gesondert überarbeitet werden.
+### Aufbau
+- Start öffnet direkt einen einzigen vertikalen Feed; die bisherige Übersicht „Dein Überblick“ entfällt.
+- Im Feed steht oben ausschließlich „Heute entdeckt“. Keine Filter, Umschalter, Einleitung oder Story-Leiste.
+- Karten stehen grundsätzlich in einer Spalte. Zwei kurze Karten dürfen sich eine Zeile teilen, wenn das inhaltlich sinnvoll ist.
+- Karten haben natürliche Inhaltshöhe. Keine festen oder Mindesthöhen und keine bildschirmfüllenden Panels.
+- Die bestehende Hauptnavigation bleibt erhalten.
+- Auf Desktop ist der Feed zentriert und maximal 640 px breit.
 
-- Hintergrund `#eef2ee`, Tinte `#172b3a), Weiß `#ffffff`, Lavendel `#b8a7f5`, Limette `#c8e879`, Himmel `#8dc9ed`, Koralle `#ff735f), Butter `#f4d77c`.
-- Young Serif für Überschriften, Instrument Sans für UI und Fließtext.
-- Seitenüberschrift 26 px, Kartentitel 21 px, große Zahlen 36 px, Fließtext 15 px bei 1,4 Zeilenhöhe.
-- Seitenabstand 20 px oben und 16 px seitlich. Kartenabstand 12 px; innerhalb einer Karte 18 px Padding und 8 px Elementabstand.
-- Kartenradius 22 px. Keine Schatten, keine sichtbaren Rahmen, keine festen oder Mindesthöhen.
-- Neutrale weiße Karten dominieren. Akzentfarben sind semantisch an den Inhaltstyp gebunden und werden nicht zufällig verteilt.
-- Mobile-first; auf Desktop bleibt der Feed als zentrierte Spalte mit maximal 640 px Breite.
-- Dark-Mode-Vorschlag für diese Feed-Oberfläche: Hintergrund `#0f1c27), Karten `#1b2d3b`, helle Schrift; Akzentfarben bleiben unverändert.
+### Maße und Typografie
+- Seitenabstand: 20 px oben, 16 px seitlich.
+- Kartenabstand: 12 px; innerhalb einer geteilten Zeile 10 px.
+- Kartenradius 22 px, Innenabstand 18 px, Elementabstand 8 px.
+- Feed-Überschrift: Young Serif 26 px; Kartentitel 21 px, bei Medien 19 px; große Zahl 36 px.
+- Fließtext: Instrument Sans 15 px bei 1,4 Zeilenhöhe.
 
+### Farb-Tokens
+| Token/Rolle | Wert | Verwendung |
+| --- | --- | --- |
+| Start-Hintergrund | `#eef2ee` | Seitenfläche |
+| Start-Tinte | `#172b3a` | Text und dunkle Abfragekarte |
+| Start-Weiß | `#ffffff` | Bild- und Medienkarten |
+| Start-Lavendel | `#b8a7f5` | Grafiken |
+| Start-Limette | `#c8e879` | Aufdeckkarten |
+| Start-Himmel | `#8dc9ed` | Fakten mit Zahl bzw. Faktkarten |
+| Start-Koralle | `#ff735f` | Tschechisch-Wortquiz |
+| Start-Butter | `#f4d77c` | Audio |
+
+- Die Farbe wird ausschließlich anhand des tatsächlichen Kartentyps gewählt, nie zufällig oder anhand der Kartenposition.
+- Farbige Karten verwenden immer Start-Tinte; die dunkle Abfragekarte verwendet Weiß.
+- Keine Schatten, Verläufe oder sichtbaren Rahmen.
+- Dark Mode: Hintergrund `#0f1c27`, Medienkarten `#1b2d3b` mit hellem Text; die typgebundenen Farbkarten behalten ihre Farben und die dunkle Karte bleibt dunkel.
+
+### Inhalt und Interaktion
+- Grafik: vorhandene Wissenskarten mit Zahl, Balken oder Vergleich aus den bestehenden Visualisierungen.
+- Bild/Medien: Bücher und Artikel nur mit tatsächlich gespeicherten Covern/Bildern; Antippen öffnet Zusammenfassung und Quelle.
+- Fakt: vorhandene Wissenskarten; Antippen öffnet den vollständigen Text.
+- Aufdecken: fällige Studien-Lernkarte; Antwort wird in der Karte aufgedeckt, danach nur „Nochmal“ oder „Gewusst“.
+- Sprachquiz: vorhandener Tschechisch-Wortschatz, Antwort direkt in der Karte.
+- Wissensquiz: vorhandene `quiz()`-Fragen zu gelesenen Wissenskarten auf dunkler Fläche.
+- Audio: nur vorhandenes Vorlesen oder echte Audiodateien; Start/Stopp in der großen Ansicht.
+- Video: nur bei tatsächlich vorhandener Videodatei; Player in der großen Ansicht.
+- Fehlt Bild, Video oder Grafik, wird der Inhalt als Faktkarte dargestellt. Es gibt keine Platzhalter.
+- Texte, Zahlen und Zeichnungen aus Designvorlagen werden nicht als Inhalte übernommen. Es werden ausschließlich vorhandene App-Inhalte verwendet.
+- Nach zwei bis drei Inhaltskarten folgt eine Abfrage, sofern eine passende vorhandene Frage verfügbar ist. Keine zwei Abfragen und keine zwei gleichen Kartentypen direkt hintereinander, soweit genug unterschiedliche Inhalte vorhanden sind.
+- Fällige Wiederholungen stehen zuerst. Mit „Nochmal“ bewertete Karten können nach Fälligkeit erneut erscheinen.
+- Die gesamte Karte ist antippbar; im Feed gibt es keine Aktionsbuttons außer Antworten und Aufdecken/Bewerten. Speichern, Teilen, Gefällt mir und Vorlesen bleiben in der großen Ansicht.
+- Die große Ansicht bietet „Zurück“, erhält die Feed-Scrollposition und unterstützt die Browser-Zurück-Geste.
+- Tschechische Wörter bleiben separat antippbar und öffnen ausschließlich ihre Worterklärung.
+- Interaktive Flächen sind mindestens 44 px hoch und per Tastatur erreichbar.
+
+### Technische Erhaltung und Abnahme
+- Der Start verwendet `renderUnifiedHomeFeed()` aus `index.html`; `startOverview()` wird nicht mehr als Start-Umleitung verwendet.
+- Lernlogik, Lernstände, Lesestatus, Speicherstruktur, Offline-Fähigkeit und bestehende Nutzerdaten bleiben unverändert.
+- Kein neues Backend, keine Datenbank und keine API.
+- `npm test` ist nach dem Umbau auszuführen. Visuelle Prüfung erfolgt auf Handy und Laptop in Hell- und Dunkelmodus; nicht durchgeführte Prüfungen werden ausdrücklich benannt.
 
 ## 11. Bibliothek — visuelle Wissenssammlung
 
