@@ -502,7 +502,8 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.match(await page.locator("body").innerText(),/Import-Testmodul/,"Learning set import failed: "+importFailure);
       const importedProjectCard=page.locator('[data-learning-action="open-project"]').filter({hasText:"Import-Testmodul"});
       if(await importedProjectCard.count()) await importedProjectCard.click();
-      const learningContent=page.locator(".ls-import-panel").filter({has:page.getByRole("heading",{name:"Lerninhalte"})});
+      await page.getByRole("heading",{name:"Dein importiertes Lernset"}).waitFor();
+      const learningContent=page.locator(".ls-import-panel").filter({hasText:"Einführung"}).first();
       await learningContent.getByRole("heading",{name:"Lerninhalte"}).waitFor();
       const importedUnit=learningContent.locator(".ls-import-content").filter({hasText:"Einführung"});
       await importedUnit.getByRole("heading",{name:"Einführung"}).waitFor();
