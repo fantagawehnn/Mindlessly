@@ -168,11 +168,23 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.waitForFunction(count=>document.querySelectorAll(".home-learning-feed section[data-c]").length>count,firstBatchCount,{timeout:5000});
       assert.equal(await page.locator(".home-learning-feed .grammar-feed-card small").first().textContent(),"Kurze Frage","Questions should feel like part of the feed, not a language lesson");
       assert.equal(await page.locator(".home-word-card").count(),0,"Czech words should be woven into knowledge posts, not shown as a separate language card");
-      assert.ok(await page.locator(".home-learning-feed .cz").count()>0,"Czech vocabulary should appear inline inside knowledge posts");
-      assert.ok(await page.locator(".home-learning-feed img[data-feed-image]").count()>0,"Knowledge posts should include contextual image slots");
+      assert.ok(await page.locator(".home-learning-feed .home-feed-teaser").count()>0,"Start should show compact knowledge teasers");
+      assert.equal(await page.locator(".home-learning-feed .home-feed-teaser .actions").count(),0,"Start teasers must not expose save, like or share actions");
+      assert.equal(await page.locator(".home-learning-feed .home-feed-teaser [data-a]").count(),0,"Start teasers must not expose detail actions");
+
       const firstStory=await page.locator(".home-learning-feed section[data-c]").first().evaluate(el=>({height:el.getBoundingClientRect().height,feed:document.querySelector("#m").clientHeight}));
       assert.ok(firstStory.height<firstStory.feed,"Start posts should use natural content height rather than occupying a full viewport");
       assert.equal(await page.locator("#m").evaluate(el=>getComputedStyle(el).scrollSnapType),"none","Start should scroll naturally without snapping between full-screen posts");
+      await page.locator(".home-learning-feed .home-feed-teaser[data-c]").first().click();
+      await page.locator(".home-discover-detail").waitFor();
+      assert.ok(await page.locator('.home-discover-detail [data-a="save"]').count()>0,"Full content and its actions should be available in Discover");
+      await page.locator("[data-home-detail-back]").click();
+      await page.locator(".home-learning-feed").waitFor();
+      await page.locator(".home-book-placeholder").waitFor();
+      await page.locator(".home-book-placeholder").click();
+      await page.locator("#home-book-empty:not([hidden])").waitFor();
+      await page.locator("[data-home-book-back]").click();
+      await page.locator("#home-book-empty[hidden]").waitFor();
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await openDiscoverArchive(page);
       for(const topic of ["Magazin","Sport","Bücher","Wissen"])await page.locator('#discover-root .md-topic-tile[data-topic="'+topic+'"]').waitFor();
