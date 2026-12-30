@@ -445,6 +445,8 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.ok(parsed.knowledge?.items?.some(item=>item.title==="Sicherungs-Testeintrag"));
       assert.ok(parsed.study&&typeof parsed.study==="object","Backup must include Study Guide data");
       assert.ok(Array.isArray(parsed._files),"Backup must include an embedded file list");
+      assert.ok(parsed.czLearningV2?.completedLessons?.includes("A1-0"),"Backup must include completed Czech course lessons");
+      assert.ok(parsed.czLearningV2?.lessonReviews?.["A1-0"],"Backup must include Czech lesson review schedules");
       const failedBackup=JSON.parse(backup);
       failedBackup.study.projects.push({id:"partial-restore-marker",name:"Darf nicht übernommen werden"});
       failedBackup._files=[["broken-original.bin","data:application/octet-stream;base64,QQ=="]];
@@ -473,7 +475,12 @@ test("Mindlessly browser end-to-end",async t=>{
       await restorePage.locator('#nav button[data-route="Sammlung"]').click();
       await restorePage.locator("#library-search").waitFor();
       await restorePage.locator("#library-knowledge-section > summary").click();
-      await restorePage.locator("#library-knowledge-list .library-title-item").filter({hasText:"Sicherungs-Testeintrag"}).waitFor();await other.close();
+      await restorePage.locator("#library-knowledge-list .library-title-item").filter({hasText:"Sicherungs-Testeintrag"}).waitFor();
+      const restoredCzech=await restorePage.evaluate(()=>JSON.parse(localStorage.getItem("mindlessly1")).czLearningV2);
+      assert.ok(restoredCzech.completedLessons.includes("A1-0"),"Restored backup must retain completed Czech course lessons");
+      assert.ok(restoredCzech.lessonReviews["A1-0"].dueAt,"Restored backup must retain Czech review dates");
+      assert.equal(restoredCzech.placement.level,"A1","Restored backup must retain Czech placement");
+      await other.close();
     });
     await t.test("complete JSON learning set imports into Studium without modifying other projects",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
