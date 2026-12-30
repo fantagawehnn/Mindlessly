@@ -182,7 +182,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.evaluate(()=>{document.documentElement.dataset.theme="dark"});
       assert.equal(await page.locator("body").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(15, 28, 39)","Dark mode should use the specified deep page background");
       const darkCardBackground=await firstCard.evaluate(el=>getComputedStyle(el).backgroundColor);
-      if(firstCard.evaluate(el=>el.classList.contains("start-card--media")||el.classList.contains("start-card--video")))assert.equal(darkCardBackground,"rgb(27, 45, 59)");
+      const isMediaCard=await firstCard.evaluate(el=>el.classList.contains("start-card--media")||el.classList.contains("start-card--video"));
+      if(isMediaCard)assert.equal(darkCardBackground,"rgb(27, 45, 59)");
       else assert.equal(darkCardBackground,cardStyle.background,"Semantic colored cards should keep their light-mode color in dark mode");
       await page.evaluate(theme=>{document.documentElement.dataset.theme=theme},originalTheme);
       assert.ok(firstBatchCount>=8,"The initial Start feed should include a substantial set of existing knowledge cards");
