@@ -11,3 +11,4 @@ Before making any UI, styling, layout, navigation, or visual-component changes:
 7. Run `npm test` and visually check affected screens on mobile and desktop where possible. Clearly report any checks that could not be performed.
 
 Do not create a new design system or local one-off styling without updating `DESIGN_GUIDE.md` and `DESIGN_SYSTEM.md` first.
+
