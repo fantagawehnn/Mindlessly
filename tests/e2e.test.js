@@ -421,7 +421,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#ls-create-name").fill("Browser-Testprojekt");
       await page.locator("#ls-create-form button[type=submit]").click();
       await page.waitForFunction(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.projects?.some(project=>project.name==="Browser-Testprojekt"),null,{timeout:5000}).catch(async error=>{
-        const debug=await page.evaluate(()=>({body:document.body.innerText.slice(-2500),state:JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.projects?.map(project=>project.name),dialog:document.querySelector("#ls-create-dialog")?.open}));
+        const debug=await page.evaluate(()=>({body:document.body.innerText.slice(-2500),state:JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.projects?.map(project=>project.name),selectedProject:typeof P!=="undefined"?P:"P unavailable",dialog:document.querySelector("#ls-create-dialog")?.open}));
         throw new Error("Project creation did not persist: "+JSON.stringify(debug)+"; "+error.message);
       });
       await page.getByRole("heading",{name:"Browser-Testprojekt",level:1}).waitFor({timeout:5000}).catch(async error=>{
@@ -509,7 +509,7 @@ test("Mindlessly browser end-to-end",async t=>{
         }))
       });
       await page.waitForFunction(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.projects?.some(project=>project.name==="Import-Testmodul"),null,{timeout:5000}).catch(async error=>{
-        const debug=await page.evaluate(()=>({body:document.body.innerText.slice(-3000),status:document.querySelector("#ls-import-status")?.textContent,input:document.querySelector("#ls-set-file")?.outerHTML}));
+        const debug=await page.evaluate(()=>({body:document.body.innerText.slice(-3000),status:document.querySelector("#ls-import-status")?.textContent,input:document.querySelector("#ls-set-file")?.outerHTML,selectedProject:typeof P!=="undefined"?P:"P unavailable"}));
         throw new Error("Learning set import did not persist: "+JSON.stringify(debug)+"; "+error.message);
       });
       assert.match(await page.locator("body").innerText(),/Import-Testmodul/,"Imported project should be shown in Studium");
