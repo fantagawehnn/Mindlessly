@@ -2,7 +2,7 @@
 
 Before making any UI, styling, layout, navigation, or visual-component changes:
 
-1. Read `DESIGN_GUIDE.md` and `DESIGN_SYSTEM.md) in full. These are the authoritative current design references.
+1. Read `DESIGN_GUIDE.md` and `DESIGN_SYSTEM.md` in full. These are the authoritative current design references.
 2. Use `design idea/mindlessly_design_evolution_2_0_25_feed_karten_lernstudio_studio_profil (2).html` only as a historical structural/layout reference. If its colors, typography, surfaces, or visual treatments conflict with the current guide/system, follow the current guide/system.
 3. Inspect the current implementation before changing it. Prototypes are design references, not permission to replace existing app behavior.
 4. Apply the same global design variant, semantic color tokens, typography, spacing, surfaces, and interaction language across Start, Entdecken, Lernen, Bibliothek, Profil, and shared navigation.
