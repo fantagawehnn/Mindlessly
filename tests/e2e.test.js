@@ -222,7 +222,12 @@ test("Mindlessly browser end-to-end",async t=>{
       await context.setOffline(true);
       await page.locator("#discover-root .md-back").first().click();
       await page.locator('#discover-root .md-topic-tile[data-topic="Bücher"]').click();
-      await page.getByRole("heading",{name:"Die 1%-Methode"}).waitFor();
+      try{
+        await page.locator('#discover-root .md-book-list .md-book h3').filter({hasText:"Die 1%-Methode"}).waitFor({timeout:5000});
+      }catch(error){
+        const diagnostic=await page.evaluate(()=>({offline:!navigator.onLine,bodyClass:document.body.className,rootText:document.querySelector("#discover-root")?.innerText,rootHtml:document.querySelector("#discover-root")?.innerHTML.slice(0,2500),store:localStorage.getItem("mindlessly.discover.v1")}));
+        throw new Error("Book topic did not render offline: "+JSON.stringify(diagnostic)+"; "+error.message);
+      }
       await context.setOffline(false);
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.locator("#library-search").waitFor();
