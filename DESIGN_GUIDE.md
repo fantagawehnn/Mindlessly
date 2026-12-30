@@ -93,12 +93,14 @@ Mindlessly verbindet die Dynamik einer persönlichen Social-App mit der visuelle
 - Suche bleibt direkt erreichbar.
 
 ### Lernen
-- Persönlicher, automatisch zusammengestellter Lernfeed.
-- Fällige Wiederholungen, schwierige Themen, Prüfungen und Abgaben werden berücksichtigt.
-- Studium und Tschechisch bleiben als eigenständige Lernbereiche klar erreichbar.
-- Bestehende Lernlogik, Projekte, Spaced Repetition und Lernstände bleiben unverändert.
-- Visuelle Erklärungen und interaktive Wiederholungen werden in den Lernfluss integriert.
-- Fortschritt bleibt dezent und kontextbezogen.
+- Die Lernübersicht nutzt denselben redaktionellen Feed-Aufbau und dieselben visuellen Regeln wie der freigegebene Startfeed.
+- Eine einzelne, vertikale Spalte mit maximal 640 px Breite; keine Dashboard-Kachelübersicht und keine festen oder Mindesthöhen.
+- Reihenfolge: nächste Klausuren und Abgaben, fällige Wiederholungen, Lernprojekte, Studienplanung und der Einstieg in den separaten Tschechisch-Sprachkurs.
+- Studium bleibt innerhalb von Lernen erreichbar. Lernprojekte, Klausurtermine, Vorbereitungsschritte und Abgaben verwenden ausschließlich bestehende Datensätze.
+- Tschechisch ist ein eigenständiger Sprachkurs mit eigener Unterseite.
+- Lernprojekte zeigen nur tatsächlich vorhandene Lernkarten, Vorbereitungsschritte und Fortschrittsdaten. Keine künstlichen Kennzahlen oder Beispieldaten.
+- Kartenhöhe richtet sich nach dem Inhalt. Nur zwei kurze Wiederholungskarten dürfen sich eine Zeile teilen.
+- Lernlogik, Projekte, Spaced Repetition, Importe, Abgaben, Lernstände und Navigation bleiben erhalten.
 
 ### Bibliothek
 - Visuelle, durchsuchbare Sammlung gespeicherter Inhalte.
@@ -124,3 +126,17 @@ Mindlessly verbindet die Dynamik einer persönlichen Social-App mit der visuelle
 - Keine künstlichen Inhalte oder Platzhalter, um Flächen zu füllen.
 - Neue Styles müssen zentral und bereichsübergreifend konsistent sein.
 - Service-Worker-Cache und Offline-Verfügbarkeit werden bei neuen Assets berücksichtigt.
+
+
+## 10. Verbindliche Feed-Oberfläche für Start und Lernen
+
+Die freigegebene Startfeed-Vorlage „B mit Medien, antippbar“ ist die visuelle Referenz. Die Regeln gelten auch für die Lernübersicht, soweit dort funktionale Planungsinhalte dargestellt werden. Diese Feed-Palette und Typografie sind auf Start und Lernen begrenzt; andere App-Bereiche behalten ihre bestehende Designsprache, bis sie gesondert überarbeitet werden.
+
+- Hintergrund `#eef2ee`, Tinte `#172b3a), Weiß `#ffffff`, Lavendel `#b8a7f5`, Limette `#c8e879`, Himmel `#8dc9ed`, Koralle `#ff735f), Butter `#f4d77c`.
+- Young Serif für Überschriften, Instrument Sans für UI und Fließtext.
+- Seitenüberschrift 26 px, Kartentitel 21 px, große Zahlen 36 px, Fließtext 15 px bei 1,4 Zeilenhöhe.
+- Seitenabstand 20 px oben und 16 px seitlich. Kartenabstand 12 px; innerhalb einer Karte 18 px Padding und 8 px Elementabstand.
+- Kartenradius 22 px. Keine Schatten, keine sichtbaren Rahmen, keine festen oder Mindesthöhen.
+- Neutrale weiße Karten dominieren. Akzentfarben sind semantisch an den Inhaltstyp gebunden und werden nicht zufällig verteilt.
+- Mobile-first; auf Desktop bleibt der Feed als zentrierte Spalte mit maximal 640 px Breite.
+- Dark-Mode-Vorschlag für diese Feed-Oberfläche: Hintergrund `#0f1c27), Karten `#1b2d3b`, helle Schrift; Akzentfarben bleiben unverändert.

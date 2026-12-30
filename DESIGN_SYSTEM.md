@@ -45,3 +45,22 @@ Neutral surfaces dominate. Violet, crimson and blue are used for focused labels,
 - Preserve existing navigation, local-first data, offline behavior, imports, exports and learning workflows.
 - Save and like actions remain available; no comments, public profiles or follower mechanics.
 - Mobile-first, responsive desktop expansion, reduced-motion support and visible focus states.
+
+
+## Learning overview
+- Keep the Lernen landing view as a single-column, content-first feed with a maximum width of 640 px.
+- Surface upcoming exams and assignment deadlines from existing study records, followed by due study/Czech reviews and compact project progress.
+- Provide quick actions to create an exam project and add an assignment without introducing a second data store.
+- Studium remains an integrated workspace within Lernen; Czech remains a distinct language-course subpage.
+- Use neutral surfaces and restrained violet/crimson/blue accents. Preserve the shared Manrope/DM Sans typography, mobile-first spacing, accessible controls and reduced-motion behavior.
+
+
+## Approved Start and Learning feed surface
+The approved Start feed visual specification also governs the Lernen overview. This scoped palette and typography apply to Start and Lernen only; other app areas retain their existing shared design tokens until separately redesigned:
+- Canvas `#eef2ee`; ink `#172b3a`; white `#ffffff`; lavender `#b8a7f5`; lime `#c8e879`; sky `#8dc9ed`; coral `#ff735f`; butter `#f4d77c`.
+- Young Serif for editorial headings and Instrument Sans for interface/body text.
+- 26 px page heading, 21 px card titles, 36 px key numbers, 15 px body text at 1.4 line height.
+- 20 px top / 16 px horizontal page spacing; 12 px between cards; 22 px card radius; 18 px card padding; 8 px internal rhythm.
+- Single centered column, max-width 640 px, natural content height; no fixed/minimum card heights, shadows or visible borders.
+- Neutral white cards dominate. Accent colors are semantic by content type, never randomly assigned.
+- Dark surface proposal: canvas `#0f1c27`, cards `#1b2d3b`, light text, accents unchanged.

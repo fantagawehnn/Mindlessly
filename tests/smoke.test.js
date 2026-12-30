@@ -124,7 +124,8 @@ test("Start and Czech learning do not duplicate navigation already provided by t
   assert.match(html, /id="cz-words"/);
   assert.match(html, /id="cz-theory"/);
   assert.match(html, /id="cz-practice"/);
-  assert.match(html, /\[\x27Studium\x27,\x27Lernprojekte\x27\]/);
+  assert.match(html, /v==='Lernstudio'\)return''/);
+  assert.match(html, /data-subview=\"Lernstudio\">← Lernen/);
 });
 
 test("Bibliothek unifies saved feed cards and personal knowledge in one searchable archive", () => {
@@ -222,7 +223,7 @@ test("Start feed design v5 is presentation-only and syntactically valid", () => 
 });
 
 test("all active application modules parse", () => {
-  for (const file of ["lib/discover.js", "lib/learning-studio.js", "lib/profile-redesign.js"]) {
+  for (const file of ["lib/discover.js", "lib/learning-studio.js", "lib/learning-overview-v6.js", "lib/profile-redesign.js"]) {
     assert.doesNotThrow(() => new vm.Script(readFileSync(join(root, file), "utf8"), {filename:file}));
   }
 });
@@ -269,4 +270,23 @@ test("Start feed uses compact teasers and keeps full content in Entdecken", () =
   assert.match(design, /home-study-review/);
   assert.match(design, /grammar-feed-card/);
   assert.match(start, /function appendHomeFeedBatch\(\)/);
+});
+
+
+test("Learning overview v6 keeps study planning integrated and Czech as its own course", () => {
+  const overview = readFileSync(join(root, "lib/learning-overview-v6.js"), "utf8");
+  assert.doesNotThrow(() => new vm.Script(overview, {filename:"lib/learning-overview-v6.js"}));
+  assert.ok(html.includes("lib/learning-overview-v6.js"));
+  assert.ok(sw.includes('"lib/learning-overview-v6.js"'));
+  assert.ok(sw.includes("mindlessly-v44-learning-overview"));
+  assert.ok(overview.includes("views.Lernstudio = renderLearningOverviewV7"));
+  assert.ok(overview.includes('data-learning-action="create-project-open"'));
+  assert.ok(overview.includes('data-learning-action="assignment-add"'));
+  assert.ok(overview.includes('data-learning-action="open-czech"'));
+  assert.ok(overview.includes('data-learning-action="open-studies"'));
+  assert.ok(overview.includes("Y.assignments"));
+  assert.ok(overview.includes("#eef2ee"));
+  assert.ok(overview.includes("#172b3a"));
+  assert.ok(overview.includes("Young Serif"));
+  assert.ok(overview.includes("Instrument Sans"));
 });
