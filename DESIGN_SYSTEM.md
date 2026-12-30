@@ -56,7 +56,7 @@ Neutral surfaces dominate. Violet, crimson and blue are used for focused labels,
 
 
 ## Approved Start and Learning feed surface
-The approved Start feed visual specification also governs the Lernen overview:
+The approved Start feed visual specification also governs the Lernen overview. This scoped palette and typography apply to Start and Lernen only; other app areas retain their existing shared design tokens until separately redesigned:
 - Canvas `#eef2ee`; ink `#172b3a`; white `#ffffff`; lavender `#b8a7f5`; lime `#c8e879`; sky `#8dc9ed`; coral `#ff735f`; butter `#f4d77c`.
 - Young Serif for editorial headings and Instrument Sans for interface/body text.
 - 26 px page heading, 21 px card titles, 36 px key numbers, 15 px body text at 1.4 line height.
