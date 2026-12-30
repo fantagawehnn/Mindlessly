@@ -184,7 +184,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator(".home-book-placeholder").click();
       await page.locator("#home-book-empty:not([hidden])").waitFor();
       await page.locator("[data-home-book-back]").click();
-      await page.locator("#home-book-empty[hidden]").waitFor();
+      await page.locator("#home-book-empty").waitFor({state:"hidden"});
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await openDiscoverArchive(page);
       for(const topic of ["Magazin","Sport","Bücher","Wissen"])await page.locator('#discover-root .md-topic-tile[data-topic="'+topic+'"]').waitFor();
@@ -417,7 +417,9 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#library-knowledge-list .library-title-item").filter({hasText:"Warum Wiederholung allein nicht genügt"}).waitFor();
       await page.locator("#library-knowledge-list .library-title-item").filter({hasText:"Die 1%-Methode"}).waitFor();
       await page.locator('#nav button[data-route="Feed"]').click();
-      await page.locator(".home-learning-feed section[data-c]").first().locator('[data-a="save"]').click();
+      await page.locator(".home-learning-feed .home-feed-teaser[data-c]").first().click();
+      await page.locator(".home-discover-detail").waitFor();
+      await page.locator('.home-discover-detail [data-a="save"]').click();
       await page.locator('#nav button[data-route="Sammlung"]').click();
       const feedNote=page.locator("#library-feed-list .library-entry-tools").first();
       await feedNote.waitFor();
