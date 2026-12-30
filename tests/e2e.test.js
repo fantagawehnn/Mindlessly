@@ -168,6 +168,7 @@ test("Mindlessly browser end-to-end",async t=>{
       const firstStory=await page.locator(".home-learning-feed section[data-c]").first().evaluate(el=>({height:el.getBoundingClientRect().height,feed:document.querySelector("#m").clientHeight}));
       assert.ok(Math.abs(firstStory.height-firstStory.feed)<2,"Each knowledge post should occupy one full feed viewport");
       await page.locator('#nav button[data-route="Entdecken"]').click();
+      await page.locator('[data-discover-mode="archive"]').click();
       await page.locator(".md-topic-grid").waitFor();
       for(const topic of ["Magazin","Sport","Bücher","Wissen"])await page.locator('[data-topic="'+topic+'"]').waitFor();
       assert.equal(await page.locator(".home-word-card").count(),0,"The daily word must not be duplicated in Discover");
@@ -215,7 +216,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator(".learning-studio").waitFor();
       assert.equal(await page.locator(".subnav").count(),0,"The Learning Studio overview should not add a second navigation row");
       await page.locator(".ls-feed-section-head").first().waitFor();
-      assert.deepEqual((await page.locator(".ls-feed-section-head h2").allTextContents()).map(x=>x.trim()),["Klausuren","Weitermachen","Abgaben","Deine Lernbereiche"]);
+      assert.deepEqual((await page.locator(".ls-feed-section-head h2").allTextContents()).map(x=>x.trim()),["Klausuren","Wiederholungen","Abgaben","Deine Lernbereiche"]);
       await page.locator(".ls-feed-area-language").click();
       await page.locator(".cz2-shell").waitFor();
       await page.locator('#nav button[data-route="Lernen"]').click();
