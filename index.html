@@ -1847,8 +1847,12 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
   const artwork=cover
    ? '<div class="library-cover '+kind+'"><img src="'+esc(cover)+'" alt="Cover: '+esc(x.title)+'" loading="lazy"></div>'
    : '<div class="library-cover '+kind+'"><span>'+label+'</span></div>';
+  const chapters=Array.isArray(x.chapters)?x.chapters:[];
+  const chapterContent=chapters.length
+   ? '<div class="library-chapters"><strong>Kapitel</strong>'+chapters.map((chapter,index)=>'<details><summary>Kapitel '+esc(chapter.nr||index+1)+' · '+esc(chapter.title||'Kapitel')+'</summary><p>'+esc(chapter.text||chapter.content||'')+'</p></details>').join('')+'</div>'
+   : '';
   const detailContent=
-   (x.summary?'<p>'+esc(x.summary)+'</p>':'')+
+   (x.summary?'<p>'+esc(x.summary)+'</p>':'')+chapterContent+
    (x.central?'<p><b>Kernaussage</b><br>'+esc(x.central)+'</p>':'')+
    (x.method?'<p><b>Methodik / Aufbau</b><br>'+esc(x.method)+'</p>':'')+
    (x.results?'<p><b>Erkenntnisse</b><br>'+esc(x.results)+'</p>':'')+
@@ -2783,4 +2787,4 @@ function renderProfileHub(){
 views.Ich=renderProfileHub;
 
 hd();let initialView='Feed';try{const candidate=decodeURIComponent(location.hash.slice(1));if(views[candidate])initialView=candidate}catch{}show(initialView,{replace:true});
-</script><script src="lib/discover.js"></script><script src="lib/learning-studio.js"></script><script src="lib/learning-process-redesign.js"></script><script src="lib/profile-redesign.js"></script><script src="lib/czech-learning.js"></script></body></html>
+</script><script src="lib/discover.js"></script><script src="lib/learning-studio.js"></script><script src="lib/learning-process-redesign.js"></script><script src="lib/profile-redesign.js"></script><script src="lib/czech-learning.js"></script><script src="lib/design-evolution-v2.js"></script></body></html>
