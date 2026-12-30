@@ -8,6 +8,7 @@ const root = process.cwd();
 const html = readFileSync(join(root, "index.html"), "utf8");
 const sw = readFileSync(join(root, "sw.js"), "utf8");
 const startFeedV6 = readFileSync(join(root, "lib/start-feed-redesign-v6.js"), "utf8");
+const experienceV3 = readFileSync(join(root, "lib/experience-design-v3.js"), "utf8");
 const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
 
 function mainInlineScript(source) {
@@ -279,6 +280,11 @@ test("Start uses the semantic Today discovered feed without the old overview", (
   assert.ok(sw.includes('"lib/start-feed-redesign-v6.js"'));
   assert.match(sw, /mindlessly-v44-today-discovered-start/);
   assert.doesNotThrow(() => new vm.Script(startFeedV6, {filename:"lib/start-feed-redesign-v6.js"}));
+  assert.doesNotMatch(experienceV3, /function startOverview/);
+  assert.match(startFeedV6, /window\\.renderUnifiedHomeFeed=renderUnifiedHomeFeed/);
+  assert.match(startFeedV6, /data-start-study-reveal/);
+  assert.match(startFeedV6, /Nochmal/);
+  assert.match(startFeedV6, /Gewusst/);
   assert.match(startFeedV6, /Heute entdeckt/);
   assert.match(startFeedV6, /--start-lavender:#b8a7f5/);
   assert.match(startFeedV6, /--start-lime:#c8e879/);
