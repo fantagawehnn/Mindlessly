@@ -1,165 +1,147 @@
 # Mindlessly — Design Guide
 
-**Version:** 1.1  
-**Status:** Verbindliche Gestaltungsgrundlage für neue und bestehende UI-Arbeiten  
-**Referenz:** `design idea/mindlessly_discovery_lernen.html`, `lib/design-evolution-v2.js` und `lib/experience-design-v3.js`
+**Version:** 2.0  
+**Status:** Verbindliche Gestaltungsgrundlage  
+**Geltungsbereich:** Visuelle Gestaltung, Seitenaufbau und Interaktionsprinzipien der Mindlessly-App
 
-## 1. Gestaltungsziel
+## 1. Gestalterische Leitidee
 
-Mindlessly ist eine moderne, visuell lebendige Lern- und Wissens-App. Die Oberfläche soll sich wie ein hochwertiges, persönliches Content-Produkt anfühlen: klar, abwechslungsreich, motivierend und erwachsen — nicht wie ein klassisches Dashboard und nicht kindlich.
+Mindlessly verbindet die Dynamik sozialer Medien mit der Gestaltung eines modernen, hochwertigen Wissensmagazins. Die App soll farbenfroh, lebendig und professionell wirken.
 
-**Leitprinzipien**
-- Inhalte stehen vor der Oberfläche. Jede Ansicht macht sofort deutlich, worum es geht und warum es relevant ist.
-- Große, prägnante Typografie und klare visuelle Hierarchie statt vieler kleiner Textblöcke.
-- Farbige Flächen, Bildwelten, typografische Kontraste und unterschiedliche Inhaltsformate schaffen Abwechslung.
-- Transparenz und Glassmorphism gezielt für Navigation, Overlays und Aktionsleisten einsetzen, nicht als Effekt auf jedem Element.
-- Mobile-first gestalten; Desktop nutzt den zusätzlichen Raum sinnvoll, ohne die mobile Informationshierarchie zu verändern.
-- Bestehende Funktionen, Inhalte, Lernstände und Nutzerdaten bleiben bei Designänderungen vollständig erhalten.
+- Inhalte und ihr Nutzen stehen im Mittelpunkt.
+- Die Gestaltung darf abwechslungsreich sein, soll aber nie beliebig oder überladen wirken.
+- Das Design soll nicht wie eine typische KI-generierte App oder eine klassische Lernkarten-App aussehen.
+- Alle Hauptbereiche folgen einer gemeinsamen Designsprache. Sie dürfen unterschiedliche Schwerpunkte haben, sollen aber nicht wie voneinander getrennte Produkte wirken.
+- Bestehende Funktionen, Inhalte, Lernstände und Nutzerdaten bleiben bei gestalterischen Änderungen erhalten.
 
-## 2. Designvarianten
+## 2. Farben und Oberflächen
 
-Die App unterstützt vier globale Varianten. Eine Ansicht darf nicht eigenständig eine weitere Farb- oder Typowelt erfinden. Die gewählte Variante gilt appweit.
+- Die App verwendet unterschiedliche, aufeinander abgestimmte Farbwelten für verschiedene Themen und Wissensgebiete.
+- Farben innerhalb eines Themenbereichs dürfen je nach Inhalt variieren. Es gibt keine starre Pflicht, jeder Kategorie immer exakt dieselbe Farbe zuzuweisen.
+- Die Farbwahl soll insgesamt harmonisch und als zusammenhängendes System erkennbar bleiben.
+- Der allgemeine Hintergrund ist dezent und harmonisch und passt sich dem hellen oder dunklen Modus an.
+- Karten und Inhalte dürfen farbig gestaltet sein.
+- Im großen Entdecken-Feed gibt es keine zusätzliche Hintergrundfläche hinter den Beiträgen: Die Beiträge selbst bilden die visuelle Fläche.
+- Schatten, Konturen und Tiefenwirkung werden abhängig vom Inhalt eingesetzt, insgesamt jedoch zurückhaltend. Nicht jede Karte braucht automatisch Schatten oder einen Rahmen.
 
-| Variante | Charakter | Einsatz |
-|---|---|---|
-| Social (Standard) | Dunkles Navy, Coral-Akzent, moderne Sans-Serif, weiche Flächen | Ausgewogene Standardoberfläche |
-| Playful | Dunkles Violett, warmer Amber-Akzent, größere Rundungen | Lebendig, freundlich, etwas mutiger |
-| Editorial | Warme dunkle/helle Papierfarben, Serif-Display, reduzierte Rundungen | Magazin- und Lesestimmung |
-| Minimal | Monochrom, Inter, wenig Schatten, klare Linien | Reduziert und sachlich |
+## 3. Karten, Layouts und Informationsdichte
 
-Die Varianten sind alternative Skins desselben Systems. Layout, Navigation, Komponentenverhalten und Informationsarchitektur bleiben gleich.
+- Karten und Beiträge dürfen unterschiedliche Größen, Formen, Bildanteile und Anordnungen haben.
+- Das Layout richtet sich nach dem jeweiligen Inhalt und nicht nach einer starren Einheitsvorlage.
+- Inhalte sollen abwechslungsreich angeordnet sein, ohne dass die App unruhig oder unübersichtlich wird.
+- Die Informationsdichte ist ausgewogen: Es sollen mehrere interessante Inhalte sichtbar sein, ohne den Bildschirm mit Informationen zu überladen.
+- Große, ungenutzte Leerflächen sollen vermieden werden. Freie Flächen können sinnvoll mit aussagekräftigen Bildern oder Grafiken gefüllt werden.
+- Inhalte über die gesamte verfügbare Breite erhalten eher rechteckige beziehungsweise eckige Formen. Kleinere Karten und Bedienelemente dürfen abgerundete Ecken haben.
+- Überschriften zwischen Feed-Beiträgen werden nicht unnötig wiederholt. Die Titel einzelner Karten müssen dagegen schnell verständlich und gut erkennbar sein.
 
-### Farbrollen
+## 4. Bilder, Illustrationen und Typografie
 
-Farben immer über semantische Tokens verwenden, nicht als verstreute Einzelwerte.
+- Die Darstellung richtet sich nach dem Inhalt: Fotos, Illustrationen, Diagramme, Grafiken und typografische Gestaltung können jeweils passend eingesetzt werden.
+- Nicht jeder Beitrag benötigt ein Bild. Visuelle Elemente müssen einen inhaltlichen Mehrwert bieten.
+- Leere oder bedeutungslose Bildflächen und beliebige Platzhalter werden vermieden.
+- Klare Icons unterstützen die Bedienung. Kreative Illustrationen und aussagekräftige Fotos oder Grafiken vermitteln Lerninhalte.
+- Icons werden nur eingesetzt, wenn sie einen Zweck erfüllen.
+- Es werden wenige Schriftfamilien verwendet.
+- Typografie darf lebendig und ausdrucksstark sein, muss aber gut lesbar bleiben.
+- Überschriften können deutlich hervorgehoben werden, wenn es der Orientierung und Vermittlung dient.
+- Die Information bleibt wichtiger als der gestalterische Effekt. Das Layout soll das Lernen unterstützen und nicht davon ablenken.
 
-- `--bg`: Seitenhintergrund
-- `--surface`: primäre Karten- und Paneloberfläche
-- `--surface-2`: sekundäre Fläche, Eingabefeld oder hervorgehobene Unterfläche
-- `--ink` / `--fg`: primärer Text
-- `--ink-muted` / `--mute`: sekundärer Text
-- `--border` / `--line`: dezente Konturen
-- `--accent` / `--buoy`: primärer Aktionsakzent
-- `--accent-soft`: zurückhaltende Akzentfläche
-- unterstützende Flächen: Lavender, Lime und Sky für Lernstatus, Kategorien und modulare Highlights
+## 5. Animationen, Übergänge und Feedback
 
-Social-Referenzfarben: Background #0B0D13, Surface #141824, Surface 2 #1D2334, Ink #F8FAFC, Muted #9AA6BD, Accent #FF5A5F. Im Light Mode: Background #F3F5F9, Surface #FFFFFF, Surface 2 #EDF0F6, Ink #0F172A, Muted #5A657A. Die anderen Varianten orientieren sich an den Tokens der HTML-Referenz.
+- Animationen werden nur eingesetzt, wenn sie einen Zweck erfüllen, zum Beispiel bei Quizfragen, Lernfortschritt oder Interaktionsfeedback.
+- Rein dekorative Animationen ohne funktionalen Nutzen werden vermieden.
+- Inhalte sollen schnell erscheinen. Skeleton-Animationen werden nur während tatsächlicher Ladezeiten verwendet.
+- Übergänge zwischen Bereichen dürfen flüssig und dezent sein.
+- Es gibt keine künstlichen Wartezeiten.
+- Fehler und Rückmeldungen erscheinen unaufdringlich direkt am betroffenen Element. Sie sind verständlich und lösungsorientiert und unterbrechen die Nutzung nicht unnötig.
+- Leere Zustände sollen keine unfertigen oder leeren Seiten hinterlassen. Sie zeigen passende Einstiegspunkte oder konkrete Vorschläge, ohne künstliche Platzhalterinhalte zu erfinden.
 
-Farbige Statusflächen müssen weiterhin ausreichenden Textkontrast besitzen. Farbe darf nie die einzige Information für Status oder Richtigkeit sein.
+## 6. Navigation und Bedienung
 
-## 3. Typografie und Form
+- Die Hauptnavigation bleibt dauerhaft sichtbar und nimmt möglichst wenig Platz ein.
+- Die Bedienung folgt in allen Bereichen konsistenten Interaktionsmustern.
+- Es werden möglichst wenige zusätzliche Buttons verwendet. Karten und direkte Interaktionen haben Vorrang, wenn sie die Bedienung vereinfachen.
+- Beschriftungen sind kurz und verständlich.
+- Die App kombiniert eine klassische, klare App-Struktur mit der direkten Bedienung sozialer Medien.
+- In Feeds stehen Scrollen, Wischen und direkte Interaktionen im Vordergrund.
+- Unterbereiche behalten eine klare Orientierung und Navigation.
+- Bedienwege sollen intuitiv sein und möglichst wenige zusätzliche Klicks erfordern.
 
-- Display-Schrift: Plus Jakarta Sans; Editorial darf Fraunces als Display-Schrift einsetzen.
-- Fließtext: Plus Jakarta Sans oder Inter entsprechend der Variante.
-- Zahlen, Zeiten und technische Kennzahlen: JetBrains Mono oder tabellarische Ziffern.
-- Headlines kurz, groß und mit enger Laufweite; Zeilenumbrüche bewusst setzen.
-- Fließtext gut lesbar, nicht zu schmal und mit großzügigem Zeilenabstand.
-- Kartenradien folgen der Variante: Social ca. 22 px, Playful ca. 28 px, Editorial ca. 10 px, Minimal ca. 14 px.
-- Interaktionen erhalten kurze, subtile Zustandsübergänge; keine übertriebenen Animationen.
+## 7. Responsive Design und Darstellungsmodi
 
-## 4. App-Shell und Navigation
+- Die App wird primär für Smartphones entwickelt (Mobile-first).
+- Die Desktop-Version ist eine durchdachte Erweiterung und nicht einfach eine vergrößerte Smartphone-Ansicht.
+- Der zusätzliche Platz auf größeren Bildschirmen wird sinnvoll genutzt, beispielsweise durch mehrere Spalten.
+- Die gemeinsame Designsprache und die konsistenten Interaktionsmuster bleiben auf allen Bildschirmgrößen erhalten.
+- Der Dark Mode ist ruhiger als der Light Mode, soll aber weiterhin attraktiv und lebendig wirken.
+- Im Dark Mode bleibt die grundsätzliche Designsprache erhalten. Farben werden angepasst und gezielter eingesetzt.
 
-- Eine gemeinsame Shell für alle Hauptbereiche.
-- Mobile: feste, halbtransparente Bottom-Navigation mit Blur, fünf gleichwertigen Navigationszielen und klar erkennbarem Aktivzustand.
-- Desktop: konsistente Seitenleiste statt einer künstlich vergrößerten Bottom-Navigation.
-- Navigation bleibt während des Scrollens erreichbar und berücksichtigt Safe-Area-Abstände.
-- Icons sind einfach, konsistent und visuell gleich gewichtet. Beschriftungen bleiben kurz.
-- Suchfunktionen werden über ein klar erkennbares Lupen-Icon erreichbar; Suche soll möglichst inline oder als bewusst gestaltete Suchansicht erscheinen, nicht als unerwartetes Browser-Popup.
+## 8. Hauptbereiche und Seitenaufbau
 
-## 5. Start — Tagesübersicht
+### Start
 
-Start ist eine kompakte persönliche Übersicht, kein Content-Feed und kein klassisches Dashboard mit vielen gleichartigen Kennzahlen.
+- Beim Öffnen der App erscheint direkt der persönliche Start-Feed.
+- Es gibt keinen vorgeschalteten Willkommensbildschirm und kein separates Dashboard.
+- Der Feed beginnt mit den wichtigsten Aufgaben und Inhalten des Tages. Die Reihenfolge passt sich ihrer aktuellen Relevanz an.
+- Start ist ein fortlaufender, abwechslungsreicher Feed. Inhalte dürfen auch nebeneinander angeordnet sein.
 
-- Begrüßung und Datum ruhig und knapp halten.
-- „Anstehend“ besteht aus kleinen Karten nebeneinander: Klausuren, Abgaben und fällige Wiederholungen. Jede Karte zeigt Zahl und nächsten relevanten Eintrag.
-- Aufgaben sollen schnell scannbar sein; auf kleinen Displays drei kompakte Karten nebeneinander, ohne abgeschnittene Texte.
-- „Neue Inspirationen“ zeigt wenige visuelle Vorschauen aus dem Discovery-Bestand und führt direkt zur passenden Feed-Karte.
-- Kurze Weiterlernen-Einstiege führen in Studium & Organisation sowie Tschechisch.
-- Keine großen Tagesziel-Kacheln, langen Timeline-Listen oder künstlichen Gamification-Blöcke auf Start.
+### Entdecken
 
-## 6. Entdecken — immersiver Wissensfeed
+- Entdecken ist der zweite Hauptbereich und ein immersiver, vertikaler Feed im Stil sozialer Medien.
+- Jeder Beitrag nutzt die verfügbare Breite und Höhe zwischen den dauerhaft sichtbaren App-Bereichen.
+- Der Feed mischt unterschiedliche Wissens- und Inhaltsarten.
+- Inhalte werden nicht nach dem technischen Lernformat (zum Beispiel Lernkarte oder Quiz) gestaltet, sondern nach der Art des vermittelten Wissens.
+- Eine Suche über das Lupen-Symbol ermöglicht es, gezielt Themen und Interessen zu finden.
 
-Entdecken ist der zweite Haupttab und der zentrale vertikale Scroll-Feed. Er soll sich wie ein hochwertiger Reels-/Editorial-Feed anfühlen: Inhalte zuerst, App-Chrome zurückhaltend.
+### Lernen
 
-### Feed-Prinzip
-- Der Inhalt nutzt nahezu die gesamte verfügbare Bildschirmfläche; keine schmale Kartenliste in einem Dashboard.
-- Der Blick wird zuerst im oberen und anschließend im mittleren Bildschirmbereich geführt. Titel, zentrale Frage und Kernaussage stehen deshalb oben bis mittig, niemals ausschließlich am unteren Rand.
-- Bilder und wissenschaftlich anmutende Visualisierungen sind wichtige Bestandteile. Wenn kein Bild verfügbar ist, wird eine hochwertige typografische oder grafische Fläche verwendet.
-- Unterschiedliche Kartenformate wechseln sich ab: Wissensimpulse, Buch- und Kapitelzusammenfassungen, Magazin-/Forschungsartikel, Infografiken, Quizfragen, aktive Abfragen, Lernkarten und Sprachübungen.
-- Inhalte aus Studium, Tschechisch, Allgemeinwissen und persönlichen Interessengebieten werden organisch gemischt.
-- Quizze und Abfragen sind direkt im Feed bedienbar; Feedback erscheint nach der Antwort.
-- Buchkarten bieten eine sichtbare Aktion zum Öffnen vorhandener Kapitel und Zusammenfassungen. Kapitelinhalte dürfen nicht nur als nicht anklickbare Metadaten erscheinen.
-- Visuelles und auditives Lernen unterstützen: passende Bilder/Diagramme sowie Vorleseaktionen für Textinhalte.
-- Feed-Scrollen bleibt flüssig und vertikal; Snap-Verhalten nur so einsetzen, dass es nicht das Lesen oder Interagieren behindert.
-- Suche und Filter bleiben erreichbar, dürfen aber den Inhalt nicht verdrängen.
+- Lernen ist ein fortlaufender, abwechslungsreicher Feed mit unterschiedlichen Größen und Anordnungen.
+- Fällige Wiederholungen, anstehende Prüfungen und Abgaben werden berücksichtigt.
+- Studium und Sprachen bleiben als eigene Lernbereiche klar erreichbar.
+- Der Lernfeed mischt Wissen, Quizfragen, Sprachinhalte und Studieninhalte automatisch. Die Mischung berücksichtigt, was gerade fällig und relevant ist.
+- Die App erkennt beherrschte Themen, Schwierigkeiten und vernachlässigte Themen und passt die Lernprioritäten automatisch an.
+- Schwierige oder vergessene Inhalte erscheinen häufiger; bereits beherrschte Inhalte seltener. Vernachlässigte Themen werden ebenfalls berücksichtigt.
+- Es gibt keine manuellen Filter oder Prioritätseinstellungen für den Lernfeed. Die Zusammenstellung erfolgt automatisch.
+- Der Lernfortschritt wird dezent und im jeweiligen Lernkontext dargestellt, nicht als großes Statistik-Dashboard.
+- Alle Inhalte und Funktionen sind sofort zugänglich. Lernfortschritt steuert die Personalisierung, nicht die Freischaltung von Funktionen.
 
-## 7. Lernen / Lernstudio
+### Bibliothek
 
-Lernen ist ein eigener Arbeitsbereich und kein zweiter Entertainment-Feed. Die bestehende Anordnung des Lernstudios bleibt die Grundlage.
+- Die Bibliothek folgt einem visuellen Pinterest-Stil mit variablen Karten und Anordnungen.
+- Gespeicherte Inhalte werden automatisch nach Themen und Inhaltstypen sortiert.
+- Zusätzlich können eigene Sammlungen angelegt werden.
 
-- Erste Ansicht: Übersicht mit anstehenden Klausuren, Abgaben und Wiederholungen. Diese drei Dinge müssen unmittelbar erkennbar sein.
-- Danach folgen getrennte Einstiege in „Studium & Organisation“ und „Tschechisch“.
-- Studium & Organisation enthält Lernprojekte, Semesterplanung, Abgaben, Klausurvorbereitung und die vorhandenen Lernwerkzeuge.
-- Tschechisch ist ein vollständiges Sprachlernkonzept mit progressivem Lernpfad, Lektionen, Wortschatz, Grammatik, Hör-/Sprechpraxis, Wiederholungen und Fortschritt.
-- Nutzerinnen und Nutzer können eine Lernmethode auswählen und jederzeit wechseln. Methoden sollen unterschiedliche Lernzugänge abbilden (geführter Lernpfad, Dialog/Alltag, aktiver Wortschatzabruf, freies Training).
-- Die Lernoberfläche soll professionell und motivierend wirken: klare Progression und hochwertige Typografie statt kindlicher Spielmechaniken oder unnötiger XP-Dashboards.
-- Karteikarten, Quizze und Spaced Repetition behalten ihre bestehende Logik. Antworten erst nach aktivem Aufdecken anzeigen und anschließend über die vorhandene Selbsteinschätzung terminieren.
-- Keine neue Lernlogik oder neue Datenquelle allein aus Designgründen implementieren.
+### Profil
 
-## 8. Bibliothek
+- Mindlessly ist eine persönliche Wissens- und Lernplattform.
+- Es gibt keine öffentlichen Nutzerprofile, Follower oder Kommentarfunktionen.
 
-- Pinterest-inspirierte Masonry-Anordnung mit zwei Spalten auf kleinen Displays und mehr Spalten auf größeren Displays.
-- Karten dürfen unterschiedliche Höhen haben, sollen aber visuell zusammengehören.
-- Mediencover, wenn vorhanden; bei text-only Einträgen eine bewusst gestaltete farbige Coverfläche mit sofort erkennbarer Inhaltsart.
-- Titel und Inhaltstyp müssen ohne Öffnen erkennbar sein.
-- Metadaten als kompakte sekundäre Zeile; Notizen und Details über klar erkennbare, zugängliche Aufklappbereiche.
-- Keine leeren Bildplatzhalter und keine erfundenen Cover.
+## 9. Inhalte und Medien
 
-## 9. Profil
+- Längere Artikel, Buchkapitel und Erklärungen erscheinen zunächst als kompakte Vorschau. Von dort aus lässt sich der vollständige Inhalt öffnen.
+- Kurze Inhalte dürfen direkt vollständig im Feed erscheinen.
+- Audio- und Videoinhalte können direkt im Feed abgespielt werden.
+- Eine einheitliche Merken-Funktion steht für alle Inhaltstypen zur Verfügung. Gespeicherte Inhalte werden in der Bibliothek abgelegt.
+- Inhalte können geliked und gespeichert werden.
+- Es gibt keine Kommentarfunktion.
+- Neue Inhalte werden organisch in die Feeds eingebunden. Prominente „Neu“-Kennzeichnungen oder künstliche Hervorhebungen werden vermieden; die Relevanz des Inhalts bestimmt seine Sichtbarkeit.
+- Empfehlungen berücksichtigen Interessen und Lernverhalten und schlagen auch neue Themen vor, um den persönlichen Wissenshorizont zu erweitern.
 
-- Profilkopf mit klarer Identität und Lernlevel.
-- Kennzahlen wie XP, Lernserie, Tagesziel und gespeicherte Inhalte in kompakten Metrik-Karten.
-- Koru kann als optionaler persönlicher Begleiter erscheinen; er darf den eigentlichen Lernfortschritt nicht überlagern.
-- Designvarianten direkt im Profil auswählbar.
-- Aktivitäten, Meilensteine und Einstellungen bleiben unterhalb des neuen Profilkopfs erhalten.
+## 10. Suche
 
-## 10. Komponentenregeln
+- Es gibt eine zentrale, bereichsübergreifende Suche.
+- Sie findet Inhalte aus der gesamten App, darunter Lernprojekte, Themen, Bücher, Artikel, Videos und gespeicherte Beiträge.
+- Suchergebnisse sollen nach Bereichen und Inhaltstypen verständlich unterscheidbar sein.
 
-- Karten: konsistente Kontur, Radius, Oberfläche und Schatten gemäß aktiver Variante.
-- Buttons: eindeutige Primäraktion; sekundäre Aktionen als Ghost-/Surface-Variante.
-- Chips: kompakt, pillenförmig, mit klarer aktiver Auswahl.
-- Glassmorphism: nur dort, wo Elemente über Medien oder Scroll-Inhalten schweben (Navigation, Suchsteuerung, Aktionsrail).
-- Overlays/Popover: nur bei echtem Bedarf; keine Popups für gewöhnliche Navigation oder Informationsdarstellung.
-- Touch-Ziele: mindestens ca. 44 × 44 px.
-- Leere Zustände: freundlich, konkret und mit einer passenden nächsten Aktion; keine generischen Fehlermeldungen.
+## 11. Benachrichtigungen
 
-## 11. Responsive Verhalten und Barrierearmut
+- Benachrichtigungen werden auf wichtige und relevante Hinweise begrenzt.
+- Dazu zählen beispielsweise bevorstehende Prüfungen, Abgaben oder ein kritischer Rückstand bei fälligen Lerninhalten.
+- Tägliche Motivationsbenachrichtigungen und unnötige Erinnerungen werden vermieden.
 
-- Mobile-first, inklusive Safe Areas und dynamischer Viewport-Höhe.
-- Auf kleinen Displays keine horizontal abgeschnittenen Titel, Buttons oder Metriken.
-- Desktop-Inhalte sinnvoll begrenzen (maximale Lesebreite) statt Text über die gesamte Bildschirmbreite zu strecken.
-- Textkontrast, Tastaturfokus und semantische Buttons/Controls erhalten.
-- Bewegung respektiert `prefers-reduced-motion`.
-- Scrollbereiche dürfen sich nicht gegenseitig blockieren; verschachteltes Scrollen nur bewusst einsetzen.
+## 12. Technische und inhaltliche Leitplanken
 
-## 12. Technische Leitplanken
-
-- Design ist eine Präsentationsschicht. Keine bestehende Datenstruktur, IndexedDB-Speicherung, Lernplanung, Spaced Repetition, Navigation oder Aktion entfernen bzw. verändern, um eine Optik zu erreichen.
-- Bestehende Klassen und Komponenten möglichst erweitern statt parallele Duplikate einzuführen.
-- Neue Styles nutzen semantische Tokens und klare, bereichsbezogene Selektoren.
-- Keine globalen Regeln, die Eingaben, Buttons oder Scrollverhalten anderer Bereiche unbeabsichtigt verändern.
-- Keine neuen externen Abhängigkeiten ohne begründeten Bedarf.
-- Nach Änderungen mindestens `npm test`; zusätzlich Start, Feed-Scroll, Navigation, Lernen, Bibliothek, Profil, Light/Dark und alle vier Varianten in Mobile und Desktop visuell prüfen.
-- Vorhandene Inhalte und Daten dürfen bei Design-Tests nicht zurückgesetzt werden.
-
-## 13. Fertig-Kriterien für Designänderungen
-
-Eine Änderung ist erst abgeschlossen, wenn:
-1. sie zur aktiven globalen Variante passt;
-2. Start-Feed und alle betroffenen Hauptbereiche konsistent bleiben;
-3. Mobile und Desktop funktionieren;
-4. Kontrast, Lesbarkeit und Touch-Bedienung stimmen;
-5. alle vorherigen Funktionen und Daten weiterhin verfügbar sind;
-6. automatisierte Checks erfolgreich sind und die betroffenen Ansichten visuell geprüft wurden.
-
-**Verbindlich:** Bei jeder künftigen UI-Arbeit zuerst diesen Guide und die HTML-Referenz lesen. Bei Konflikten gilt der Guide für systemweite Regeln; die HTML-Datei dient als visuelle Referenz für konkrete Komponenten und Layoutideen.
+- Gestalterische Änderungen dürfen bestehende Funktionen, Inhalte, Lernfortschritte und Nutzerdaten nicht entfernen oder unbeabsichtigt verändern.
+- Personalisierung und Lernpriorisierung sollen vorhandene Lernstände berücksichtigen.
+- Es werden keine künstlichen Inhalte oder Platzhalter eingesetzt, nur um eine Fläche zu füllen.
+- Neue Gestaltung soll die Orientierung, Lesbarkeit und Nutzung verbessern, nicht zusätzliche Komplexität erzeugen.
