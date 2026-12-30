@@ -202,6 +202,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator(".profile-redesign").waitFor();
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await openDiscoverArchive(page);
+      await page.locator("#m").evaluate(el=>{el.scrollTop=0;});
       await page.locator('[data-tab="Gespeichert"]').click();
       await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
       await page.getByRole("heading",{name:"Test Book"}).waitFor();
@@ -486,7 +487,6 @@ test("Mindlessly browser end-to-end",async t=>{
       await restorePage.waitForFunction(()=>document.querySelector("#sync")?.textContent.includes("Sicherung eingelesen"),null,{timeout:10000});
       await restorePage.locator('#nav button[data-route="Sammlung"]').click();
       await restorePage.locator("#library-search").waitFor();
-      await restorePage.locator("#library-knowledge-section > summary").click();
       await restorePage.locator("#library-knowledge-section > summary").click();
       await restorePage.locator("#library-knowledge-list .library-title-item").filter({hasText:"Sicherungs-Testeintrag"}).waitFor();
       const restoredCzech=await restorePage.evaluate(()=>JSON.parse(localStorage.getItem("mindlessly1")).czLearningV2);
