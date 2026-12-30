@@ -93,13 +93,14 @@ Mindlessly verbindet die Dynamik einer persönlichen Social-App mit der visuelle
 - Suche bleibt direkt erreichbar.
 
 ### Lernen
-- Die Lernübersicht ist ein kompakter, vertikaler Feed mit natürlicher Inhaltshöhe und maximal 640 px Breite.
-- Oben steht „Lernen“ mit einer knappen Orientierung; darunter folgen Lernstatus, nächste Klausuren und Abgaben, fällige Wiederholungen, Lernprojekte und der Sprachkurs.
-- Studium ist in Lernen integriert. Lernprojekte, Klausurtermine, Vorbereitungsschritte und Abgaben werden in der Lernübersicht sichtbar und lassen sich dort schnell anlegen.
-- Tschechisch bleibt ein gleichwertiger, klar sichtbarer Lernbereich mit eigener Sprachkurs-Unterseite.
-- Planung und Wiederholungen werden aus den bestehenden Datensätzen angezeigt; keine doppelten Datenquellen oder künstlichen Kennzahlen.
-- Neutrale Oberflächen dominieren. Violet, Crimson und Blue kennzeichnen gezielt Status und Interaktionen; keine zufällig wechselnden Vollflächen.
-- Bestehende Lernlogik, Projekte, Spaced Repetition, Importe und Lernstände bleiben unverändert.
+- Die Lernübersicht nutzt denselben redaktionellen Feed-Aufbau und dieselben visuellen Regeln wie der freigegebene Startfeed.
+- Eine einzelne, vertikale Spalte mit maximal 640 px Breite; keine Dashboard-Kachelübersicht und keine festen oder Mindesthöhen.
+- Reihenfolge: nächste Klausuren und Abgaben, fällige Wiederholungen, Lernprojekte, Studienplanung und der Einstieg in den separaten Tschechisch-Sprachkurs.
+- Studium bleibt innerhalb von Lernen erreichbar. Lernprojekte, Klausurtermine, Vorbereitungsschritte und Abgaben verwenden ausschließlich bestehende Datensätze.
+- Tschechisch ist ein eigenständiger Sprachkurs mit eigener Unterseite.
+- Lernprojekte zeigen nur tatsächlich vorhandene Lernkarten, Vorbereitungsschritte und Fortschrittsdaten. Keine künstlichen Kennzahlen oder Beispieldaten.
+- Kartenhöhe richtet sich nach dem Inhalt. Nur zwei kurze Wiederholungskarten dürfen sich eine Zeile teilen.
+- Lernlogik, Projekte, Spaced Repetition, Importe, Abgaben, Lernstände und Navigation bleiben erhalten.
 
 ### Bibliothek
 - Visuelle, durchsuchbare Sammlung gespeicherter Inhalte.
@@ -125,3 +126,17 @@ Mindlessly verbindet die Dynamik einer persönlichen Social-App mit der visuelle
 - Keine künstlichen Inhalte oder Platzhalter, um Flächen zu füllen.
 - Neue Styles müssen zentral und bereichsübergreifend konsistent sein.
 - Service-Worker-Cache und Offline-Verfügbarkeit werden bei neuen Assets berücksichtigt.
+
+
+## 10. Verbindliche Feed-Oberfläche für Start und Lernen
+
+Die freigegebene Startfeed-Vorlage „B mit Medien, antippbar“ ist die visuelle Referenz. Die Regeln gelten auch für die Lernübersicht, soweit dort funktionale Planungsinhalte dargestellt werden.
+
+- Hintergrund `#eef2ee`, Tinte `#172b3a), Weiß `#ffffff`, Lavendel `#b8a7f5`, Limette `#c8e879`, Himmel `#8dc9ed`, Koralle `#ff735f), Butter `#f4d77c`.
+- Young Serif für Überschriften, Instrument Sans für UI und Fließtext.
+- Seitenüberschrift 26 px, Kartentitel 21 px, große Zahlen 36 px, Fließtext 15 px bei 1,4 Zeilenhöhe.
+- Seitenabstand 20 px oben und 16 px seitlich. Kartenabstand 12 px; innerhalb einer Karte 18 px Padding und 8 px Elementabstand.
+- Kartenradius 22 px. Keine Schatten, keine sichtbaren Rahmen, keine festen oder Mindesthöhen.
+- Neutrale weiße Karten dominieren. Akzentfarben sind semantisch an den Inhaltstyp gebunden und werden nicht zufällig verteilt.
+- Mobile-first; auf Desktop bleibt der Feed als zentrierte Spalte mit maximal 640 px Breite.
+- Dark-Mode-Vorschlag für diese Feed-Oberfläche: Hintergrund `#0f1c27), Karten `#1b2d3b`, helle Schrift; Akzentfarben bleiben unverändert.
