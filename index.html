@@ -1863,7 +1863,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
    '<div class="library-entry-meta"><span>'+label+'</span><span>·</span><span>'+esc(x.year||'')+'</span></div>'+
    '<h3>'+esc(x.title)+'</h3><p class="library-author">'+esc(x.author||'Autor/in nicht angegeben')+'</p>'+
    (x.origin?'<p class="library-entry-origin">Aus Entdecken · '+esc(x.sourceLabel||'')+'</p>':'')+
-   (detailContent?'<details class="library-entry-details"><summary>Inhalt & Notizen</summary>'+detailContent+'</details>':'')+
+   (detailContent?'<details class="library-entry-details"><summary>'+(chapters.length?'Kapitel & Inhalt öffnen':'Inhalt & Notizen')+'</summary>'+detailContent+'</details>':'')+
    '<div class="library-media-actions"><button type="button" data-kedit="'+esc(x.id)+'" aria-label="Bearbeiten" title="Bearbeiten">✎</button><button type="button" data-kdel="'+esc(x.id)+'" aria-label="Eintrag löschen" title="Eintrag löschen">×</button></div>'+
    '</div></article>';
  };
