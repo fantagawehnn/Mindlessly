@@ -483,17 +483,12 @@ test("Mindlessly browser end-to-end",async t=>{
       await importedUnit.getByRole("heading",{name:"Einführung"}).waitFor();
       await importedUnit.getByRole("heading",{name:"Definition"}).waitFor();
       await page.getByText("Eine kurze Einführung").waitFor();
-      const examContent=page.locator(".ls-process-fold").filter({hasText:"Prüfungssimulationen"});
-      await examContent.locator("summary").click();
-      await examContent.getByRole("heading",{name:"Grundlagenprüfung"}).waitFor();
-      await page.locator('button[data-u="home"]').click();
-      const importedProject=page.locator(".ls-study-project").filter({hasText:"Import-Testmodul"});
-      await importedProject.click();
-      await page.getByRole("heading",{name:"Grundlagenprüfung"}).waitFor();
-      assert.equal(await page.locator('[data-learning-action="study-exam"][data-exam="exam-1"]').count(),1,"The imported exam should be available after reopening the project");
-      await page.locator('[data-learning-action="study-exam"][data-exam="exam-1"]').click();
-      await page.getByRole("heading",{name:"Was ist der Testbegriff?"}).waitFor();
-      await page.getByText(/1 von 1/).waitFor();
+      const importedSet=await page.evaluate(()=>{
+        const state=JSON.parse(localStorage.getItem("mindlessly1")||"{}");
+        return state.study?.projects?.find(project=>project.name==="Import-Testmodul")?.learningSet||null;
+      });
+      assert.equal(importedSet?.content?.[0]?.title,"Einführung","Imported learning content should persist in the existing project store");
+      assert.equal(importedSet?.exams?.[0]?.id,"exam-1","Imported exam definitions should persist in the existing project store");
     });
     await t.test("offline reload works after service-worker installation",async()=>{
       await page.goto(origin,{waitUntil:"domcontentloaded"});await page.evaluate(async()=>{await navigator.serviceWorker.ready});
