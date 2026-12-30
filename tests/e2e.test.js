@@ -168,8 +168,6 @@ test("Mindlessly browser end-to-end",async t=>{
       const firstStory=await page.locator(".home-learning-feed section[data-c]").first().evaluate(el=>({height:el.getBoundingClientRect().height,feed:document.querySelector("#m").clientHeight}));
       assert.ok(Math.abs(firstStory.height-firstStory.feed)<2,"Each knowledge post should occupy one full feed viewport");
       await page.locator('#nav button[data-route="Entdecken"]').click();
-      await page.locator('[data-discover-mode="archive"]').click();
-      await page.locator('[data-discover-mode="archive"]').click();
       await page.locator(".md-topic-grid").waitFor();
       for(const topic of ["Magazin","Sport","Bücher","Wissen"])await page.locator('[data-topic="'+topic+'"]').waitFor();
       assert.equal(await page.locator(".home-word-card").count(),0,"The daily word must not be duplicated in Discover");
@@ -232,7 +230,6 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(await page.locator(".home-word-card").count(),0);
       assert.ok(await page.locator(".home-learning-feed .cz").count()>0);
       await page.locator('#nav button[data-route="Entdecken"]').click();
-      await page.locator('[data-discover-mode="archive"]').click();
       await page.locator(".md-topic-grid").waitFor();
       assert.equal(await page.locator(".home-word-card").count(),0);
       await page.locator('[data-topic="Sport"]').click();
