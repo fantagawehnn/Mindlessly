@@ -203,8 +203,20 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator(".profile-redesign").waitFor();
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await openDiscoverArchive(page);
-      await page.locator("#m").evaluate(el=>{el.scrollTop=0;});
-      await page.locator('[data-tab="Gespeichert"]').click();
+      const savedTab=page.locator('[data-tab="Gespeichert"]');
+      await savedTab.evaluate(el=>{
+        window.scrollTo({top:0,left:0,behavior:"instant"});
+        const main=document.querySelector("#m");
+        if(main)main.scrollTo({top:0,left:0,behavior:"instant"});
+        el.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"});
+      });
+      await page.waitForFunction(()=>{
+        const el=document.querySelector('[data-tab="Gespeichert"]');
+        if(!el)return false;
+        const r=el.getBoundingClientRect();
+        return r.top>=0&&r.bottom<=window.innerHeight&&r.left>=0&&r.right<=window.innerWidth;
+      });
+      await savedTab.click();
       await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
       await page.getByRole("heading",{name:"Test Book"}).waitFor();
       await context.setOffline(true);
