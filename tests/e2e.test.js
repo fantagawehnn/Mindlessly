@@ -214,7 +214,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator(".learning-studio").waitFor();
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator(".ls-feed-area-study").click();
-      await page.locator("#pn").waitFor();
+      await page.locator(".ls-study-hub").waitFor();
     });
     await t.test("Czech daily learning is integrated into Start without duplication",async()=>{
       await page.locator('#nav button[data-route="Feed"]').click();
@@ -313,7 +313,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#library-knowledge-list .library-title-item").filter({hasText:"E2E Testbuch"}).waitFor();
       await page.locator("#library-search").fill("Testbuch");
       await page.getByRole("article").filter({hasText:"E2E Testbuch"}).locator("[data-kedit]").click();await page.locator("#ktitle").fill("E2E Testbuch bearbeitet");
-      await page.locator("#kform button[type=submit]").click();await page.getByRole("heading",{name:"E2E Testbuch bearbeitet"}).waitFor();
+      await page.locator("#kform button[type=submit]").click();await page.locator("#library-knowledge-list .library-title-item").filter({hasText:"E2E Testbuch bearbeitet"}).waitFor();
       const testEntry=page.locator("#library-knowledge-list .library-title-item").filter({hasText:"E2E Testbuch bearbeitet"});page.once("dialog",dialog=>dialog.accept());await testEntry.getByLabel("Löschen").click();
       await testEntry.waitFor({state:"detached"});
     });
