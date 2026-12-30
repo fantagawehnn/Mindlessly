@@ -461,8 +461,8 @@ test("Mindlessly browser end-to-end",async t=>{
       },null,{timeout:5000});
       const importFailure=await page.locator("#ls-import-status").textContent().catch(()=>"(Status nach erfolgreichem Import neu gerendert)");
       assert.match(await page.locator("body").innerText(),/Import-Testmodul/,"Learning set import failed: "+importFailure);
-      const importedProject=page.locator('[data-learning-action="open-project"]').filter({hasText:"Import-Testmodul"});
-      if(await importedProject.count()) await importedProject.click();
+      const importedProjectCard=page.locator('[data-learning-action="open-project"]').filter({hasText:"Import-Testmodul"});
+      if(await importedProjectCard.count()) await importedProjectCard.click();
       const importedUnit=page.locator(".ls-import-content").filter({hasText:"Einführung"});
       await importedUnit.locator("summary").click();
       await importedUnit.getByRole("heading",{name:"Definition"}).waitFor();
