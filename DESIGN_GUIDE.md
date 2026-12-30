@@ -130,7 +130,7 @@ Mindlessly verbindet die Dynamik einer persönlichen Social-App mit der visuelle
 
 ## 10. Verbindliche Feed-Oberfläche für Start und Lernen
 
-Die freigegebene Startfeed-Vorlage „B mit Medien, antippbar“ ist die visuelle Referenz. Die Regeln gelten auch für die Lernübersicht, soweit dort funktionale Planungsinhalte dargestellt werden.
+Die freigegebene Startfeed-Vorlage „B mit Medien, antippbar“ ist die visuelle Referenz. Die Regeln gelten auch für die Lernübersicht, soweit dort funktionale Planungsinhalte dargestellt werden. Diese Feed-Palette und Typografie sind auf Start und Lernen begrenzt; andere App-Bereiche behalten ihre bestehende Designsprache, bis sie gesondert überarbeitet werden.
 
 - Hintergrund `#eef2ee`, Tinte `#172b3a), Weiß `#ffffff`, Lavendel `#b8a7f5`, Limette `#c8e879`, Himmel `#8dc9ed`, Koralle `#ff735f), Butter `#f4d77c`.
 - Young Serif für Überschriften, Instrument Sans für UI und Fließtext.
