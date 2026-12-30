@@ -53,6 +53,11 @@ test("Discover module has valid JavaScript syntax",async()=>{
   assert.doesNotThrow(()=>new vm.Script(source,{filename:"lib/discover.js"}));
 });
 
+test("Czech learning module has valid JavaScript syntax",async()=>{
+  const source=await readFile(resolve(root,"lib/czech-learning.js"),"utf8");
+  assert.doesNotThrow(()=>new vm.Script(source,{filename:"lib/czech-learning.js"}));
+});
+
 test("Mindlessly browser end-to-end",async t=>{
   const{context,page,errors}=await freshPage();
   try{
@@ -310,6 +315,7 @@ test("Mindlessly browser end-to-end",async t=>{
         if(i<11) await page.locator('[data-cz2-answer]').first().waitFor();
       }
       await page.locator('.cz2-level-result').waitFor();
+      assert.equal((await page.locator('.cz2-level-result').textContent()).trim(),"A1","Correctly answering only the easiest items must not incorrectly place a learner at an advanced level");
       await page.locator('[data-cz2-action="course"]').click();
       await page.locator('[data-cz2-lesson="A1-0"]').click();
       await page.locator('[data-cz2-lesson-answer="0"]').click();
