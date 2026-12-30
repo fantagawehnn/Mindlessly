@@ -178,6 +178,13 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.ok(["rgb(184, 167, 245)","rgb(141, 201, 237)","rgb(255, 255, 255)"].includes(cardStyle.background),"Card color should follow its content type");
       const feedWidth=await page.locator(".start-feed-v6").evaluate(el=>el.getBoundingClientRect().width);
       assert.ok(feedWidth<=640,"Desktop Start feed should be centered and no wider than 640px");
+      const originalTheme=await page.evaluate(()=>document.documentElement.dataset.theme||"light");
+      await page.evaluate(()=>{document.documentElement.dataset.theme="dark"});
+      assert.equal(await page.locator("body").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(15, 28, 39)","Dark mode should use the specified deep page background");
+      const darkCardBackground=await firstCard.evaluate(el=>getComputedStyle(el).backgroundColor);
+      if(firstCard.evaluate(el=>el.classList.contains("start-card--media")||el.classList.contains("start-card--video")))assert.equal(darkCardBackground,"rgb(27, 45, 59)");
+      else assert.equal(darkCardBackground,cardStyle.background,"Semantic colored cards should keep their light-mode color in dark mode");
+      await page.evaluate(theme=>{document.documentElement.dataset.theme=theme},originalTheme);
       assert.ok(firstBatchCount>=8,"The initial Start feed should include a substantial set of existing knowledge cards");
       assert.equal(await page.locator(".start-feed-v6 [data-a]").count(),0,"Feed cards must not expose save, like, share or detail action buttons");
       const openCard=page.locator(".start-feed-v6 [data-start-open-c]").nth(2);
