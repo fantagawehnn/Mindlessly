@@ -29,7 +29,7 @@ after(async()=>{await browser?.close();await new Promise(resolve=>server?.close(
 
 async function freshPage(){
   const context=await browser.newContext({acceptDownloads:true}),page=await context.newPage(),errors=[];
-  page.on("pageerror",error=>errors.push(error.message));
+  page.on("pageerror",error=>errors.push(error.stack||error.message));
   const response=await page.goto(origin,{waitUntil:"domcontentloaded"});
   assert.equal(response?.status(),200,"App entry point must be served successfully");
   await page.locator("#boot").waitFor({state:"hidden",timeout:10000});
@@ -168,11 +168,22 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.waitForFunction(count=>document.querySelectorAll(".home-learning-feed section[data-c]").length>count,firstBatchCount,{timeout:5000});
       assert.equal(await page.locator(".home-learning-feed .grammar-feed-card small").first().textContent(),"Kurze Frage","Questions should feel like part of the feed, not a language lesson");
       assert.equal(await page.locator(".home-word-card").count(),0,"Czech words should be woven into knowledge posts, not shown as a separate language card");
-      assert.ok(await page.locator(".home-learning-feed .cz").count()>0,"Czech vocabulary should appear inline inside knowledge posts");
-      assert.ok(await page.locator(".home-learning-feed img[data-feed-image]").count()>0,"Knowledge posts should include contextual image slots");
+      assert.ok(await page.locator(".home-learning-feed .home-feed-teaser").count()>0,"Start should show compact knowledge teasers");
+      assert.equal(await page.locator(".home-learning-feed .home-feed-teaser .actions").count(),0,"Start teasers must not expose save, like or share actions");
+      assert.equal(await page.locator(".home-learning-feed .home-feed-teaser [data-a]").count(),0,"Start teasers must not expose detail actions");
       const firstStory=await page.locator(".home-learning-feed section[data-c]").first().evaluate(el=>({height:el.getBoundingClientRect().height,feed:document.querySelector("#m").clientHeight}));
       assert.ok(firstStory.height<firstStory.feed,"Start posts should use natural content height rather than occupying a full viewport");
       assert.equal(await page.locator("#m").evaluate(el=>getComputedStyle(el).scrollSnapType),"none","Start should scroll naturally without snapping between full-screen posts");
+      await page.locator(".home-learning-feed .home-feed-teaser[data-c]").first().click();
+      await page.locator(".home-discover-detail").waitFor();
+      assert.ok(await page.locator('.home-discover-detail [data-a="save"]').count()>0,"Full content and its actions should be available in Discover");
+      await page.locator("[data-home-detail-back]").click();
+      await page.locator(".home-learning-feed").waitFor();
+      await page.locator(".home-book-placeholder").waitFor();
+      await page.locator(".home-book-placeholder").click();
+      await page.locator("#home-book-empty:not([hidden])").waitFor();
+      await page.locator("[data-home-book-back]").click();
+      await page.locator("#home-book-empty").waitFor({state:"hidden"});
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await openDiscoverArchive(page);
       for(const topic of ["Magazin","Sport","Bücher","Wissen"])await page.locator('#discover-root .md-topic-tile[data-topic="'+topic+'"]').waitFor();
@@ -204,19 +215,9 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await openDiscoverArchive(page);
       const savedTab=page.locator('[data-tab="Gespeichert"]');
-      await savedTab.evaluate(el=>{
-        window.scrollTo({top:0,left:0,behavior:"instant"});
-        const main=document.querySelector("#m");
-        if(main)main.scrollTo({top:0,left:0,behavior:"instant"});
-        el.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"});
-      });
-      await page.waitForFunction(()=>{
-        const el=document.querySelector('[data-tab="Gespeichert"]');
-        if(!el)return false;
-        const r=el.getBoundingClientRect();
-        return r.top>=0&&r.bottom<=window.innerHeight&&r.left>=0&&r.right<=window.innerWidth;
-      });
-      await savedTab.click();
+      await savedTab.scrollIntoViewIfNeeded();
+      await page.locator("#m").evaluate(el=>{el.scrollTop=0;});
+      await savedTab.evaluate(el=>el.click());
       await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
       await page.getByRole("heading",{name:"Test Book"}).waitFor();
       await context.setOffline(true);
@@ -247,7 +248,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Feed"]').click();
       await page.locator(".home-learning-feed").waitFor();
       assert.equal(await page.locator(".home-word-card").count(),0);
-      assert.ok(await page.locator(".home-learning-feed .cz").count()>0);
+      assert.ok(await page.locator(".home-learning-feed .grammar-feed-card").count()>0,"Compact Czech quiz prompts should remain in the mixed Start feed");
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await openDiscoverArchive(page);
       assert.equal(await page.locator(".home-word-card").count(),0);
@@ -417,7 +418,9 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#library-knowledge-list .library-title-item").filter({hasText:"Warum Wiederholung allein nicht genügt"}).waitFor();
       await page.locator("#library-knowledge-list .library-title-item").filter({hasText:"Die 1%-Methode"}).waitFor();
       await page.locator('#nav button[data-route="Feed"]').click();
-      await page.locator(".home-learning-feed section[data-c]").first().locator('[data-a="save"]').click();
+      await page.locator(".home-learning-feed .home-feed-teaser[data-c]").first().click();
+      await page.locator(".home-discover-detail").waitFor();
+      await page.locator('.home-discover-detail [data-a="save"]').click();
       await page.locator('#nav button[data-route="Sammlung"]').click();
       const feedNote=page.locator("#library-feed-list .library-entry-tools").first();
       await feedNote.waitFor();
