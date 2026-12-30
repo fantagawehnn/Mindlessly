@@ -275,13 +275,13 @@ test("Start feed uses compact teasers and keeps full content in Entdecken", () =
 test("Learning overview v6 keeps study planning integrated and Czech as its own course", () => {
   const overview = readFileSync(join(root, "lib/learning-overview-v6.js"), "utf8");
   assert.doesNotThrow(() => new vm.Script(overview, {filename:"lib/learning-overview-v6.js"}));
-  assert.match(html, /lib\\/learning-overview-v6\\.js/);
-  assert.match(sw, /"lib\\/learning-overview-v6\\.js"/);
-  assert.match(sw, /mindlessly-v44-learning-overview/);
-  assert.match(overview, /views\\.Lernstudio = renderLearningOverviewV6/);
-  assert.match(overview, /data-learning-action="create-project-open"/);
-  assert.match(overview, /data-learning-action="assignment-add"/);
-  assert.match(overview, /data-learning-action="open-czech"/);
-  assert.match(overview, /data-learning-action="open-studies"/);
-  assert.match(overview, /Y\\.assignments/);
+  assert.ok(html.includes("lib/learning-overview-v6.js"));
+  assert.ok(sw.includes('"lib/learning-overview-v6.js"'));
+  assert.ok(sw.includes("mindlessly-v44-learning-overview"));
+  assert.ok(overview.includes("views.Lernstudio = renderLearningOverviewV6"));
+  assert.ok(overview.includes('data-learning-action="create-project-open"'));
+  assert.ok(overview.includes('data-learning-action="assignment-add"'));
+  assert.ok(overview.includes('data-learning-action="open-czech"'));
+  assert.ok(overview.includes('data-learning-action="open-studies"'));
+  assert.ok(overview.includes("Y.assignments"));
 });
