@@ -1,48 +1,47 @@
-# Mindlessly – Social Editorial Design System v1
+# Mindlessly — Social Knowledge Design System v2
 
 ## Design direction
-A warm, editorial discovery platform with social-feed rhythm. The interface should feel like a curated magazine and a personal learning space, not a conventional dashboard or an endless engagement feed.
+A social-first knowledge experience: the effortless rhythm of a personal content feed combined with the visual explanation quality of Imprint. It should feel like a modern social app for curiosity and learning, not like a magazine website or a conventional flashcard app.
 
-## Foundations
-- Canvas: `#F7F5F0`
-- Ink: `#24232D`
-- Coral: `#FF735F` (primary action and emphasis)
-- Lavender: `#B8A7F5`
-- Lime: `#C8E879`
-- Sky: `#8DC9ED`
-- Butter: `#F4D77C`
-- Rose: `#F2B6C5`
-- Dark mode uses deep charcoal surfaces and the same accent palette.
+## Brand palette
+- Cream canvas: `#F2EEE6`
+- Warm sand: `#E5DDD2`
+- Espresso ink: `#382F2C`
+- Violet (primary accent): `#8264AD`
+- Crimson (secondary accent): `#BE5264`
+- Blue (supporting accent): `#5888B0`
+
+Neutral surfaces dominate. Violet, crimson and blue are used for focused labels, diagrams, illustrations, progress and interaction states. Avoid automatically assigning bright full-card backgrounds by card position. Images and meaningful visual explanations may use a broader range of colors.
+
+## Dark mode
+- Canvas: `#211E20`
+- Surface: `#2B2627`
+- Raised surface: `#383132`
+- Text: `#F2EEE6`
+- Muted text: `#B9AAA0`
+- Adapted violet, crimson and blue accents with accessible contrast.
 
 ## Typography
-- Instrument Sans for interface and body copy.
-- Young Serif for editorial headlines and selected large metrics.
-- Headlines are expressive and compact; supporting copy is short and readable.
-
-## Shape and depth
-- Small controls: pill-shaped.
-- Content cards: 18–26 px radius.
-- Feature surfaces: up to 34 px radius.
-- Use subtle shadows for separation; avoid heavy borders and stacked nested cards.
-- Keep generous whitespace and one dominant focal point per viewport.
+- Manrope for headings, navigation and interface.
+- DM Sans for body copy and longer reading.
+- System and locally available fallbacks for offline use.
+- No app-wide display serif. Use scale, weight and spacing to create hierarchy.
 
 ## Content patterns
-- Editorial feature: one prominent story or learning impulse.
-- Social topic rail: horizontally scrollable topic chips.
-- Micro-learning tiles: short, actionable word/idea/challenge cards.
-- Magazine cards: varied pastel surfaces, source labels and concise excerpts.
-- Book cards: cover-led horizontal layouts.
-- Learning workspace: functional first; keep forms and study controls calm and compact.
+- Social feed rhythm with variable post formats and natural vertical flow.
+- Visual micro-lessons: one clear idea per section, supported by diagrams, comparisons, timelines, annotated imagery or illustrations.
+- Inline recall prompts and quizzes that belong to the content flow.
+- Photo/video stories and compact article/book previews where appropriate.
+- Neutral card surfaces; visual richness comes from content, not arbitrary pastel card fills.
 
 ## Navigation and page roles
-- Start: personal editorial entry point, not a metrics dashboard.
-- Entdecken: magazine-style feed, topics, impulses and books.
-- Lernen: active practice and study materials.
-- Bibliothek: saved knowledge and personal collections.
-- Profil: progress, preferences and settings.
+- Start: personal mixed feed with due tasks and relevant inspiration.
+- Entdecken: immersive social-first vertical knowledge feed.
+- Lernen: adaptive learning feed plus clearly accessible study and language workspaces.
+- Bibliothek: searchable, visual saved-content archive.
+- Profil: calm progress and settings overview.
 
 ## Interaction
-- Preserve keyboard focus visibility and touch targets.
-- Use small transitions only; respect reduced-motion preferences.
-- No infinite engagement mechanics, public likes, or social comparison metrics.
-- Preserve all existing local data, offline behavior and learning workflows.
+- Preserve existing navigation, local-first data, offline behavior, imports, exports and learning workflows.
+- Save and like actions remain available; no comments, public profiles or follower mechanics.
+- Mobile-first, responsive desktop expansion, reduced-motion support and visible focus states.
