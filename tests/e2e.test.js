@@ -387,8 +387,7 @@ test("Mindlessly browser end-to-end",async t=>{
     });
     await t.test("topic content and saved items connect to the personal library",async()=>{
       await page.locator('#nav button[data-route="Entdecken"]').click();
-      await page.locator('[data-discover-mode="archive"]').click();
-      await page.locator(".md-topic-grid").waitFor();
+            await page.locator(".md-topic-grid").waitFor();
       await page.locator('[data-topic="Wissen"]').click();
       await page.locator('#discover-root [data-save="imp-01"]').click();
       await page.locator("#discover-root .md-back").first().click();
