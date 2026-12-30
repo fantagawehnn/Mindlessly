@@ -1,13 +1,13 @@
 // Mindlessly service worker v22
-const CORE=["./","index.html","manifest.json","icon.png","icon192.png","maskable.png","lib/InstrumentSans-Bold.ttf","lib/InstrumentSans-Regular.ttf","lib/YoungSerif-Regular.ttf","lib/jszip.min.js","lib/pdf.min.mjs","lib/pdf.worker.min.mjs","lib/discover.js","lib/learning-studio.js","lib/profile-redesign.js"];
-const VERSION="mindlessly-v32-force-pages-refresh";
+const CORE=["./","index.html","manifest.json","icon.png","icon192.png","maskable.png","lib/InstrumentSans-Bold.ttf","lib/InstrumentSans-Regular.ttf","lib/YoungSerif-Regular.ttf","lib/jszip.min.js","lib/pdf.min.mjs","lib/pdf.worker.min.mjs","lib/discover.js","lib/learning-studio.js","lib/learning-process-redesign.js","lib/profile-redesign.js","lib/czech-learning.js"];
+const VERSION="mindlessly-v33-learning-offline";
 self.addEventListener("install",event=>event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{const names=await caches.keys();await Promise.all(names.filter(name=>name.startsWith("mindlessly-")&&name!==VERSION&&name!=="mindlessly-ocr").map(name=>caches.delete(name)));await self.clients.claim()})()));
 self.addEventListener("fetch",event=>{
  const request=event.request;
  if(request.method!=="GET")return;
  const url=new URL(request.url);
- if(/jsdelivr\\.net|projectnaptha\\.com/.test(url.hostname)){
+ if(/jsdelivr\.net|projectnaptha\.com/.test(url.hostname)){
   event.respondWith((async()=>{const cache=await caches.open("ocr"),cached=await cache.match(request);if(cached)return cached;const response=await fetch(request);if(response.ok||response.type==="opaque")await cache.put(request,response.clone());return response})());
   return;
  }
