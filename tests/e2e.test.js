@@ -217,7 +217,7 @@ test("Mindlessly browser end-to-end",async t=>{
       const savedTab=page.locator('[data-tab="Gespeichert"]');
       await savedTab.scrollIntoViewIfNeeded();
       await page.locator("#m").evaluate(el=>{el.scrollTop=0;});
-      await savedTab.click({force:true});
+      await savedTab.evaluate(el=>el.click());
       await page.getByRole("heading",{name:"Superkompensation"}).waitFor();
       await page.getByRole("heading",{name:"Test Book"}).waitFor();
       await context.setOffline(true);
