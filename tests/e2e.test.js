@@ -244,6 +244,20 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator(".ls-feed-area-study").click();
       await page.locator(".ls-study-hub").waitFor();
     });
+    await t.test("Lernprojekte und Abgaben lassen sich direkt aus der Lernübersicht anlegen",async()=>{
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator('[data-learning-action="create-project-open"]').click();
+      await page.locator("#ls-create-name").fill("Übersichts-Klausurprojekt");
+      await page.locator("#ls-create-form button[type=submit]").click();
+      await page.waitForFunction(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.projects?.some(project=>project.name==="Übersichts-Klausurprojekt"));
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator('[data-learning-action="assignment-add"]').click();
+      await page.locator("#ls-assignment-name").fill("Übersichts-Abgabe");
+      await page.locator("#ls-assignment-subject").fill("Sportmanagement");
+      await page.locator("#ls-assignment-date").fill("2027-01-15");
+      await page.locator("#ls-assignment-form button[type=submit]").click();
+      await page.waitForFunction(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.assignments?.some(item=>item.name==="Übersichts-Abgabe"));
+    });
     await t.test("Czech daily learning is integrated into Start without duplication",async()=>{
       await page.locator('#nav button[data-route="Feed"]').click();
       await page.locator(".home-learning-feed").waitFor();
@@ -559,7 +573,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await context.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden",timeout:10000});
       await page.evaluate(()=>window.pdfReady);
       assert.equal(await page.title(),"Mindlessly");assert.equal(await page.evaluate(()=>!!window.pdfjsLib?.getDocument),true);
-      const cachedLearningModules=await page.evaluate(async()=>Promise.all(["./lib/learning-process-redesign.js","./lib/czech-learning.js"].map(async path=>{const response=await fetch(path);return{path,ok:response.ok,bytes:(await response.text()).length}})));
+      const cachedLearningModules=await page.evaluate(async()=>Promise.all(["./lib/learning-process-redesign.js","./lib/czech-learning.js","./lib/learning-overview-v6.js"].map(async path=>{const response=await fetch(path);return{path,ok:response.ok,bytes:(await response.text()).length}})));
       assert.ok(cachedLearningModules.every(item=>item.ok&&item.bytes>1000),"Both learning modules must be available from the offline cache");
       await context.setOffline(false);
     });
