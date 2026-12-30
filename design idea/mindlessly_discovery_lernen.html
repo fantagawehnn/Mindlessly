@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="de" data-variant="social" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mindlessly — Discovery &amp; Lernen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* =====================================================================
+       DESIGN SYSTEM: 4 echte Designvarianten (A–D) + Light/Dark Mode
+       ===================================================================== */
+    :root {
+      --bottom-h: 64px;
+      --sidebar-w: 268px;
+      --coral: #FF5A5F;
+      --teal: #14B8A6;
+      --indigo: #6366F1;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --sky: #0EA5E9;
+      --rose: #F43F5E;
+      --violet: #7C3AED;
+    }
+
+    /* A: Social Discovery (Standard) */
+    [data-variant="social"] {
+      --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --bg: #0B0D13;
+      --surface: #141824;
+      --surface-2: #1D2334;
+      --ink: #F8FAFC;
+      --ink-muted: #9AA6BD;
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #FF5A5F;
+      --accent-soft: rgba(255, 90, 95, 0.16);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --nav-bg: rgba(13, 16, 25, 0.9);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    [data-variant="social"][data-theme="light"] {
+      --bg: #F3F5F9;
+      --surface: #FFFFFF;
+      --surface-2: #EDF0F6;
+      --ink: #0F172A;
+      --ink-muted: #5A657A;
+      --border: rgba(15, 23, 42, 0.1);
+      --nav-bg: rgba(255, 255, 255, 0.92);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    /* B: Premium Playful */
+    [data-variant="playful"] {
+      --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --bg: #13111C;
+      --surface: #1E1A2E;
+      --surface-2: #2B2542;
+      --ink: #FFFDF9;
+      --ink-muted: #C4BBD9;
+      --border: rgba(255, 255, 255, 0.14);
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.2);
+      --radius: 28px;
+      --radius-sm: 18px;
+      --nav-bg: rgba(24, 20, 38, 0.92);
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+    }
+    [data-variant="playful"][data-theme="light"] {
+      --bg: #FFF9EE;
+      --surface: #FFFFFF;
+      --surface-2: #FFF0D4;
+      --ink: #1E1B2E;
+      --ink-muted: #645E7D;
+      --border: rgba(30, 27, 46, 0.12);
+      --nav-bg: rgba(255, 249, 238, 0.94);
+      --shadow: 0 10px 26px rgba(30, 27, 46, 0.08);
+    }
+
+    /* C: Editorial Magazine */
+    [data-variant="editorial"] {
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --bg: #12110F;
+      --surface: #1B1916;
+      --surface-2: #26231E;
+      --ink: #F6F2EA;
+      --ink-muted: #B6AFA2;
+      --border: rgba(246, 242, 234, 0.14);
+      --accent: #E09F3E;
+      --accent-soft: rgba(224, 159, 62, 0.18);
+      --radius: 10px;
+      --radius-sm: 6px;
+      --nav-bg: rgba(20, 19, 17, 0.94);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    [data-variant="editorial"][data-theme="light"] {
+      --bg: #F6F2EA;
+      --surface: #FFFFFF;
+      --surface-2: #ECE5D8;
+      --ink: #171512;
+      --ink-muted: #5C564C;
+      --border: rgba(23, 21, 18, 0.14);
+      --nav-bg: rgba(246, 242, 234, 0.94);
+      --shadow: 0 6px 20px rgba(23, 21, 18, 0.06);
+    }
+
+    /* D: Modern Minimal */
+    [data-variant="minimal"] {
+      --font-display: 'Inter', system-ui, sans-serif;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --bg: #09090B;
+      --surface: #121215;
+      --surface-2: #1C1C21;
+      --ink: #FAFAFA;
+      --ink-muted: #9A9AA3;
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #E4E4E7;
+      --accent-soft: rgba(255, 255, 255, 0.12);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --nav-bg: rgba(9, 9, 11, 0.94);
+      --shadow: none;
+    }
+    [data-variant="minimal"][data-theme="light"] {
+      --bg: #F8F8F9;
+      --surface: #FFFFFF;
+      --surface-2: #F1F1F4;
+      --ink: #111113;
+      --ink-muted: #686873;
+      --border: rgba(17, 17, 19, 0.1);
+      --nav-bg: rgba(248, 248, 249, 0.94);
+      --shadow: none;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    .display { font-family: var(--font-display); letter-spacing: -0.028em; }
+    .serif { font-family: var(--font-serif); letter-spacing: -0.02em; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Shell */
+    .shell { display: flex; height: 100dvh; width: 100%; overflow: hidden; }
+    .sidebar { display: none; }
+    .stage { position: relative; flex: 1; height: 100dvh; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.14s ease, background 0.14s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-accent { background: var(--accent); color: #FFFFFF; }
+    [data-variant="minimal"][data-theme="dark"] .btn-accent { color: #09090B; }
+    .btn-ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* Page Scroll (Start, Lernen, Bibliothek, Profil) */
+    .page-scroll {
+      flex: 1;
+      height: 100%;
+      overflow-y: auto;
+      padding: 20px 16px calc(var(--bottom-h) + 32px + env(safe-area-inset-bottom));
+    }
+    .page-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* =====================================================================
+       DISCOVERY: Vollflächiger Snap-Scroll-Feed
+       ===================================================================== */
+    .disc-progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 55;
+      background: rgba(255, 255, 255, 0.12); pointer-events: none;
+    }
+    .disc-progress > i {
+      display: block; height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--coral), var(--amber), var(--teal));
+      transition: width 0.25s ease;
+    }
+
+    .disc-search-fab {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: 14px;
+      z-index: 50;
+      width: 44px; height: 44px; border-radius: 999px;
+      background: rgba(11, 13, 19, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+    .disc-search-fab:active { transform: scale(0.92); }
+
+    .search-overlay {
+      position: fixed; inset: 0; z-index: 70;
+      background: rgba(9, 11, 17, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: none; flex-direction: column; gap: 14px;
+      padding: max(18px, env(safe-area-inset-top)) 16px 28px;
+      overflow-y: auto;
+    }
+    .search-overlay.open { display: flex; animation: fadeIn 0.16s ease-out; }
+
+    .snap-feed {
+      flex: 1;
+      height: 100%;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      padding-bottom: calc(var(--bottom-h) + env(safe-area-inset-bottom));
+    }
+
+    .snap-slide {
+      position: relative;
+      width: 100%;
+      min-height: calc(100dvh - var(--bottom-h) - env(safe-area-inset-bottom));
+      height: calc(100dvh - var(--bottom-h) - env(safe-area-inset-bottom));
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      padding: 68px 16px 22px;
+      color: #FFFFFF;
+    }
+
+    .slide-media {
+      position: absolute; inset: 0; z-index: 0;
+      background-size: cover;
+      background-position: center;
+    }
+    .slide-scrim {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(180deg,
+        rgba(8, 10, 16, 0.36) 0%,
+        rgba(8, 10, 16, 0.16) 36%,
+        rgba(8, 10, 16, 0.78) 72%,
+        rgba(8, 10, 16, 0.94) 100%
+      );
+      pointer-events: none;
+    }
+
+    .slide-body {
+      position: relative; z-index: 2;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding-right: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 100%;
+      overflow-y: auto;
+    }
+
+    .slide-tag {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+      padding: 5px 11px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .glass-panel {
+      background: rgba(12, 16, 26, 0.74);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .action-rail {
+      position: absolute;
+      right: 12px;
+      bottom: 24px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .rail-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      color: #FFFFFF; font-size: 11px; font-weight: 600;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+    }
+    .rail-circle {
+      width: 44px; height: 44px; border-radius: 999px;
+      background: rgba(12, 15, 24, 0.58);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+    .rail-btn.active .rail-circle { background: var(--coral); border-color: var(--coral); }
+    .rail-btn.saved .rail-circle { background: var(--amber); border-color: var(--amber); color: #111827; }
+    .rail-btn:active .rail-circle { transform: scale(0.9); }
+
+    /* Quiz Options inside Discovery */
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .quiz-opt:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
+    .quiz-opt.ok { background: rgba(16, 185, 129, 0.34); border-color: #34D399; }
+    .quiz-opt.no { background: rgba(244, 63, 94, 0.3); border-color: #FB7185; }
+
+    /* Tappable Czech word + Popover */
+    .cz-word {
+      display: inline-block;
+      padding: 1px 7px;
+      margin: 0 2px;
+      border-radius: 8px;
+      background: rgba(20, 184, 166, 0.3);
+      border-bottom: 2px solid #5EEAD4;
+      color: #FFFFFF;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cz-pop {
+      background: rgba(10, 15, 26, 0.94);
+      border: 1px solid rgba(94, 234, 212, 0.5);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      animation: fadeIn 0.15s ease-out;
+    }
+
+    /* =====================================================================
+       LERNEN: 3D-Flip-Karteikarten + Tschechisch-Lernpfad
+       ===================================================================== */
+    .flip-wrap { perspective: 1200px; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 230px;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .flip-inner.flipped { transform: rotateY(180deg); }
+    .flip-side {
+      position: absolute; inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flip-side.back {
+      transform: rotateY(180deg);
+      background: var(--surface-2);
+    }
+
+    .srs-btn {
+      padding: 10px 6px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .srs-btn:hover { border-color: var(--ink-muted); }
+
+    /* Czech Learning Path */
+    .cz-path-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-left: 26px;
+    }
+    .cz-path-wrap::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 18px;
+      bottom: 18px;
+      width: 2px;
+      background: var(--border);
+    }
+    .cz-node {
+      position: relative;
+    }
+    .cz-dot {
+      position: absolute;
+      left: -26px;
+      top: 20px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      color: var(--ink-muted);
+    }
+    .cz-dot.done { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
+    .cz-dot.current { background: var(--surface); border-color: var(--teal); color: var(--teal); box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.2); }
+
+    /* =====================================================================
+       BIBLIOTHEK: Pinterest Masonry Feed
+       ===================================================================== */
+    .masonry {
+      column-count: 2;
+      column-gap: 14px;
+    }
+    @media (min-width: 760px) {
+      .masonry { column-count: 3; column-gap: 16px; }
+    }
+    .masonry-card {
+      break-inside: avoid;
+      margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+    .masonry-card:hover { transform: translateY(-2px); }
+
+    /* =====================================================================
+       NAVIGATION: Mobile Bottom Nav + Desktop Sidebar
+       ===================================================================== */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      height: calc(var(--bottom-h) + env(safe-area-inset-bottom));
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+    }
+    .bnav {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      font-size: 10px; font-weight: 600; color: var(--ink-muted); border-radius: 12px; cursor: pointer;
+    }
+    .bnav .ico {
+      width: 38px; height: 26px; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .bnav.active { color: var(--ink); }
+    .bnav.active .ico { background: var(--accent-soft); color: var(--accent); }
+
+    @media (min-width: 960px) {
+      .bottom-nav { display: none; }
+      .sidebar {
+        display: flex; flex-direction: column; justify-content: space-between;
+        width: var(--sidebar-w); flex-shrink: 0; height: 100dvh;
+        background: var(--surface); border-right: 1px solid var(--border);
+        padding: 20px 16px;
+      }
+      .sb-btn {
+        display: flex; align-items: center; gap: 11px; width: 100%;
+        padding: 11px 12px; border-radius: var(--radius-sm);
+        font-size: 14px; font-weight: 600; color: var(--ink-muted); cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+      .sb-btn:hover { background: var(--surface-2); color: var(--ink); }
+      .sb-btn.active { background: var(--accent-soft); color: var(--accent); }
+
+      .snap-feed { padding-bottom: 0; }
+      .snap-slide { min-height: 100dvh; height: 100dvh; padding: 36px 48px; }
+      .action-rail { right: 28px; bottom: 38px; }
+      .page-scroll { padding: 32px 36px 56px; }
+    }
+
+    .toast {
+      position: fixed; bottom: calc(var(--bottom-h) + 14px); left: 50%; transform: translateX(-50%);
+      z-index: 85; background: var(--ink); color: var(--bg);
+      padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      display: none; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    @media (min-width: 960px) { .toast { bottom: 24px; } }
+    .toast.show { display: block; animation: fadeIn 0.16s ease-out; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <!-- Progress Bar für Discovery -->
+  <div class="disc-progress" id="disc-progress-wrap" style="display:none;"><i id="disc-progress-bar"></i></div>
+
+  <!-- Schwebende Lupe oben rechts (nur im Discovery-Tab) -->
+  <button class="disc-search-fab" id="btn-disc-search" style="display:none;" aria-label="Suche öffnen" title="Suchen">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+  </button>
+
+  <!-- Such-Overlay für Discovery -->
+  <div class="search-overlay" id="search-overlay" aria-hidden="true">
+    <div style="max-width:720px; width:100%; margin:0 auto; display:flex; align-items:center; gap:10px;">
+      <input id="search-input" type="search" placeholder="Wissen, Bücher, Studium, Tschechisch suchen..."
+        class="w-full rounded-full px-4 py-3 text-sm text-white placeholder-slate-400 outline-none"
+        style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2);" />
+      <button id="btn-search-close" class="px-3 py-2 text-sm font-bold text-white cursor-pointer">Fertig</button>
+    </div>
+    <div id="search-chips" class="flex gap-2 overflow-x-auto no-scrollbar" style="max-width:720px; width:100%; margin:0 auto;"></div>
+    <div id="search-results" class="flex flex-col gap-2.5" style="max-width:720px; width:100%; margin:0 auto;"></div>
+  </div>
+
+  <div class="shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="flex items-center gap-3 px-2 mb-6">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-white" style="background:var(--accent);">m</div>
+          <div>
+            <div class="display text-lg font-extrabold leading-tight">Mindlessly</div>
+            <div class="text-[11px]" style="color:var(--ink-muted);">Make every scroll count</div>
+          </div>
+        </div>
+        <nav id="sb-nav" class="flex flex-col gap-1"></nav>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <div class="rounded-xl p-3" style="background:var(--surface-2); border:1px solid var(--border);">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="mono" id="sb-xp">2.140 XP</span>
+            <span class="mono" style="color:var(--coral);" id="sb-streak">14d Serie</span>
+          </div>
+          <div class="text-[11px] mt-1 tabular" style="color:var(--ink-muted);" id="sb-due">5 fällige Wiederholungen</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="sb-theme-toggle" class="btn btn-ghost flex-1 py-2 text-xs">Theme</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Hauptbereich -->
+    <main class="stage" id="stage"></main>
+  </div>
+
+  <!-- Mobile Bottom Navigation (5 Tabs) -->
+  <nav class="bottom-nav" aria-label="Hauptnavigation">
+    <button class="bnav active" data-nav="start"><span class="ico"></span><span>Start</span></button>
+    <button class="bnav" data-nav="discovery"><span class="ico"></span><span>Discovery</span></button>
+    <button class="bnav" data-nav="learn"><span class="ico"></span><span>Lernen</span></button>
+    <button class="bnav" data-nav="library"><span class="ico"></span><span>Bibliothek</span></button>
+    <button class="bnav" data-nav="profile"><span class="ico"></span><span>Profil</span></button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =====================================================================
+    // 1. ICONS (Feine Lucide-ähnliche Inline-SVGs, keine Emojis)
+    // =====================================================================
+    const ICO = {
+      start: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+      discovery: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+      learn: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
+      library: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`,
+      profile: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>`,
+      heart: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+      bookmark: `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`,
+      share: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>`,
+      play: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
+      pause: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`,
+      vol: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>`,
+      check: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+      clock: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+      arrowRight: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`
+    };
+
+    // =====================================================================
+    // 2. DATENMODELL & SEED (Deutsch, localStorage-Fallback)
+    // =====================================================================
+    const STORAGE_KEY = 'mindlessly_v2_complete';
+
+    const CZ_DICT = {
+      'ahoj': { ipa: '[ˈaɦɔj]', de: 'hallo / tschüss', ex: 'Ahoj, jak se máš?' },
+      'káva': { ipa: '[ˈkaːva]', de: 'Kaffee', ex: 'Jednu kávu, prosím.' },
+      'prosím': { ipa: '[ˈprosiːm]', de: 'bitte', ex: 'Účet, prosím.' },
+      'děkuji': { ipa: '[ˈɟɛkujɪ]', de: 'danke', ex: 'Děkuji moc za pomoc.' }
+    };
+
+    const SEED = {
+      variant: 'social',
+      theme: 'dark',
+      nav: 'start',
+      xp: 2140,
+      streak: 14,
+      showKoru: true,
+      dailyGoal: 25,
+      doneToday: 16,
+      likedIds: ['d1'],
+      savedIds: ['d1', 'd2', 'd5'],
+      weekMin: [24, 38, 19, 52, 41, 30, 46],
+
+      // Discovery-Karten (6 unterschiedliche Wissenschaftsmagazin-Formate)
+      discovery: [
+        {
+          id: 'd1',
+          format: 'Wissen',
+          type: 'feature',
+          title: 'Warum das Gehirn Geschichten besser speichert als Listen',
+          subtitle: 'Wenn Fakten in eine Handlung eingebettet sind, verknüpft der Hippocampus Emotion, Raum und Sprache gleichzeitig.',
+          img: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=1200&q=80',
+          fallback: 'linear-gradient(155deg,#1E1B4B,#4338CA,#0F766E)',
+          meta: 'Neurowissenschaft · 2 Min',
+          height: 240
+        },
+        {
+          id: 'd2',
+          format: 'Bücher',
+          type: 'book',
+          title: 'Thinking, Fast and Slow',
+          author: 'Daniel Kahneman',
+          chapter: 3,
+          totalChapters: 8,
+          summary: 'System 1 denkt blitzschnell und intuitiv, verlässt sich aber auf Abkürzungen (Heuristiken). System 2 arbeitet analytisch, verbraucht jedoch spürbar Energie und schaltet sich erst bei Konflikten zu.',
+          audioText: 'Kapitel 3 von Thinking, Fast and Slow. System 1 arbeitet schnell und automatisch. System 2 übernimmt bewusste Analysen und prüft Urteile.',
+          img: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=80',
+          fallback: 'linear-gradient(155deg,#3B1D14,#9A3412,#D97706)',
+          meta: 'Buch · Kapitel 3 von 8',
+          height: 290
+        },
+        {
+          id: 'd3',
+          format: 'Artikel',
+          type: 'article',
+          title: 'Die Stille zwischen zwei Aufgaben',
+          quote: '„Fokus entsteht nicht durch noch mehr Werkzeuge, sondern durch das bewusste Schließen offener Schleifen.“',
+          readTime: '4 Min Lesezeit',
+          fullText: 'Studien zur Aufmerksamkeit zeigen: Nach einer kurzen Unterbrechung benötigt das Gehirn oft über zehn Minuten, um die volle gedankliche Tiefe zurückzugewinnen. Ein einziger Notizzettel mit dem nächsten konkreten Schritt vor dem Kontextwechsel senkt die kognitive Restspannung deutlich.',
+          img: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1200&q=80',
+          fallback: 'linear-gradient(155deg,#1C1917,#44403C,#78716C)',
+          meta: 'Magazin-Artikel · 4 Min',
+          height: 210
+        },
+        {
+          id: 'd4',
+          format: 'Quiz',
+          type: 'quiz',
+          title: 'Welche Kraft gehört NICHT zu Porters Five Forces?',
+          options: [
+            'Rivalität unter bestehenden Wettbewerbern',
+            'Verhandlungsmacht der Lieferanten',
+            'Höhe des Social-Media-Werbebudgets',
+            'Bedrohung durch Substitutionsprodukte'
+          ],
+          correct: 2,
+          explain: 'Marketing-Budgets sind eine operative Entscheidung innerhalb eines Unternehmens, keine der fünf strukturellen Branchenkräfte.',
+          img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80',
+          fallback: 'linear-gradient(155deg,#0F172A,#1E3A8A,#0284C7)',
+          meta: 'Studium · Quick-Quiz',
+          height: 250
+        },
+        {
+          id: 'd5',
+          format: 'Audio/Visual',
+          type: 'infographic',
+          title: 'Das Pareto-Prinzip im Lernen',
+          subtitle: 'Rund 80 % der Klausurpunkte stammen oft aus den zentralen 20 % der Konzepte.',
+          audioText: 'Das Pareto-Prinzip besagt: Häufig erzeugen zwanzig Prozent der Kernthemen rund achtzig Prozent des Lernerfolgs. Beginne deshalb immer mit den Grundlagen.',
+          img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+          fallback: 'linear-gradient(155deg,#064E3B,#047857,#0F766E)',
+          meta: 'Infografik & Audio',
+          height: 280
+        },
+        {
+          id: 'd6',
+          format: 'Tschechisch',
+          type: 'recall',
+          title: 'Im Prager Café bestellen',
+          sentence: '„{ahoj}! Jednu {káva}, {prosím}. {děkuji}!“',
+          revealQuestion: 'Was bedeutet „Jednu kávu, prosím“?',
+          revealAnswer: 'Einen Kaffee, bitte.',
+          speakText: 'Ahoj! Jednu kávu, prosím. Děkuji!',
+          img: 'https://images.unsplash.com/photo-1541849546-216549ae216d?auto=format&fit=crop&w=1200&q=80',
+          fallback: 'linear-gradient(155deg,#134E4A,#0F766E,#0D9488)',
+          meta: 'Tschechisch · Active Recall',
+          height: 230
+        }
+      ],
+
+      // Studium: Organisation + 3 Projekte
+      deadlines: [
+        { id: 'dl1', title: 'Strategisches Management', type: 'Klausur', when: 'in 14 Tagen', date: '13. Jan', color: '#6366F1' },
+        { id: 'dl2', title: 'Laborprotokoll Zellbiologie', type: 'Abgabe', when: 'Freitag', date: '01. Jan', color: '#10B981' },
+        { id: 'dl3', title: 'Stochastik & Statistik', type: 'Klausur', when: 'in 31 Tagen', date: '30. Jan', color: '#0EA5E9' }
+      ],
+      projects: [
+        {
+          id: 'sm',
+          title: 'Strategisches Management',
+          semester: 'WS 26/27 · 6 ECTS',
+          progress: 68,
+          color: '#6366F1',
+          chapters: ['Branchenanalyse (Five Forces)', 'Wertkette nach Porter', 'Balanced Scorecard', 'Strategische Allianzen'],
+          summary: 'Strategisches Management verbindet interne Ressourcenanalyse mit externer Marktattraktivität. Die Five Forces bewerten den Wettbewerb; die Balanced Scorecard übersetzt Ziele in vier Perspektiven.',
+          cards: [
+            { id: 'sm1', q: 'Welche 4 Perspektiven hat die Balanced Scorecard?', a: 'Finanz-, Kunden-, interne Prozess- sowie Lern- & Entwicklungsperspektive.', ease: 2.5, interval: 1, status: 'due' },
+            { id: 'sm2', q: 'Was unterscheidet Kostenführerschaft von Differenzierung?', a: 'Kostenführerschaft zielt auf den niedrigsten Preis; Differenzierung auf einzigartigen Kundennutzen.', ease: 2.4, interval: 1, status: 'hard' }
+          ],
+          quiz: { q: 'Was ist ein Substitutionsprodukt?', opts: ['Ein eigenes Nebenprodukt', 'Ein anderes Gut mit gleichem Kundennutzen', 'Ein Lieferantenrabatt'], correct: 1 }
+        },
+        {
+          id: 'bio',
+          title: 'Zellbiologie & Genetik',
+          semester: 'WS 26/27 · 5 ECTS',
+          progress: 54,
+          color: '#10B981',
+          chapters: ['Aufbau der Eukaryoten-Zelle', 'DNA-Replikation', 'Transkription & Translation', 'Zellatmung'],
+          summary: 'DNA speichert Erbinformation doppelsträngig mit Thymin. Bei der Transkription im Zellkern entsteht mRNA (mit Uracil), die an den Ribosomen in Proteine übersetzt wird.',
+          cards: [
+            { id: 'bio1', q: 'Wo findet die Transkription bei Eukaryoten statt?', a: 'Im Zellkern.', ease: 2.5, interval: 1, status: 'due' },
+            { id: 'bio2', q: 'Aufgabe der Mitochondrien?', a: 'ATP-Gewinnung durch Zellatmung.', ease: 2.6, interval: 3, status: 'good' }
+          ],
+          quiz: { q: 'Welche Base kommt nur in der RNA vor?', opts: ['Thymin', 'Uracil', 'Adenin'], correct: 1 }
+        },
+        {
+          id: 'stat',
+          title: 'Stochastik & Statistik',
+          semester: 'WS 26/27 · 6 ECTS',
+          progress: 42,
+          color: '#0EA5E9',
+          chapters: ['Kombinatorik', 'Binomialverteilung', 'Normalverteilung', 'Hypothesentests'],
+          summary: 'Bei einer Bernoulli-Kette B(n; p) gilt E(X) = n·p und Var(X) = n·p·(1−p). Der Alpha-Fehler bezeichnet das irrtümliche Verwerfen einer wahren Nullhypothese.',
+          cards: [
+            { id: 'stat1', q: 'Erwartungswert von B(n; p)?', a: 'E(X) = n · p', ease: 2.5, interval: 1, status: 'due' }
+          ],
+          quiz: { q: 'E(X) bei n = 100, p = 0,2?', opts: ['10', '20', '40'], correct: 1 }
+        }
+      ],
+
+      // Tschechisch: Lernpfad + wählbare Lernmethoden
+      czech: {
+        units: [
+          { id: 'u1', title: 'A1 · Grundlagen', sub: 'Begrüßung, Danke & Vorstellung', status: 'done', pct: 100 },
+          { id: 'u2', title: 'Im Café', sub: 'Bestellen, Wünsche & Zahlen', status: 'current', pct: 60 },
+          { id: 'u3', title: 'Unterwegs in Prag', sub: 'Metro, Tram & Richtungen', status: 'locked', pct: 15 },
+          { id: 'u4', title: 'Alltag & Zeit', sub: 'Uhrzeiten, Tage & Termine', status: 'locked', pct: 0 }
+        ],
+        vocab: [
+          { id: 'cz1', cs: 'děkuji', de: 'danke', ex: 'Děkuji moc za pomoc.', ease: 2.4, interval: 1, status: 'due' },
+          { id: 'cz2', cs: 'káva', de: 'Kaffee', ex: 'Jednu kávu, prosím.', ease: 2.5, interval: 1, status: 'due' },
+          { id: 'cz3', cs: 'prosím', de: 'bitte', ex: 'Prosím, tady je to.', ease: 2.6, interval: 3, status: 'good' },
+          { id: 'cz4', cs: 'účet', de: 'Rechnung', ex: 'Účet, prosím.', ease: 2.3, interval: 1, status: 'hard' }
+        ],
+        grammar: { q: 'Já ___ z Německa. (Ich bin aus Deutschland.)', opts: ['jsem', 'jsi', 'je'], correct: 0, note: '1. Person Singular von „být“ (sein) ist „jsem“.' },
+        listening: { cs: 'Jednu kávu, prosím.', opts: ['Einen Kaffee, bitte.', 'Wo ist die Metro?', 'Guten Morgen!'], correct: 0 },
+        writing: { de: 'danke', cs: 'děkuji' },
+        matchPairs: [
+          { cs: 'ahoj', de: 'hallo' },
+          { cs: 'káva', de: 'Kaffee' },
+          { cs: 'účet', de: 'Rechnung' }
+        ]
+      },
+
+      boards: [
+        { name: 'Prüfung Q1', count: 6, color: '#6366F1' },
+        { name: 'Prag-Vorbereitung', count: 4, color: '#14B8A6' },
+        { name: 'Später lesen', count: 5, color: '#F59E0B' }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(SEED));
+        const parsed = JSON.parse(raw);
+        return { ...JSON.parse(JSON.stringify(SEED)), ...parsed };
+      } catch {
+        return JSON.parse(JSON.stringify(SEED));
+      }
+    }
+
+    let state = loadState();
+    function persist() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    // Temporäre UI-States
+    let learnView = 'overview'; // 'overview' | 'study' | 'czech'
+    let activeProjectId = 'sm';
+    let studySubTab = 'cards'; // 'cards' | 'quiz' | 'summary' | 'schedule'
+    let studyCardIdx = 0;
+    let studyFlipped = false;
+    let studyQuizSel = null;
+
+    let czechMethod = 'vocab'; // 'vocab' | 'grammar' | 'listening' | 'writing' | 'match'
+    let czVocabIdx = 0;
+    let czFlipped = false;
+    let czGramSel = null;
+    let czLisSel = null;
+    let czWriteInput = '';
+    let czWriteResult = null;
+    let czMatchSelCs = null;
+    let czMatched = [];
+
+    let searchQuery = '';
+    let searchFilter = 'Alle';
+    let libFilter = 'Alle';
+
+    let quizAnswers = {};
+    let expandedArticles = {};
+    let revealedRecall = {};
+    let activeCzPop = null;
+    let isSpeaking = false;
+    let pendingScrollToId = null;
+    let toastTimer = null;
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function speakText(text, lang = 'de-DE') {
+      if (!('speechSynthesis' in window)) { toast('Sprachausgabe nicht verfügbar'); return; }
+      try {
+        if (isSpeaking) {
+          window.speechSynthesis.cancel();
+          isSpeaking = false;
+          render();
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = lang;
+        u.rate = lang === 'cs-CZ' ? 0.9 : 1.0;
+        u.onend = () => { isSpeaking = false; if (state.nav === 'discovery') render(); };
+        isSpeaking = true;
+        window.speechSynthesis.speak(u);
+        if (state.nav === 'discovery') render();
+      } catch {
+        isSpeaking = false;
+        toast('Audio konnte nicht gestartet werden');
+      }
+    }
+
+    function rateSRS(item, rating) {
+      const map = { again: [0, -0.2, 'again'], hard: [1, -0.1, 'hard'], good: [3, 0, 'good'], easy: [6, 0.15, 'easy'] };
+      const [iv, de, st] = map[rating];
+      item.interval = iv;
+      item.ease = Math.max(1.3, +(item.ease + de).toFixed(2));
+      item.status = st;
+      state.xp += rating === 'easy' ? 20 : 12;
+      state.doneToday = Math.min(state.dailyGoal + 10, state.doneToday + 1);
+      persist();
+      syncChrome();
+      toast(`SRS: ${rating.toUpperCase()} · +${rating === 'easy' ? 20 : 12} XP`);
+    }
+
+    function getDueCount() {
+      const sDue = state.projects.reduce((acc, p) => acc + p.cards.filter(c => c.status === 'due' || c.status === 'again').length, 0);
+      const cDue = state.czech.vocab.filter(v => v.status === 'due' || v.status === 'again').length;
+      return { sDue, cDue, total: sDue + cDue };
+    }
+
+    function formatCzSentence(slideId, text) {
+      return text.replace(/\{([^}]+)\}/g, (_, word) => {
+        return `<button class="cz-word" data-cz-slide="${slideId}" data-cz-w="${word}">${word}</button>`;
+      });
+    }
+
+    function getFilteredDiscovery() {
+      const q = searchQuery.trim().toLowerCase();
+      return state.discovery.filter(d => {
+        const okF = searchFilter === 'Alle' || d.format === searchFilter || (searchFilter === 'Studium' && d.type === 'quiz');
+        const okQ = !q || `${d.title} ${d.subtitle || ''} ${d.meta} ${d.format}`.toLowerCase().includes(q);
+        return okF && okQ;
+      });
+    }
+
+    // =====================================================================
+    // 3. CHROME & NAVIGATION
+    // =====================================================================
+    function syncChrome() {
+      document.documentElement.setAttribute('data-variant', state.variant);
+      document.documentElement.setAttribute('data-theme', state.theme);
+
+      const isDisc = state.nav === 'discovery';
+      document.getElementById('disc-progress-wrap').style.display = isDisc ? 'block' : 'none';
+      document.getElementById('btn-disc-search').style.display = isDisc ? 'inline-flex' : 'none';
+
+      const due = getDueCount();
+      document.getElementById('sb-xp').textContent = `${state.xp.toLocaleString('de-DE')} XP`;
+      document.getElementById('sb-streak').textContent = `${state.streak}d Serie`;
+      document.getElementById('sb-due').textContent = `${due.total} fällige Wiederholungen`;
+      document.getElementById('sb-theme-toggle').textContent = state.theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+
+      const navItems = [
+        { id: 'start', label: 'Start', icon: ICO.start },
+        { id: 'discovery', label: 'Discovery', icon: ICO.discovery },
+        { id: 'learn', label: 'Lernen', icon: ICO.learn },
+        { id: 'library', label: 'Bibliothek', icon: ICO.library },
+        { id: 'profile', label: 'Profil', icon: ICO.profile }
+      ];
+
+      document.getElementById('sb-nav').innerHTML = navItems.map(n => `
+        <button class="sb-btn ${state.nav === n.id ? 'active' : ''}" data-sb="${n.id}">${n.icon}<span>${n.label}</span></button>
+      `).join('');
+      document.querySelectorAll('[data-sb]').forEach(b => b.onclick = () => { state.nav = b.dataset.sb; persist(); render(); });
+
+      document.querySelectorAll('.bottom-nav .bnav').forEach((btn, idx) => {
+        const it = navItems[idx];
+        btn.classList.toggle('active', state.nav === it.id);
+        btn.querySelector('.ico').innerHTML = it.icon;
+        btn.onclick = () => { state.nav = it.id; persist(); render(); };
+      });
+    }
+
+    function render() {
+      syncChrome();
+      const stage = document.getElementById('stage');
+      if (state.nav === 'start') {
+        stage.innerHTML = `<div class="page-scroll"><div class="page-inner">${renderStart()}</div></div>`;
+        bindStart();
+      } else if (state.nav === 'discovery') {
+        stage.innerHTML = renderDiscovery();
+        bindDiscovery();
+        if (pendingScrollToId) {
+          const el = document.querySelector(`[data-slide-id="${pendingScrollToId}"]`);
+          if (el) el.scrollIntoView({ behavior: 'auto' });
+          pendingScrollToId = null;
+        }
+      } else if (state.nav === 'learn') {
+        stage.innerHTML = `<div class="page-scroll"><div class="page-inner">${renderLearn()}</div></div>`;
+        bindLearn();
+      } else if (state.nav === 'library') {
+        stage.innerHTML = `<div class="page-scroll"><div class="page-inner">${renderLibrary()}</div></div>`;
+        bindLibrary();
+      } else {
+        stage.innerHTML = `<div class="page-scroll"><div class="page-inner">${renderProfile()}</div></div>`;
+        bindProfile();
+      }
+    }
+
+    // =====================================================================
+    // 4. START (Tagesübersicht & Inspirationen)
+    // =====================================================================
+    function renderStart() {
+      const due = getDueCount();
+      const inspo = [state.discovery[0], state.discovery[1], state.discovery[4]];
+      const pct = Math.min(100, Math.round((state.doneToday / state.dailyGoal) * 100));
+
+      return `
+        <header class="flex flex-wrap items-end justify-between gap-4 pb-2">
+          <div>
+            <p class="mono text-xs uppercase tracking-wider" style="color:var(--ink-muted);">Tagesübersicht</p>
+            <h1 class="display text-3xl sm:text-4xl font-extrabold mt-1">Hallo Lukas</h1>
+          </div>
+          <div class="card px-4 py-2.5 flex items-center gap-3">
+            <div class="text-xs font-semibold tabular" style="color:var(--ink-muted);">Tagesziel ${state.doneToday}/${state.dailyGoal}</div>
+            <div class="w-24 h-2 rounded-full overflow-hidden" style="background:var(--surface-2);">
+              <div class="h-full rounded-full" style="width:${pct}%; background:var(--accent);"></div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Anstehend heute -->
+        <section class="card p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="display text-lg font-bold">Anstehend heute</h2>
+            <button class="text-xs font-semibold cursor-pointer" style="color:var(--accent);" id="start-go-learn">Zu Lernen</button>
+          </div>
+          <div class="divide-y" style="border-color:var(--border);">
+            ${state.deadlines.slice(0, 2).map(dl => `
+              <div class="py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${dl.color};"></span>
+                  <div>
+                    <div class="text-sm font-bold">${dl.title}</div>
+                    <div class="text-xs" style="color:var(--ink-muted);">${dl.type} · ${dl.date}</div>
+                  </div>
+                </div>
+                <span class="mono text-xs font-semibold px-2.5 py-1 rounded-full" style="background:var(--surface-2);">${dl.when}</span>
+              </div>
+            `).join('')}
+            <div class="py-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:var(--teal);"></span>
+                <div>
+                  <div class="text-sm font-bold">Fällige SRS-Wiederholungen</div>
+                  <div class="text-xs tabular" style="color:var(--ink-muted);">${due.sDue} Karten Studium · ${due.cDue} Vokabeln Tschechisch</div>
+                </div>
+              </div>
+              <button class="btn btn-accent py-1.5 px-3 text-xs" id="start-review-now">Jetzt üben</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Weiterlernen -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <button class="card p-5 text-left flex flex-col justify-between gap-4 cursor-pointer hover:opacity-95" id="start-continue-book">
+            <div>
+              <span class="mono text-[11px] font-semibold uppercase" style="color:var(--amber);">Weiterlernen · Buch</span>
+              <h3 class="serif text-xl font-bold mt-1">Thinking, Fast and Slow</h3>
+              <p class="text-xs mt-1" style="color:var(--ink-muted);">Kapitel 3 von 8 · System 1 &amp; System 2</p>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="w-36 h-1.5 rounded-full overflow-hidden" style="background:var(--surface-2);">
+                <div class="h-full rounded-full" style="width:38%; background:var(--amber);"></div>
+              </div>
+              <span class="text-xs font-bold inline-flex items-center gap-1" style="color:var(--amber);">Öffnen ${ICO.arrowRight}</span>
+            </div>
+          </button>
+
+          <button class="card p-5 text-left flex flex-col justify-between gap-4 cursor-pointer hover:opacity-95" id="start-continue-cz">
+            <div>
+              <span class="mono text-[11px] font-semibold uppercase" style="color:var(--teal);">Weiterlernen · Tschechisch</span>
+              <h3 class="display text-xl font-bold mt-1">Einheit 2: Im Café</h3>
+              <p class="text-xs mt-1" style="color:var(--ink-muted);">Bestellen, Wünsche &amp; Zahlen · A1</p>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="w-36 h-1.5 rounded-full overflow-hidden" style="background:var(--surface-2);">
+                <div class="h-full rounded-full" style="width:60%; background:var(--teal);"></div>
+              </div>
+              <span class="text-xs font-bold inline-flex items-center gap-1" style="color:var(--teal);">Fortsetzen ${ICO.arrowRight}</span>
+            </div>
+          </button>
+        </section>
+
+        <!-- Neue Inspirationen (springt direkt in den Discovery-Feed) -->
+        <section class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="display text-lg font-bold">Neue Inspirationen</h2>
+            <button class="text-xs font-semibold cursor-pointer" style="color:var(--accent);" id="start-go-disc">Alle im Feed</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${inspo.map(item => `
+              <button class="card overflow-hidden text-left cursor-pointer group" data-jump-disc="${item.id}">
+                <div class="h-36 bg-cover bg-center relative" style="background:${item.fallback}; background-image:url('${item.img}');">
+                  <div class="absolute inset-0" style="background:linear-gradient(180deg, transparent 35%, rgba(8,10,16,0.8) 100%);"></div>
+                  <span class="mono text-[10px] font-bold uppercase text-white absolute bottom-2.5 left-3 px-2 py-0.5 rounded-full" style="background:rgba(0,0,0,0.45);">${item.format}</span>
+                </div>
+                <div class="p-4">
+                  <div class="serif text-base font-bold leading-snug">${item.title}</div>
+                  <div class="text-[11px] mt-1.5" style="color:var(--ink-muted);">${item.meta}</div>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function bindStart() {
+      document.getElementById('start-go-learn').onclick = () => { state.nav = 'learn'; learnView = 'overview'; render(); };
+      document.getElementById('start-review-now').onclick = () => { state.nav = 'learn'; learnView = 'study'; studySubTab = 'cards'; render(); };
+      document.getElementById('start-continue-book').onclick = () => { pendingScrollToId = 'd2'; state.nav = 'discovery'; render(); };
+      document.getElementById('start-continue-cz').onclick = () => { state.nav = 'learn'; learnView = 'czech'; render(); };
+      document.getElementById('start-go-disc').onclick = () => { state.nav = 'discovery'; render(); };
+      document.querySelectorAll('[data-jump-disc]').forEach(b => b.onclick = () => {
+        pendingScrollToId = b.dataset.jumpDisc;
+        state.nav = 'discovery';
+        render();
+      });
+    }
+
+    // =====================================================================
+    // 5. DISCOVERY (Vollflächiger Snap-Scroll-Feed mit 6 Formaten)
+    // =====================================================================
+    function renderDiscovery() {
+      const list = getFilteredDiscovery();
+      if (!list.length) {
+        return `<div class="snap-feed"><div class="snap-slide items-center justify-center text-center">
+          <div><h2 class="display text-2xl font-bold">Keine Treffer</h2><button class="btn btn-accent mt-4" id="disc-reset">Filter zurücksetzen</button></div>
+        </div></div>`;
+      }
+
+      return `<div class="snap-feed" id="snap-feed">${list.map(item => {
+        const liked = state.likedIds.includes(item.id);
+        const saved = state.savedIds.includes(item.id);
+        let content = '';
+
+        if (item.type === 'feature') {
+          content = `
+            <span class="slide-tag">${item.meta}</span>
+            <h2 class="serif text-3xl sm:text-5xl font-bold leading-tight">${item.title}</h2>
+            <p class="text-base text-slate-200 max-w-xl leading-relaxed">${item.subtitle}</p>
+          `;
+        } else if (item.type === 'book') {
+          const pct = Math.round((item.chapter / item.totalChapters) * 100);
+          const expanded = !!expandedArticles[item.id];
+          content = `
+            <span class="slide-tag">${item.meta}</span>
+            <div>
+              <h2 class="serif text-3xl sm:text-4xl font-bold leading-tight">${item.title}</h2>
+              <p class="text-sm text-slate-300 mt-1">${item.author}</p>
+            </div>
+            <div class="glass-panel space-y-3">
+              <div class="flex justify-between text-xs mono text-slate-300">
+                <span>Kapitel ${item.chapter} / ${item.totalChapters}</span>
+                <span>${pct}%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.18);">
+                <div class="h-full rounded-full" style="width:${pct}%; background:var(--amber);"></div>
+              </div>
+              <p class="text-sm text-slate-100 leading-relaxed">${expanded ? item.summary : item.summary.slice(0, 120) + '…'}</p>
+              <div class="flex flex-wrap gap-2">
+                <button class="btn btn-accent py-2 text-xs" data-expand="${item.id}">${expanded ? 'Einklappen' : 'Kapitel lesen'}</button>
+                <button class="btn py-2 text-xs text-white" style="background:rgba(255,255,255,0.16);" data-speak="${item.audioText}" data-lang="de-DE">
+                  ${isSpeaking ? ICO.pause : ICO.play}<span>${isSpeaking ? 'Stopp' : 'Anhören'}</span>
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (item.type === 'article') {
+          const expanded = !!expandedArticles[item.id];
+          content = `
+            <span class="slide-tag">${item.meta}</span>
+            <h2 class="serif text-3xl sm:text-4xl font-bold leading-tight">${item.title}</h2>
+            <blockquote class="serif italic text-lg sm:text-xl text-amber-200 border-l-2 border-amber-400 pl-4">${item.quote}</blockquote>
+            ${expanded ? `<div class="glass-panel text-sm text-slate-100 leading-relaxed">${item.fullText}</div>` : ''}
+            <button class="btn w-fit py-2 text-xs text-white" style="background:rgba(255,255,255,0.18);" data-expand="${item.id}">
+              ${expanded ? 'Artikel schließen' : 'Kurzartikel aufklappen'}
+            </button>
+          `;
+        } else if (item.type === 'quiz') {
+          const sel = quizAnswers[item.id];
+          content = `
+            <span class="slide-tag">${item.meta}</span>
+            <h2 class="display text-2xl sm:text-4xl font-extrabold leading-tight">${item.title}</h2>
+            <div class="glass-panel space-y-2.5">
+              ${item.options.map((o, i) => {
+                const cls = sel === undefined ? '' : i === item.correct ? 'ok' : i === sel ? 'no' : '';
+                return `<button class="quiz-opt ${cls}" data-qid="${item.id}" data-qi="${i}" ${sel !== undefined ? 'disabled' : ''}><span>${o}</span>${sel !== undefined && i === item.correct ? ICO.check : ''}</button>`;
+              }).join('')}
+              ${sel !== undefined ? `<div class="text-xs text-emerald-200 pt-1">${item.explain}</div>` : ''}
+            </div>
+          `;
+        } else if (item.type === 'infographic') {
+          content = `
+            <span class="slide-tag">${item.meta}</span>
+            <h2 class="display text-3xl sm:text-4xl font-extrabold leading-tight">${item.title}</h2>
+            <div class="glass-panel space-y-4">
+              <svg viewBox="0 0 320 96" class="w-full h-auto" aria-label="Pareto-Diagramm">
+                <text x="0" y="24" fill="#E2E8F0" font-size="12" font-family="JetBrains Mono">20 % Aufwand</text>
+                <rect x="115" y="10" width="52" height="20" rx="6" fill="#F59E0B"/>
+                <text x="0" y="68" fill="#E2E8F0" font-size="12" font-family="JetBrains Mono">80 % Wirkung</text>
+                <rect x="115" y="54" width="196" height="20" rx="6" fill="#10B981"/>
+              </svg>
+              <p class="text-sm text-slate-200">${item.subtitle}</p>
+              <button class="btn btn-accent py-2 text-xs" data-speak="${item.audioText}" data-lang="de-DE">
+                ${isSpeaking ? ICO.pause : ICO.play}<span>${isSpeaking ? 'Audio pausieren' : 'Erklärung anhören'}</span>
+              </button>
+            </div>
+          `;
+        } else if (item.type === 'recall') {
+          const rev = !!revealedRecall[item.id];
+          const pop = activeCzPop && activeCzPop.slideId === item.id ? CZ_DICT[activeCzPop.word] : null;
+          content = `
+            <span class="slide-tag">${item.meta}</span>
+            <h2 class="display text-3xl sm:text-4xl font-extrabold leading-tight">${item.title}</h2>
+            <p class="text-lg text-slate-100">${formatCzSentence(item.id, item.sentence)}</p>
+            ${pop ? `
+              <div class="cz-pop">
+                <div>
+                  <strong class="text-base">${activeCzPop.word}</strong>
+                  <span class="mono text-xs text-teal-300 ml-1">${pop.ipa}</span>
+                  <div class="text-sm text-slate-100">${pop.de}</div>
+                  <div class="text-xs text-slate-300">${pop.ex}</div>
+                </div>
+                <button class="btn py-2 px-3 text-white" style="background:rgba(255,255,255,0.14);" data-speak="${activeCzPop.word}" data-lang="cs-CZ">${ICO.vol}</button>
+              </div>
+            ` : ''}
+            <div class="glass-panel space-y-3">
+              <div class="text-sm font-semibold">${rev ? item.revealAnswer : item.revealQuestion}</div>
+              <div class="flex flex-wrap gap-2">
+                <button class="btn btn-accent py-2 text-xs" data-recall="${item.id}">${rev ? 'Wieder verdecken' : 'Antwort aufdecken'}</button>
+                <button class="btn py-2 text-xs text-white" style="background:rgba(255,255,255,0.16);" data-speak="${item.speakText}" data-lang="cs-CZ">${ICO.vol}<span>cs-CZ</span></button>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <section class="snap-slide" data-slide-id="${item.id}">
+            <div class="slide-media" style="background:${item.fallback}; background-image:url('${item.img}');"></div>
+            <div class="slide-scrim"></div>
+            <div class="slide-body">${content}</div>
+            <div class="action-rail">
+              <button class="rail-btn ${liked ? 'active' : ''}" data-like="${item.id}">
+                <span class="rail-circle">${ICO.heart}</span>
+                <span>${liked ? 'Liked' : 'Like'}</span>
+              </button>
+              <button class="rail-btn ${saved ? 'saved' : ''}" data-save="${item.id}">
+                <span class="rail-circle">${ICO.bookmark}</span>
+                <span>${saved ? 'Saved' : 'Save'}</span>
+              </button>
+              <button class="rail-btn" data-share="${item.title}">
+                <span class="rail-circle">${ICO.share}</span>
+                <span>Share</span>
+              </button>
+            </div>
+          </section>
+        `;
+      }).join('')}</div>`;
+    }
+
+    function bindDiscovery() {
+      const feed = document.getElementById('snap-feed');
+      const bar = document.getElementById('disc-progress-bar');
+      if (feed && bar) {
+        feed.onscroll = () => {
+          const max = Math.max(1, feed.scrollHeight - feed.clientHeight);
+          bar.style.width = `${Math.min(100, Math.round((feed.scrollTop / max) * 100))}%`;
+        };
+      }
+      document.getElementById('disc-reset')?.addEventListener('click', () => { searchQuery = ''; searchFilter = 'Alle'; render(); });
+      document.querySelectorAll('[data-like]').forEach(b => b.onclick = () => {
+        const id = b.dataset.like;
+        state.likedIds = state.likedIds.includes(id) ? state.likedIds.filter(x => x !== id) : [...state.likedIds, id];
+        persist(); render();
+      });
+      document.querySelectorAll('[data-save]').forEach(b => b.onclick = () => {
+        const id = b.dataset.save;
+        const exists = state.savedIds.includes(id);
+        state.savedIds = exists ? state.savedIds.filter(x => x !== id) : [...state.savedIds, id];
+        persist(); toast(exists ? 'Aus Bibliothek entfernt' : 'In Bibliothek gespeichert'); render();
+      });
+      document.querySelectorAll('[data-share]').forEach(b => b.onclick = () => toast('Beitrag geteilt'));
+      document.querySelectorAll('[data-expand]').forEach(b => b.onclick = () => {
+        const id = b.dataset.expand;
+        expandedArticles[id] = !expandedArticles[id];
+        render();
+      });
+      document.querySelectorAll('[data-qid]').forEach(b => b.onclick = () => {
+        const id = b.dataset.qid, i = +b.dataset.qi;
+        const item = state.discovery.find(x => x.id === id);
+        quizAnswers[id] = i;
+        if (i === item.correct) { state.xp += 15; persist(); syncChrome(); toast('+15 XP · Richtig!'); }
+        render();
+      });
+      document.querySelectorAll('[data-recall]').forEach(b => b.onclick = () => {
+        const id = b.dataset.recall;
+        revealedRecall[id] = !revealedRecall[id];
+        render();
+      });
+      document.querySelectorAll('[data-cz-w]').forEach(b => b.onclick = () => {
+        const slideId = b.dataset.czSlide, word = b.dataset.czW;
+        activeCzPop = (activeCzPop && activeCzPop.slideId === slideId && activeCzPop.word === word) ? null : { slideId, word };
+        render();
+      });
+      document.querySelectorAll('[data-speak]').forEach(b => b.onclick = () => speakText(b.dataset.speak, b.dataset.lang || 'de-DE'));
+    }
+
+    // =====================================================================
+    // 6. LERNEN (Übersicht + Studium & Organisation + Tschechisch)
+    // =====================================================================
+    function renderLearn() {
+      const due = getDueCount();
+
+      if (learnView === 'overview') {
+        return `
+          <header>
+            <p class="mono text-xs uppercase tracking-wider" style="color:var(--ink-muted);">Lernen</p>
+            <h1 class="display text-3xl font-extrabold mt-1">Dein Lernbereich</h1>
+          </header>
+
+          <!-- Timeline -->
+          <section class="card p-5 space-y-3">
+            <h2 class="display text-base font-bold">Timeline: Klausuren, Abgaben &amp; Wiederholungen</h2>
+            <div class="divide-y" style="border-color:var(--border);">
+              ${state.deadlines.map(dl => `
+                <div class="py-2.5 flex items-center justify-between gap-2 text-sm">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full" style="background:${dl.color};"></span>
+                    <span class="font-semibold">${dl.title}</span>
+                    <span class="text-xs" style="color:var(--ink-muted);">(${dl.type})</span>
+                  </div>
+                  <span class="mono text-xs font-semibold">${dl.when}</span>
+                </div>
+              `).join('')}
+              <div class="py-2.5 flex items-center justify-between text-sm">
+                <span class="font-semibold">Fällige Wiederholungen (Studium &amp; Tschechisch)</span>
+                <span class="mono text-xs font-bold" style="color:var(--accent);">${due.total} Karten</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2 strikt getrennte Einstiegskarten -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <button class="rounded-2xl p-6 text-left text-white cursor-pointer flex flex-col justify-between min-h-[190px]" style="background:linear-gradient(155deg,#312E81,#4F46E5);" id="open-study-area">
+              <span class="mono text-xs uppercase opacity-80">Bereich A</span>
+              <div>
+                <h3 class="display text-2xl font-extrabold">Studium &amp; Organisation</h3>
+                <p class="text-sm opacity-90 mt-1">Semesterplan, Abgabefristen, 3 Lernprojekte &amp; 3D-Karteikarten</p>
+              </div>
+            </button>
+            <button class="rounded-2xl p-6 text-left text-white cursor-pointer flex flex-col justify-between min-h-[190px]" style="background:linear-gradient(155deg,#064E3B,#0D9488);" id="open-czech-area">
+              <span class="mono text-xs uppercase opacity-80">Bereich B</span>
+              <div>
+                <h3 class="display text-2xl font-extrabold">Tschechisch</h3>
+                <p class="text-sm opacity-90 mt-1">Lernpfad A1 mit wählbarer Lernmethode (Duolingo × Babbel)</p>
+              </div>
+            </button>
+          </div>
+        `;
+      }
+
+      if (learnView === 'study') {
+        const proj = state.projects.find(p => p.id === activeProjectId) || state.projects[0];
+        const card = proj.cards[studyCardIdx % proj.cards.length];
+        let body = '';
+
+        if (studySubTab === 'cards') {
+          body = `
+            <div class="flip-wrap">
+              <div class="flip-inner ${studyFlipped ? 'flipped' : ''}" id="study-flip-card">
+                <div class="flip-side">
+                  <span class="mono text-xs font-bold" style="color:${proj.color};">FRAGE · ${proj.title.toUpperCase()}</span>
+                  <div class="display text-xl sm:text-2xl font-bold text-center">${card.q}</div>
+                  <div class="text-xs text-center" style="color:var(--ink-muted);">Tippen zum Aufdecken</div>
+                </div>
+                <div class="flip-side back">
+                  <span class="mono text-xs font-bold" style="color:var(--emerald);">ANTWORT</span>
+                  <div class="text-base text-center leading-relaxed">${card.a}</div>
+                  <div class="text-xs text-center" style="color:var(--ink-muted);">Selbsteinschätzung wählen</div>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              <button class="srs-btn" data-srs="again">Nochmal<small class="mono text-[10px]" style="color:var(--ink-muted);">1m</small></button>
+              <button class="srs-btn" data-srs="hard">Schwer<small class="mono text-[10px]" style="color:var(--ink-muted);">1d</small></button>
+              <button class="srs-btn" data-srs="good">Gut<small class="mono text-[10px]" style="color:var(--ink-muted);">3d</small></button>
+              <button class="srs-btn" data-srs="easy">Leicht<small class="mono text-[10px]" style="color:var(--ink-muted);">6d</small></button>
+            </div>
+          `;
+        } else if (studySubTab === 'quiz') {
+          const q = proj.quiz;
+          body = `
+            <div class="card p-5 space-y-3">
+              <h3 class="display text-lg font-bold">${q.q}</h3>
+              ${q.opts.map((o, i) => `
+                <button class="btn w-full justify-start text-left" style="background:${studyQuizSel === null ? 'var(--surface-2)' : i === q.correct ? 'rgba(16,185,129,0.22)' : i === studyQuizSel ? 'rgba(244,63,94,0.22)' : 'var(--surface-2)'}; border:1px solid var(--border);" data-sq="${i}">${o}</button>
+              `).join('')}
+            </div>
+          `;
+        } else if (studySubTab === 'summary') {
+          body = `
+            <div class="card p-5 space-y-3">
+              <h3 class="display text-lg font-bold">Kapitel &amp; Zusammenfassung</h3>
+              <ul class="space-y-1.5 text-sm" style="color:var(--ink-muted);">
+                ${proj.chapters.map((ch, idx) => `<li><span class="mono font-bold mr-2">0${idx + 1}</span>${ch}</li>`).join('')}
+              </ul>
+              <p class="text-sm leading-relaxed pt-2 border-t" style="border-color:var(--border);">${proj.summary}</p>
+            </div>
+          `;
+        } else {
+          body = `
+            <div class="card p-5 space-y-3">
+              <h3 class="display text-lg font-bold">Semesterplan &amp; Prüfungskalender</h3>
+              ${state.deadlines.map(d => `
+                <div class="flex items-center justify-between py-2 border-b text-sm" style="border-color:var(--border);">
+                  <div><strong>${d.title}</strong><div class="text-xs" style="color:var(--ink-muted);">${d.type}</div></div>
+                  <span class="mono text-xs">${d.date} · ${d.when}</span>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="flex items-center justify-between">
+            <button class="btn btn-ghost py-2 text-xs" id="back-learn-ov">← Lernen</button>
+            <span class="mono text-xs font-bold" style="color:var(--indigo);">${proj.semester}</span>
+          </div>
+          <div class="flex gap-2 overflow-x-auto no-scrollbar">
+            ${state.projects.map(p => `<button class="chip ${p.id === proj.id ? 'active' : ''}" data-proj="${p.id}">${p.title} (${p.progress}%)</button>`).join('')}
+          </div>
+          <div class="flex gap-2 overflow-x-auto no-scrollbar">
+            ${[['cards', '3D-Karteikarten'], ['quiz', 'Quiz'], ['summary', 'Zusammenfassung'], ['schedule', 'Organisation']].map(([k, l]) => `<button class="chip ${studySubTab === k ? 'active' : ''}" data-sst="${k}">${l}</button>`).join('')}
+          </div>
+          ${body}
+        `;
+      }
+
+      // Bereich B: Tschechisch
+      const methods = [
+        ['vocab', 'Vokabeln'],
+        ['grammar', 'Grammatik'],
+        ['listening', 'Hörverständnis'],
+        ['writing', 'Schreiben'],
+        ['match', 'Visuelles Zuordnen']
+      ];
+      let methodUI = '';
+      if (czechMethod === 'vocab') {
+        const v = state.czech.vocab[czVocabIdx % state.czech.vocab.length];
+        methodUI = `
+          <div class="flip-wrap">
+            <div class="flip-inner ${czFlipped ? 'flipped' : ''}" id="cz-flip">
+              <div class="flip-side">
+                <div class="flex justify-between items-center"><span class="mono text-xs font-bold" style="color:var(--teal);">TSCHECHISCH</span><button class="btn btn-ghost py-1 px-2.5 text-xs" data-cz-say="${v.cs}">${ICO.vol}</button></div>
+                <div class="display text-3xl font-extrabold text-center">${v.cs}</div>
+                <div class="text-xs text-center" style="color:var(--ink-muted);">Tippen zum Umdrehen</div>
+              </div>
+              <div class="flip-side back">
+                <span class="mono text-xs font-bold" style="color:var(--teal);">DEUTSCH</span>
+                <div class="text-center"><div class="text-2xl font-bold">${v.de}</div><div class="text-sm mt-1" style="color:var(--ink-muted);">${v.ex}</div></div>
+                <span></span>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <button class="srs-btn" data-czsrs="again">Nochmal</button>
+            <button class="srs-btn" data-czsrs="hard">Schwer</button>
+            <button class="srs-btn" data-czsrs="good">Gut</button>
+            <button class="srs-btn" data-czsrs="easy">Leicht</button>
+          </div>
+        `;
+      } else if (czechMethod === 'grammar') {
+        const g = state.czech.grammar;
+        methodUI = `
+          <div class="card p-5 space-y-3">
+            <h3 class="display text-lg font-bold">${g.q}</h3>
+            <div class="grid grid-cols-3 gap-2">
+              ${g.opts.map((o, i) => `<button class="btn" style="background:${czGramSel === null ? 'var(--surface-2)' : i === g.correct ? 'rgba(16,185,129,0.25)' : i === czGramSel ? 'rgba(244,63,94,0.25)' : 'var(--surface-2)'}; border:1px solid var(--border);" data-czg="${i}">${o}</button>`).join('')}
+            </div>
+            ${czGramSel !== null ? `<p class="text-xs" style="color:var(--teal);">${g.note}</p>` : ''}
+          </div>
+        `;
+      } else if (czechMethod === 'listening') {
+        const l = state.czech.listening;
+        methodUI = `
+          <div class="card p-5 space-y-3">
+            <button class="btn btn-accent" data-cz-say="${l.cs}">${ICO.vol}<span>Satz anhören (cs-CZ)</span></button>
+            <div class="space-y-2">
+              ${l.opts.map((o, i) => `<button class="btn w-full justify-start" style="background:${czLisSel === null ? 'var(--surface-2)' : i === l.correct ? 'rgba(16,185,129,0.25)' : i === czLisSel ? 'rgba(244,63,94,0.25)' : 'var(--surface-2)'}; border:1px solid var(--border);" data-czl="${i}">${o}</button>`).join('')}
+            </div>
+          </div>
+        `;
+      } else if (czechMethod === 'writing') {
+        methodUI = `
+          <div class="card p-5 space-y-3">
+            <div class="text-sm" style="color:var(--ink-muted);">Übersetze ins Tschechische:</div>
+            <h3 class="display text-2xl font-extrabold">${state.czech.writing.de}</h3>
+            <input id="cz-write-inp" value="${czWriteInput}" placeholder="Antwort eingeben…" class="w-full rounded-xl px-4 py-2.5 text-sm outline-none" style="background:var(--surface-2); border:1px solid var(--border);" />
+            <div class="flex flex-wrap gap-1.5">
+              ${['č','ř','š','ž','ě','á','í','ý','ů'].map(ch => `<button class="px-2.5 py-1.5 rounded-lg text-sm font-bold cursor-pointer" style="background:var(--surface-2); border:1px solid var(--border);" data-dia="${ch}">${ch}</button>`).join('')}
+            </div>
+            <button class="btn btn-accent" id="cz-write-check">Überprüfen</button>
+            ${czWriteResult !== null ? `<div class="text-sm font-bold" style="color:${czWriteResult ? 'var(--emerald)' : 'var(--rose)'};">${czWriteResult ? 'Richtig: děkuji' : 'Lösung: děkuji'}</div>` : ''}
+          </div>
+        `;
+      } else {
+        methodUI = `
+          <div class="card p-5 space-y-3">
+            <div class="text-sm font-bold">Ordne die Wortpaare zu:</div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="space-y-2">
+                ${state.czech.matchPairs.map(p => `<button class="btn w-full" style="background:${czMatched.includes(p.cs) ? 'rgba(20,184,166,0.22)' : czMatchSelCs === p.cs ? 'var(--accent-soft)' : 'var(--surface-2)'}; border:1px solid var(--border);" data-mcs="${p.cs}">${p.cs}</button>`).join('')}
+              </div>
+              <div class="space-y-2">
+                ${[...state.czech.matchPairs].reverse().map(p => `<button class="btn w-full" style="background:${czMatched.includes(p.cs) ? 'rgba(20,184,166,0.22)' : 'var(--surface-2)'}; border:1px solid var(--border);" data-mde="${p.de}">${p.de}</button>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="flex items-center justify-between">
+          <button class="btn btn-ghost py-2 text-xs" id="back-learn-ov">← Lernen</button>
+          <span class="mono text-xs font-bold" style="color:var(--teal);">Tschechisch · A1</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+          <!-- Vertikaler Lernpfad -->
+          <div class="lg:col-span-2 card p-5">
+            <h2 class="display text-lg font-bold mb-4">Lernpfad</h2>
+            <div class="cz-path-wrap">
+              ${state.czech.units.map((u, idx) => `
+                <div class="cz-node">
+                  <span class="cz-dot ${u.status}">${u.status === 'done' ? '✓' : idx + 1}</span>
+                  <div class="rounded-xl p-3" style="background:var(--surface-2); border:1px solid var(--border);">
+                    <div class="flex justify-between text-sm font-bold"><span>${u.title}</span><span class="mono text-xs">${u.pct}%</span></div>
+                    <div class="text-xs mt-0.5" style="color:var(--ink-muted);">${u.sub}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Aktive Session mit Pill-Methodenwahl -->
+          <div class="lg:col-span-3 space-y-3">
+            <div class="flex gap-2 overflow-x-auto no-scrollbar">
+              ${methods.map(([k, l]) => `<button class="chip ${czechMethod === k ? 'active' : ''}" data-czm="${k}">${l}</button>`).join('')}
+            </div>
+            ${methodUI}
+          </div>
+        </div>
+      `;
+    }
+
+    function bindLearn() {
+      document.getElementById('open-study-area')?.addEventListener('click', () => { learnView = 'study'; render(); });
+      document.getElementById('open-czech-area')?.addEventListener('click', () => { learnView = 'czech'; render(); });
+      document.getElementById('back-learn-ov')?.addEventListener('click', () => { learnView = 'overview'; render(); });
+
+      document.querySelectorAll('[data-proj]').forEach(b => b.onclick = () => { activeProjectId = b.dataset.proj; studyCardIdx = 0; studyFlipped = false; studyQuizSel = null; render(); });
+      document.querySelectorAll('[data-sst]').forEach(b => b.onclick = () => { studySubTab = b.dataset.sst; render(); });
+      document.getElementById('study-flip-card')?.addEventListener('click', () => { studyFlipped = !studyFlipped; render(); });
+      document.querySelectorAll('[data-srs]').forEach(b => b.onclick = () => {
+        const proj = state.projects.find(p => p.id === activeProjectId) || state.projects[0];
+        rateSRS(proj.cards[studyCardIdx % proj.cards.length], b.dataset.srs);
+        studyCardIdx++; studyFlipped = false; render();
+      });
+      document.querySelectorAll('[data-sq]').forEach(b => b.onclick = () => { studyQuizSel = +b.dataset.sq; render(); });
+
+      document.querySelectorAll('[data-czm]').forEach(b => b.onclick = () => { czechMethod = b.dataset.czm; render(); });
+      document.getElementById('cz-flip')?.addEventListener('click', () => { czFlipped = !czFlipped; render(); });
+      document.querySelectorAll('[data-cz-say]').forEach(b => b.onclick = (e) => { e.stopPropagation(); speakText(b.dataset.czSay, 'cs-CZ'); });
+      document.querySelectorAll('[data-czsrs]').forEach(b => b.onclick = () => {
+        rateSRS(state.czech.vocab[czVocabIdx % state.czech.vocab.length], b.dataset.czsrs);
+        czVocabIdx++; czFlipped = false; render();
+      });
+      document.querySelectorAll('[data-czg]').forEach(b => b.onclick = () => { czGramSel = +b.dataset.czg; render(); });
+      document.querySelectorAll('[data-czl]').forEach(b => b.onclick = () => { czLisSel = +b.dataset.czl; render(); });
+      document.getElementById('cz-write-inp')?.addEventListener('input', e => { czWriteInput = e.target.value; });
+      document.querySelectorAll('[data-dia]').forEach(b => b.onclick = () => { czWriteInput += b.dataset.dia; render(); });
+      document.getElementById('cz-write-check')?.addEventListener('click', () => {
+        czWriteResult = czWriteInput.trim().toLowerCase() === state.czech.writing.cs;
+        if (czWriteResult) { state.xp += 15; persist(); syncChrome(); }
+        render();
+      });
+      document.querySelectorAll('[data-mcs]').forEach(b => b.onclick = () => { czMatchSelCs = b.dataset.mcs; render(); });
+      document.querySelectorAll('[data-mde]').forEach(b => b.onclick = () => {
+        if (!czMatchSelCs) return;
+        const pair = state.czech.matchPairs.find(p => p.cs === czMatchSelCs);
+        if (pair && pair.de === b.dataset.mde) {
+          if (!czMatched.includes(pair.cs)) czMatched.push(pair.cs);
+          toast('Passend zugeordnet!');
+        } else {
+          toast('Noch nicht richtig');
+        }
+        czMatchSelCs = null;
+        render();
+      });
+    }
+
+    // =====================================================================
+    // 7. BIBLIOTHEK (Pinterest-Masonry-Feed)
+    // =====================================================================
+    function renderLibrary() {
+      const filters = ['Alle', 'Artikel', 'Bücher', 'Infografiken', 'Lernprojekte', 'Tschechisch'];
+      const savedCards = state.discovery
+        .filter(d => state.savedIds.includes(d.id))
+        .map(d => ({
+          id: d.id,
+          kind: d.type === 'book' ? 'Bücher' : d.type === 'article' ? 'Artikel' : d.type === 'infographic' ? 'Infografiken' : d.type === 'recall' ? 'Tschechisch' : 'Artikel',
+          title: d.title,
+          meta: d.meta,
+          img: d.img,
+          fallback: d.fallback,
+          h: d.height
+        }));
+
+      const projectCards = state.projects.map(p => ({
+        id: 'p-' + p.id,
+        kind: 'Lernprojekte',
+        title: p.title,
+        meta: `${p.semester} · ${p.progress}%`,
+        img: '',
+        fallback: `linear-gradient(145deg, ${p.color}, #0F172A)`,
+        h: 170
+      }));
+
+      const all = [...savedCards, ...projectCards].filter(c => libFilter === 'Alle' || c.kind === libFilter);
+
+      return `
+        <header>
+          <p class="mono text-xs uppercase tracking-wider" style="color:var(--ink-muted);">Bibliothek</p>
+          <h1 class="display text-3xl font-extrabold mt-1">Sammlungen &amp; Gemerktes</h1>
+        </header>
+
+        <!-- Boards -->
+        <div class="grid grid-cols-3 gap-3">
+          ${state.boards.map(b => `
+            <div class="card p-3.5">
+              <div class="w-3 h-3 rounded-full mb-2" style="background:${b.color};"></div>
+              <div class="text-sm font-bold leading-tight">${b.name}</div>
+              <div class="mono text-[11px] mt-0.5" style="color:var(--ink-muted);">${b.count} Einträge</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="flex gap-2 overflow-x-auto no-scrollbar">
+          ${filters.map(f => `<button class="chip ${libFilter === f ? 'active' : ''}" data-lf="${f}">${f}</button>`).join('')}
+        </div>
+
+        <div class="masonry">
+          ${all.map(item => `
+            <article class="masonry-card" data-lib-open="${item.id}">
+              <div style="height:${item.h}px; background:${item.fallback}; ${item.img ? `background-image:url('${item.img}'); background-size:cover; background-position:center;` : ''} position:relative;">
+                <span class="mono text-[10px] font-bold uppercase text-white absolute top-3 left-3 px-2 py-0.5 rounded-full" style="background:rgba(0,0,0,0.48);">${item.kind}</span>
+              </div>
+              <div class="p-3.5">
+                <h3 class="serif text-base font-bold leading-snug">${item.title}</h3>
+                <p class="text-[11px] mt-1" style="color:var(--ink-muted);">${item.meta}</p>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function bindLibrary() {
+      document.querySelectorAll('[data-lf]').forEach(b => b.onclick = () => { libFilter = b.dataset.lf; render(); });
+      document.querySelectorAll('[data-lib-open]').forEach(b => b.onclick = () => {
+        const id = b.dataset.libOpen;
+        if (id.startsWith('p-')) {
+          activeProjectId = id.slice(2);
+          learnView = 'study';
+          state.nav = 'learn';
+          render();
+        } else {
+          pendingScrollToId = id;
+          state.nav = 'discovery';
+          render();
+        }
+      });
+    }
+
+    // =====================================================================
+    // 8. PROFIL (Entwicklung, Koru, 4 Designvarianten, Light/Dark)
+    // =====================================================================
+    function renderProfile() {
+      const level = Math.floor(state.xp / 250);
+      const maxM = Math.max(...state.weekMin, 20);
+      const days = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+      const variants = [
+        ['social', 'A · Social Discovery'],
+        ['playful', 'B · Premium Playful'],
+        ['editorial', 'C · Editorial Magazine'],
+        ['minimal', 'D · Modern Minimal']
+      ];
+
+      return `
+        <header class="card p-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="mono text-xs font-bold" style="color:var(--accent);">LEVEL ${level} · ${state.xp.toLocaleString('de-DE')} XP</span>
+            <h1 class="display text-2xl sm:text-3xl font-extrabold mt-0.5">Lukas Meyer</h1>
+            <p class="text-xs mt-1 tabular" style="color:var(--ink-muted);">${state.streak} Tage Serie · Ziel: ${state.dailyGoal} Karten/Tag</p>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+            <input type="checkbox" id="toggle-koru" ${state.showKoru ? 'checked' : ''} /> Koru anzeigen
+          </label>
+        </header>
+
+        ${state.showKoru ? `
+          <section class="card p-5 flex items-center gap-4">
+            <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="28" fill="rgba(20,184,166,0.16)"/>
+              <path d="M32 48 C18 44 16 26 26 16 C30 24 32 32 32 48Z" fill="#14B8A6"/>
+              <path d="M32 48 C46 44 48 26 38 16 C34 24 32 32 32 48Z" fill="#10B981"/>
+              <circle cx="32" cy="14" r="4" fill="#F59E0B"/>
+            </svg>
+            <div>
+              <div class="display text-base font-bold">Koru · Wachsend &amp; ruhig</div>
+              <p class="text-xs mt-0.5" style="color:var(--ink-muted);">Minimalistischer Begleiter für bewusste Lern- und Lesepausen.</p>
+            </div>
+          </section>
+        ` : ''}
+
+        <!-- Designvarianten A-D + Light/Dark -->
+        <section class="card p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="display text-base font-bold">Erscheinungsbild &amp; Designvariante</h2>
+            <button class="btn btn-ghost py-1.5 px-3 text-xs" id="prof-theme-btn">${state.theme === 'dark' ? 'Zu Light Mode' : 'Zu Dark Mode'}</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            ${variants.map(([id, label]) => `
+              <button class="btn text-xs py-2.5 ${state.variant === id ? 'btn-accent' : 'btn-ghost'}" data-var="${id}">${label}</button>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- 7-Tage Fortschritt -->
+        <section class="card p-5 space-y-3">
+          <div class="flex justify-between items-center">
+            <h2 class="display text-base font-bold">7-Tage-Fortschritt</h2>
+            <span class="mono text-xs" style="color:var(--ink-muted);">Minuten</span>
+          </div>
+          <div class="grid grid-cols-7 gap-2 items-end h-28">
+            ${state.weekMin.map((m, i) => `
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="w-full max-w-[36px] rounded-lg" style="height:${Math.max(10, Math.round((m / maxM) * 82))}px; background:${i === 6 ? 'var(--accent)' : 'var(--surface-2)'};"></div>
+                <span class="mono text-[11px]" style="color:var(--ink-muted);">${days[i]}</span>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Badges -->
+        <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          ${[
+            ['14-Tage-Serie', '#FF5A5F'],
+            ['Bücherwurm', '#F59E0B'],
+            ['Prag A1', '#14B8A6'],
+            ['Klausur-Fokus', '#6366F1']
+          ].map(([label, color]) => `
+            <div class="card p-4 flex items-center gap-3">
+              <svg width="28" height="28" viewBox="0 0 36 36"><polygon points="18,2 33,10 33,26 18,34 3,26 3,10" fill="${color}"/></svg>
+              <span class="text-xs font-bold">${label}</span>
+            </div>
+          `).join('')}
+        </section>
+      `;
+    }
+
+    function bindProfile() {
+      document.getElementById('toggle-koru')?.addEventListener('change', e => { state.showKoru = e.target.checked; persist(); render(); });
+      document.getElementById('prof-theme-btn')?.addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; persist(); render(); });
+      document.querySelectorAll('[data-var]').forEach(b => b.onclick = () => { state.variant = b.dataset.var; persist(); render(); toast(`Design: ${b.textContent}`); });
+    }
+
+    // =====================================================================
+    // 9. SEARCH OVERLAY (Discovery)
+    // =====================================================================
+    const sOverlay = document.getElementById('search-overlay');
+    const sInput = document.getElementById('search-input');
+    const sChips = document.getElementById('search-chips');
+    const sResults = document.getElementById('search-results');
+
+    function renderSearchOverlay() {
+      const filters = ['Alle', 'Wissen', 'Bücher', 'Artikel', 'Quiz', 'Audio/Visual', 'Studium', 'Tschechisch'];
+      sChips.innerHTML = filters.map(f => `<button class="chip ${searchFilter === f ? 'active' : ''}" data-sf="${f}">${f}</button>`).join('');
+      sChips.querySelectorAll('[data-sf]').forEach(b => b.onclick = () => { searchFilter = b.dataset.sf; renderSearchOverlay(); });
+      const hits = getFilteredDiscovery();
+      sResults.innerHTML = hits.map(h => `
+        <button class="text-left rounded-xl p-3.5 text-white cursor-pointer" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14);" data-sj="${h.id}">
+          <div class="mono text-[10px] uppercase text-teal-300">${h.format} · ${h.meta}</div>
+          <div class="font-bold text-sm mt-0.5">${h.title}</div>
+        </button>
+      `).join('') || `<div class="text-sm text-slate-300">Keine Treffer gefunden.</div>`;
+      sResults.querySelectorAll('[data-sj]').forEach(b => b.onclick = () => {
+        sOverlay.classList.remove('open');
+        pendingScrollToId = b.dataset.sj;
+        render();
+      });
+    }
+
+    document.getElementById('btn-disc-search').onclick = () => { sOverlay.classList.add('open'); renderSearchOverlay(); sInput.focus(); };
+    document.getElementById('btn-search-close').onclick = () => { sOverlay.classList.remove('open'); render(); };
+    sInput.oninput = e => { searchQuery = e.target.value; renderSearchOverlay(); };
+    document.getElementById('sb-theme-toggle').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; persist(); render(); };
+
+    // Initialer Render
+    render();
+  </script>
+</body>
+</html>
