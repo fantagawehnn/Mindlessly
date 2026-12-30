@@ -425,7 +425,7 @@ test("Mindlessly browser end-to-end",async t=>{
         throw new Error("Project creation did not persist: "+JSON.stringify(debug)+"; "+error.message);
       });
       await page.getByRole("heading",{name:"Browser-Testprojekt",level:1}).waitFor({timeout:5000}).catch(async error=>{
-        const debug=await page.evaluate(()=>({body:document.body.innerText.slice(-2500),state:JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.projects?.map(project=>project.name),selectedProject:typeof P!=="undefined"?P:"P unavailable",dialog:document.querySelector("#ls-create-dialog")?.open}));
+        const debug=await page.evaluate(()=>({body:document.body.innerText.slice(-2500),state:JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.projects?.map(project=>project.name),selectedProject:typeof P!=="undefined"?P:"P unavailable",rendered:typeof views!=="undefined"?String(views.Studium()).slice(0,900):"views unavailable",renderer:typeof views!=="undefined"?String(views.Studium).slice(0,500):"views unavailable",dialog:document.querySelector("#ls-create-dialog")?.open}));
         throw new Error("Project persisted but view did not open: "+JSON.stringify(debug)+"; "+error.message);
       });
       assert.equal(await page.locator("#up").count(),1,"Study document upload must be available");
