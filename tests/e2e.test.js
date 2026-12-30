@@ -322,6 +322,14 @@ test("Mindlessly browser end-to-end",async t=>{
       const completed=await page.evaluate(()=>JSON.parse(localStorage.getItem("mindlessly1")).czLearningV2.completedLessons);
       assert.ok(completed.includes("A1-0"),"A correctly completed lesson must be stored in the shared local learning state");
     });
+    await t.test("Czech free mixed practice gives feedback and advances",async()=>{
+      await page.locator('[data-cz2-tab="practice"]').click();
+      await page.locator('[data-cz2-action="mixed"]').click();
+      await page.locator('[data-cz2-mixed-answer]').first().click();
+      await page.locator('.cz2-note').waitFor();
+      await page.locator('[data-cz2-action="mixed-next"]').click();
+      await page.locator('[data-cz2-mixed-answer]').first().waitFor();
+    });
     await t.test("knowledge library create, search, edit and delete",async()=>{
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.locator('#library-add > summary').click();
