@@ -7,6 +7,8 @@ import { join } from "node:path";
 const root = process.cwd();
 const html = readFileSync(join(root, "index.html"), "utf8");
 const sw = readFileSync(join(root, "sw.js"), "utf8");
+const startFeedV6 = readFileSync(join(root, "lib/start-feed-redesign-v6.js"), "utf8");
+const experienceV3 = readFileSync(join(root, "lib/experience-design-v3.js"), "utf8");
 const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
 
 function mainInlineScript(source) {
@@ -124,8 +126,7 @@ test("Start and Czech learning do not duplicate navigation already provided by t
   assert.match(html, /id="cz-words"/);
   assert.match(html, /id="cz-theory"/);
   assert.match(html, /id="cz-practice"/);
-  assert.match(html, /v==='Lernstudio'\)return''/);
-  assert.match(html, /data-subview=\"Lernstudio\">← Lernen/);
+  assert.match(html, /\[\x27Studium\x27,\x27Lernprojekte\x27\]/);
 });
 
 test("Bibliothek unifies saved feed cards and personal knowledge in one searchable archive", () => {
@@ -201,12 +202,16 @@ test("quiet visual redesign keeps learning content primary and Study untouched",
 });
 
 
-test("Start is a continuous mixed feed and Discover opens separate topic worlds", () => {
-  assert.match(html, /function renderUnifiedHomeFeed\(\)/);
-  assert.match(html, /home-learning-feed/);
-  assert.doesNotMatch(html, /home-word-card/);
+test("Start is the Today discovered feed and Discover keeps its separate topic worlds", () => {
+  assert.ok(html.includes('lib/start-feed-redesign-v6.js'));
+  assert.match(startFeedV6, /function renderUnifiedHomeFeed\(\)/);
+  assert.match(startFeedV6, /startPrepare\(\)/);
+  assert.match(startFeedV6, /startRenderBatch\(8\)/);
+  assert.match(startFeedV6, /data-start-open-c=/);
+  assert.match(startFeedV6, /start-card--reveal/);
+  assert.match(startFeedV6, /discoverFeedWordQuestion/);
+  assert.doesNotMatch(experienceV3, /function startOverview/);
   assert.match(html, /function cz\(text,c\)/);
-  assert.match(html, /discoverFeedWordQuestion/);
   assert.match(html, /S\.discoverMode\?\?='archive'/);
   assert.match(html, /data-topic=/);
   const discover = readFileSync(join(root, "lib/discover.js"), "utf8");
@@ -223,7 +228,7 @@ test("Start feed design v5 is presentation-only and syntactically valid", () => 
 });
 
 test("all active application modules parse", () => {
-  for (const file of ["lib/discover.js", "lib/learning-studio.js", "lib/learning-overview-v6.js", "lib/profile-redesign.js"]) {
+  for (const file of ["lib/discover.js", "lib/learning-studio.js", "lib/profile-redesign.js"]) {
     assert.doesNotThrow(() => new vm.Script(readFileSync(join(root, file), "utf8"), {filename:file}));
   }
 });
@@ -259,34 +264,36 @@ test("immersive feed metadata, text and action rail do not overlap", () => {
 });
 
 
-test("Start feed uses compact teasers and keeps full content in Entdecken", () => {
-  const start = readFileSync(join(root, "index.html"), "utf8");
-  const design = readFileSync(join(root, "lib/start-feed-design-v5.js"), "utf8");
-  assert.match(start, /function feedFormatCard\(item,format\)/);
-  assert.match(start, /data-home-open-card=/);
-  assert.match(start, /data-home-open-library=/);
-  assert.match(start, /function openHomeContentInDiscover/);
-  assert.match(design, /home-feed-teaser/);
-  assert.match(design, /home-study-review/);
-  assert.match(design, /grammar-feed-card/);
-  assert.match(start, /function appendHomeFeedBatch\(\)/);
+test("Start cards open a detail view and study reviews reveal inline", () => {
+  assert.match(startFeedV6, /data-start-open-library=/);
+  assert.match(startFeedV6, /startOpenDetail\('knowledge'/);
+  assert.match(startFeedV6, /start-detail-back/);
+  assert.match(startFeedV6, /mindlesslyHomeDetail/);
+  assert.match(startFeedV6, /data-start-study-reveal/);
+  assert.match(startFeedV6, /data-home-study-rate="0"/);
+  assert.match(startFeedV6, /data-home-study-rate="2"/);
+  assert.match(startFeedV6, /data-start-speak=/);
+  assert.match(startFeedV6, /start-detail-player/);
 });
 
 
-test("Learning overview v6 keeps study planning integrated and Czech as its own course", () => {
-  const overview = readFileSync(join(root, "lib/learning-overview-v6.js"), "utf8");
-  assert.doesNotThrow(() => new vm.Script(overview, {filename:"lib/learning-overview-v6.js"}));
-  assert.ok(html.includes("lib/learning-overview-v6.js"));
-  assert.ok(sw.includes('"lib/learning-overview-v6.js"'));
-  assert.ok(sw.includes("mindlessly-v44-learning-overview"));
-  assert.ok(overview.includes("views.Lernstudio = renderLearningOverviewV7"));
-  assert.ok(overview.includes('data-learning-action="create-project-open"'));
-  assert.ok(overview.includes('data-learning-action="assignment-add"'));
-  assert.ok(overview.includes('data-learning-action="open-czech"'));
-  assert.ok(overview.includes('data-learning-action="open-studies"'));
-  assert.ok(overview.includes("Y.assignments"));
-  assert.ok(overview.includes("#eef2ee"));
-  assert.ok(overview.includes("#172b3a"));
-  assert.ok(overview.includes("Young Serif"));
-  assert.ok(overview.includes("Instrument Sans"));
+test("Start uses the semantic Today discovered feed without the old overview", () => {
+  assert.ok(html.includes('lib/start-feed-redesign-v6.js'));
+  assert.doesNotMatch(html, /lib\/start-book-placeholder\.js/);
+  assert.ok(sw.includes('"lib/start-feed-redesign-v6.js"'));
+  assert.match(sw, /mindlessly-v44-today-discovered-start/);
+  assert.doesNotThrow(() => new vm.Script(startFeedV6, {filename:"lib/start-feed-redesign-v6.js"}));
+  assert.doesNotMatch(experienceV3, /function startOverview/);
+  assert.match(startFeedV6, /window\.renderUnifiedHomeFeed=renderUnifiedHomeFeed/);
+  assert.match(startFeedV6, /data-start-study-reveal/);
+  assert.match(startFeedV6, /Nochmal/);
+  assert.match(startFeedV6, /Gewusst/);
+  assert.match(startFeedV6, /Heute entdeckt/);
+  assert.match(startFeedV6, /--start-lavender:#b8a7f5/);
+  assert.match(startFeedV6, /--start-lime:#c8e879/);
+  assert.match(startFeedV6, /--start-sky:#8dc9ed/);
+  assert.match(startFeedV6, /--start-coral:#ff735f/);
+  assert.match(startFeedV6, /--start-butter:#f4d77c/);
+  assert.match(startFeedV6, /max-width:640px/);
+  assert.doesNotMatch(startFeedV6, /min-height:100vh|height:100vh|scroll-snap-type/);
 });
