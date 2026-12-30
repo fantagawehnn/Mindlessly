@@ -387,7 +387,7 @@ body.immersive-feed .home-learning-feed>section[data-c] .cover{height:100%;min-h
 .library-title-item>div{display:flex;gap:5px;flex:none}
 .library-title-item>div button{width:30px;height:30px;min-height:30px;margin:0;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--mute)}
 
-.home-study-options{display:grid;gap:8px;margin:16px 0}.home-study-option{width:100%;padding:13px 15px;text-align:left;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink)}.home-study-option.is-correct{background:#DCEED5;border-color:#85B879}.home-study-option.is-wrong{background:#F7DEDA;border-color:#D99B91}.home-study-quiz-feedback{padding:12px;border-radius:12px;background:var(--surface);margin-top:12px}
+.home-study-options{display:grid;gap:8px;margin:16px 0}.home-study-option{width:100%;padding:13px 15px;text-align:left;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink)}.home-study-option.is-correct{background:#DCEED5;border-color:#85B879}.home-study-option.is-wrong{background:#F7DEDA;border-color:#D99B91}.home-study-quiz-feedback{padding:12px;border-radius:12px;background:var(--surface);margin-top:12px}.home-study-free-answer{display:block;width:100%;min-height:110px;margin:12px 0;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink);font:inherit;line-height:1.45;resize:vertical}.home-study-answer [data-home-study-user-answer]{white-space:pre-wrap}
 </style>
 <style>@font-face{font-family:'Young Serif';src:url(lib/YoungSerif-Regular.ttf)}@font-face{font-family:Figtree;src:url(lib/InstrumentSans-Regular.ttf)}@font-face{font-family:Figtree;font-weight:600;src:url(lib/InstrumentSans-Bold.ttf)}</style><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><script src="lib/jszip.min.js"></script>
 <script type="module">window.pdfReady=import('./lib/pdf.min.mjs').then(p=>{p.GlobalWorkerOptions.workerSrc=new URL('./lib/pdf.worker.min.mjs',import.meta.url).href;window.pdfjsLib=p;return p}).catch(e=>{console.error('Mindlessly: PDF-Modul konnte nicht geladen werden.',e);throw e})</script>
@@ -2171,8 +2171,8 @@ function homeKnowledgeStory(item){
  return '<section class="home-knowledge-story feed-format-deepdive"><img class="feed-photo" data-feed-image data-image-query="'+esc(query)+'" alt="" aria-hidden="true" loading="lazy"><small class="feed-image-credit" hidden></small><span class="home-deepdive-kicker">VERTIEFUNG · '+kind+'</span><div class="library-entry-list">'+kCard(item)+'</div></section>';
 }
 function homeStudyReview(card){
- const project=Y.projects.find(p=>p.id===card.p);
- return '<section class="home-study-review" data-home-study-card="'+esc(card.id)+'"><small class="home-study-kicker">DEIN STUDIUM · WIEDERHOLUNG</small><p class="home-study-meta">'+esc(project?.name||'Klausurwissen')+(card.ch?' · '+esc(card.ch):'')+'</p><h2>'+esc(card.q)+'</h2><button type="button" class="home-study-reveal" data-home-study-reveal>Antwort aufdecken</button><div class="home-study-answer" hidden><p>'+esc(card.a)+'</p>'+(card.why?'<p class="home-study-why">'+esc(card.why)+'</p>':'')+'<small>Wie sicher konntest du die Antwort abrufen?</small><div class="home-study-ratings"><button type="button" data-home-study-rate="0" data-card="'+esc(card.id)+'">Nicht gewusst</button><button type="button" data-home-study-rate="1" data-card="'+esc(card.id)+'">Schwer</button><button type="button" data-home-study-rate="2" data-card="'+esc(card.id)+'">Gut</button><button type="button" data-home-study-rate="3" data-card="'+esc(card.id)+'">Leicht</button></div></div><p class="fb" role="status"></p></section>';
+ const project=Y.projects.find(p=>p.id===card.p),free=card.format==='freitext';
+ return '<section class="home-study-review" data-home-study-card="'+esc(card.id)+'"><small class="home-study-kicker">DEIN STUDIUM · '+(free?'TRANSFERFRAGE':'WIEDERHOLUNG')+'</small><p class="home-study-meta">'+esc(project?.name||'Klausurwissen')+(card.ch?' · '+esc(card.ch):'')+'</p><h2>'+esc(card.q)+'</h2>'+(free?'<textarea class="home-study-free-answer" data-home-study-free-answer placeholder="Formuliere deine eigene Antwort …"></textarea>':'')+'<button type="button" class="home-study-reveal" data-home-study-reveal>'+(free?'Antwort vergleichen':'Antwort aufdecken')+'</button><div class="home-study-answer" hidden>'+(free?'<p><strong>Deine Antwort</strong></p><p data-home-study-user-answer></p>':'')+'<p><strong>Musterlösung</strong></p><p>'+esc(card.a)+'</p>'+(card.why?'<p class="home-study-why">'+esc(card.why)+'</p>':'')+'<small>Wie sicher konntest du die Antwort abrufen?</small><div class="home-study-ratings"><button type="button" data-home-study-rate="0" data-card="'+esc(card.id)+'">Nicht gewusst</button><button type="button" data-home-study-rate="1" data-card="'+esc(card.id)+'">Schwer</button><button type="button" data-home-study-rate="2" data-card="'+esc(card.id)+'">Gut</button><button type="button" data-home-study-rate="3" data-card="'+esc(card.id)+'">Leicht</button></div></div><p class="fb" role="status"></p></section>';
 }
 function homeStudyQuiz(card){
  const project=Y.projects.find(p=>p.id===card.p);
@@ -2297,7 +2297,12 @@ document.addEventListener('click',e=>{
  if(reveal){
   const section=reveal.closest('[data-home-study-card]');
   const answer=section?.querySelector('.home-study-answer');
-  if(answer){answer.hidden=false;reveal.hidden=true;}
+  if(answer){
+   const response=section.querySelector('[data-home-study-free-answer]');
+   const userAnswer=section.querySelector('[data-home-study-user-answer]');
+   if(userAnswer)userAnswer.textContent=response?.value.trim()||'Keine Antwort eingetragen.';
+   answer.hidden=false;reveal.hidden=true;
+  }
   return;
  }
  const rating=e.target.closest('[data-home-study-rate]');
