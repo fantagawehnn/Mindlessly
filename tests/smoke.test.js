@@ -256,3 +256,17 @@ test("immersive feed metadata, text and action rail do not overlap", () => {
   assert.match(html, /\.home-learning-feed section\[data-c\] \.body\{[^}]*position:absolute/);
   assert.match(html, /\.home-learning-feed section\[data-c\] \.body \.actions\{[^}]*position:absolute;right:12px;bottom:calc\(18px \+ env\(safe-area-inset-bottom,0px\)\)/);
 });
+
+
+test("Start feed uses compact teasers and keeps full content in Entdecken", () => {
+  const start = readFileSync(join(root, "index.html"), "utf8");
+  const design = readFileSync(join(root, "lib/start-feed-design-v5.js"), "utf8");
+  assert.match(start, /function feedFormatCard\(item,format\)/);
+  assert.match(start, /data-home-open-card=/);
+  assert.match(start, /data-home-open-library=/);
+  assert.match(start, /function openHomeContentInDiscover/);
+  assert.match(design, /home-feed-teaser/);
+  assert.match(design, /home-study-review/);
+  assert.match(design, /grammar-feed-card/);
+  assert.match(start, /function appendHomeFeedBatch\(\)/);
+});
