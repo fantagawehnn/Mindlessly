@@ -7,6 +7,7 @@ import { join } from "node:path";
 const root = process.cwd();
 const html = readFileSync(join(root, "index.html"), "utf8");
 const sw = readFileSync(join(root, "sw.js"), "utf8");
+const library = readFileSync(join(root, "lib/library-visual-v1.js"), "utf8");
 const startFeedV6 = readFileSync(join(root, "lib/start-feed-redesign-v6.js"), "utf8");
 const experienceV3 = readFileSync(join(root, "lib/experience-design-v3.js"), "utf8");
 const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
@@ -281,7 +282,7 @@ test("Start uses the semantic Today discovered feed without the old overview", (
   assert.ok(html.includes('lib/start-feed-redesign-v6.js'));
   assert.doesNotMatch(html, /lib\/start-book-placeholder\.js/);
   assert.ok(sw.includes('"lib/start-feed-redesign-v6.js"'));
-  assert.match(sw, /mindlessly-v45-start-and-learning/);
+  assert.match(sw, /mindlessly-v46-library/);
   assert.doesNotThrow(() => new vm.Script(startFeedV6, {filename:"lib/start-feed-redesign-v6.js"}));
   assert.doesNotMatch(experienceV3, /function startOverview/);
   assert.match(startFeedV6, /window\.renderUnifiedHomeFeed=renderUnifiedHomeFeed/);
@@ -303,7 +304,7 @@ test("Learning overview v6 keeps study planning integrated and Czech as its own 
   assert.doesNotThrow(() => new vm.Script(overview, {filename:"lib/learning-overview-v6.js"}));
   assert.ok(html.includes("lib/learning-overview-v6.js"));
   assert.ok(sw.includes('"lib/learning-overview-v6.js"'));
-  assert.ok(sw.includes("mindlessly-v45-start-and-learning"));
+  assert.ok(sw.includes("mindlessly-v46-library"));
   assert.ok(overview.includes("views.Lernstudio = renderLearningOverviewV7"));
   assert.ok(overview.includes('data-learning-action="create-project-open"'));
   assert.ok(overview.includes('data-learning-action="assignment-add"'));
@@ -314,4 +315,18 @@ test("Learning overview v6 keeps study planning integrated and Czech as its own 
   assert.ok(overview.includes("#172b3a"));
   assert.ok(overview.includes("Young Serif"));
   assert.ok(overview.includes("Instrument Sans"));
+});
+
+test("visual library uses shared design tokens and persistent multi-collection assignments", () => {
+  assert.ok(html.includes('lib/library-visual-v1.js'));
+  assert.ok(sw.includes('"lib/library-visual-v1.js"'));
+  assert.doesNotThrow(() => new vm.Script(library, {filename:"library-visual-v1.js"}));
+  assert.match(library, /S\.libraryCollections = Array\.isArray/);
+  assert.match(library, /S\.libraryAssignments/);
+  assert.match(library, /data-library-assignment/);
+  assert.match(library, /data-library-view="recent"/);
+  assert.match(library, /library-masonry/);
+  assert.match(library, /library-collection-form/);
+  assert.match(library, /librarySavedAt/);
+  assert.match(library, /Zeitpunkt nicht erfasst/);
 });
