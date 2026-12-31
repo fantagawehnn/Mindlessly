@@ -11,9 +11,36 @@
 
 Eine Karte hat genau eine primäre Kategorie und eine Unterkategorie. Ein Kartenformat kann in mehreren Kategorien vorkommen. Die Einordnung richtet sich nach dem Inhalt, nicht allein nach der Optik.
 
+### Verbindliche Abgrenzung zur ursprünglichen Feed-Struktur
+
+Die ursprüngliche redaktionelle Planung hatte diese sieben Hauptgruppen. Sie bleiben als **inhaltliche Hauptkategorien** erhalten und dürfen nicht mit Medien- oder Darstellungsfamilien verwechselt werden:
+
+1. **Wissensfakten**
+2. **Bücher**
+3. **Magazine und Artikel**
+4. **Sportwissen**
+5. **Tschechisch**
+6. **Quizfragen**
+7. **Lernimpulse**
+
+Die sieben nachfolgenden Kapitel (Wissen & Bildung, Bücher & Literatur, Audio & Podcasts usw.) beschreiben dagegen **Inhalts- und Medienfamilien**. Sie sind keine vollständige Wiedergabe der ursprünglichen Hauptkategorien. Eine Karte wird deshalb künftig auf zwei Ebenen eingeordnet:
+- **Inhaltliche Hauptkategorie:** eine der sieben ursprünglichen Gruppen oben.
+- **Unterkategorie und Kartenformat:** die passende Familie und Darstellung aus Abschnitt 2.
+
+Beispiele für die Zuordnung:
+- Ein Fakt über Wissenschaft → Wissensfakten.
+- Ein Buchporträt oder Buchgedanke → Bücher.
+- Eine redaktionelle Zusammenfassung eines Magazinartikels → Magazine und Artikel.
+- Eine Trainings-, Bewegungs- oder Sportwissenschaftserklärung → Sportwissen.
+- Eine Vokabel- oder Grammatikübung → Tschechisch.
+- Eine Wissens- oder Verständnisfrage → Quizfragen.
+- Eine offene Reflexionsfrage oder konkrete Alltagsanregung → Lernimpulse.
+
+**Wichtig zur Vollständigkeit:** Die ursprüngliche Unterhaltung belegt die sieben Hauptgruppen, aber keine verbindliche Liste mit 43 ursprünglichen Unterkategorien. Die 35 Unterkategorien in Abschnitt 2 sind eine spätere Ausarbeitung und dürfen nicht als historische Original-Liste bezeichnet werden. Weitere Unterkategorien werden als neue, bewusst ergänzte Struktur gekennzeichnet.
+
 Alle folgenden Beispiele sind redaktionelle Muster-/Testinhalte. Sie dürfen als nicht persistente Test-Fixtures verwendet werden, aber nicht als echte persönliche Bibliotheks- oder Lerninhalte gespeichert werden.
 
-## 2. Kategorien und Unterkategorien
+## 2. Inhalts- und Medienfamilien mit Unterkategorien
 
 ### 0 – Wissen & Bildung
 
@@ -131,11 +158,11 @@ Zweck: Gespeicherte und selbst erstellte Inhalte sichtbar machen und wieder in d
 | Denken, Alltag & Inspiration | Denkfragen; Perspektivwechsel; Dilemmata; Mythen & Denkfehler; praktische Impulse |
 | Eigene Inhalte & Bibliothek | gespeicherte Artikel; gespeicherte Bücher; gespeicherte Podcasts/Audios; gespeicherte Videos; eigene Notizen |
 
-Damit sind **7 Kategorien und 35 Unterkategorien** definiert. Jede Unterkategorie besitzt mindestens einen konkreten Karteninhalt als redaktionelle Vorlage.
+Damit sind **7 Inhalts- und Medienfamilien mit 35 ausgearbeiteten Unterkategorien** definiert. Sie ergänzen die sieben ursprünglichen inhaltlichen Hauptkategorien aus Abschnitt 1; sie ersetzen diese nicht. Jede Unterkategorie besitzt mindestens einen konkreten Karteninhalt als redaktionelle Vorlage.
 
 ## 4. Zuordnung bestehender App-Inhalte
 
-Die bestehenden Datensätze werden zur Laufzeit klassifiziert. Sie werden nicht für die Feed-Zuordnung umgeschrieben oder dupliziert.
+Die bestehenden Datensätze werden zur Laufzeit klassifiziert. Sie werden nicht für die Feed-Zuordnung umgeschrieben oder dupliziert. Zusätzlich zur Inhalts-/Medienfamilie erhält jeder Beitrag eine der sieben ursprünglichen inhaltlichen Hauptkategorien aus Abschnitt 1.
 
 | Vorhandene Quelle / Datentyp | Kategorie | Unterkategorie / Format |
 |---|---|---|
@@ -164,7 +191,7 @@ Die bestehenden Datensätze werden zur Laufzeit klassifiziert. Sie werden nicht 
 5. Unklare Wissensbeiträge fallen auf „Wissen & Bildung“, unklare Bibliothekseinträge auf „Eigene Inhalte & Bibliothek“ zurück.
 6. Fehlende Medien führen zu einer Text-/Faktkarte. Es werden keine Player, Cover oder Bilder erfunden.
 
-## 5. Technische Erweiterungsstellen
+## 5. Themenbereiche (Querschnitts-Tags)\n\nDie folgenden Themenbereiche sind keine zusätzlichen Kartenformate und keine Hauptkategorien. Sie dienen als thematische Tags und können in mehreren der sieben ursprünglichen Hauptkategorien vorkommen:\n\n- Sport und Sportwissenschaft\n- Psychologie\n- Naturwissenschaften\n- Geschichte\n- Gesellschaft\n- Technologie\n- Wirtschaft\n- Gesundheit\n- Sprachen\n- Persönliche Entwicklung\n\nEin Beitrag kann mehrere Themen-Tags besitzen, bleibt aber genau einer inhaltlichen Hauptkategorie zugeordnet.\n\n## 6. Technische Erweiterungsstellen
 
 | Aufgabe | Datei / Funktion | Vorgehen |
 |---|---|---|
@@ -182,7 +209,7 @@ Die bestehenden Datensätze werden zur Laufzeit klassifiziert. Sie werden nicht 
 
 **Keine neue Kategorie nur für ein neues Layout anlegen.** Neue Formate werden einer vorhandenen Unterkategorie zugeordnet, wenn sie inhaltlich passen. Eine neue Unterkategorie ist sinnvoll, wenn eine eigenständige wiederkehrende Inhaltsfamilie entsteht. Eine neue Hauptkategorie ist die Ausnahme.
 
-## 6. Anforderungen an Testinhalte
+## 7. Anforderungen an Testinhalte
 
 - Jede Unterkategorie erhält mindestens einen konkreten Testinhalt; die Beispiele in Abschnitt 2 sind die redaktionelle Grundlage.
 - Test-Fixtures müssen Kategorie-ID und Unterkategorie-ID tragen, damit Klassifizierung und Filter gezielt geprüft werden können.
@@ -190,7 +217,7 @@ Die bestehenden Datensätze werden zur Laufzeit klassifiziert. Sie werden nicht 
 - Audio-/Videokarten ohne echte Quelle testen nur das Vorschau-/Fallback-Layout; sie dürfen keinen funktionsfähigen Player vortäuschen.
 - Für jede Hauptkategorie sollen mindestens fünf Testkarten vorhanden sein. Zusätzliche Testkarten pro Unterkategorie sind erwünscht, sobald deren Renderer implementiert ist.
 
-## 7. Checkliste für neue Unterkategorien und Kartenformate
+## 8. Checkliste für neue Unterkategorien und Kartenformate
 
 - [ ] Kategorie und Unterkategorie eindeutig festgelegt.
 - [ ] Inhaltlicher Zweck und Ziel der Karte beschrieben.
@@ -204,7 +231,7 @@ Die bestehenden Datensätze werden zur Laufzeit klassifiziert. Sie werden nicht 
 - [ ] Tests ergänzt; Test-Fixtures bleiben außerhalb der Nutzerdaten.
 - [ ] Offline-Cache angepasst, falls neue Assets hinzukommen.
 
-## 8. Grundregeln für den gemeinsamen Feed
+## 9. Grundregeln für den gemeinsamen Feed
 
 - Alle Kategorien und Unterkategorien erscheinen in **einem einzigen vertikalen Start-Feed**.
 - Die Kategorie und Unterkategorie bestimmen die inhaltliche Einordnung; das Kartenformat bestimmt die Darstellung.
