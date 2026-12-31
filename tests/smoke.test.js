@@ -271,6 +271,9 @@ test("Start cards open a detail view and study reviews reveal inline", () => {
   assert.match(startFeedV6, /start-detail-back/);
   assert.match(startFeedV6, /mindlesslyHomeDetail/);
   assert.match(startFeedV6, /data-start-study-reveal/);
+  assert.match(startFeedV6, /studyCursor/);
+  assert.match(startFeedV6, /contentSinceQuestion>=2/);
+  assert.match(startFeedV6, /startStudyMarkup\(startState\.dueStudies\[startState\.studyCursor\+\+\]\)/);
   assert.match(startFeedV6, /data-home-study-rate="0"/);
   assert.match(startFeedV6, /data-home-study-rate="2"/);
   assert.match(startFeedV6, /data-start-speak=/);
@@ -291,7 +294,7 @@ test("Start uses the semantic Today discovered feed without the old overview", (
   assert.match(startFeedV6, /Gewusst/);
   assert.match(startFeedV6, /Heute entdeckt/);
   assert.match(startFeedV6, /--start-lavender:#b8a7f5/);
-  assert.match(startFeedV6, /--start-lime:#c8e879/);
+  assert.match(startFeedV6, /--start-brown:#b99a82/);
   assert.match(startFeedV6, /--start-sky:#8dc9ed/);
   assert.match(startFeedV6, /--start-coral:#ff735f/);
   assert.match(startFeedV6, /--start-butter:#f4d77c/);

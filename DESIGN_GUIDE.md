@@ -151,7 +151,7 @@ Mindlessly verbindet die Dynamik einer persönlichen Social-App mit der visuelle
 | Start-Tinte | `#172b3a` | Text und dunkle Abfragekarte |
 | Start-Weiß | `#ffffff` | Bild- und Medienkarten |
 | Start-Lavendel | `#b8a7f5` | Grafiken |
-| Start-Limette | `#c8e879` | Aufdeckkarten |
+| Start-Braun | `#b99a82` | Aufdeckkarten |
 | Start-Himmel | `#8dc9ed` | Fakten mit Zahl bzw. Faktkarten |
 | Start-Koralle | `#ff735f` | Tschechisch-Wortquiz |
 | Start-Butter | `#f4d77c` | Audio |
@@ -165,7 +165,7 @@ Mindlessly verbindet die Dynamik einer persönlichen Social-App mit der visuelle
 - Grafik: vorhandene Wissenskarten mit Zahl, Balken oder Vergleich aus den bestehenden Visualisierungen.
 - Bild/Medien: Bücher und Artikel nur mit tatsächlich gespeicherten Covern/Bildern; Antippen öffnet Zusammenfassung und Quelle.
 - Fakt: vorhandene Wissenskarten; Antippen öffnet den vollständigen Text.
-- Aufdecken: fällige Studien-Lernkarte; Antwort wird in der Karte aufgedeckt, danach nur „Nochmal“ oder „Gewusst“.
+- Aufdecken: fällige Studien-Lernkarte auf warmer, einfarbiger Braunfläche (`#b99a82`) mit dunkler Espresso-Schrift; Antwort wird in der Karte aufgedeckt, danach nur „Nochmal“ oder „Gewusst“.
 - Sprachquiz: vorhandener Tschechisch-Wortschatz, Antwort direkt in der Karte.
 - Wissensquiz: vorhandene `quiz()`-Fragen zu gelesenen Wissenskarten auf dunkler Fläche.
 - Audio: nur vorhandenes Vorlesen oder echte Audiodateien; Start/Stopp in der großen Ansicht.
@@ -173,7 +173,7 @@ Mindlessly verbindet die Dynamik einer persönlichen Social-App mit der visuelle
 - Fehlt Bild, Video oder Grafik, wird der Inhalt als Faktkarte dargestellt. Es gibt keine Platzhalter.
 - Texte, Zahlen und Zeichnungen aus Designvorlagen werden nicht als Inhalte übernommen. Es werden ausschließlich vorhandene App-Inhalte verwendet.
 - Nach zwei bis drei Inhaltskarten folgt eine Abfrage, sofern eine passende vorhandene Frage verfügbar ist. Keine zwei Abfragen und keine zwei gleichen Kartentypen direkt hintereinander, soweit genug unterschiedliche Inhalte vorhanden sind.
-- Fällige Wiederholungen stehen zuerst. Mit „Nochmal“ bewertete Karten können nach Fälligkeit erneut erscheinen.
+- Die erste fällige Wiederholung erscheint direkt am Feed-Anfang. Weitere fällige Wiederholungen werden einzeln nach jeweils etwa zwei Inhaltskarten eingestreut, statt als geschlossener Block aufzutreten. Mit „Nochmal“ bewertete Karten können nach Fälligkeit erneut erscheinen.
 - Die gesamte Karte ist antippbar; im Feed gibt es keine Aktionsbuttons außer Antworten und Aufdecken/Bewerten. Speichern, Teilen, Gefällt mir und Vorlesen bleiben in der großen Ansicht.
 - Die große Ansicht bietet „Zurück“, erhält die Feed-Scrollposition und unterstützt die Browser-Zurück-Geste.
 - Tschechische Wörter bleiben separat antippbar und öffnen ausschließlich ihre Worterklärung.
