@@ -1842,8 +1842,8 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  const kItems=()=>S.knowledge.items||[];
  const kCard=x=>{
   const link=kSafe(x.url),cover=kSafe(x.cover);
-  const kind=x.type==='book'?'book':x.type==='article'?'article':'impulse';
-  const label=kind==='book'?'BUCH':kind==='article'?'ARTIKEL':'IMPULS';
+  const kind=x.type==='book'?'book':x.type==='article'?'article':x.type==='podcast'?'podcast':x.type==='audio'?'audio':x.type==='video'?'video':x.type==='note'?'note':'impulse';
+  const label=({book:'BUCH',article:'ARTIKEL',podcast:'PODCAST',audio:'AUDIO',video:'VIDEO',note:'NOTIZ',impulse:'IMPULS'})[kind];
   const artwork=cover
    ? '<div class="library-cover '+kind+'"><img src="'+esc(cover)+'" alt="Cover: '+esc(x.title)+'" loading="lazy"></div>'
    : '<div class="library-cover '+kind+'"><span>'+label+'</span></div>';
@@ -2839,4 +2839,4 @@ views.Ich=renderProfileHub;
 
 hd();let initialView='Feed';try{const candidate=decodeURIComponent(location.hash.slice(1));if(views[candidate])initialView=candidate}catch{}show(initialView,{replace:true});
 </script><script src="lib/discover.js"></script><script src="lib/learning-studio.js"></script><script src="lib/learning-process-redesign.js"></script><script src="lib/profile-redesign.js"></script><script src="lib/czech-learning.js"></script><script src="lib/design-evolution-v2.js"></script><script src="lib/experience-design-v3.js"></script>
-<script src="lib/social-knowledge-design-v4.js"></script><script src="lib/start-feed-design-v5.js"></script><script src="lib/start-feed-redesign-v6.js"></script><script src="lib/learning-overview-v6.js"></script><script src="lib/library-visual-v1.js"></script></body></html>
+<script src="lib/social-knowledge-design-v4.js"></script><script src="lib/start-feed-design-v5.js"></script><script src="lib/start-feed-redesign-v6.js"></script><script src="lib/feed-intelligence-v1.js"></script><script src="lib/learning-overview-v6.js"></script><script src="lib/library-visual-v1.js"></script></body></html>
