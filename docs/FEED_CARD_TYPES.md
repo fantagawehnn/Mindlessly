@@ -193,18 +193,401 @@ Die bestehenden Datensätze werden zur Laufzeit klassifiziert. Sie werden nicht 
 
 ## 5. Themenbereiche (Querschnitts-Tags)
 
-Die folgenden Themenbereiche sind keine zusätzlichen Kartenformate und keine Hauptkategorien. Sie dienen als thematische Tags und können in mehreren der sieben ursprünglichen Hauptkategorien vorkommen:
+Themen-Tags beschreiben **worum es inhaltlich geht**. Sie sind unabhängig von Hauptkategorie, Unterkategorie und Kartenformat. Ein Beitrag erhält eine primäre thematische Zuordnung und kann mehrere ergänzende Tags besitzen. Die folgende Themenlandkarte ist bewusst breit angelegt, damit Mindlessly langfristig Wissen aus Alltag, Studium, Beruf, Kultur, Sport und Wissenschaft abbilden kann.
 
-- Sport und Sportwissenschaft
+### 5.1 Mensch, Denken & Verhalten
 - Psychologie
-- Naturwissenschaften
-- Geschichte
-- Gesellschaft
-- Technologie
-- Wirtschaft
-- Gesundheit
-- Sprachen
-- Persönliche Entwicklung
+- Kognitive Psychologie
+- Sozialpsychologie
+- Entwicklungspsychologie
+- Persönlichkeitspsychologie
+- Emotionen
+- Motivation
+- Gewohnheiten und Verhalten
+- Lernen und Gedächtnis
+- Aufmerksamkeit und Konzentration
+- Wahrnehmung
+- Entscheidungsfindung
+- Kreativität und Problemlösung
+- Kommunikation
+- Beziehungen und soziale Dynamiken
+- Resilienz und Umgang mit Stress
+- Selbstreflexion und persönliche Entwicklung
+
+### 5.2 Gesundheit, Körper & Wohlbefinden
+- Gesundheit allgemein
+- Anatomie
+- Physiologie
+- Gehirn und Nervensystem
+- Schlaf und Regeneration
+- Ernährung
+- Verdauung und Stoffwechsel
+- Immunsystem
+- Prävention
+- Bewegung und körperliche Aktivität
+- Mentale Gesundheit
+- Stress und Erholung
+- Frauengesundheit
+- Altern und Langlebigkeit
+- Medizin und medizinische Forschung
+- Erste Hilfe und Gesundheitskompetenz
+
+### 5.3 Sport, Bewegung & Leistung
+- Sport allgemein
+- Sportwissenschaft
+- Trainingslehre
+- Trainingsplanung und Periodisierung
+- Krafttraining
+- Ausdauertraining
+- Schnelligkeit und Explosivität
+- Beweglichkeit und Mobilität
+- Koordination und Gleichgewicht
+- Biomechanik
+- Sportphysiologie
+- Leistungsdiagnostik
+- Regeneration und Belastungssteuerung
+- Sportpsychologie
+- Sporternährung
+- Sportmedizin und Verletzungsprävention
+- Technik und Bewegungslernen
+- Wettkampf und Taktik
+- Coaching und Trainerwesen
+- Vereins- und Verbandssport
+- Nachwuchsleistungssport
+- Profisport und Spitzensport
+- Para-Sport und Inklusion im Sport
+- Outdoor- und Natursport
+- Wassersport
+- Kanu- und Paddelsport
+- Sportgeschichte
+- Sportpolitik und Sportförderung
+- Sportmanagement und Sportökonomie
+- Sponsoring und Sportmarketing
+- Fan- und Zuschauerkultur
+
+### 5.4 Naturwissenschaften
+- Physik
+- Chemie
+- Biologie
+- Mathematik
+- Astronomie und Weltraum
+- Geologie und Geowissenschaften
+- Klima- und Atmosphärenwissenschaft
+- Ökologie
+- Evolution
+- Genetik
+- Mikrobiologie
+- Materialwissenschaft
+- Statistik
+- Wissenschaftliche Methoden
+- Forschung und wissenschaftliche Entdeckungen
+
+### 5.5 Natur, Umwelt & Nachhaltigkeit
+- Natur und Landschaften
+- Tiere und Tierverhalten
+- Pflanzen und Botanik
+- Biodiversität
+- Ökosysteme
+- Wälder
+- Flüsse, Seen und Meere
+- Wasser und Wasserkreislauf
+- Wetter und Klima
+- Klimawandel
+- Umweltschutz
+- Naturschutz
+- Nachhaltigkeit
+- Kreislaufwirtschaft
+- Energie und Ressourcen
+- Landwirtschaft und Ernährungssysteme
+- Umwelttechnologien
+- Mensch und Natur
+
+### 5.6 Technik, Digitalisierung & Zukunft
+- Technologie allgemein
+- Künstliche Intelligenz
+- Robotik und Automatisierung
+- Software und Programmierung
+- Apps und digitale Produkte
+- Internet und Web
+- Daten und Datenanalyse
+- Cybersecurity
+- Datenschutz und digitale Privatsphäre
+- Digitale Medien
+- Social Media und Plattformen
+- Computer und Hardware
+- Elektronik
+- Mobilität und Verkehrstechnologie
+- Raumfahrt
+- Zukunftsforschung
+- Digitale Ethik
+- Mensch-Technik-Interaktion
+
+### 5.7 Wirtschaft, Unternehmen & Finanzen
+- Wirtschaft allgemein
+- Volkswirtschaft
+- Betriebswirtschaft
+- Unternehmensführung
+- Entrepreneurship und Start-ups
+- Geschäftsmodelle
+- Marketing
+- Marken und Branding
+- Werbung und Kommunikation
+- Vertrieb und Handel
+- Finanzen und Finanzkompetenz
+- Geld und persönliche Finanzen
+- Investieren und Kapitalmärkte
+- Rechnungswesen und Controlling
+- Wirtschaftspolitik
+- Arbeitsmarkt und Arbeitswelt
+- Innovation und Wettbewerb
+- Konsum und Konsumentenverhalten
+- Nachhaltige Wirtschaft
+- Sportökonomie
+
+### 5.8 Gesellschaft, Politik & Recht
+- Gesellschaft und sozialer Wandel
+- Soziologie
+- Politik und politische Systeme
+- Internationale Beziehungen
+- Geopolitik
+- Demokratie und politische Bildung
+- Staat und Verwaltung
+- Europäische Union
+- Menschenrechte
+- Gleichberechtigung und Chancengerechtigkeit
+- Migration und Integration
+- Bildungspolitik
+- Sozialpolitik
+- Recht und Gesetz
+- Arbeitsrecht
+- Medienrecht und Datenschutzrecht
+- Ethik und gesellschaftliche Verantwortung
+- Konflikte und Friedensforschung
+- Zivilgesellschaft und Engagement
+
+### 5.9 Geschichte & Zeitgeschehen
+- Weltgeschichte
+- Alte Geschichte
+- Mittelalter
+- Frühe Neuzeit
+- Moderne und Zeitgeschichte
+- Deutsche Geschichte
+- Europäische Geschichte
+- Kulturgeschichte
+- Wissenschaftsgeschichte
+- Technikgeschichte
+- Sportgeschichte
+- Alltagsgeschichte
+- Historische Persönlichkeiten
+- Historische Ereignisse
+- Aktuelle Ereignisse und Zeitgeschehen
+- Ursachen und Folgen historischer Entwicklungen
+
+### 5.10 Geografie, Länder & Kulturen
+- Geografie
+- Länder und Regionen
+- Städte und Urbanität
+- Landschaften und Naturräume
+- Bevölkerung und Demografie
+- Kulturen und Traditionen
+- Interkulturelle Kompetenz
+- Religionen und Weltanschauungen
+- Sprachen und Sprachräume
+- Reisen und Entdecken
+- Tourismus
+- Essen und Esskultur
+- Architektur und Lebensräume
+- Globale Zusammenhänge
+
+### 5.11 Sprache, Kommunikation & Literatur
+- Sprachen allgemein
+- Tschechisch
+- Deutsch
+- Englisch
+- Weitere Fremdsprachen
+- Wortschatz
+- Grammatik
+- Aussprache und Phonetik
+- Sprachgeschichte und Etymologie
+- Übersetzen und Dolmetschen
+- Schreiben und Stil
+- Rhetorik und Präsentation
+- Gesprächsführung
+- Medien- und Informationskompetenz
+- Literatur
+- Sprach- und Literaturwissenschaft
+
+### 5.12 Kunst, Kultur & Kreativität
+- Kunst allgemein
+- Malerei und Zeichnung
+- Fotografie
+- Design und Gestaltung
+- Grafik und Illustration
+- Architektur
+- Musik
+- Film und Kino
+- Theater und darstellende Kunst
+- Tanz
+- Museen und Ausstellungen
+- Popkultur
+- Kulturgeschichte
+- Kreative Prozesse
+- Handwerk und DIY
+- Mode und Designkultur
+
+### 5.13 Medien, Journalismus & Information
+- Journalismus
+- Nachrichten und aktuelle Themen
+- Medienwissenschaft
+- Mediengeschichte
+- Medienproduktion
+- Social-Media-Kultur
+- Content Creation
+- Storytelling
+- Podcasting
+- Film- und Videoproduktion
+- Fotostory und visuelles Erzählen
+- Werbung und Public Relations
+- Desinformation und Fake News
+- Quellenprüfung und Faktenchecks
+- Digitale Öffentlichkeit
+
+### 5.14 Bildung, Studium & Beruf
+- Bildung allgemein
+- Pädagogik
+- Didaktik
+- Hochschulbildung und Studium
+- Wissenschaftliches Arbeiten
+- Forschungsmethoden
+- Statistik im Studium
+- Lernstrategien
+- Prüfungs- und Zeitmanagement
+- Berufsorientierung
+- Karriere und Bewerbung
+- Führung und Leadership
+- Teamarbeit
+- Projektmanagement
+- Organisationsentwicklung
+- Arbeitsorganisation und Produktivität
+- Weiterbildung und lebenslanges Lernen
+
+### 5.15 Alltag, Wohnen & praktische Fähigkeiten
+- Alltagswissen
+- Haushalt und Wohnen
+- Kochen und Lebensmittelwissen
+- Finanzen im Alltag
+- Verbraucherwissen
+- Mobilität und Verkehr
+- Orientierung und Kartenwissen
+- Sicherheit im Alltag
+- Erste Hilfe
+- Reparieren und praktische Fertigkeiten
+- Zeitmanagement
+- Organisation und Routinen
+- Digitale Alltagskompetenz
+- Entscheidungen im Alltag
+
+### 5.16 Philosophie, Ethik & Weltanschauung
+- Philosophie allgemein
+- Erkenntnistheorie
+- Logik und Argumentation
+- Wissenschaftsphilosophie
+- Ethik und Moral
+- Politische Philosophie
+- Ästhetik
+- Sinn und Lebensfragen
+- Religionen und Weltanschauungen
+- Werte und Verantwortung
+- Kritisches Denken
+- Argumentationsfehler und Denkfallen
+
+### 5.17 Freizeit, Hobbys & Interessen
+- Outdoor und Abenteuer
+- Naturerlebnis
+- Reisen
+- Spiele und Gaming
+- Brett- und Gesellschaftsspiele
+- Kochen und Kulinarik
+- Garten und Pflanzen
+- Tiere und Haustiere
+- Handwerk und Basteln
+- Musik und Instrumente
+- Lesen
+- Fotografie und Video
+- Sammeln und Spezialinteressen
+- Freizeit- und Erlebniskultur
+
+### 5.18 Ernährung, Lebensmittel & Kulinarik
+- Lebensmittelkunde
+- Nährstoffe
+- Essverhalten
+- Ernährungswissenschaft
+- Sporternährung
+- Lebensmittelproduktion
+- Landwirtschaft
+- Lebensmitteltechnologie
+- Kochtechniken
+- Küchen und Esskulturen
+- Nachhaltige Ernährung
+- Lebensmittelsicherheit
+
+### 5.19 Daten, Logik & analytisches Denken
+- Mathematik im Alltag
+- Statistik und Wahrscheinlichkeit
+- Datenvisualisierung
+- Dateninterpretation
+- Logik und Schlussfolgern
+- Problemlösungsmethoden
+- Systemdenken
+- Modelle und Simulationen
+- Mustererkennung
+- Risiko und Unsicherheit
+- Kritische Bewertung von Studien
+- Zahlen und Fakten prüfen
+
+### 5.20 Persönliche Entwicklung & Lebensgestaltung
+- Selbstkenntnis
+- Ziele und Prioritäten
+- Motivation und Disziplin
+- Gewohnheiten und Routinen
+- Selbstorganisation
+- Konzentration und Fokus
+- Selbstvertrauen
+- Umgang mit Rückschlägen
+- Entscheidungsfähigkeit
+- Beziehungen und soziale Kompetenzen
+- Kommunikation im Alltag
+- Work-Life-Balance
+- Lebensplanung
+- Reflexion und Achtsamkeit
+
+### 5.21 Querschnittsthemen und besondere Perspektiven
+- Innovation und Zukunft
+- Diversität und Inklusion
+- Barrierefreiheit
+- Geschlechtergerechtigkeit
+- Generationen und Demografie
+- Globale Herausforderungen
+- Interdisziplinäre Forschung
+- Wissenschaft im Alltag
+- Mythen und Irrtümer
+- Faktenchecks
+- Erfindungen und Entdeckungen
+- Menschen und Biografien
+- Ideen und Denkmodelle
+- Kontroversen und Debatten
+- Lösungen und gesellschaftlicher Fortschritt
+
+### 5.22 Regeln für die Vergabe von Themen-Tags
+
+- Ein Beitrag erhält **ein primäres Thema** und nur so viele ergänzende Tags wie tatsächlich sinnvoll sind (in der Regel 1–4).
+- Tags beschreiben den Inhalt, nicht das Format. „Podcast“, „Quiz“ oder „Infografik“ sind deshalb keine Themen-Tags.
+- Spezifische Tags werden bevorzugt; übergeordnete Tags können zusätzlich vergeben werden, wenn sie für Navigation oder Empfehlungen nützlich sind.
+- Synonyme und Schreibvarianten werden auf einen einheitlichen Begriff normalisiert (z. B. „KI“ → „Künstliche Intelligenz“).
+- Tags dürfen nicht allein aufgrund eines einzelnen erwähnten Begriffs vergeben werden. Das Thema muss für den Inhalt relevant sein.
+- Neue Themen-Tags werden ergänzt, wenn ein wiederkehrender Themenbereich nicht sinnvoll abgedeckt ist. Ein einzelner Beitrag rechtfertigt nicht automatisch einen neuen Tag.
+- Themen-Tags dürfen mehrere der sieben ursprünglichen Hauptkategorien verbinden. So können etwa Sportpsychologie, Sportgeschichte oder Sportmarketing sowohl fachlich als auch thematisch auffindbar sein.
+- Die Themenlandkarte ist erweiterbar; sie soll nicht dazu führen, dass Nutzer beim Speichern oder Erstellen eines Beitrags durch eine lange Pflichtauswahl müssen. Tags werden möglichst automatisch vorgeschlagen und bleiben bei Bedarf manuell korrigierbar.
 
 Ein Beitrag kann mehrere Themen-Tags besitzen, bleibt aber genau einer inhaltlichen Hauptkategorie zugeordnet.
 
