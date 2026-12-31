@@ -198,3 +198,39 @@ Mindlessly verbindet die Dynamik einer persönlichen Social-App mit der visuelle
 - Neue und bestehende Inhalte müssen durch Suche und Sammlungsfilter auffindbar sein. Leere Zustände erklären das Speichern, ohne Beispieldaten zu erzeugen.
 - Bestehende Merken-, Bearbeiten-, Löschen-, Notiz-, Tag- und Quellenfunktionen bleiben erhalten. Sammlungen ergänzen diese Funktionen, ersetzen keine vorhandenen Tags.
 - Historische Einträge ohne verlässlichen Speicherzeitpunkt erhalten kein erfundenes Datum; neue Speicheraktionen können einen Zeitstempel erfassen.
+
+## 12. Intelligenter gemischter Feed — Inhaltskategorien und Auswahl
+
+### Sieben gleichberechtigte Inhaltskategorien
+1. **Wissen & Bildung:** Wissensbeiträge, Fakten, Studien, Erklärmodelle, Vergleiche, Infografiken und Wissensfragen.
+2. **Bücher & Literatur:** Buchempfehlungen, Buchgedanken, Zitate, Zusammenfassungen und Leselisten.
+3. **Audio & Podcasts:** Podcast-Episoden, Interviews, Audio-Erklärungen, Hörbeiträge und echte Audioausschnitte.
+4. **Video & visuelle Medien:** Videos, Dokumentationen, Video-Erklärungen, Fotostories, Bilder und Infografiken.
+5. **Lernen & Wiederholung:** Studien-Lernkarten, Tschechisch-Wortschatz, Grammatik, Quiz, Lückentexte, Zuordnung und Wiederholungsfragen.
+6. **Denken, Alltag & Inspiration:** Denkfragen, Perspektivwechsel, Dilemmata, Mythenchecks, Praxiswissen, Reflexion und Kreativimpulse.
+7. **Eigene Inhalte & Bibliothek:** gespeicherte Artikel, Bücher, Podcasts und Videos sowie eigene Notizen, Lernprojekte und persönliche Rückblicke.
+
+Alle Kategorien und Formate sind gleichberechtigte Feed-Beiträge. Bücher, Podcasts und Videos sind keine separaten Feed-Bereiche. Ein gespeichertes Medium öffnet seine vorhandenen Metadaten, Zusammenfassung, Quelle und — sofern eine echte Datei vorhanden ist — den passenden Player. Es werden keine Player, Cover oder Vorschaubilder simuliert.
+
+### Metadaten vorhandener Inhalte
+- Bestehende Wissensbeiträge werden anhand ihres Themas, Typs und vorhandener Medienmerkmale eingeordnet.
+- Bibliothekseinträge werden anhand ihres vorhandenen Inhaltstyps eingeordnet.
+- Studienkarten und tschechische Wiederholungen gehören zu „Lernen & Wiederholung“.
+- Die Zuordnung wird beim Anzeigen abgeleitet; bestehende Nutzerdatensätze werden nicht umgeschrieben und nicht dupliziert.
+- Ein Beitrag besitzt genau eine primäre Kategorie und einen konkreten Inhaltstyp. Format, Thema, Quelle, geschätzte Dauer und Interaktionsart können ergänzend angegeben werden.
+
+### Adaptive Feed-Auswahl
+Die Auswahl erfolgt aus verfügbaren Beiträgen statt über eine starre Reihenfolge oder einen festen Wiederholungsabstand. Berücksichtigt werden:
+- Fälligkeit und Überfälligkeit einer Lernkarte sowie ihre bestehende Spaced-Repetition-Bewertung.
+- Kategorie- und Formatvielfalt: gleiche Kategorie oder gleicher Typ werden bei vorhandenen Alternativen zurückgestellt.
+- Wechsel zwischen passiven Formaten (Lesen, Audio, Video) und aktiven Formaten (Abruf, Quiz, Reflexion).
+- Bereits gezeigte Inhalte, damit Beiträge innerhalb einer Feed-Sitzung nicht doppelt erscheinen.
+- Tatsächlich vorhandene Medien und Quellen; fehlende Assets werden nicht durch Platzhalter ersetzt.
+
+Fällige Wiederholungen erhalten hohe Priorität, werden aber — außer der ersten dringenden Wiederholung — nicht pauschal als Block am Feed-Anfang ausgegeben. Mehrere fällige Karten werden mit anderen Kategorien abgewechselt. Wenn keine passenden Alternativen verfügbar sind, darf die Vielfalt-Regel zurücktreten, damit wichtige Wiederholungen nicht verloren gehen.
+
+### Testinhalte
+- Für jede der sieben Kategorien existieren mindestens fünf redaktionell formulierte Testbeiträge mit unterschiedlichen Formaten.
+- Testbeiträge sind im Feed als **Testinhalt** gekennzeichnet und dienen ausschließlich zur Prüfung von Layout, Interaktion und Sortierung.
+- Testbeiträge werden nicht in Lernstände, Bibliothek, Lesestatus oder persönliche Datenspeicher geschrieben.
+- Testbeiträge mit Buch-, Podcast- oder Videoformat sind redaktionelle Vorschauen. Ein Player oder Cover erscheint nur, wenn echte Medienressourcen hinterlegt sind.
