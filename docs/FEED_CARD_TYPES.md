@@ -191,7 +191,24 @@ Die bestehenden Datensätze werden zur Laufzeit klassifiziert. Sie werden nicht 
 5. Unklare Wissensbeiträge fallen auf „Wissen & Bildung“, unklare Bibliothekseinträge auf „Eigene Inhalte & Bibliothek“ zurück.
 6. Fehlende Medien führen zu einer Text-/Faktkarte. Es werden keine Player, Cover oder Bilder erfunden.
 
-## 5. Themenbereiche (Querschnitts-Tags)\n\nDie folgenden Themenbereiche sind keine zusätzlichen Kartenformate und keine Hauptkategorien. Sie dienen als thematische Tags und können in mehreren der sieben ursprünglichen Hauptkategorien vorkommen:\n\n- Sport und Sportwissenschaft\n- Psychologie\n- Naturwissenschaften\n- Geschichte\n- Gesellschaft\n- Technologie\n- Wirtschaft\n- Gesundheit\n- Sprachen\n- Persönliche Entwicklung\n\nEin Beitrag kann mehrere Themen-Tags besitzen, bleibt aber genau einer inhaltlichen Hauptkategorie zugeordnet.\n\n## 6. Technische Erweiterungsstellen
+## 5. Themenbereiche (Querschnitts-Tags)
+
+Die folgenden Themenbereiche sind keine zusätzlichen Kartenformate und keine Hauptkategorien. Sie dienen als thematische Tags und können in mehreren der sieben ursprünglichen Hauptkategorien vorkommen:
+
+- Sport und Sportwissenschaft
+- Psychologie
+- Naturwissenschaften
+- Geschichte
+- Gesellschaft
+- Technologie
+- Wirtschaft
+- Gesundheit
+- Sprachen
+- Persönliche Entwicklung
+
+Ein Beitrag kann mehrere Themen-Tags besitzen, bleibt aber genau einer inhaltlichen Hauptkategorie zugeordnet.
+
+## 6. Technische Erweiterungsstellen
 
 | Aufgabe | Datei / Funktion | Vorgehen |
 |---|---|---|
