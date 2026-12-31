@@ -282,7 +282,7 @@ test("Start uses the semantic Today discovered feed without the old overview", (
   assert.ok(html.includes('lib/start-feed-redesign-v6.js'));
   assert.doesNotMatch(html, /lib\/start-book-placeholder\.js/);
   assert.ok(sw.includes('"lib/start-feed-redesign-v6.js"'));
-  assert.match(sw, /mindlessly-v47-intelligent-feed/);
+  assert.match(sw, /mindlessly-v48-feed-fixtures-opt-in/);
   assert.doesNotThrow(() => new vm.Script(startFeedV6, {filename:"lib/start-feed-redesign-v6.js"}));
   assert.doesNotMatch(experienceV3, /function startOverview/);
   assert.match(startFeedV6, /window\.renderUnifiedHomeFeed=renderUnifiedHomeFeed/);
@@ -304,7 +304,7 @@ test("Learning overview v6 keeps study planning integrated and Czech as its own 
   assert.doesNotThrow(() => new vm.Script(overview, {filename:"lib/learning-overview-v6.js"}));
   assert.ok(html.includes("lib/learning-overview-v6.js"));
   assert.ok(sw.includes('"lib/learning-overview-v6.js"'));
-  assert.ok(sw.includes("mindlessly-v47-intelligent-feed"));
+  assert.ok(sw.includes("mindlessly-v48-feed-fixtures-opt-in"));
   assert.ok(overview.includes("views.Lernstudio = renderLearningOverviewV7"));
   assert.ok(overview.includes('data-learning-action="create-project-open"'));
   assert.ok(overview.includes('data-learning-action="assignment-add"'));
@@ -351,6 +351,9 @@ test("intelligent Start feed covers seven categories with five ephemeral test po
   assert.match(intelligence, /recentCategories/);
   assert.match(intelligence, /recentTypes/);
   assert.match(intelligence, /data-feed-test/);
+  assert.match(intelligence, /new URLSearchParams\(window\.location\.search\)\.get\(\x27feedTest\x27\) === \x271\x27/);
+  assert.match(intelligence, /if\(feedTestMode\)addTestBatch\(stream,5\)/);
+  assert.match(intelligence, /feedTestMode\?addTestBatch\(current,5\):\[\]/);
   assert.match(intelligence, /classifyExisting:classifyNode/);
   assert.match(intelligence, /window\.appendHomeFeedBatch = function/);
 });
