@@ -1,166 +1,219 @@
-# Mindlessly – Reader für Feed-Kategorien und Kartenformate
+# Mindlessly – Reader für Kategorien, Unterkategorien und Karteninhalte
 
-**Zweck:** Zentrale Referenz für alle Inhaltstypen im gemischten Start-Feed. Neue Kartenformate werden hier zuerst eingeordnet und anschließend an den passenden technischen Stellen ergänzt.
+**Zweck:** Verbindliche Inhalts- und Formatstruktur für den gemeinsamen Start-Feed. Diese Datei ist das Nachschlagewerk für bestehende und neue Karten. Neue Formate werden zuerst hier einer Unterkategorie zugeordnet und mit konkretem Inhalt beschrieben, bevor sie technisch umgesetzt werden.
 
-Diese Datei unterscheidet bewusst zwischen **Kategorie** (Worum geht es?) und **Kartenformat** (Wie wird der Inhalt dargestellt?). Ein Inhalt gehört genau einer primären Kategorie an, kann aber je nach vorhandenen Medien oder Interaktion in unterschiedlichen Kartenformaten erscheinen.
+## 1. Systematik
 
-## 1. Verbindliche Kategorien
+- **Kategorie:** übergeordnete inhaltliche Welt.
+- **Unterkategorie:** klar abgegrenzte Inhaltsfamilie innerhalb einer Kategorie.
+- **Kartenformat:** visuelle bzw. interaktive Darstellungsform.
+- **Karteninhalt:** konkreter redaktioneller Inhalt, der auf einer Karte erscheint.
 
-Die Reihenfolge ist keine feste Feed-Reihenfolge. Der Feed mischt die Kategorien adaptiv.
+Eine Karte hat genau eine primäre Kategorie und eine Unterkategorie. Ein Kartenformat kann in mehreren Kategorien vorkommen. Die Einordnung richtet sich nach dem Inhalt, nicht allein nach der Optik.
 
-| ID | Kategorie | Inhalt / Beispiele | Bestehende Quellen |
-|---|---|---|---|
-| 0 | **Wissen & Bildung** | Fakten, Erklärungen, wissenschaftliche Zusammenhänge, Zahlen, Vergleiche und Infografiken | Wissensbestand `C`, Wissenskarten |
-| 1 | **Bücher & Literatur** | Bücher, Leseempfehlungen, Buchgedanken, Zitate, Zusammenfassungen und Leselisten | Bibliothekseinträge vom Typ `book`, Wissensinhalte zum Thema Lesen |
-| 2 | **Audio & Podcasts** | Podcast-Episoden und -Reihen, Interviews, Audio-Erklärungen und Hörimpulse | Bibliothekstypen `podcast` und `audio`, Inhalte mit echter Audioquelle |
-| 3 | **Video & visuelle Medien** | Videos, Dokumentationen, Fotostorys, visuelle Vergleiche und bildbasierte Beiträge | Bibliothekstyp `video`, Wissensinhalte mit echter Bild-/Videoquelle |
-| 4 | **Lernen & Wiederholung** | Studienkarten, Tschechisch, Grammatik, Wissensquiz, Lückentext und Zuordnungen | Lernbestand `Y`, Tschechisch `W/S`, vorhandene Quizfragen |
-| 5 | **Denken, Alltag & Inspiration** | Denkfragen, Perspektivwechsel, Dilemmata, Mythoschecks und praktische Impulse | Bibliothekstyp `impulse`, entsprechend klassifizierte Wissensinhalte |
-| 6 | **Eigene Inhalte & Bibliothek** | Persönliche Notizen und gespeicherte Inhalte, die keiner spezielleren Medienkategorie zugeordnet sind | Bibliothekseinträge, insbesondere `note`, `article` und sonstige Typen |
+Alle folgenden Beispiele sind redaktionelle Muster-/Testinhalte. Sie dürfen als nicht persistente Test-Fixtures verwendet werden, aber nicht als echte persönliche Bibliotheks- oder Lerninhalte gespeichert werden.
 
-**Wichtig:** Ein gespeicherter Artikel mit echtem Cover/Bild kann als visuelle Medienkarte erscheinen, bleibt inhaltlich aber der Kategorie „Eigene Inhalte & Bibliothek“ zugeordnet, sofern er nicht gezielt als Wissensbeitrag klassifiziert wird. Kategorie und visuelle Darstellung sind unabhängig.
+## 2. Kategorien und Unterkategorien
 
-## 2. Kartenformate
+### 0 – Wissen & Bildung
 
-### A. Wissens- und Informationskarten
-- **Faktkarte:** kurzer Fakt oder erklärender Text; Standardformat, wenn keine passende Visualisierung oder echte Medienquelle existiert.
-- **Erklärbeitrag:** etwas längere Erklärung mit mehreren Textabschnitten.
-- **Zahlenkarte:** eine zentrale Kennzahl oder Zahl steht im Mittelpunkt.
-- **Grafik / Infografik:** vorhandene Visualisierung, z. B. Zahl, Balken oder Vergleich.
-- **Vergleichskarte:** zwei oder mehr Ansätze, Begriffe oder Sachverhalte werden gegenübergestellt.
-- **Mythoscheck:** verbreitete Aussage wird geprüft und eingeordnet.
+Zweck: Wissen verständlich erklären, Zusammenhänge zeigen und Neugier auslösen.
 
-### B. Bücher- und Literaturkarten
-- **Buchempfehlung:** Titel, Autor, kurze Begründung; Cover nur bei echter Cover-URL.
-- **Buchgedanke:** einzelner Gedanke aus einem Buch oder einer Lektüre.
-- **Zitatkarte:** kurzes Zitat mit Quellen-/Autorenangabe, sofern vorhanden.
-- **Zusammenfassung:** komprimierte Wiedergabe eines Buchs oder Textes.
-- **Leseliste:** kuratierte Liste mehrerer Titel.
-
-### C. Audio- und Podcastkarten
-- **Podcast-Episode:** Episodentitel, Podcastname und vorhandene Metadaten.
-- **Podcast-Reihe:** Vorstellung einer Serie oder eines Podcasts.
-- **Interview:** Gespräch als Audio- oder redaktioneller Inhalt.
-- **Audio-Erklärung:** gesprochene Wissensvermittlung.
-- **Hörimpuls:** kurzer Audioinhalt.
-- **Player-Regel:** Ein echter Player erscheint nur, wenn eine gültige Audiodatei/-quelle vorhanden ist. Ohne Audioquelle bleibt es eine Informations-/Faktkarte; keinen Player simulieren.
-
-### D. Video- und visuelle Medienkarten
-- **Video:** echter Videoinhalt mit Player in der Detailansicht.
-- **Dokumentation:** längerer Film-/Dokumentationsinhalt.
-- **Video-Erklärung:** visuelle Erklärung oder Animation.
-- **Fotostory:** zusammenhängende Bildstrecke mit echten Bildern.
-- **Visueller Vergleich:** grafische Gegenüberstellung.
-- **Medienregel:** Keine Platzhalterbilder oder simulierten Player. Ohne echte Bild-/Videoquelle auf Faktkarte zurückfallen.
-
-### E. Lern- und Interaktionskarten
-- **Studien-Lernkarte:** Frage aufdecken, Antwort lesen, mit „Nochmal“ oder „Gewusst“ bewerten.
-- **Tschechisch-Wortschatz:** Wort-/Übersetzungsfrage; Wort bleibt separat antippbar und öffnet seine Erklärung.
-- **Grammatik-Karte:** bestehende Grammatikfrage oder -übung.
-- **Wissensquiz:** Multiple-Choice-Frage zu bereits gelesenen Wissensinhalten.
-- **Lückentext:** fehlenden Begriff ergänzen.
-- **Zuordnung:** Begriffe und Definitionen/Paarungen verbinden.
-- **Denkfrage:** offene Reflexionsfrage ohne künstliche Bewertung.
-
-**Lernregel:** Bestehende Lernstände, Fälligkeiten, Bewertungslogik und Spaced Repetition bleiben maßgeblich. Feed-Karten dürfen diese Logik nicht duplizieren oder ersetzen.
-
-### F. Denken, Alltag und Inspiration
-- **Denkfrage:** offene Frage zum Reflektieren.
-- **Perspektivwechsel:** Thema aus einer anderen Sicht betrachten.
-- **Dilemma:** Entscheidung zwischen Optionen mit Zielkonflikt.
-- **Mythoscheck:** Annahme prüfen.
-- **Praxiswissen:** konkreter, anwendbarer Tipp oder Impuls.
-
-### G. Eigene Inhalte und Bibliothek
-- **Gespeicherter Artikel:** Titel, Zusammenfassung und Originalquelle.
-- **Gespeichertes Buch:** Bibliothekseintrag mit Autor, Cover und Notizen, soweit vorhanden.
-- **Gespeicherter Podcast / Audio:** Bibliothekseintrag mit echten Audiofunktionen, soweit vorhanden.
-- **Gespeichertes Video:** Bibliothekseintrag mit echter Videoquelle, soweit vorhanden.
-- **Eigene Notiz:** persönlicher Gedanke, Notiz oder Erkenntnis.
-- **Sonstiger Bibliothekseintrag:** Auffangformat für neue oder nicht eindeutig zuordenbare Eintragstypen.
-
-## 3. Zuordnung bestehender Inhalte
-
-Die vorhandenen Daten werden beim Rendern klassifiziert. Bestehende Datensätze sollen für die Feed-Zuordnung nicht umgeschrieben oder dupliziert werden.
-
-| Vorhandener Inhalt / Quelle | Kategorie | Kartenformat / Darstellung |
+| Unterkategorie | Kartenformat | Beispielinhalt |
 |---|---|---|
-| Wissensbeitrag ohne Medien | Wissen & Bildung | Faktkarte oder Erklärbeitrag |
-| Wissensbeitrag mit bestehender Zahl-/Balken-/Vergleichsvisualisierung | Wissen & Bildung | Grafik / Infografik |
-| Wissensbeitrag mit echter Bildquelle | abhängig vom Thema; standardmäßig Wissen & Bildung | Medienkarte |
-| Wissensbeitrag mit echter Audioquelle | Audio & Podcasts | Audio-/Podcastkarte |
-| Wissensbeitrag mit echter Videoquelle | Video & visuelle Medien | Videokarte |
-| Bibliothek `book` | Bücher & Literatur | Buch-/Medienkarte, falls Cover vorhanden |
-| Bibliothek `podcast` oder `audio` | Audio & Podcasts | Audiokarte; Player nur mit echter Quelle |
-| Bibliothek `video` | Video & visuelle Medien | Videokarte; Player nur mit echter Quelle |
-| Bibliothek `impulse` | Denken, Alltag & Inspiration | Impuls-/Faktkarte |
-| Bibliothek `note`, `article` und sonstige Typen | Eigene Inhalte & Bibliothek | Notiz-/Artikel-/Faktkarte |
-| Fällige Studienkarte aus `Y` | Lernen & Wiederholung | Aufdeckkarte |
-| Tschechisch-Wort aus `W/S` | Lernen & Wiederholung | Sprachquiz |
-| Grammatikfrage aus dem bestehenden Tschechisch-System | Lernen & Wiederholung | Grammatik-Karte |
-| Quiz aus gelesenem Wissensbeitrag | Lernen & Wiederholung | Wissensquiz |
+| 0.1 Fakten & Aha-Momente | Faktkarte | **Warum fühlt sich Wasser kälter an, wenn es sich bewegt?** Bewegtes Wasser trägt die erwärmte Grenzschicht an der Haut schneller ab. Dadurch wird Wärme schneller abgeführt und das Wasser fühlt sich kälter an. |
+| 0.2 Wissenschaft & Forschung | Erklärkarte | **Was ist eine Kontrollgruppe?** Eine Kontrollgruppe dient als Vergleich. Sie hilft einzuschätzen, ob eine beobachtete Veränderung tatsächlich mit einer untersuchten Maßnahme zusammenhängt. |
+| 0.3 Zahlen & Daten | Zahlenkarte / Mini-Infografik | **Drei Größen, die nicht dasselbe messen:** Durchschnitt beschreibt den Mittelwert, Median den mittleren sortierten Wert und Spannweite den Abstand zwischen kleinstem und größtem Wert. |
+| 0.4 Zusammenhänge & Systeme | Ablauf- oder Systemgrafik | **Wie entsteht eine Gewohnheit?** Auslöser → Handlung → Konsequenz. Wird die Konsequenz als angenehm oder nützlich erlebt, steigt die Wahrscheinlichkeit, dass die Handlung wiederholt wird. |
+| 0.5 Vergleiche & Einordnung | Vergleichskarte | **Korrelation oder Kausalität?** Korrelation bedeutet, dass zwei Größen gemeinsam variieren. Kausalität bedeutet, dass eine Veränderung die andere hervorruft. Das eine beweist nicht automatisch das andere. |
 
-### Klassifizierungspriorität
+**Weitere passende Formate:** kurze Wissensserie, Begriffserklärung, Mythoscheck, Diagramm, Zeitleiste, Ursache-Wirkung-Karte.
 
-1. **Bestehende Lerninteraktion erkennen:** Studienkarte, Tschechisch, Grammatik und Quiz gehören zu „Lernen & Wiederholung“.
-2. **Bibliothekstyp erkennen:** `book`, `podcast`, `audio`, `video`, `impulse` gezielt zuordnen.
-3. **Echte Medienquelle erkennen:** Audio-/Videoquelle bestimmt das Medienformat. Ein Bild/Cover bestimmt nur dann eine Medienkarte, wenn es tatsächlich vorhanden und gültig ist.
-4. **Thema und Inhalt erkennen:** Buch-/Literaturthemen bzw. Denken/Alltag/Inspiration entsprechend einordnen.
-5. **Fallback:** übrige Wissensbeiträge zu „Wissen & Bildung“, übrige Bibliothekseinträge zu „Eigene Inhalte & Bibliothek“.
+### 1 – Bücher & Literatur
 
-Eine neue Medienquelle darf nicht allein aufgrund eines Textlabels einen Player oder eine Bildfläche erzeugen.
+Zweck: Bücher und Texte vorstellen, zentrale Gedanken vermitteln und Lesen mit anderen Wissensinhalten verbinden.
 
-## 4. Wo neue Kartenformate im Code ergänzt werden
-
-| Aufgabe | Datei / Stelle | Was ändern? |
+| Unterkategorie | Kartenformat | Beispielinhalt |
 |---|---|---|
-| Kategorie oder Kartenformat dokumentieren | Diese Datei: `docs/FEED_CARD_TYPES.md` | Kategorie, Zweck, Datenquelle, Format und Regeln ergänzen |
-| Kategorie-Liste und Testkarten | `lib/feed-intelligence-v1.js` – `categories` und `testContent` | Nur bei einer wirklich neuen Kategorie die Kategorie-Liste erweitern; mindestens fünf passende Testkarten pro Kategorie pflegen |
-| Bestehende Wissensinhalte zuordnen | `lib/feed-intelligence-v1.js` – `categoryForKnowledge()` | Themen-/Medienzuordnung ergänzen |
-| Bibliothekseinträge zuordnen | `lib/feed-intelligence-v1.js` – `categoryForLibrary()` | Neue Bibliothekstypen eindeutig zuordnen |
-| Feed-Elemente erkennen | `lib/feed-intelligence-v1.js` – `classifyNode()` | Neue DOM-Merkmale und Interaktionsarten klassifizieren |
-| Inhaltstyp und Medien erkennen | `lib/start-feed-redesign-v6.js` – `startContentType()` | Regeln für echte Medienquellen und visuelle Formate ergänzen |
-| Karten-Markup erzeugen | `lib/start-feed-redesign-v6.js` – `startKnowledgeCard()`, `startLibraryCard()` oder neue dedizierte Renderfunktion | Semantisches, zugängliches Markup für das neue Format ergänzen |
-| Bibliothekstypen und Eingabefelder | `index.html` – Bibliotheksformular/-filter | Nur wenn neue gespeicherte Datentypen oder Felder benötigt werden |
-| Styling | zentrale Start-Feed-Styles / bestehende Start-Feed-Designmodule | Format an bestehende Tokens, Abstände und Dark Mode anpassen |
-| Offline-Verfügbarkeit | `sw.js` | Neue JavaScript-/CSS-Datei in Cache aufnehmen und Cache-Version erhöhen |
-| Tests | `tests/smoke.test.js` und Browser-Tests | Klassifizierung, Rendern, echte Medienquellen, Tastatur/Touch und Dark Mode testen |
+| 1.1 Buchempfehlungen | Buchkarte | **Thinking in Systems – Donella H. Meadows.** Eine Einführung darin, wie Rückkopplungen, Verzögerungen und Wechselwirkungen komplexe Systeme prägen. Interessant für alle, die nicht nur Einzelprobleme, sondern deren Zusammenhänge verstehen möchten. |
+| 1.2 Kerngedanken aus Büchern | Buchgedanken-Karte | **Nicht nur Ziele, auch Systeme gestalten.** Ein Ziel beschreibt den gewünschten Zustand. Ein System beschreibt die wiederholbaren Handlungen und Bedingungen, die Fortschritt wahrscheinlicher machen. |
+| 1.3 Zitate & Textstellen | Zitatkarte | **„The map is not the territory.“** Eine Beschreibung der Wirklichkeit ist nie die Wirklichkeit selbst. Karten, Modelle und Statistiken helfen bei der Orientierung, lassen aber immer Aspekte weg. *Hinweis: Bei produktiver Nutzung genaue Quelle und Übersetzung prüfen.* |
+| 1.4 Buch- und Textzusammenfassungen | Zusammenfassungskarte | **Schnelles und langsames Denken – Grundidee.** Menschen nutzen sowohl schnelle, intuitive Urteile als auch langsameres, bewusstes Prüfen. Bei komplexen Entscheidungen lohnt es sich, spontane Einschätzungen gezielt zu hinterfragen. |
+| 1.5 Leselisten & Themenpfade | Listenkarte | **Drei Einstiege in systemisches Denken:** 1. *Thinking in Systems* – Systeme verstehen. 2. *The Fifth Discipline* – Lernen in Organisationen. 3. *Systems Thinking for Social Change* – systemisches Denken praktisch anwenden. |
 
-**Keine neue Kategorie nur für ein neues Layout anlegen.** Ein neues Kartenformat wird einer vorhandenen Kategorie zugeordnet, wenn es inhaltlich dort hineinpasst. Eine neue Kategorie ist nur gerechtfertigt, wenn eine eigenständige Inhaltsfamilie mit eigener Quelle und dauerhaftem Zweck entsteht.
+**Weitere passende Formate:** Autor:innenporträt, Kapitelhighlight, Buchvergleich, Lesefortschritt, „Wenn dir dieses Buch gefällt …“.
 
-## 5. Checkliste für jedes neue Kartenformat
+### 2 – Audio & Podcasts
 
-Vor der Implementierung:
+Zweck: Audioinhalte auffindbar machen und zentrale Aussagen aus Episoden in den Feed übertragen.
 
-- [ ] Zweck und primäre Kategorie festgelegt.
-- [ ] Vorhandene Datenquelle und Pflichtfelder benannt.
-- [ ] Verhalten bei fehlenden optionalen Daten definiert.
-- [ ] Festgelegt, ob die Karte passiv, antippbar oder interaktiv ist.
-- [ ] Detailansicht und Zurück-Navigation berücksichtigt.
-- [ ] Keine erfundenen Inhalte, Medien oder Kennzahlen.
-- [ ] Bestehende Lern- und Speicherdaten bleiben unverändert.
+| Unterkategorie | Kartenformat | Beispielinhalt |
+|---|---|---|
+| 2.1 Podcast-Episoden | Episodenkarte | **Wie entstehen gute Gewohnheiten?** Eine Episode über Auslöser, Wiederholung und die Gestaltung der Umgebung. Leitfrage: Welche kleine Veränderung würde den Einstieg in eine gewünschte Handlung erleichtern? |
+| 2.2 Interviews & Gespräche | Interviewkarte | **Gute Fragen statt schneller Antworten.** Ein Gesprächsformat über aktives Zuhören: offene Fragen stellen, Aussagen präzisieren und nach konkreten Beispielen fragen. |
+| 2.3 Audio-Wissen & Erklärungen | Audio-Erklärkarte | **Laktat ist mehr als ein Abfallprodukt.** Laktat entsteht bei der Energiebereitstellung, kann transportiert und in anderen Geweben wieder als Energiequelle genutzt werden. |
+| 2.4 Hörimpulse & kurze Gedanken | Hörimpulskarte | **Eine Minute Perspektivwechsel.** Beschreibe ein aktuelles Problem so, als würdest du es zum ersten Mal hören. Welche Annahme würdest du dann zuerst überprüfen? |
+| 2.5 Podcast-Reihen & Serien | Serienkarte | **Wissenschaft im Alltag.** Eine Themenreihe kann einzelne Episoden zu Psychologie, Sport und Gesellschaft verbinden. Jede Episodenkarte nennt eine konkrete Erkenntnis und verweist auf die vollständige Folge. |
 
-Bei der Implementierung:
+**Weitere passende Formate:** Audiobook-Ausschnitt, Sprachnotiz, Soundstory, Episodenvergleich, „Drei Erkenntnisse aus der Folge“.
 
-- [ ] Klassifizierung in `feed-intelligence-v1.js` ergänzt.
-- [ ] Rendering in `start-feed-redesign-v6.js` ergänzt oder bestehendes Format wiederverwendet.
-- [ ] Styling für Hell- und Dunkelmodus ergänzt.
-- [ ] Touch-Ziele mindestens 44 px und Tastaturbedienung geprüft.
-- [ ] Mindestens fünf Testkarten pro Kategorie bleiben vorhanden; Fixtures werden nicht in Nutzerdaten gespeichert.
-- [ ] Tests für vorhandene Inhalte und neues Format ergänzt.
-- [ ] Service-Worker-Version/Precache bei neuen Assets aktualisiert.
+**Medienregel:** Ein Player wird nur mit einer tatsächlich vorhandenen, gültigen Audiodatei/-quelle gerendert. Ohne Audioquelle erscheint eine normale redaktionelle Vorschau ohne simulierte Wiedergabe.
 
-## 6. Grundregeln für den gesamten Feed
+### 3 – Video & visuelle Medien
 
-- Alle Kategorien und Formate erscheinen in **einem gemeinsamen, vertikalen Start-Feed**.
-- Die Kategorie bestimmt die inhaltliche Einordnung; das Kartenformat bestimmt die Darstellung.
-- Der Feed mischt Inhalte adaptiv. Keine Kategorie erhält einen separaten Feed-Bereich.
-- Wiederholungen und fällige Lernkarten berücksichtigen bestehende Prioritäten.
-- Keine zwei gleichen Kartentypen direkt hintereinander, soweit ausreichend Alternativen vorhanden sind.
+Zweck: Inhalte vermitteln, bei denen Bewegung, Bild, räumliche Darstellung oder visuelle Beobachtung einen echten Mehrwert bieten.
+
+| Unterkategorie | Kartenformat | Beispielinhalt |
+|---|---|---|
+| 3.1 Erklärvideos & Animationen | Videokarte | **Spaced Repetition in 60 Sekunden.** Eine Animation zeigt, wie Wiederholungsabstände mit zunehmender Sicherheit größer werden können und warum aktives Abrufen wichtig ist. |
+| 3.2 Dokumentationen & Reportagen | Dokumentationskarte | **Leben am Fluss.** Eine Reportage begleitet Menschen, deren Alltag, Arbeit und Freizeit eng mit einem Fluss verbunden sind. Im Mittelpunkt stehen Nutzung, Naturraum und Verantwortung. |
+| 3.3 Fotostorys & Bildserien | Fotostory-Karte | **Ein Tag am Trainingsfluss.** Eine Bildfolge erzählt den Ablauf vom Ankommen über Techniktraining bis zur Nachbereitung. Jedes Bild erhält eine kurze, konkrete Bildunterschrift. |
+| 3.4 Visuelle Vergleiche | Vergleichsbild / Split-Karte | **Zwei Wege, ein Ziel.** Eine Gegenüberstellung zeigt zwei Lösungswege für dieselbe Aufgabe. Unter jedem Weg stehen Voraussetzungen, Vorteile und mögliche Nachteile. |
+| 3.5 Bewegungs- & Prozessanalysen | Sequenzkarte / annotiertes Bild | **Bewegung in Phasen verstehen.** Eine Bewegung wird in Vorbereitung, Hauptaktion und Abschluss gegliedert. Markierungen zeigen, worauf bei jeder Phase zu achten ist. |
+
+**Weitere passende Formate:** Karten/Ortsvisualisierung, Vorher-Nachher, Timeline, visuelle Schritt-für-Schritt-Anleitung, Bildessay.
+
+**Medienregel:** Video-Player und Bilder nur mit echten Medienquellen. Ohne gültige Quelle wird auf eine passende Text-/Faktkarte zurückgefallen. Keine leeren Platzhalterflächen.
+
+### 4 – Lernen & Wiederholung
+
+Zweck: Bestehende Lerninhalte in den Feed integrieren, ohne Lernstände oder Spaced-Repetition-Logik zu duplizieren.
+
+| Unterkategorie | Kartenformat | Beispielinhalt |
+|---|---|---|
+| 4.1 Studien-Lernkarten | Aufdeckkarte | **Frage:** Was unterscheidet qualitative von quantitativer Forschung? **Antwort:** Qualitative Forschung untersucht Bedeutungen, Erfahrungen und Prozesse; quantitative Forschung misst Merkmale numerisch und analysiert Muster statistisch. Die Antwort wird erst aktiv aufgedeckt. |
+| 4.2 Tschechisch – Wortschatz | Sprachquiz | **řeka** – Was bedeutet das Wort? **Lösung:** der Fluss. Das tschechische Wort bleibt separat antippbar und öffnet ausschließlich seine Worterklärung. |
+| 4.3 Tschechisch – Grammatik | Grammatik-Karte | **Ergänze den Satz:** „Jdu ___ školy.“ **Lösung:** „do“ – „Jdu do školy“ bedeutet „Ich gehe zur Schule“. Die Karte nutzt die bestehende Grammatik- und Antwortlogik. |
+| 4.4 Wissensquiz & Verständnisfragen | Multiple-Choice-Karte | **Welche Aussage beschreibt eine Rückkopplung?** A: Eine Wirkung beeinflusst später erneut ihre Ursache. B: Zwei Ereignisse treten zufällig gleichzeitig auf. **Richtig:** A. |
+| 4.5 Aktive Übungen | Lückentext / Zuordnung | **Lückentext:** Eine Hypothese ist eine überprüfbare ______. **Lösung:** Annahme. Alternativ Begriffe wie Korrelation, Kausalität und Hypothese ihren Definitionen zuordnen. |
+
+**Weitere passende Formate:** Karteikarte mit Freitext, Reihenfolge-Aufgabe, Mini-Fall, Rechenaufgabe, Fehler finden, Selbst-Erklärung.
+
+**Lernregel:** Fälligkeit, Antwortbewertung, Lernhistorie und Wiederholungsplanung kommen ausschließlich aus dem vorhandenen Lernsystem. Feed-Darstellung darf keine parallele Lernhistorie erzeugen.
+
+### 5 – Denken, Alltag & Inspiration
+
+Zweck: Reflexion, Perspektivwechsel und konkrete Anwendung im Alltag ermöglichen. Diese Karten sind keine Ersatz-Lernkarten und benötigen keine künstlichen richtigen Antworten.
+
+| Unterkategorie | Kartenformat | Beispielinhalt |
+|---|---|---|
+| 5.1 Denkfragen & Reflexion | offene Fragekarte | **Was verdient heute wirklich deine Aufmerksamkeit?** Wenn du nur einer Aufgabe konzentrierte Zeit geben könntest: Welche wäre es – und was müsste dafür warten? |
+| 5.2 Perspektivwechsel | Perspektivkarte | **Betrachte das Problem von außen.** Was würde eine Person bemerken, die deine bisherigen Annahmen nicht kennt? Welche Information würdest du ihr zuerst erklären müssen? |
+| 5.3 Dilemmata & Entscheidungen | Dilemma-Karte | **Sicherheit oder Möglichkeit?** Du kannst einen verlässlichen kleinen Fortschritt wählen oder eine riskantere Chance mit größerem Potenzial. Welche Information brauchst du, um bewusst abzuwägen? |
+| 5.4 Mythen & Denkfehler | Mythoscheck | **„Multitasking spart Zeit.“** Häufiger Aufgabenwechsel verursacht Umstellungsaufwand und kann Fehler begünstigen. Prüfe, ob die Aufgaben wirklich parallel laufen können oder nur schnell gewechselt wird. |
+| 5.5 Praktische Impulse & Routinen | Praxis-Karte | **Mach den Einstieg kleiner.** Formuliere den ersten Schritt einer Aufgabe so konkret, dass du in zwei Minuten beginnen kannst. Danach entscheidest du, ob du weitermachst. |
+
+**Weitere passende Formate:** Journaling-Anstoß, Mini-Challenge, Entscheidungsbaum, Gewohnheitsimpuls, Reflexion nach einem Ereignis.
+
+### 6 – Eigene Inhalte & Bibliothek
+
+Zweck: Gespeicherte und selbst erstellte Inhalte sichtbar machen und wieder in den persönlichen Wissensfluss bringen.
+
+| Unterkategorie | Kartenformat | Beispielinhalt |
+|---|---|---|
+| 6.1 Gespeicherte Artikel | Artikelkarte | **Warum Erholung Teil des Trainings ist.** Eigene Kurznotiz: Anpassung entsteht nicht allein während der Belastung. Der gespeicherte Artikel erklärt, wie Schlaf und Erholung die Verarbeitung eines Trainingsreizes unterstützen. Die Detailansicht führt zur Originalquelle. |
+| 6.2 Gespeicherte Bücher | Bibliotheks-Buchkarte | **Thinking in Systems.** Gespeicherter Eintrag mit Autorin Donella H. Meadows und persönlicher Notiz: „Besonders relevant: Rückkopplungen und unbeabsichtigte Folgen.“ Cover nur anzeigen, wenn im Eintrag vorhanden. |
+| 6.3 Gespeicherte Podcasts & Audios | Audio-Bibliothekskarte | **Episode: Wie Gewohnheiten entstehen.** Eigene Notiz: „Umgebung und Auslöser stärker beachten als Motivation.“ Eine Wiedergabe ist nur möglich, wenn eine echte Audiodatei/-quelle gespeichert ist. |
+| 6.4 Gespeicherte Videos & visuelle Inhalte | Video-Bibliothekskarte | **Technik-Analyse: Paddelschlag.** Gespeicherter Clip mit persönlicher Notiz: „Einstich und Oberkörperrotation vergleichen.“ Video-Player nur mit vorhandener Videodatei/-quelle. |
+| 6.5 Eigene Notizen & Erkenntnisse | Notizkarte | **Eigene Erkenntnis:** „Wenn ich eine Aufgabe nicht beginne, ist der erste Schritt möglicherweise zu unklar.“ Dazu kann eine nächste konkrete Handlung gespeichert werden. |
+
+**Weitere passende Formate:** markierte Textstelle, persönliche Zusammenfassung, gespeicherter Link, Lernsammlung, eigene Frage, Trainings-/Projektreflexion.
+
+## 3. Kompakte Gesamtübersicht
+
+| Kategorie | Unterkategorien |
+|---|---|
+| Wissen & Bildung | Fakten & Aha-Momente; Wissenschaft & Forschung; Zahlen & Daten; Zusammenhänge & Systeme; Vergleiche & Einordnung |
+| Bücher & Literatur | Buchempfehlungen; Kerngedanken aus Büchern; Zitate & Textstellen; Zusammenfassungen; Leselisten & Themenpfade |
+| Audio & Podcasts | Podcast-Episoden; Interviews & Gespräche; Audio-Wissen; Hörimpulse; Podcast-Reihen |
+| Video & visuelle Medien | Erklärvideos; Dokumentationen; Fotostorys; visuelle Vergleiche; Bewegungs- & Prozessanalysen |
+| Lernen & Wiederholung | Studien-Lernkarten; Tschechisch-Wortschatz; Tschechisch-Grammatik; Wissensquiz; aktive Übungen |
+| Denken, Alltag & Inspiration | Denkfragen; Perspektivwechsel; Dilemmata; Mythen & Denkfehler; praktische Impulse |
+| Eigene Inhalte & Bibliothek | gespeicherte Artikel; gespeicherte Bücher; gespeicherte Podcasts/Audios; gespeicherte Videos; eigene Notizen |
+
+Damit sind **7 Kategorien und 35 Unterkategorien** definiert. Jede Unterkategorie besitzt mindestens einen konkreten Karteninhalt als redaktionelle Vorlage.
+
+## 4. Zuordnung bestehender App-Inhalte
+
+Die bestehenden Datensätze werden zur Laufzeit klassifiziert. Sie werden nicht für die Feed-Zuordnung umgeschrieben oder dupliziert.
+
+| Vorhandene Quelle / Datentyp | Kategorie | Unterkategorie / Format |
+|---|---|---|
+| Wissensbestand `C`, allgemeiner Beitrag | Wissen & Bildung | Fakten, Wissenschaft oder Zusammenhänge – je nach Thema |
+| Bestehende Zahl-/Balken-/Vergleichsvisualisierung | Wissen & Bildung | Zahlen & Daten / Grafik |
+| Wissensbeitrag mit echter Audioquelle | Audio & Podcasts | Audio-Wissen oder Podcast-Episode |
+| Wissensbeitrag mit echter Videoquelle | Video & visuelle Medien | Erklärvideo oder Dokumentation |
+| Wissensbeitrag mit echtem Bild | thematisch passende Kategorie | Fotostory/Medienkarte; sonst Faktkarte |
+| Bibliothek `book` | Bücher & Literatur | gespeicherte Bücher |
+| Bibliothek `podcast` oder `audio` | Audio & Podcasts | gespeicherte Podcasts/Audios |
+| Bibliothek `video` | Video & visuelle Medien | gespeicherte Videos |
+| Bibliothek `impulse` | Denken, Alltag & Inspiration | praktische Impulse |
+| Bibliothek `article` | Eigene Inhalte & Bibliothek | gespeicherte Artikel |
+| Bibliothek `note` und sonstige Typen | Eigene Inhalte & Bibliothek | eigene Notizen / sonstige Einträge |
+| Fällige Karte aus `Y` | Lernen & Wiederholung | Studien-Lernkarten |
+| Tschechisch-Wort aus `W/S` | Lernen & Wiederholung | Tschechisch-Wortschatz |
+| Bestehende Grammatikübung | Lernen & Wiederholung | Tschechisch-Grammatik |
+| Quiz zu gelesenem Wissensbeitrag | Lernen & Wiederholung | Wissensquiz |
+
+### Klassifizierungsregeln
+
+1. Bestehende Lerninteraktionen werden zuerst erkannt und Kategorie 4 zugeordnet.
+2. Bibliothekstypen werden gezielt zugeordnet: `book`, `podcast`, `audio`, `video`, `impulse`, `article`, `note`.
+3. Echte Medienquellen bestimmen das Kartenformat, nicht automatisch die inhaltliche Kategorie.
+4. Bei Wissensinhalten entscheiden Thema und Inhalt über die Unterkategorie.
+5. Unklare Wissensbeiträge fallen auf „Wissen & Bildung“, unklare Bibliothekseinträge auf „Eigene Inhalte & Bibliothek“ zurück.
+6. Fehlende Medien führen zu einer Text-/Faktkarte. Es werden keine Player, Cover oder Bilder erfunden.
+
+## 5. Technische Erweiterungsstellen
+
+| Aufgabe | Datei / Funktion | Vorgehen |
+|---|---|---|
+| Kategorien, Unterkategorien und Inhaltsvorlagen | Diese Datei: `docs/FEED_CARD_TYPES.md` | Zuerst Unterkategorie, Zweck, Format und Beispielinhalt ergänzen |
+| Kategorien und Test-Fixtures | `lib/feed-intelligence-v1.js` – `categories`, `testContent` | Kategorie-ID stabil halten; Test-Fixtures den Unterkategorien zuordnen; Inhalte bleiben nicht persistent |
+| Wissensinhalte klassifizieren | `lib/feed-intelligence-v1.js` – `categoryForKnowledge()` | Themen- und Quellenregeln ergänzen |
+| Bibliothek klassifizieren | `lib/feed-intelligence-v1.js` – `categoryForLibrary()` | Neue Bibliothekstypen eindeutig zuordnen |
+| DOM-Karten klassifizieren | `lib/feed-intelligence-v1.js` – `classifyNode()` | Datenattribute und Interaktionsart ergänzen |
+| Medien-/Darstellungstyp bestimmen | `lib/start-feed-redesign-v6.js` – `startContentType()` | Nur valide vorhandene Medienquellen berücksichtigen |
+| Karten rendern | `startKnowledgeCard()`, `startLibraryCard()` oder neue dedizierte Renderer in `lib/start-feed-redesign-v6.js` | Markup, Detailansicht, Tastatur und Touch berücksichtigen |
+| Bibliothekseingabe | `index.html` | Nur bei tatsächlich neuem gespeicherten Datentyp/Feld erweitern |
+| Styling | zentrale Start-Feed-Styles / Designmodule | Bestehende Tokens und Hell-/Dunkelmodus verwenden |
+| Offline | `sw.js` | Neue Assets precachen und Cache-Version erhöhen |
+| Tests | `tests/smoke.test.js` und Browser-Tests | Jede Kategorie/Unterkategorie, Fallbacks, Medien und Interaktionen prüfen |
+
+**Keine neue Kategorie nur für ein neues Layout anlegen.** Neue Formate werden einer vorhandenen Unterkategorie zugeordnet, wenn sie inhaltlich passen. Eine neue Unterkategorie ist sinnvoll, wenn eine eigenständige wiederkehrende Inhaltsfamilie entsteht. Eine neue Hauptkategorie ist die Ausnahme.
+
+## 6. Anforderungen an Testinhalte
+
+- Jede Unterkategorie erhält mindestens einen konkreten Testinhalt; die Beispiele in Abschnitt 2 sind die redaktionelle Grundlage.
+- Test-Fixtures müssen Kategorie-ID und Unterkategorie-ID tragen, damit Klassifizierung und Filter gezielt geprüft werden können.
+- Testinhalte dürfen keine echten Nutzerdaten verändern und nicht in Bibliothek, Lernstand oder Spaced-Repetition-Historie gespeichert werden.
+- Audio-/Videokarten ohne echte Quelle testen nur das Vorschau-/Fallback-Layout; sie dürfen keinen funktionsfähigen Player vortäuschen.
+- Für jede Hauptkategorie sollen mindestens fünf Testkarten vorhanden sein. Zusätzliche Testkarten pro Unterkategorie sind erwünscht, sobald deren Renderer implementiert ist.
+
+## 7. Checkliste für neue Unterkategorien und Kartenformate
+
+- [ ] Kategorie und Unterkategorie eindeutig festgelegt.
+- [ ] Inhaltlicher Zweck und Ziel der Karte beschrieben.
+- [ ] Mindestens ein konkreter, vollständiger Beispielinhalt ergänzt.
+- [ ] Datenquelle und Pflichtfelder benannt.
+- [ ] Format und Interaktion festgelegt.
+- [ ] Verhalten bei fehlenden Medien/Daten definiert.
+- [ ] Klassifizierung und Renderer angepasst.
+- [ ] Styling in Hell- und Dunkelmodus ergänzt.
+- [ ] Tastaturbedienung und Touch-Ziele (mindestens 44 px) geprüft.
+- [ ] Tests ergänzt; Test-Fixtures bleiben außerhalb der Nutzerdaten.
+- [ ] Offline-Cache angepasst, falls neue Assets hinzukommen.
+
+## 8. Grundregeln für den gemeinsamen Feed
+
+- Alle Kategorien und Unterkategorien erscheinen in **einem einzigen vertikalen Start-Feed**.
+- Die Kategorie und Unterkategorie bestimmen die inhaltliche Einordnung; das Kartenformat bestimmt die Darstellung.
+- Der Feed mischt Inhalte adaptiv. Es entstehen keine separaten Feeds pro Kategorie.
+- Fällige Wiederholungen berücksichtigen die bestehende Lernlogik.
+- Gleiche Kartentypen sollen sich nicht direkt wiederholen, soweit ausreichend Alternativen vorhanden sind.
 - Nach etwa zwei bis drei Inhaltskarten kann eine passende Frage eingestreut werden; keine künstlichen Fragen erzeugen.
-- Medien werden nur dargestellt, wenn echte Quellen vorhanden sind.
-- Testkarten bleiben reine Entwicklungs-Fixtures und werden niemals in Bibliothek, Lernstand oder Nutzerspeicher geschrieben.
-- Bestehende Daten, Offline-Fähigkeit, Navigation und Lernlogik haben Vorrang vor neuen Formaten.
+- Nur echte Medienquellen dürfen Player oder Medienflächen aktivieren.
+- Bestehende Daten, Lernlogik, Offline-Fähigkeit und Navigation haben Vorrang vor neuen Formaten.
 
 ---
-**Pflegehinweis:** Bei jeder Erweiterung zuerst diese Reader-Datei aktualisieren. Danach die beschriebenen Klassifizierungs-, Render- und Teststellen anpassen, damit Dokumentation und Implementierung zusammenpassen.
+**Pflegehinweis:** Bei jeder Erweiterung zuerst diese Reader-Datei aktualisieren. Danach Klassifizierung, Rendering, Test-Fixtures und Tests anpassen. Dokumentation und Implementierung müssen dieselben Kategorie- und Unterkategorie-IDs verwenden.
