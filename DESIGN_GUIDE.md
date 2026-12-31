@@ -234,3 +234,13 @@ Fällige Wiederholungen erhalten hohe Priorität, werden aber — außer der ers
 - Testbeiträge sind im Feed als **Testinhalt** gekennzeichnet und dienen ausschließlich zur Prüfung von Layout, Interaktion und Sortierung.
 - Testbeiträge werden nicht in Lernstände, Bibliothek, Lesestatus oder persönliche Datenspeicher geschrieben.
 - Testbeiträge mit Buch-, Podcast- oder Videoformat sind redaktionelle Vorschauen. Ein Player oder Cover erscheint nur, wenn echte Medienressourcen hinterlegt sind.
+
+
+## 13. Tschechisch — vollständiges Sprachlernzentrum
+
+- Tschechisch ist ein eigenständiges Sprachlernzentrum innerhalb des Lernbereichs und bleibt klar vom Studium getrennt.
+- Die Startansicht bündelt den persönlichen Sprachstand, den nächsten konkreten Lernschritt, fällige Wiederholungen, Wortschatz, Grammatik, freies Training, den strukturierten A1–C1-Lernpfad und Kompetenzfortschritt.
+- Der nächste Schritt wird aus dem bestehenden Einstufungsergebnis und den tatsächlich abgeschlossenen Lektionen abgeleitet. Ohne Einstufung wird der Einstufungstest als Einstieg angeboten.
+- Wiederholungen verwenden ausschließlich die vorhandene Spaced-Repetition-Logik. Es werden keine Lernserien, Tagesziele, XP oder Statistiken ohne gespeicherte Datengrundlage erfunden.
+- Unterseiten für Lernpfad, Wortschatz, Grammatik, freies Training, Wiederholung und Fortschritt verwenden dieselben neutralen Oberflächen, Manrope/DM Sans, zurückhaltende violette Akzente und mobile-first Abstände.
+- Alle vorhandenen Inhalte, Einstufungsergebnisse, Wörter, Antworten, Lektionen, Wiederholungszeitpunkte, Lernstände, Offline-Daten und Navigationsziele bleiben erhalten.
