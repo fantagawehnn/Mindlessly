@@ -1842,11 +1842,9 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  const kItems=()=>S.knowledge.items||[];
  const kCard=x=>{
   const link=kSafe(x.url),cover=kSafe(x.cover);
-  const kind=x.type==='book'?'book':x.type==='article'?'article':'impulse';
-  const label=kind==='book'?'BUCH':kind==='article'?'ARTIKEL':'IMPULS';
-  const artwork=cover
-   ? '<div class="library-cover '+kind+'"><img src="'+esc(cover)+'" alt="Cover: '+esc(x.title)+'" loading="lazy"></div>'
-   : '<div class="library-cover '+kind+'"><span>'+label+'</span></div>';
+  const kind=x.type==='book'?'book':x.type==='article'?'article':x.type==='podcast'?'podcast':x.type==='audio'?'audio':x.type==='video'?'video':x.type==='note'?'note':'impulse';
+  const label=({book:'BUCH',article:'ARTIKEL',podcast:'PODCAST',audio:'AUDIO',video:'VIDEO',note:'NOTIZ',impulse:'IMPULS'})[kind];
+  const artwork=cover ? '<div class="library-cover '+kind+'"><img src="'+esc(cover)+'" alt="Cover: '+esc(x.title)+'" loading="lazy"></div>' : '';
   const chapters=Array.isArray(x.chapters)?x.chapters:[];
   const chapterContent=chapters.length
    ? '<div class="library-chapters"><strong>Kapitel</strong>'+chapters.map((chapter,index)=>'<details><summary>Kapitel '+esc(chapter.nr||index+1)+' · '+esc(typeof chapter==='string'?chapter:(chapter.title||'Kapitel'))+'</summary><p>'+esc(typeof chapter==='string'?chapter:(chapter.text||chapter.content||''))+'</p></details>').join('')+'</div>'
@@ -1873,11 +1871,11 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  <div class="hero"><span><b>${books.length}</b>Bücher</span><span><b>${papers.length}</b>Artikel</span><span><b>${items.length}</b>Einträge</span></div>
  <h3>Neuen Inhalt sammeln</h3>
  <form id="kform">
- <label>Art des Inhalts<select id="ktype"><option value="book">Buch</option><option value="article">Wissenschaftlicher Artikel</option></select></label>
+ <label>Art des Inhalts<select id="ktype"><option value="book">Buch</option><option value="article">Artikel</option><option value="podcast">Podcast</option><option value="audio">Audio-Beitrag</option><option value="video">Video</option><option value="impulse">Wissensimpuls</option><option value="note">Eigene Notiz</option></select></label>
  <label>Titel<input id="ktitle" required maxlength="240" placeholder="Titel des Buchs oder Artikels"></label>
  <label>Autor/in<input id="kauthor" maxlength="180" placeholder="Autorinnen und Autoren"></label>
  <label>Jahr<input id="kyear" maxlength="20" placeholder="Erscheinungsjahr"></label>
- <label>Quelle, DOI oder URL<input id="kurl" type="url" placeholder="https://doi.org/..."></label>
+ <label>Quelle oder Originalseite<input id="kurl" type="url" placeholder="https://..."></label><label>Cover-/Bild-URL (optional)<input id="kcover" type="url" placeholder="https://..."></label><label>Audio-Datei-URL (optional)<input id="kaudio" type="url" placeholder="https://..."></label><label>Video-Datei-URL (optional)<input id="kvideo" type="url" placeholder="https://..."></label>
  <label>Zusammenfassung<textarea id="ksummary" rows="3" placeholder="Worum geht es? Nur Inhalte eintragen, die du belegen kannst."></textarea></label>
  <label>Kernaussage / wichtigste Idee<textarea id="kcentral" rows="2"></textarea></label>
  <label>Methodik / Aufbau<textarea id="kmeth" rows="2" placeholder="Bei Artikeln: Studiendesign, Stichprobe und Methode."></textarea></label>
@@ -1887,7 +1885,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  <button type="submit">In Bibliothek speichern</button>
  </form>
  <h3 style="margin-top:28px">Meine Sammlung</h3>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="ksearch" placeholder="Titel, Autor oder Inhalt suchen" aria-label="Wissenssammlung durchsuchen" style="flex:1;min-width:180px"><select id="kfilter" aria-label="Inhaltstyp filtern"><option value="all">Alle Inhalte</option><option value="book">Nur Bücher</option><option value="article">Nur Artikel</option></select></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="ksearch" placeholder="Titel, Autor oder Inhalt suchen" aria-label="Wissenssammlung durchsuchen" style="flex:1;min-width:180px"><select id="kfilter" aria-label="Inhaltstyp filtern"><option value="all">Alle Inhalte</option><option value="book">Bücher</option><option value="article">Artikel</option><option value="podcast">Podcasts</option><option value="audio">Audio</option><option value="video">Videos</option><option value="impulse">Impulse</option><option value="note">Notizen</option></select></div>
  <div id="klist">${items.slice().reverse().map(kCard).join('')||'<p>Noch keine Einträge. Füge oben dein erstes Buch oder deinen ersten Artikel hinzu.</p>'}</div>`;
  }
  views.Wissen=knowledgeView;
@@ -2067,7 +2065,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  const title=val('ktitle');if(!title)return;
  const url=val('kurl');
  if(url&&!kSafe(url)){alert('Bitte eine gültige http- oder https-Quellenadresse eingeben.');return}
- const record={type:val('ktype'),title,author:val('kauthor'),year:val('kyear'),url,summary:val('ksummary'),central:val('kcentral'),method:val('kmeth'),results:val('kresults'),limits:val('klimits'),notes:val('knotes')};
+ const cover=val('kcover'),audioUrl=val('kaudio'),videoUrl=val('kvideo');if([cover,audioUrl,videoUrl].some(value=>value&&!kSafe(value))){alert('Bitte gültige http- oder https-Medienadressen eingeben.');return}const record={type:val('ktype'),title,author:val('kauthor'),year:val('kyear'),url,cover,audioUrl,videoUrl,summary:val('ksummary'),central:val('kcentral'),method:val('kmeth'),results:val('kresults'),limits:val('klimits'),notes:val('knotes')};
  const editing=S.knowledge.editingId;
  if(editing){const idx=S.knowledge.items.findIndex(x=>x.id===editing);if(idx>=0)S.knowledge.items[idx]={...S.knowledge.items[idx],...record};delete S.knowledge.editingId;}
  else S.knowledge.items.push({id:uid(),...record,created:Date.now()});
@@ -2078,7 +2076,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
  if(edit){const x=kItems().find(v=>v.id===edit.dataset.kedit);if(!x)return;
  S.knowledge.editingId=x.id;
  document.getElementById('library-add')?.setAttribute('open','');
- const fields={ktype:x.type,ktitle:x.title,kauthor:x.author,kyear:x.year,kurl:x.url,ksummary:x.summary,kcentral:x.central,kmeth:x.method,kresults:x.results,klimits:x.limits,knotes:x.notes};
+ const fields={ktype:x.type,ktitle:x.title,kauthor:x.author,kyear:x.year,kurl:x.url,kcover:x.cover,kaudio:x.audioUrl,kvideo:x.videoUrl,ksummary:x.summary,kcentral:x.central,kmeth:x.method,kresults:x.results,klimits:x.limits,knotes:x.notes};
  Object.entries(fields).forEach(([id,value])=>{const el=$(id);if(el)el.value=value||''});
  const submit=$('kform')?.querySelector('button[type=submit]');if(submit)submit.textContent='Änderungen speichern';
  $('kform')?.scrollIntoView({behavior:'smooth',block:'start'});return;}
@@ -2730,7 +2728,7 @@ function renderUnifiedLibraryLists(){
  const feedItems=allFeed.filter(c=>{const tags=String(S.tags?.[c.i]||'').split(/[,;#]/).map(x=>x.trim().toLocaleLowerCase()).filter(Boolean);const note=String(S.note[c.i]||'').trim();return(filter==='all'||filter==='feed')&&(!activeLibraryTag||tags.includes(activeLibraryTag))&&(!onlyNotes||!!note)&&[c.h,c.q,c.x,c.e,c.m,c.s,c.k,note,tags.join(' ')].join(' ').toLocaleLowerCase().includes(q)});
  const knowledgeItems=allKnowledge.filter(x=>!activeLibraryTag&&(filter==='all'||filter===x.type)&&(!onlyNotes||!!String(x.notes||'').trim())&&[x.title,x.author,x.summary,x.central,x.method,x.results,x.limits,x.notes,x.sourceLabel].join(' ').toLocaleLowerCase().includes(q));
  if(feedSection){feedSection.hidden=!(filter==='all'||filter==='feed');if(filter==='feed'||q&&feedItems.length)feedSection.open=true;}
- if(knowledgeSection){knowledgeSection.hidden=!(filter==='all'||['book','article','impulse'].includes(filter));if(['book','article','impulse'].includes(filter)||q&&knowledgeItems.length)knowledgeSection.open=true;}
+ if(knowledgeSection){knowledgeSection.hidden=!(filter==='all'||['book','article','podcast','audio','video','impulse','note'].includes(filter));if(['book','article','podcast','audio','video','impulse','note'].includes(filter)||q&&knowledgeItems.length)knowledgeSection.open=true;}
  const empty=$('library-filter-empty');
  const matched=feedItems.length+knowledgeItems.length,total=allFeed.length+allKnowledge.length;
  const searching=!!q||filter!=='all'||onlyNotes||!!activeLibraryTag;
@@ -2759,17 +2757,17 @@ function unifiedLibraryView(){
  const hasFeed=feedCount>0,hasKnowledge=items.length>0;
  return '<div class="library-page">'+
  '<header class="library-hero"><div><span class="library-eyebrow">DEIN PERSÖNLICHES ARCHIV</span><h2>Bibliothek</h2><p>'+((feedCount+items.length)===0?'Gespeicherte Gedanken, Wissen und Quellen an einem Ort.':(feedCount+items.length)+' Einträge · '+feedCount+' Karten · '+books+' Bücher · '+papers+' Artikel')+'</p></div><span class="library-total" aria-label="'+(feedCount+items.length)+' Einträge">'+(feedCount+items.length)+'</span></header>'+
- '<div class="library-tools"><input id="library-search" placeholder="Suchen" aria-label="Bibliothek durchsuchen"><select id="library-filter" aria-label="Bibliothek nach Inhalt filtern"><option value="all">Alle Inhalte</option><option value="feed">Feed-Beiträge</option><option value="book">Bücher ('+books+')</option><option value="article">Artikel ('+papers+')</option><option value="impulse">Impulse ('+impulses+')</option></select></div><div class="library-search-meta"><span id="library-results-summary" role="status" aria-live="polite"></span><label class="library-notes-toggle"><input type="checkbox" id="library-notes-only"> Nur Einträge mit Notizen</label><button type="button" id="library-clear" data-library-clear hidden>Zurücksetzen</button></div><div id="library-topics" class="library-topics" hidden></div>'+
+ '<div class="library-tools"><input id="library-search" placeholder="Suchen" aria-label="Bibliothek durchsuchen"><select id="library-filter" aria-label="Bibliothek nach Inhalt filtern"><option value="all">Alle Inhalte</option><option value="feed">Feed-Beiträge</option><option value="book">Bücher ('+books+')</option><option value="article">Artikel ('+papers+')</option><option value="podcast">Podcasts</option><option value="audio">Audio</option><option value="video">Videos</option><option value="impulse">Impulse ('+impulses+')</option><option value="note">Notizen</option></select></div><div class="library-search-meta"><span id="library-results-summary" role="status" aria-live="polite"></span><label class="library-notes-toggle"><input type="checkbox" id="library-notes-only"> Nur Einträge mit Notizen</label><button type="button" id="library-clear" data-library-clear hidden>Zurücksetzen</button></div><div id="library-topics" class="library-topics" hidden></div>'+
  '<p id="library-filter-empty" class="library-empty library-filter-empty" hidden>Für diesen Filter sind noch keine Einträge vorhanden.</p>'+
  (hasFeed?'<details class="library-section" id="library-feed-section" open><summary>Feed · '+feedCount+'</summary><div class="library-section-body library-entry-list"><div id="library-feed-list"></div></div></details>':'')+
  (hasKnowledge?'<details class="library-section" id="library-knowledge-section" '+(hasFeed?'':'open')+'><summary>Wissen · '+items.length+'</summary><div class="library-section-body"><div id="library-knowledge-list"></div></div></details>':'')+
  (!hasFeed&&!hasKnowledge?'<div class="library-empty">Noch keine Einträge</div>':'')+
  '<details class="library-section library-add" id="library-add"><summary aria-label="Eintrag hinzufügen" title="Eintrag hinzufügen">＋</summary><div class="library-add-form"><form id="kform">'+
- '<label>Art des Inhalts<select id="ktype"><option value="book">Buch</option><option value="article">Wissenschaftlicher Artikel</option><option value="impulse">Wissensimpuls</option></select></label>'+
+ '<label>Art des Inhalts<select id="ktype"><option value="book">Buch</option><option value="article">Artikel</option><option value="podcast">Podcast</option><option value="audio">Audio-Beitrag</option><option value="video">Video</option><option value="impulse">Wissensimpuls</option><option value="note">Eigene Notiz</option></select></label>'+
  '<label>Titel<input id="ktitle" required maxlength="240" placeholder="Titel des Buchs oder Artikels"></label>'+
  '<label>Autor/in<input id="kauthor" maxlength="180" placeholder="Autorinnen und Autoren"></label>'+
  '<label>Jahr<input id="kyear" maxlength="20" placeholder="Erscheinungsjahr"></label>'+
- '<label>Quelle, DOI oder URL<input id="kurl" type="url" placeholder="https://doi.org/..."></label>'+
+ '<label>Quelle oder Originalseite<input id="kurl" type="url" placeholder="https://..."></label><label>Cover-/Bild-URL (optional)<input id="kcover" type="url" placeholder="https://..."></label><label>Audio-Datei-URL (optional)<input id="kaudio" type="url" placeholder="https://..."></label><label>Video-Datei-URL (optional)<input id="kvideo" type="url" placeholder="https://..."></label>'+
  '<label>Kurze Zusammenfassung<textarea id="ksummary" rows="3" placeholder="Worum geht es?"></textarea></label>'+
  '<details class="library-optional-fields"><summary>Weitere Details (optional)</summary><div class="fields">'+
  '<label>Kernaussage<textarea id="kcentral" rows="2"></textarea></label>'+
@@ -2839,4 +2837,4 @@ views.Ich=renderProfileHub;
 
 hd();let initialView='Feed';try{const candidate=decodeURIComponent(location.hash.slice(1));if(views[candidate])initialView=candidate}catch{}show(initialView,{replace:true});
 </script><script src="lib/discover.js"></script><script src="lib/learning-studio.js"></script><script src="lib/learning-process-redesign.js"></script><script src="lib/profile-redesign.js"></script><script src="lib/czech-learning.js"></script><script src="lib/design-evolution-v2.js"></script><script src="lib/experience-design-v3.js"></script>
-<script src="lib/social-knowledge-design-v4.js"></script><script src="lib/start-feed-design-v5.js"></script><script src="lib/start-feed-redesign-v6.js"></script><script src="lib/learning-overview-v6.js"></script><script src="lib/library-visual-v1.js"></script></body></html>
+<script src="lib/social-knowledge-design-v4.js"></script><script src="lib/start-feed-design-v5.js"></script><script src="lib/start-feed-redesign-v6.js"></script><script src="lib/feed-intelligence-v1.js"></script><script src="lib/learning-overview-v6.js"></script><script src="lib/library-visual-v1.js"></script></body></html>
