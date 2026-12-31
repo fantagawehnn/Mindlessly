@@ -337,6 +337,9 @@ test("intelligent Start feed covers seven categories with five ephemeral test po
   assert.doesNotThrow(() => new vm.Script(intelligence, {filename:"lib/feed-intelligence-v1.js"}));
   assert.ok(html.includes('lib/feed-intelligence-v1.js'));
   assert.ok(sw.includes('"lib/feed-intelligence-v1.js"'));
+  for (const type of ["podcast","audio","video","note"]) assert.ok(html.includes('value="'+type+'"'), `Missing Library type: ${type}`);
+  for (const field of ["kcover","kaudio","kvideo"]) assert.ok(html.includes('id="'+field+'"'), `Missing media field: ${field}`);
+  assert.match(html, /cover,audioUrl,videoUrl/);
   assert.match(intelligence, /const categories = \[/);
   assert.match(intelligence, /const testContent = \[/);
   const dataset = intelligence.match(/const testContent = \[([\s\S]*?)\n  \];/);
