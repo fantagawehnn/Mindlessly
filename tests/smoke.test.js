@@ -351,6 +351,9 @@ test("intelligent Start feed covers seven categories with five ephemeral test po
   assert.match(intelligence, /recentCategories/);
   assert.match(intelligence, /recentTypes/);
   assert.match(intelligence, /data-feed-test/);
+  assert.match(intelligence, /new URLSearchParams\(window\.location\.search\)\.get\(\x27feedTest\x27\) === \x271\x27/);
+  assert.match(intelligence, /if\(feedTestMode\)addTestBatch\(stream,5\)/);
+  assert.match(intelligence, /feedTestMode\?addTestBatch\(current,5\):\[\]/);
   assert.match(intelligence, /classifyExisting:classifyNode/);
   assert.match(intelligence, /window\.appendHomeFeedBatch = function/);
 });
