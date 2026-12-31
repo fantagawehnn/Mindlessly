@@ -363,6 +363,10 @@ test("intelligent Start feed covers seven categories with five ephemeral test po
   assert.match(intelligence, /group === 'sport'/);
   assert.match(intelligence, /const type=item\?\.k\|\|item\?\.t\|\|/);
   assert.match(intelligence, /group === 'bucher' \|\| group === 'buch'/);
+  assert.match(intelligence, /group === 'sport' \|\| group === 'management'/);
+  assert.doesNotMatch(intelligence, /family === 5 \|\|/);
+  assert.match(intelligence, /primaryCategoryId:item\?\.primaryCategoryId\|\|primaryCategoryFor/);
+
   assert.match(intelligence, /dataset\.feedPrimaryCategory/);
   assert.match(intelligence, /dataset\.feedTopicTags/);
   for (const id of ["wissensfakten","buecher","magazine-artikel","sportwissen","tschechisch","quizfragen","lernimpulse"]) assert.ok(intelligence.includes("'"+id+"'"), "Missing primary content category: "+id);
