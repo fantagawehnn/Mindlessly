@@ -361,6 +361,7 @@ test("intelligent Start feed covers seven categories with five ephemeral test po
   assert.match(intelligence, /S\.tags\?\.\[id\]/);
   assert.match(intelligence, /new Set\(tags\)/);
   assert.match(intelligence, /group === 'sport'/);
+  assert.match(intelligence, /const type=item\?\.k\|\|item\?\.t\|\|/);
   assert.match(intelligence, /group === 'bucher' \|\| group === 'buch'/);
   assert.match(intelligence, /dataset\.feedPrimaryCategory/);
   assert.match(intelligence, /dataset\.feedTopicTags/);
