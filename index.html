@@ -1186,12 +1186,14 @@ if(t==='art')return`<svg class="ill" viewBox="0 0 400 200" aria-hidden="true"><c
 return t==='myth'?'<div class="big">Mythos?</div>':''}
 function card(c){const poolText=[c.q,c.x,c.e].join(' '),poolWords=[...new Set([...poolText.matchAll(/\{(.+?)\}/g)].map(m=>m[1]).filter(w=>W[w]))],poolNow=Date.now(),poolRank=w=>{const s=S.w[w],box=s?.box||0;if(!s)return 5;if(Number.isFinite(s.due)&&s.due<=poolNow)return 9+Math.min(4,(poolNow-s.due)/DAY);return Math.max(0,3-box)*1.5},u={used:0,words:new Set(),pool:new Set(poolWords.sort((a,b)=>poolRank(b)-poolRank(a)).slice(0,Math.max(1,Math.min(3,Number(S.cz)||2))))},i=c.i,t=(V[i]||['art','edit','story'][i%3]).split('~')[0],secs=Math.min(45,Math.max(20,Math.round((String(c.q||'')+String(c.x||'')+String(c.e||'')+String(c.m||'')).split(' ').length/2.5)));const q=cz(c.q,u),x=cz(c.x,u),e=cz(c.e,u),known=[...(String(c.x||'')+String(c.e||'')).matchAll(/\{(.+?)\}/g)].map(r=>r[1]).find(w=>S.w[w]?.box>=3);const rel=C.filter(o=>o.t===c.t&&o.i!==i).sort(()=>Math.random()-.5).slice(0,2);return`<section data-c="${esc(i)}" data-topic="${esc(c.t)}" style="${COL[T.indexOf(c.t)]||''}"><div class="cover ${t}"><img class="feed-photo" data-feed-image data-image-query="${esc(c.h+" "+c.t)}" alt="" aria-hidden="true" loading="lazy"><small class="feed-image-credit" hidden></small>${visual(i)}<span class="feed-topic-label">${esc(c.t)}</span><h2>${esc(c.h)}</h2></div><div class="body"><p class="lead">${q}</p><p>${x}</p><p>${e}</p>${known&&W[known]?`<p class="cs" lang="cs">${esc(W[known].s)}</p>`:''}<div class="actions">${[['like','Gefällt mir'],['save','Speichern'],['share','Teilen']].map(([a,l])=>`<button data-a="${a}" aria-label="${l}" title="${l}" class="${S[a]?.[i]?'on':''}">${ic(a)}</button>`).join('')}<button data-a="more" aria-label="Mehr erfahren" title="Mehr erfahren">Mehr entdecken</button></div><div class="more" hidden><p>${cz(c.m,u)}</p>${c.ai?`<small>${esc(c.s)}</small>`:`<small>Quelle: <a target="_blank" rel="noopener" href="https://scholar.google.com/scholar?q=${encodeURIComponent(String(c.s||''))}">${esc(c.s)}</a></small>`}<p>${rel.map(o=>`<button data-open="${esc(o.i)}">${esc(o.h)}</button>`).join('')}</p>${[['quiz','Quiz'],['mark','Interessiert mich'],['less','Weniger davon'],['no','Karte ausblenden']].map(([a,l])=>`<button data-a="${a}">${l}</button>`).join('')}</div></div></section>`}
 function quiz(c){const o=[...(Array.isArray(c.a)?c.a:[])].sort(()=>Math.random()-.5);return`<section data-q="${esc(c.i)}"><small>Kurz nachgefragt</small><h2>${esc(c.f)}</h2>${o.map(v=>`<button style="display:block;width:100%;text-align:left" data-ans="${v===c.a[0]?1:0}">${esc(v)}</button>`).join('')}<p class="fb"></p></section>`}
-function wquiz(){const due=Object.keys(S.w).filter(w=>S.w[w].due<=Date.now()&&W[w]);if(!due.length)return'';const w=due[0],o=[W[w].d,...Object.values(W).map(x=>x.d).filter(d=>d!==W[w].d).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);return`<section data-wq="${esc(w)}"><small>Tschechisch wiederholen</small><h2>Was heißt „${esc(w)}“?</h2>${o.map(v=>`<button data-ans="${v===W[w].d?1:0}">${esc(v)}</button>`).join('')}<p class="fb"></p></section>`}
+function isCzechWordDue(w,now=Date.now()){const s=S.w[w];return !!W[w]&&(!Number.isFinite(s?.due)||s.due<=now)}
+let wordQuestionsInFeed=new Set();
+function wquiz(){const now=Date.now(),due=Object.keys(S.w).filter(w=>isCzechWordDue(w,now)&&!wordQuestionsInFeed.has(w)).sort((a,b)=>((S.w[a].due||0)-(S.w[b].due||0))||((S.w[a].box||0)-(S.w[b].box||0))||((S.w[b].wrong||0)-(S.w[a].wrong||0)));if(!due.length)return'';const w=due[0];wordQuestionsInFeed.add(w);const o=[W[w].d,...Object.values(W).map(x=>x.d).filter(d=>d&&d!==W[w].d).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);return`<section data-wq="${esc(w)}"><small>Tschechisch wiederholen</small><h2>Was heißt „${esc(w)}“?</h2>${o.map(v=>`<button data-ans="${v===W[w].d?1:0}">${esc(v)}</button>`).join('')}<p class="fb"></p></section>`}
 function order(){const score=c=>(S.weight[c.t]??1)*2+Object.keys(S.like).filter(i=>C[i]?.t===c.t).length*.3-(S.read[c.i]?4:0)+Math.random()*3;
 let l=C.filter(c=>!S.no[c.i]&&S.weight[c.t]!==0).map(c=>[score(c),c]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]),r=[],last;
 while(l.length){let k=l.findIndex(c=>c.t!==last);const c=l.splice(k<0?0:k,1)[0];r.push(c);last=c.t}return r}
 let obs,extra=false;
-function feed(start){roll();m.className='feed';const left=extra?99:S.goal-S.n;
+function feed(start){roll();wordQuestionsInFeed=new Set();m.className='feed';const left=extra?99:S.goal-S.n;
 const done=`<section><h2>Tagesziel geschafft 🎉</h2><p>Gut gemacht. Dein Kopf darf jetzt Pause haben.</p><button data-a="extra">Freiwillig weiterlesen</button></section>`;
 if(left<=0&&start==null){m.innerHTML=done;return}
 let list=order();if(start!=null)list=[C[start],...list.filter(c=>c.i!=start)];// Start bleibt ein durchgehender Feed; das Tagesziel stoppt das Lesen nicht.
@@ -1204,7 +1206,7 @@ const list=a=>a.map(c=>`<p><button data-open="${esc(c.i)}">${esc(c.h)}</button><
 const views={Feed:()=>feed(),
 Entdecken:()=>`<h2>Entdecken</h2><input id="find" placeholder="Suchen" aria-label="Suchen">${T.map(t=>`<label style="display:block">${t} <select data-wt="${t}">${[[0,'aus'],[0.3,'seltener'],[1,'normal'],[2,'oft']].map(([v,l])=>`<option value="${v}" ${(S.weight[t]??1)==v?'selected':''}>${l}</option>`).join('')}</select></label>`).join('')}<div id="res">${list(C)}</div>`,
 Gemerkt:()=>`<h2>Gespeichert</h2>`+T.map(t=>{const a=C.filter(c=>c.t===t&&S.save[c.i]);return a.length?`<h3>${t}</h3>`+list(a):''}).join('')||list([]),
-Čeština:()=>{const k=Object.keys(S.w);return`<h2>Dein Wortschatz</h2><p>${k.length} gesammelt, ${k.filter(w=>S.w[w].box>=3).length} sicher, ${k.filter(w=>S.w[w].due<=Date.now()).length} fällig</p>${wquiz().replace('<section','<div').replace('</section>','</div>')}${Object.keys(W).map(w=>`<button class="${S.w[w]?'on':''}" data-w="${esc(w)}">${esc(w)}</button>`).join('')}`},
+Čeština:()=>{const k=Object.keys(S.w);return`<h2>Dein Wortschatz</h2><p>${k.length} gesammelt, ${k.filter(w=>S.w[w].box>=3).length} sicher, ${k.filter(w=>isCzechWordDue(w)).length} fällig</p>${wquiz().replace('<section','<div').replace('</section>','</div>')}${Object.keys(W).map(w=>`<button class="${S.w[w]?'on':''}" data-w="${esc(w)}">${esc(w)}</button>`).join('')}`},
 Ich:()=>{const sel=(k,o)=>`<select data-set="${k}">${o.map(([v,l])=>`<option value="${v}" ${S[k]==v?'selected':''}>${l}</option>`).join('')}</select>`,r=Object.keys(S.read);
 return`<h2>Mein Wissen</h2><div class="hero"><span><b>${level()}</b>Level</span><span><b>${S.pts}</b>Punkte</span><span><b>${streak()}</b>Tage Serie</span></div><p>${r.length} Karten gelesen, ${S.right} von ${S.asked} Quizfragen richtig.</p>${bars(r)}<p>Tagesziel ${sel('goal',[[5,5],[10,10],[15,15],[20,20]])}</p><p>Tschechisch ${sel('cz',[[1,'sanft'],[2,'mittel'],[3,'viel']])}</p><p>Quiz ${sel('quiz',[[0,'aus'],[6,'selten'],[4,'normal'],[2,'oft']])}</p><p>Darstellung ${sel('theme',[['','System'],['light','hell'],['dark','dunkel']])}</p><small>Deine Daten bleiben nur in diesem Browser.</small>`}};
 let activeView='Feed';const viewScroll={};
@@ -2116,7 +2118,7 @@ document.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.d
 if(d.w){const o=W[d.w];S.w[d.w]??={box:0,due:Date.now()+DAY};$('pop').innerHTML=`<b>${esc(d.w)}</b> = ${esc(o.d)}<small>Sprich: ${esc(o.a)}</small><p>${esc(o.s)}</p><button data-say="${esc(d.w)}. ${esc(o.s)}">Anhören</button><button data-x="1">Schließen</button>`;positionWordPopup(b);save()}
 else if(d.say)say(d.say);else if(d.x){$('pop').hidden=true;$('pop').classList.remove('word-pop','knowledge-pop');}
 else if(d.open){show('Feed');feed(+d.open)}
-else if(d.ans){const ok=d.ans==='1',w=sec.dataset?.wq,store=w?S.w:S.q,id=w||sec.dataset.q,old=store[id]?.box||0,box=ok?Math.min(4,old+1):0;store[id]={box,due:Date.now()+IV[box]*DAY};S.asked++;if(ok){S.right++;S.pts+=10}
+else if(d.ans){const ok=d.ans==='1',w=sec.dataset?.wq,store=w?S.w:S.q,id=w||sec.dataset.q,previous=store[id]||{},old=previous.box||0,box=ok?Math.min(4,old+1):0,now=Date.now();store[id]=w?{...previous,box,due:now+(ok?IV[box]*DAY:15*60*1000),lastReviewedAt:now,wrong:(previous.wrong||0)+(ok?0:1),correct:(previous.correct||0)+(ok?1:0)}:{...previous,box,due:now+IV[box]*DAY};S.asked++;if(ok){S.right++;S.pts+=10}
 sec.querySelectorAll('[data-ans]').forEach(x=>{x.disabled=true;if(x.dataset.ans==='1')x.classList.add('on')});sec.querySelector('.fb').textContent=(ok?'Richtig. ':'Noch nicht. Richtig ist die markierte Antwort. ')+(w?W[w].s:C[id].x.replace(/\{(.+?)\}/g,(_,k)=>W[k].d));save();refreshCzechProgress()}
 else if(d.a==='extra'){extra=true;feed()}
 else if(d.a){const i=sec.dataset.c;if(d.a==='share'){const t=C[i].h+': '+plain(C[i].x),f=()=>{$('pop').innerHTML='<small>Text markieren und kopieren</small><textarea rows="4" readonly></textarea><button data-x="1">Schließen</button>';$('pop').querySelector('textarea').value=t;$('pop').hidden=false};navigator.share?navigator.share({text:t}).catch(f):f();return}if(d.a==='less'){S.weight[C[i].t]=0.3;b.classList.add('on');save();return}if(d.a==='more')sec.querySelector('.more').hidden^=1;else if(d.a==='quiz'){if(!sec.nextElementSibling?.matches(`[data-q="${i}"]`))sec.insertAdjacentHTML('afterend',quiz(C[i]));sec.nextElementSibling.scrollIntoView({behavior:'smooth'})}
@@ -2170,7 +2172,7 @@ function czechBridge(){
 }
 function dashboard(){
  roll();
- const dueWords=Object.keys(S.w).filter(w=>W[w]&&S.w[w].due<=Date.now()).length;
+ const dueWords=Object.keys(S.w).filter(w=>isCzechWordDue(w)).length;
  const dueStudy=Y.cards.filter(c=>c.ok&&Y.st[c.id]?.due<=Date.now()).length;
  const saved=C.filter(c=>S.save[c.i]).length;
  const read=Object.keys(S.read).length;
@@ -2194,7 +2196,7 @@ function dashboard(){
  '<p class="muted-note">Deine persönlichen Inhalte und Fortschritte bleiben lokal auf diesem Gerät gespeichert.</p></div>';
 }
 const oldCzechView=views['Čeština'];
-views['Čeština']=()=>'<div class="dash-card" style="margin-bottom:18px"><small>SPRACHLERNEN</small><h3>Tschechisch Schritt für Schritt</h3><p>Wortschatz aufbauen, Grammatik verstehen und Wörter aktiv abrufen.</p><div class="collection-stats"><div><b>'+Object.keys(S.w).length+'</b><small>Wörter gesammelt</small></div><div><b>'+Object.keys(S.w).filter(w=>S.w[w].box>=3).length+'</b><small>Relativ sicher</small></div><div><b>'+Object.keys(S.w).filter(w=>S.w[w].due<=Date.now()).length+'</b><small>Wiederholen</small></div></div></div>'+oldCzechView();
+views['Čeština']=()=>'<div class="dash-card" style="margin-bottom:18px"><small>SPRACHLERNEN</small><h3>Tschechisch Schritt für Schritt</h3><p>Wortschatz aufbauen, Grammatik verstehen und Wörter aktiv abrufen.</p><div class="collection-stats"><div><b>'+Object.keys(S.w).length+'</b><small>Wörter gesammelt</small></div><div><b>'+Object.keys(S.w).filter(w=>S.w[w].box>=3).length+'</b><small>Relativ sicher</small></div><div><b>'+Object.keys(S.w).filter(w=>isCzechWordDue(w)).length+'</b><small>Wiederholen</small></div></div></div>'+oldCzechView();
 const oldStudyView=views.Studium;
 views.Studium=()=>{const html='<div class="dash-card" style="margin-bottom:18px"><small>AKTIVES LERNEN</small><h3>Deine Lernprojekte</h3><p>Arbeite mit deinen Unterlagen, prüfe dein Wissen und erkenne offene Wissenslücken.</p><div class="collection-stats"><div><b>'+Y.projects.length+'</b><small>Projekte</small></div><div><b>'+Y.cards.filter(c=>c.ok).length+'</b><small>Aktive Karten</small></div><div><b>'+Y.cards.filter(c=>c.ok&&Y.st[c.id]?.due<=Date.now()).length+'</b><small>Fällig</small></div></div></div>'+oldStudyView();return html.replace(/<aside class="czech-bridge">[\s\S]*?<\/aside>/g,'')};
 const oldSavedView=views.Gemerkt;
@@ -2541,7 +2543,7 @@ hd=function(){
 const homeRecommendationSession=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
 dashboard=function(){
  roll();
- const dueWords=Object.keys(S.w).filter(w=>W[w]&&S.w[w].due<=Date.now()).length;
+ const dueWords=Object.keys(S.w).filter(w=>isCzechWordDue(w)).length;
  const savedCards=C.filter(c=>S.save[c.i]).length;
  const savedKnowledge=kItems().length;
  const read=Object.keys(S.read).length;
@@ -2674,6 +2676,7 @@ document.addEventListener('click',e=>{
 /* ---- Lernen / Tschechisch: kompakter Lern-Hub mit aufklappbaren Inhalten ---- */
 const renderCzechLegacy=views.Čeština;
 function renderCzechLearningHub(){
+ wordQuestionsInFeed=new Set();
  const legacy=renderCzechLegacy();
  const ownMarker='<h3 style="margin-top:24px">Eigene Wörter hinzufügen</h3>';
  const grammarMarker='<h3 style="margin-top:28px">Grammatik trainieren</h3>';
@@ -2685,7 +2688,7 @@ function renderCzechLearningHub(){
  const ownWords=ownMarker+(grammarParts[0]||'');
  const grammarTheory=practiceParts[0]||'';
  const grammarPractice=practiceMarker+(practiceParts[1]||'');
- const due=Object.keys(S.w).filter(w=>S.w[w].due<=Date.now()&&W[w]).length;
+ const due=Object.keys(S.w).filter(w=>isCzechWordDue(w)).length;
  const total=Object.keys(W).length;
  const grammarAnswers=Object.values({...S.czGrammar?.answers,...S.czMixed?.answers});
  const grammarTotal=czGrammarQuestions.length;
@@ -2708,7 +2711,7 @@ function refreshCzechProgress(){
  const panel=document.querySelector('.cz-hub-progress');if(!panel)return;
  const total=Object.keys(W).length;
  const known=Object.keys(S.w).filter(w=>(S.w[w].box||0)>=3).length;
- const due=Object.keys(S.w).filter(w=>W[w]&&S.w[w].due<=Date.now()).length;
+ const due=Object.keys(S.w).filter(w=>isCzechWordDue(w)).length;
  const practiced=Object.keys(S.w).filter(w=>W[w]&&(S.w[w].box||0)>0).length;
  const answers=Object.values({...S.czGrammar?.answers,...S.czMixed?.answers});
  const right=answers.filter(answer=>answer?.ok).length;
