@@ -490,32 +490,32 @@
   "content": [
     {
       "id": "c-t01",
-      "title": "Grundlagen & Entwicklung der Leadership-Forschung",
+      "title": "Foundations & Development of Leadership Research",
       "topicId": "t01",
-      "orientation": "Hier entsteht das Vokabular für das ganze Modul. Die Arbeitsdefinition ist sehr wahrscheinlich prüfungsrelevant.",
+      "orientation": "This unit establishes the vocabulary used throughout the module. The working definition is highly likely to be relevant to the exam.",
       "sections": [
         {
-          "heading": "Arbeitsdefinition",
-          "body": "Leadership is a process whereby an individual influences a group of individuals to achieve a common goal.\n• Process: Austausch zwischen Leader und Followern\n• Influence: wie Leader auf Follower wirken\n• Group: Führung findet in Gruppen verschiedener Größe statt\n• Common Goal: Leader und Follower verfolgen ein gemeinsames Ziel"
+          "heading": "Working Definition",
+          "body": "Leadership is a process whereby an individual influences a group of individuals to achieve a common goal.\n• Process: interaction between leaders and followers\n• Influence: how leaders affect followers\n• Group: leadership takes place in groups of different sizes\n• Common Goal: leaders and followers pursue a shared goal"
         },
         {
-          "heading": "Entwicklung der Forschung",
-          "body": "1. Trait Approach (um 1900, „Great Man“, erneutes Interesse 1980er/2000er): angeborene Eigenschaften, leaderzentriert\n2. Behavior Approach (1930er): was Leader tun\n3. Situational Approach (1960er): kein universeller Weg, die Situation bestimmt\n4. Relational Approach (1990er): Beziehung zwischen Leader, Followern und Situation\n5. „New“ Leadership (Mitte 1980er): Vision, Charisma, transformationale Führung\n6. Emerging Approaches (2000–heute): Authentic, Spiritual, Servant\nDie Reihenfolge folgt den Folien. Die Jahreszahlen überschneiden sich (New Leadership Mitte 1980er, Relational 1990er)."
+          "heading": "Development of Leadership Research",
+          "body": "1. Trait Approach (around 1900, “Great Man”; renewed interest in the 1980s/2000s): innate characteristics, leader-centred\n2. Behavior Approach (1930s): what leaders do\n3. Situational Approach (1960s): there is no universal best way; the situation determines the approach\n4. Relational Approach (1990s): relationships between leaders, followers and the situation\n5. “New” Leadership (mid-1980s): vision, charisma and transformational leadership\n6. Emerging Approaches (2000–present): Authentic, Spiritual and Servant Leadership\nThe sequence follows the lecture slides. The dates overlap (New Leadership in the mid-1980s, Relational Approach in the 1990s)."
         },
         {
-          "heading": "Sechs Aspekte",
-          "body": "Trait: unterscheidende, angeborene Eigenschaft. Ability: Kapazität zu führen, entwickelbar durch Erfahrung. Skill: entwickelte Kompetenz, eine Aufgabe wirksam zu erfüllen. Behavior: was Leader beobachtbar tun. Relationship: Kommunikation und Interaktion mit Followern. Influence Process: Einflussnahme auf Follower."
+          "heading": "Six Aspects",
+          "body": "Trait: a distinguishing, innate characteristic. Ability: the capacity to lead, which can develop through experience. Skill: a developed competence to perform a task effectively. Behavior: what leaders observably do. Relationship: communication and interaction with followers. Influence Process: the process of influencing followers."
         }
       ],
       "keyPoints": [
-        "Leadership = Prozess + Einfluss + Gruppe + gemeinsames Ziel",
-        "Die Forschung bewegt sich vom Leader allein zu Leader, Followern und Situation"
+        "Leadership = process + influence + group + common goal",
+        "Research has shifted from focusing on the leader alone to considering leaders, followers and the situation."
       ],
       "examples": [
-        "Eine Projektleiterin stimmt ihr Team auf einen gemeinsamen Eventtermin ein: Prozess, Einfluss, Gruppe und Ziel sind erkennbar."
+        "A project manager aligns the team around a shared event date: process, influence, group and goal are all present."
       ],
       "misconceptions": [
-        "Ability und Skill werden verwechselt: Ability ist die Kapazität, Skill die entwickelte Kompetenz."
+        "Ability and Skill are often confused: Ability is the capacity to lead; Skill is a developed competence."
       ],
       "objectiveIds": [
         "lo-t01-1",
@@ -525,64 +525,64 @@
       "sourceRefs": [
         "src-expl"
       ],
-      "summary": "Leadership wird im Kurs als Prozess verstanden, in dem eine Person eine Gruppe durch Einfluss zu einem gemeinsamen Ziel führt. Die Forschung entwickelte sich von angeborenen Eigenschaften über Verhalten und Situationen hin zu Beziehungen und neueren Führungsansätzen.",
+      "summary": "The course defines leadership as a process in which one person influences a group to achieve a common goal. Research has developed from innate traits to behavior and situations, and then to relationships and newer leadership approaches.",
       "takeaways": [
-        "Die Kursdefinition enthält vier Elemente: Process, Influence, Group und Common Goal.",
-        "Trait beschreibt eine relativ stabile Eigenschaft; Ability und Skill können entwickelt werden.",
-        "Die sechs Forschungslinien unterscheiden sich vor allem darin, worauf sie den Fokus legen."
+        "The course definition contains four elements: Process, Influence, Group and Common Goal.",
+        "Trait describes a relatively stable characteristic; Ability and Skill can be developed.",
+        "The six research perspectives differ mainly in what they focus on."
       ],
       "learningObjectives": [
         {
           "id": "lo-t01-1",
-          "text": "Die Arbeitsdefinition wiedergeben und ihre vier Elemente erklären"
+          "text": "Recall the working definition and explain its four elements"
         },
         {
           "id": "lo-t01-2",
-          "text": "Die Entwicklungsphasen der Forschung zeitlich ordnen"
+          "text": "Put the stages in the development of leadership research in chronological order"
         },
         {
           "id": "lo-t01-3",
-          "text": "Aspekte von Leadership (Trait, Ability, Skill, Behavior, Relationship, Process) unterscheiden"
+          "text": "Distinguish the aspects of Leadership (Trait, Ability, Skill, Behavior, Relationship, Process)"
         }
       ]
     },
     {
       "id": "c-t02",
-      "title": "Formen, Macht & Abgrenzungen",
+      "title": "Forms of Leadership, Power & Key Distinctions",
       "topicId": "t02",
-      "orientation": "Wer führt, woher kommt der Einfluss und was ist keine Führung?",
+      "orientation": "Who leads, where does influence come from, and what does not count as leadership?",
       "sections": [
         {
           "heading": "Trait vs. Process",
-          "body": "Trait-Perspektive: Führung liegt IN wenigen Menschen (born leaders). Process-Perspektive: Führung entsteht in der Interaktion und ist lernbar (made leaders)."
+          "body": "Trait perspective: leadership resides IN a small number of people (born leaders). Process perspective: leadership emerges through interaction and can be learned (made leaders)."
         },
         {
           "heading": "Assigned vs. Emergent",
-          "body": "Assigned: Führung durch eine Position (Teamleiter, Manager, Abteilungsleiter). Emergent: andere nehmen jemanden als einflussreichstes Mitglied wahr, unabhängig vom Titel. Entsteht mit der Zeit durch Kommunikation und Verhalten, z. B. verbale Beteiligung und Informiertsein."
+          "body": "Assigned: leadership based on a formal position (team leader, manager, department head). Emergent: others perceive someone as the most influential member, regardless of title. It develops over time through communication and behavior, e.g. verbal participation and being well-informed."
         },
         {
-          "heading": "Sechs Machtbasen (French & Raven)",
-          "body": "Power ist die Fähigkeit oder das Potenzial, Überzeugungen, Einstellungen oder Handlungen zu beeinflussen.\n• Referent: Identifikation und Sympathie (beliebte Lehrerin)\n• Expert: wahrgenommene Kompetenz (kundiger Reiseführer)\n• Legitimate: Status oder formale Amtsautorität (Richter)\n• Reward: Belohnungen vergeben (Vorgesetzte mit Prämien)\n• Coercive: bestrafen können (Coach setzt Spieler auf die Bank)\n• Information: Wissen, das andere brauchen (Chef kennt neue Beförderungskriterien)\nPosition Power: Legitimate, Reward, Coercive, Information. Personal Power: Referent, Expert."
+          "heading": "Six Bases of Power (French & Raven)",
+          "body": "Power is the ability or potential to influence beliefs, attitudes or actions.\n• Referent: identification and likeability (a popular teacher)\n• Expert: perceived competence (a knowledgeable tour guide)\n• Legitimate: status or formal authority (a judge)\n• Reward: ability to provide rewards (a manager who grants bonuses)\n• Coercive: ability to punish (a coach benches a player)\n• Information: knowledge others need (a manager knows the new promotion criteria)\nPosition Power: Legitimate, Reward, Coercive, Information. Personal Power: Referent, Expert."
         },
         {
-          "heading": "Coercion und Management",
-          "body": "Coercion bedeutet, andere gegen ihren Willen zu beeinflussen. Sie dient nur den Zielen des Leaders und widerspricht der Arbeitsdefinition.\nManagement erzeugt Ordnung und Konsistenz (Planen/Budgetieren, Organisieren/Besetzen, Kontrollieren/Probleme lösen). Leadership erzeugt Veränderung und Bewegung (Richtung geben, Menschen ausrichten, motivieren und inspirieren). Formal verschieden, praktisch mehr ähnlich als unterschiedlich."
+          "heading": "Coercion and Management",
+          "body": "Coercion means influencing others against their will. It serves only the leader’s goals and contradicts the course working definition.\nManagement creates order and consistency (planning/budgeting, organizing/staffing, controlling/problem-solving). Leadership creates change and movement (setting direction, aligning people, motivating and inspiring). They are formally different but, in practice, more similar than different."
         },
         {
-          "heading": "Universelle Attribute (GLOBE)",
-          "body": "Führung ist kulturabhängig, einige Attribute gelten dennoch als universell. GLOBE = Global Leadership and Organizational Behavior Effectiveness.\nPositiv u. a.: trustworthy, just, honest, foresighted, plans ahead, encouraging, positive, dynamic, motivator, builds confidence, dependable, intelligent, decisive, effective bargainer, win-win problem solver, communicative, informed, administratively skilled, coordinator, team builder, excellence oriented.\nNegativ: loner, asocial, noncooperative, irritable, nonexplicit, egocentric, ruthless, dictatorial."
+          "heading": "Universal Attributes (GLOBE)",
+          "body": "Leadership is culture-dependent, but some attributes are considered universal. GLOBE = Global Leadership and Organizational Behavior Effectiveness.\nPositive attributes include: trustworthy, just, honest, foresighted, plans ahead, encouraging, positive, dynamic, motivator, builds confidence, dependable, intelligent, decisive, effective bargainer, win-win problem solver, communicative, informed, administratively skilled, coordinator, team builder, excellence oriented.\nNegative attributes include: loner, asocial, noncooperative, irritable, nonexplicit, egocentric, ruthless, dictatorial."
         }
       ],
       "keyPoints": [
-        "Position Power kommt aus der Stelle, Personal Power aus der Person",
-        "Coercive Leadership passt nicht zur Kursdefinition"
+        "Position Power comes from the position; Personal Power comes from the person.",
+        "Coercive Leadership does not fit the course definition."
       ],
       "examples": [
-        "Die erfahrene Athletin ohne Kapitänsamt, auf die alle hören, ist ein Emergent Leader mit Personal Power."
+        "An experienced athlete without a captaincy who everyone listens to is an Emergent Leader with Personal Power."
       ],
       "misconceptions": [
-        "Information Power gehört laut Folientabelle zur Position Power, nicht zur Personal Power.",
-        "Assigned Leader sind nicht automatisch die tatsächlich einflussreichsten."
+        "According to the lecture table, Information Power belongs to Position Power, not Personal Power.",
+        "Assigned Leaders are not automatically the most influential people in practice."
       ],
       "objectiveIds": [
         "lo-t02-1",
@@ -593,64 +593,64 @@
       "sourceRefs": [
         "src-expl"
       ],
-      "summary": "Führung kann über Eigenschaften oder Interaktion erklärt werden und formal zugewiesen oder informell entstehen. French und Raven unterscheiden sechs Machtbasen; wichtig ist außerdem die Abgrenzung von konstruktivem Einfluss und coercion.",
+      "summary": "Leadership can be explained through traits or interaction and can be formally assigned or emerge informally. French and Raven distinguish six bases of power; it is also important to distinguish constructive influence from coercion.",
       "takeaways": [
-        "Assigned Leadership beruht auf einer Position; Emergent Leadership auf wahrgenommenem Einfluss.",
-        "Referent und Expert Power sind Personal Power; Legitimate, Reward, Coercive und Information Power sind Position Power.",
-        "Coercion dient den Zielen des Leaders und widerspricht dem gemeinsamen Ziel der Kursdefinition."
+        "Assigned Leadership is based on a position; Emergent Leadership is based on perceived influence.",
+        "Referent and Expert Power are Personal Power; Legitimate, Reward, Coercive and Information Power are Position Power.",
+        "Coercion serves the leader’s goals and contradicts the shared goal in the course definition."
       ],
       "learningObjectives": [
         {
           "id": "lo-t02-1",
-          "text": "Assigned und Emergent sowie Trait und Process Leadership abgrenzen"
+          "text": "Distinguish Assigned and Emergent as well as Trait and Process Leadership"
         },
         {
           "id": "lo-t02-2",
-          "text": "Die sechs Machtbasen erklären und Position/Personal Power zuordnen"
+          "text": "Explain the six bases of power and classify them as Position/Personal Power"
         },
         {
           "id": "lo-t02-3",
-          "text": "Leadership von Management und Coercion abgrenzen"
+          "text": "Distinguish Leadership from Management and Coercion"
         },
         {
           "id": "lo-t02-4",
-          "text": "Universelle positive und negative Führungsattribute nennen"
+          "text": "Name universal positive and negative leadership attributes"
         }
       ]
     },
     {
       "id": "c-t03",
-      "title": "Führungsphilosophie & Führungsstile",
+      "title": "Leadership Philosophy & Leadership Styles",
       "topicId": "t03",
-      "orientation": "Die Philosophie ist die innere Annahme über Menschen, der Stil das sichtbare Verhalten.",
+      "orientation": "A philosophy is an underlying assumption about people; a style is the visible behavior.",
       "sections": [
         {
-          "heading": "Führungsphilosophie",
-          "body": "Persönlicher Zugang zu Führung, gegründet auf Einstellungen zur Natur des Menschen, zur Arbeit und auf die eigene kulturelle Sicht. Sie prägt Interaktionen, Beziehungen, Macht und Aktivitäten."
+          "heading": "Leadership Philosophy",
+          "body": "A personal approach to leadership based on beliefs about human nature, work and one's own cultural perspective. It shapes interactions, relationships, power and activities."
         },
         {
-          "heading": "McGregor: Theory X und Y",
-          "body": "Douglas McGregor (MIT Sloan, The Human Side of Enterprise, 1960).\nTheory X: Menschen mögen Arbeit nicht und meiden sie; müssen gelenkt und kontrolliert werden; wollen Sicherheit statt Verantwortung. Folge: kontrollieren, anweisen, drohen oder überreden.\nTheory Y: Arbeit ist so natürlich wie Spiel; bei Commitment zeigen Menschen Verantwortung und Selbstkontrolle; im richtigen Umfeld suchen sie Verantwortung. Folge: Anforderungen definieren, ermutigen, Selbstmotivation vertrauen, keine regelmäßige Abhängigkeit von Belohnung und Strafe.\nTheory Z (Ouchi) ist laut Folien NICHT prüfungsrelevant."
+          "heading": "McGregor: Theory X and Y",
+          "body": "Douglas McGregor (MIT Sloan, The Human Side of Enterprise, 1960).\nTheory X: people dislike work and avoid it; they need to be directed and controlled; they prefer security over responsibility. Consequence: control, instruct, threaten or persuade.\nTheory Y: work is as natural as play; when committed, people show responsibility and self-control; in the right environment, they seek responsibility. Consequence: define expectations, encourage people, trust their self-motivation and avoid regular dependence on rewards and punishment.\nAccording to the slides, Theory Z (Ouchi) is NOT relevant to the exam."
         },
         {
-          "heading": "Drei Stile",
-          "body": "Authoritarian: Leader kontrolliert und gibt die Richtung vor, Einwegkommunikation; nah an Theory X. Plus: effizient, schnell, klare Standards. Minus: Abhängigkeit, Unterwürfigkeit, weniger Kreativität, langfristig Unzufriedenheit.\nDemocratic: Follower gelten als fähig, gemeinsame Entscheidungen, Zweiwegkommunikation; nah an Theory Y. Plus: Zufriedenheit, Motivation, Teamgeist, Kreativität. Minus: mehr Zeit und Einsatz, langsamer.\nLaissez-Faire: hands-off, „Non-Leadership“, Arbeitsprozess wird weder gesetzt noch bewertet; weder X noch Y. Meist negativ (Orientierungslosigkeit, Frust, geringe Motivation). Bei bewusstem Einsatz und passender Konstellation möglich (Skunk Works, Lockheed Martin)."
+          "heading": "Three Leadership Styles",
+          "body": "Authoritarian: the leader controls and sets the direction, with one-way communication; closely related to Theory X. Advantages: efficient, fast, clear standards. Disadvantages: dependency, submissiveness, less creativity and long-term dissatisfaction.\nDemocratic: followers are considered capable; decisions are shared and communication is two-way; closely related to Theory Y. Advantages: satisfaction, motivation, team spirit and creativity. Disadvantages: requires more time and effort and is slower.\nLaissez-Faire: hands-off, “Non-Leadership”; the work process is neither set nor evaluated; related to neither X nor Y. Usually negative (lack of direction, frustration, low motivation). It can work when used deliberately in a suitable context (Skunk Works, Lockheed Martin)."
         },
         {
-          "heading": "Zusammenhang",
-          "body": "Die Philosophie (Annahmen) prägt den bevorzugten Stil (Verhalten). Stile schließen sich nicht aus, keiner ist universell. Leader haben einen dominanten Stil und können je nach Situation wechseln."
+          "heading": "Relationship Between Philosophy and Style",
+          "body": "A philosophy (assumptions) shapes the preferred style (behavior). Styles are not mutually exclusive, and none is universally best. Leaders have a dominant style but can switch depending on the situation."
         }
       ],
       "keyPoints": [
-        "X → eher authoritarian; Y → eher democratic",
-        "Kein Stil ist immer der beste"
+        "Theory X → more likely authoritarian; Theory Y → more likely democratic",
+        "No leadership style is always best."
       ],
       "examples": [
-        "Ein Trainer, der jede Übung vorschreibt und Abweichungen bestraft, handelt authoritarian mit Theory-X-Annahmen."
+        "A coach who prescribes every exercise and punishes deviations acts in an authoritarian way based on Theory X assumptions."
       ],
       "misconceptions": [
-        "Laissez-Faire ist nicht „Theory Y in extrem“.",
-        "Authoritarian ist nicht immer schlecht."
+        "Laissez-Faire is not “extreme Theory Y”.",
+        "Authoritarian leadership is not always bad."
       ],
       "objectiveIds": [
         "lo-t03-1",
@@ -660,24 +660,24 @@
       "sourceRefs": [
         "src-phil"
       ],
-      "summary": "Eine Führungsphilosophie beschreibt die Annahmen eines Leaders über Menschen und Arbeit. McGregors Theory X und Y prägen den bevorzugten Stil; Authoritarian, Democratic und Laissez-Faire unterscheiden sich in Kontrolle, Beteiligung und Kommunikation.",
+      "summary": "A leadership philosophy describes a leader’s assumptions about people and work. McGregor’s Theory X and Y shape preferred styles; Authoritarian, Democratic and Laissez-Faire differ in control, participation and communication.",
       "takeaways": [
-        "Theory X nimmt Kontrollbedarf an; Theory Y vertraut auf Verantwortung und Selbststeuerung.",
-        "Authoritarian ähnelt Theory X; Democratic ähnelt Theory Y; Laissez-Faire ist von beiden verschieden.",
-        "Kein Stil ist universell am besten; adaptive Leader wechseln je nach Situation."
+        "Theory X assumes people need control; Theory Y trusts responsibility and self-direction.",
+        "Authoritarian is similar to Theory X; Democratic is similar to Theory Y; Laissez-Faire differs from both.",
+        "No style is universally best; adaptive leaders change their approach depending on the situation."
       ],
       "learningObjectives": [
         {
           "id": "lo-t03-1",
-          "text": "Theory X und Theory Y erklären"
+          "text": "Explain Theory X and Theory Y"
         },
         {
           "id": "lo-t03-2",
-          "text": "Die drei Führungsstile mit Vor- und Nachteilen beschreiben"
+          "text": "Describe the three leadership styles, including their advantages and disadvantages"
         },
         {
           "id": "lo-t03-3",
-          "text": "Zusammenhang zwischen Philosophie und Stil erklären"
+          "text": "Explain the relationship between leadership philosophy and leadership style"
         }
       ]
     },
@@ -685,34 +685,39 @@
       "id": "c-t04",
       "title": "Trait Approach",
       "topicId": "t04",
-      "orientation": "Einer der ersten systematischen Versuche, Führung zu erforschen: Was zeichnet Führende aus?",
+      "orientation": "One of the first systematic attempts to study leadership: what distinguishes leaders?",
       "sections": [
         {
-          "heading": "Konzept",
-          "body": "Fokus ausschließlich auf dem Leader und seinen angeborenen Eigenschaften („Great Man“-Theorien). Traits sind fix (Intelligenz, Größe) oder schwer veränderbar (Extraversion, emotionale Stabilität). Leader werden geboren, nicht gemacht."
+          "heading": "Concept",
+          "body": "Focuses exclusively on the leader and their innate characteristics (“Great Man” theories). Traits are fixed (intelligence, height) or difficult to change (extraversion, emotional stability). Leaders are born, not made."
         },
         {
-          "heading": "Fünf Haupteigenschaften",
-          "body": "• Intelligence: verbale, perzeptive und schlussfolgernde Fähigkeiten, Problemlösen\n• Self-Confidence: Sicherheit über eigene Kompetenzen, Selbstwert, Glaube an die eigene Wirkung\n• Determination: Wille, die Aufgabe zu erledigen; Initiative, Ausdauer, Drive, ggf. Dominanz\n• Integrity: Ehrlichkeit, Vertrauenswürdigkeit, Charakter\n• Sociability: Suche nach guten Beziehungen; freundlich, offen, taktvoll, diplomatisch"
+          "heading": "Five Major Traits",
+          "body": "• Intelligence: verbal, perceptual and reasoning abilities; problem-solving\n• Self-Confidence: confidence in one's own abilities, self-esteem and belief in one's impact\n• Determination: the drive to complete a task; initiative, persistence, drive and, where relevant, dominance\n• Integrity: honesty, trustworthiness and character\n• Sociability: seeking good relationships; being friendly, outgoing, tactful and diplomatic"
         },
         {
-          "heading": "Big Five, EI, neues Interesse",
-          "body": "Positiv mit Führungswirksamkeit verbunden: Extraversion, Conscientiousness, Openness, niedriger Neuroticism. Agreeableness nur schwach. EI wird als Teil des Trait-Ansatzes diskutiert. Neuere Potenzialmodelle: Curiosity, Insight, Engagement, Determination; Auswahl soll mehr als aktuelle Leistung berücksichtigen."
+          "heading": "Big Five, EI and Renewed Interest",
+          "body": "Positively associated with leadership effectiveness: Extraversion, Conscientiousness, Openness and low Neuroticism. Agreeableness has only a weak association. EI is discussed as part of the Trait Approach. Newer potential models include Curiosity, Insight, Engagement and Determination; selection should consider more than current performance."
         },
         {
-          "heading": "Bewertung",
-          "body": "Stärken: verständlich, große Forschungsbasis, betont den Leader im Führungsprozess, Ausgangspunkt für Profile.\nSchwächen: kein Konsens über die Traits, Situation fehlt, Ergebnisse werden nicht betrachtet, für Training wenig geeignet.\nAnwendung: Talentidentifikation, Auswahlkriterien, Selbsteinschätzung."
+          "heading": "Leadership Potential & Development (Egon Zehnder)",
+          "body": "The HBR material distinguishes current competence from development potential. Four potential traits are Curiosity, Insight, Engagement and Determination. They help predict how leaders may develop. Eight key Leadership Competencies are Results Orientation, Strategic Orientation, Collaboration & Influence, Team Leadership, Developing Organizational Capabilities, Change Leadership, Market Understanding and Inclusiveness. Organizations should first identify the competencies critical for a role, then assess potential and current competence separately, create a Growth Map and provide suitable development opportunities (e.g. job rotation, stretch assignments, coaching and targeted support). Curiosity correlates with all eight competencies; Insight especially with Strategic Orientation and Market Understanding; Determination with Results Orientation and Change Leadership; Engagement with Team Leadership, Collaboration & Influence and Developing Organizational Capabilities."
+        },
+        {
+          "heading": "Evaluation",
+          "body": "Strengths: easy to understand, extensive research base, emphasizes the leader in the leadership process and provides a starting point for profiles.\nWeaknesses: no consensus on the traits, ignores the situation and outcomes, and offers limited guidance for training.\nApplications: talent identification, selection criteria and self-assessment."
         }
       ],
       "keyPoints": [
-        "Merkhilfe: Intelligence, Self-Confidence, Determination, Integrity, Sociability",
-        "Es gibt keine universelle, endgültige Trait-Liste"
+        "Mnemonic: Intelligence, Self-Confidence, Determination, Integrity, Sociability",
+        "There is no definitive, universally valid list of traits.",
+        "Potential is not the same as current performance: Curiosity, Insight, Engagement and Determination help assess future development."
       ],
       "examples": [
-        "A Remarkable Turnaround: Carol Baines zeigt Determination (führt trotz Krebstherapie weiter), Sociability und Integrity."
+        "A Remarkable Turnaround: Carol Baines demonstrates Determination (continues leading despite cancer treatment), Sociability and Integrity."
       ],
       "misconceptions": [
-        "Die fünf Haupteigenschaften sind nicht die Big Five."
+        "The five major traits are not the Big Five."
       ],
       "objectiveIds": [
         "lo-t04-1",
@@ -722,24 +727,25 @@
       "sourceRefs": [
         "src-trait"
       ],
-      "summary": "Der Trait Approach fragt, welche relativ stabilen Eigenschaften erfolgreiche Leader kennzeichnen. Die fünf zentralen Traits und die Big Five helfen bei Beschreibung und Auswahl, liefern aber keine universell gültige Erfolgsgarantie.",
+      "summary": "The Trait Approach asks which relatively stable characteristics distinguish successful leaders. The five central traits and the Big Five help describe and select leaders but do not provide a universally valid guarantee of success.",
       "takeaways": [
-        "Die fünf Traits sind Intelligence, Self-Confidence, Determination, Integrity und Sociability.",
-        "Big Five: Extraversion, Conscientiousness, Openness, Agreeableness und Neuroticism.",
-        "Der Ansatz hilft bei Auswahl und Reflexion, vernachlässigt aber Situation und Entwicklung."
+        "The five traits are Intelligence, Self-Confidence, Determination, Integrity and Sociability.",
+        "Big Five: Extraversion, Conscientiousness, Openness, Agreeableness and Neuroticism.",
+        "The approach helps with selection and reflection but neglects the situation and development.",
+        "The HBR model links four potential traits to eight role-dependent Leadership Competencies and targeted development assignments."
       ],
       "learningObjectives": [
         {
           "id": "lo-t04-1",
-          "text": "Grundkonzept und fünf Haupteigenschaften erklären"
+          "text": "Explain the core concept and five major traits"
         },
         {
           "id": "lo-t04-2",
-          "text": "Big Five und ihren Bezug zu Leadership einordnen"
+          "text": "Explain the Big Five and their relationship to leadership"
         },
         {
           "id": "lo-t04-3",
-          "text": "Stärken, Schwächen und Anwendung bewerten"
+          "text": "Evaluate strengths, limitations and practical applications"
         }
       ]
     },
@@ -9229,32 +9235,32 @@
   "lessons": [
     {
       "id": "c-t01",
-      "title": "Grundlagen & Entwicklung der Leadership-Forschung",
+      "title": "Foundations & Development of Leadership Research",
       "topicId": "t01",
-      "orientation": "Hier entsteht das Vokabular für das ganze Modul. Die Arbeitsdefinition ist sehr wahrscheinlich prüfungsrelevant.",
+      "orientation": "This unit establishes the vocabulary used throughout the module. The working definition is highly likely to be relevant to the exam.",
       "sections": [
         {
-          "heading": "Arbeitsdefinition",
-          "body": "Leadership is a process whereby an individual influences a group of individuals to achieve a common goal.\n• Process: Austausch zwischen Leader und Followern\n• Influence: wie Leader auf Follower wirken\n• Group: Führung findet in Gruppen verschiedener Größe statt\n• Common Goal: Leader und Follower verfolgen ein gemeinsames Ziel"
+          "heading": "Working Definition",
+          "body": "Leadership is a process whereby an individual influences a group of individuals to achieve a common goal.\n• Process: interaction between leaders and followers\n• Influence: how leaders affect followers\n• Group: leadership takes place in groups of different sizes\n• Common Goal: leaders and followers pursue a shared goal"
         },
         {
-          "heading": "Entwicklung der Forschung",
-          "body": "1. Trait Approach (um 1900, „Great Man“, erneutes Interesse 1980er/2000er): angeborene Eigenschaften, leaderzentriert\n2. Behavior Approach (1930er): was Leader tun\n3. Situational Approach (1960er): kein universeller Weg, die Situation bestimmt\n4. Relational Approach (1990er): Beziehung zwischen Leader, Followern und Situation\n5. „New“ Leadership (Mitte 1980er): Vision, Charisma, transformationale Führung\n6. Emerging Approaches (2000–heute): Authentic, Spiritual, Servant\nDie Reihenfolge folgt den Folien. Die Jahreszahlen überschneiden sich (New Leadership Mitte 1980er, Relational 1990er)."
+          "heading": "Development of Leadership Research",
+          "body": "1. Trait Approach (around 1900, “Great Man”; renewed interest in the 1980s/2000s): innate characteristics, leader-centred\n2. Behavior Approach (1930s): what leaders do\n3. Situational Approach (1960s): there is no universal best way; the situation determines the approach\n4. Relational Approach (1990s): relationships between leaders, followers and the situation\n5. “New” Leadership (mid-1980s): vision, charisma and transformational leadership\n6. Emerging Approaches (2000–present): Authentic, Spiritual and Servant Leadership\nThe sequence follows the lecture slides. The dates overlap (New Leadership in the mid-1980s, Relational Approach in the 1990s)."
         },
         {
-          "heading": "Sechs Aspekte",
-          "body": "Trait: unterscheidende, angeborene Eigenschaft. Ability: Kapazität zu führen, entwickelbar durch Erfahrung. Skill: entwickelte Kompetenz, eine Aufgabe wirksam zu erfüllen. Behavior: was Leader beobachtbar tun. Relationship: Kommunikation und Interaktion mit Followern. Influence Process: Einflussnahme auf Follower."
+          "heading": "Six Aspects",
+          "body": "Trait: a distinguishing, innate characteristic. Ability: the capacity to lead, which can develop through experience. Skill: a developed competence to perform a task effectively. Behavior: what leaders observably do. Relationship: communication and interaction with followers. Influence Process: the process of influencing followers."
         }
       ],
       "keyPoints": [
-        "Leadership = Prozess + Einfluss + Gruppe + gemeinsames Ziel",
-        "Die Forschung bewegt sich vom Leader allein zu Leader, Followern und Situation"
+        "Leadership = process + influence + group + common goal",
+        "Research has shifted from focusing on the leader alone to considering leaders, followers and the situation."
       ],
       "examples": [
-        "Eine Projektleiterin stimmt ihr Team auf einen gemeinsamen Eventtermin ein: Prozess, Einfluss, Gruppe und Ziel sind erkennbar."
+        "A project manager aligns the team around a shared event date: process, influence, group and goal are all present."
       ],
       "misconceptions": [
-        "Ability und Skill werden verwechselt: Ability ist die Kapazität, Skill die entwickelte Kompetenz."
+        "Ability and Skill are often confused: Ability is the capacity to lead; Skill is a developed competence."
       ],
       "objectiveIds": [
         "lo-t01-1",
@@ -9264,64 +9270,64 @@
       "sourceRefs": [
         "src-expl"
       ],
-      "summary": "Leadership wird im Kurs als Prozess verstanden, in dem eine Person eine Gruppe durch Einfluss zu einem gemeinsamen Ziel führt. Die Forschung entwickelte sich von angeborenen Eigenschaften über Verhalten und Situationen hin zu Beziehungen und neueren Führungsansätzen.",
+      "summary": "The course defines leadership as a process in which one person influences a group to achieve a common goal. Research has developed from innate traits to behavior and situations, and then to relationships and newer leadership approaches.",
       "takeaways": [
-        "Die Kursdefinition enthält vier Elemente: Process, Influence, Group und Common Goal.",
-        "Trait beschreibt eine relativ stabile Eigenschaft; Ability und Skill können entwickelt werden.",
-        "Die sechs Forschungslinien unterscheiden sich vor allem darin, worauf sie den Fokus legen."
+        "The course definition contains four elements: Process, Influence, Group and Common Goal.",
+        "Trait describes a relatively stable characteristic; Ability and Skill can be developed.",
+        "The six research perspectives differ mainly in what they focus on."
       ],
       "learningObjectives": [
         {
           "id": "lo-t01-1",
-          "text": "Die Arbeitsdefinition wiedergeben und ihre vier Elemente erklären"
+          "text": "Recall the working definition and explain its four elements"
         },
         {
           "id": "lo-t01-2",
-          "text": "Die Entwicklungsphasen der Forschung zeitlich ordnen"
+          "text": "Put the stages in the development of leadership research in chronological order"
         },
         {
           "id": "lo-t01-3",
-          "text": "Aspekte von Leadership (Trait, Ability, Skill, Behavior, Relationship, Process) unterscheiden"
+          "text": "Distinguish the aspects of Leadership (Trait, Ability, Skill, Behavior, Relationship, Process)"
         }
       ]
     },
     {
       "id": "c-t02",
-      "title": "Formen, Macht & Abgrenzungen",
+      "title": "Forms of Leadership, Power & Key Distinctions",
       "topicId": "t02",
-      "orientation": "Wer führt, woher kommt der Einfluss und was ist keine Führung?",
+      "orientation": "Who leads, where does influence come from, and what does not count as leadership?",
       "sections": [
         {
           "heading": "Trait vs. Process",
-          "body": "Trait-Perspektive: Führung liegt IN wenigen Menschen (born leaders). Process-Perspektive: Führung entsteht in der Interaktion und ist lernbar (made leaders)."
+          "body": "Trait perspective: leadership resides IN a small number of people (born leaders). Process perspective: leadership emerges through interaction and can be learned (made leaders)."
         },
         {
           "heading": "Assigned vs. Emergent",
-          "body": "Assigned: Führung durch eine Position (Teamleiter, Manager, Abteilungsleiter). Emergent: andere nehmen jemanden als einflussreichstes Mitglied wahr, unabhängig vom Titel. Entsteht mit der Zeit durch Kommunikation und Verhalten, z. B. verbale Beteiligung und Informiertsein."
+          "body": "Assigned: leadership based on a formal position (team leader, manager, department head). Emergent: others perceive someone as the most influential member, regardless of title. It develops over time through communication and behavior, e.g. verbal participation and being well-informed."
         },
         {
-          "heading": "Sechs Machtbasen (French & Raven)",
-          "body": "Power ist die Fähigkeit oder das Potenzial, Überzeugungen, Einstellungen oder Handlungen zu beeinflussen.\n• Referent: Identifikation und Sympathie (beliebte Lehrerin)\n• Expert: wahrgenommene Kompetenz (kundiger Reiseführer)\n• Legitimate: Status oder formale Amtsautorität (Richter)\n• Reward: Belohnungen vergeben (Vorgesetzte mit Prämien)\n• Coercive: bestrafen können (Coach setzt Spieler auf die Bank)\n• Information: Wissen, das andere brauchen (Chef kennt neue Beförderungskriterien)\nPosition Power: Legitimate, Reward, Coercive, Information. Personal Power: Referent, Expert."
+          "heading": "Six Bases of Power (French & Raven)",
+          "body": "Power is the ability or potential to influence beliefs, attitudes or actions.\n• Referent: identification and likeability (a popular teacher)\n• Expert: perceived competence (a knowledgeable tour guide)\n• Legitimate: status or formal authority (a judge)\n• Reward: ability to provide rewards (a manager who grants bonuses)\n• Coercive: ability to punish (a coach benches a player)\n• Information: knowledge others need (a manager knows the new promotion criteria)\nPosition Power: Legitimate, Reward, Coercive, Information. Personal Power: Referent, Expert."
         },
         {
-          "heading": "Coercion und Management",
-          "body": "Coercion bedeutet, andere gegen ihren Willen zu beeinflussen. Sie dient nur den Zielen des Leaders und widerspricht der Arbeitsdefinition.\nManagement erzeugt Ordnung und Konsistenz (Planen/Budgetieren, Organisieren/Besetzen, Kontrollieren/Probleme lösen). Leadership erzeugt Veränderung und Bewegung (Richtung geben, Menschen ausrichten, motivieren und inspirieren). Formal verschieden, praktisch mehr ähnlich als unterschiedlich."
+          "heading": "Coercion and Management",
+          "body": "Coercion means influencing others against their will. It serves only the leader’s goals and contradicts the course working definition.\nManagement creates order and consistency (planning/budgeting, organizing/staffing, controlling/problem-solving). Leadership creates change and movement (setting direction, aligning people, motivating and inspiring). They are formally different but, in practice, more similar than different."
         },
         {
-          "heading": "Universelle Attribute (GLOBE)",
-          "body": "Führung ist kulturabhängig, einige Attribute gelten dennoch als universell. GLOBE = Global Leadership and Organizational Behavior Effectiveness.\nPositiv u. a.: trustworthy, just, honest, foresighted, plans ahead, encouraging, positive, dynamic, motivator, builds confidence, dependable, intelligent, decisive, effective bargainer, win-win problem solver, communicative, informed, administratively skilled, coordinator, team builder, excellence oriented.\nNegativ: loner, asocial, noncooperative, irritable, nonexplicit, egocentric, ruthless, dictatorial."
+          "heading": "Universal Attributes (GLOBE)",
+          "body": "Leadership is culture-dependent, but some attributes are considered universal. GLOBE = Global Leadership and Organizational Behavior Effectiveness.\nPositive attributes include: trustworthy, just, honest, foresighted, plans ahead, encouraging, positive, dynamic, motivator, builds confidence, dependable, intelligent, decisive, effective bargainer, win-win problem solver, communicative, informed, administratively skilled, coordinator, team builder, excellence oriented.\nNegative attributes include: loner, asocial, noncooperative, irritable, nonexplicit, egocentric, ruthless, dictatorial."
         }
       ],
       "keyPoints": [
-        "Position Power kommt aus der Stelle, Personal Power aus der Person",
-        "Coercive Leadership passt nicht zur Kursdefinition"
+        "Position Power comes from the position; Personal Power comes from the person.",
+        "Coercive Leadership does not fit the course definition."
       ],
       "examples": [
-        "Die erfahrene Athletin ohne Kapitänsamt, auf die alle hören, ist ein Emergent Leader mit Personal Power."
+        "An experienced athlete without a captaincy who everyone listens to is an Emergent Leader with Personal Power."
       ],
       "misconceptions": [
-        "Information Power gehört laut Folientabelle zur Position Power, nicht zur Personal Power.",
-        "Assigned Leader sind nicht automatisch die tatsächlich einflussreichsten."
+        "According to the lecture table, Information Power belongs to Position Power, not Personal Power.",
+        "Assigned Leaders are not automatically the most influential people in practice."
       ],
       "objectiveIds": [
         "lo-t02-1",
@@ -9332,64 +9338,64 @@
       "sourceRefs": [
         "src-expl"
       ],
-      "summary": "Führung kann über Eigenschaften oder Interaktion erklärt werden und formal zugewiesen oder informell entstehen. French und Raven unterscheiden sechs Machtbasen; wichtig ist außerdem die Abgrenzung von konstruktivem Einfluss und coercion.",
+      "summary": "Leadership can be explained through traits or interaction and can be formally assigned or emerge informally. French and Raven distinguish six bases of power; it is also important to distinguish constructive influence from coercion.",
       "takeaways": [
-        "Assigned Leadership beruht auf einer Position; Emergent Leadership auf wahrgenommenem Einfluss.",
-        "Referent und Expert Power sind Personal Power; Legitimate, Reward, Coercive und Information Power sind Position Power.",
-        "Coercion dient den Zielen des Leaders und widerspricht dem gemeinsamen Ziel der Kursdefinition."
+        "Assigned Leadership is based on a position; Emergent Leadership is based on perceived influence.",
+        "Referent and Expert Power are Personal Power; Legitimate, Reward, Coercive and Information Power are Position Power.",
+        "Coercion serves the leader’s goals and contradicts the shared goal in the course definition."
       ],
       "learningObjectives": [
         {
           "id": "lo-t02-1",
-          "text": "Assigned und Emergent sowie Trait und Process Leadership abgrenzen"
+          "text": "Distinguish Assigned and Emergent as well as Trait and Process Leadership"
         },
         {
           "id": "lo-t02-2",
-          "text": "Die sechs Machtbasen erklären und Position/Personal Power zuordnen"
+          "text": "Explain the six bases of power and classify them as Position/Personal Power"
         },
         {
           "id": "lo-t02-3",
-          "text": "Leadership von Management und Coercion abgrenzen"
+          "text": "Distinguish Leadership from Management and Coercion"
         },
         {
           "id": "lo-t02-4",
-          "text": "Universelle positive und negative Führungsattribute nennen"
+          "text": "Name universal positive and negative leadership attributes"
         }
       ]
     },
     {
       "id": "c-t03",
-      "title": "Führungsphilosophie & Führungsstile",
+      "title": "Leadership Philosophy & Leadership Styles",
       "topicId": "t03",
-      "orientation": "Die Philosophie ist die innere Annahme über Menschen, der Stil das sichtbare Verhalten.",
+      "orientation": "A philosophy is an underlying assumption about people; a style is the visible behavior.",
       "sections": [
         {
-          "heading": "Führungsphilosophie",
-          "body": "Persönlicher Zugang zu Führung, gegründet auf Einstellungen zur Natur des Menschen, zur Arbeit und auf die eigene kulturelle Sicht. Sie prägt Interaktionen, Beziehungen, Macht und Aktivitäten."
+          "heading": "Leadership Philosophy",
+          "body": "A personal approach to leadership based on beliefs about human nature, work and one's own cultural perspective. It shapes interactions, relationships, power and activities."
         },
         {
-          "heading": "McGregor: Theory X und Y",
-          "body": "Douglas McGregor (MIT Sloan, The Human Side of Enterprise, 1960).\nTheory X: Menschen mögen Arbeit nicht und meiden sie; müssen gelenkt und kontrolliert werden; wollen Sicherheit statt Verantwortung. Folge: kontrollieren, anweisen, drohen oder überreden.\nTheory Y: Arbeit ist so natürlich wie Spiel; bei Commitment zeigen Menschen Verantwortung und Selbstkontrolle; im richtigen Umfeld suchen sie Verantwortung. Folge: Anforderungen definieren, ermutigen, Selbstmotivation vertrauen, keine regelmäßige Abhängigkeit von Belohnung und Strafe.\nTheory Z (Ouchi) ist laut Folien NICHT prüfungsrelevant."
+          "heading": "McGregor: Theory X and Y",
+          "body": "Douglas McGregor (MIT Sloan, The Human Side of Enterprise, 1960).\nTheory X: people dislike work and avoid it; they need to be directed and controlled; they prefer security over responsibility. Consequence: control, instruct, threaten or persuade.\nTheory Y: work is as natural as play; when committed, people show responsibility and self-control; in the right environment, they seek responsibility. Consequence: define expectations, encourage people, trust their self-motivation and avoid regular dependence on rewards and punishment.\nAccording to the slides, Theory Z (Ouchi) is NOT relevant to the exam."
         },
         {
-          "heading": "Drei Stile",
-          "body": "Authoritarian: Leader kontrolliert und gibt die Richtung vor, Einwegkommunikation; nah an Theory X. Plus: effizient, schnell, klare Standards. Minus: Abhängigkeit, Unterwürfigkeit, weniger Kreativität, langfristig Unzufriedenheit.\nDemocratic: Follower gelten als fähig, gemeinsame Entscheidungen, Zweiwegkommunikation; nah an Theory Y. Plus: Zufriedenheit, Motivation, Teamgeist, Kreativität. Minus: mehr Zeit und Einsatz, langsamer.\nLaissez-Faire: hands-off, „Non-Leadership“, Arbeitsprozess wird weder gesetzt noch bewertet; weder X noch Y. Meist negativ (Orientierungslosigkeit, Frust, geringe Motivation). Bei bewusstem Einsatz und passender Konstellation möglich (Skunk Works, Lockheed Martin)."
+          "heading": "Three Leadership Styles",
+          "body": "Authoritarian: the leader controls and sets the direction, with one-way communication; closely related to Theory X. Advantages: efficient, fast, clear standards. Disadvantages: dependency, submissiveness, less creativity and long-term dissatisfaction.\nDemocratic: followers are considered capable; decisions are shared and communication is two-way; closely related to Theory Y. Advantages: satisfaction, motivation, team spirit and creativity. Disadvantages: requires more time and effort and is slower.\nLaissez-Faire: hands-off, “Non-Leadership”; the work process is neither set nor evaluated; related to neither X nor Y. Usually negative (lack of direction, frustration, low motivation). It can work when used deliberately in a suitable context (Skunk Works, Lockheed Martin)."
         },
         {
-          "heading": "Zusammenhang",
-          "body": "Die Philosophie (Annahmen) prägt den bevorzugten Stil (Verhalten). Stile schließen sich nicht aus, keiner ist universell. Leader haben einen dominanten Stil und können je nach Situation wechseln."
+          "heading": "Relationship Between Philosophy and Style",
+          "body": "A philosophy (assumptions) shapes the preferred style (behavior). Styles are not mutually exclusive, and none is universally best. Leaders have a dominant style but can switch depending on the situation."
         }
       ],
       "keyPoints": [
-        "X → eher authoritarian; Y → eher democratic",
-        "Kein Stil ist immer der beste"
+        "Theory X → more likely authoritarian; Theory Y → more likely democratic",
+        "No leadership style is always best."
       ],
       "examples": [
-        "Ein Trainer, der jede Übung vorschreibt und Abweichungen bestraft, handelt authoritarian mit Theory-X-Annahmen."
+        "A coach who prescribes every exercise and punishes deviations acts in an authoritarian way based on Theory X assumptions."
       ],
       "misconceptions": [
-        "Laissez-Faire ist nicht „Theory Y in extrem“.",
-        "Authoritarian ist nicht immer schlecht."
+        "Laissez-Faire is not “extreme Theory Y”.",
+        "Authoritarian leadership is not always bad."
       ],
       "objectiveIds": [
         "lo-t03-1",
@@ -9399,24 +9405,24 @@
       "sourceRefs": [
         "src-phil"
       ],
-      "summary": "Eine Führungsphilosophie beschreibt die Annahmen eines Leaders über Menschen und Arbeit. McGregors Theory X und Y prägen den bevorzugten Stil; Authoritarian, Democratic und Laissez-Faire unterscheiden sich in Kontrolle, Beteiligung und Kommunikation.",
+      "summary": "A leadership philosophy describes a leader’s assumptions about people and work. McGregor’s Theory X and Y shape preferred styles; Authoritarian, Democratic and Laissez-Faire differ in control, participation and communication.",
       "takeaways": [
-        "Theory X nimmt Kontrollbedarf an; Theory Y vertraut auf Verantwortung und Selbststeuerung.",
-        "Authoritarian ähnelt Theory X; Democratic ähnelt Theory Y; Laissez-Faire ist von beiden verschieden.",
-        "Kein Stil ist universell am besten; adaptive Leader wechseln je nach Situation."
+        "Theory X assumes people need control; Theory Y trusts responsibility and self-direction.",
+        "Authoritarian is similar to Theory X; Democratic is similar to Theory Y; Laissez-Faire differs from both.",
+        "No style is universally best; adaptive leaders change their approach depending on the situation."
       ],
       "learningObjectives": [
         {
           "id": "lo-t03-1",
-          "text": "Theory X und Theory Y erklären"
+          "text": "Explain Theory X and Theory Y"
         },
         {
           "id": "lo-t03-2",
-          "text": "Die drei Führungsstile mit Vor- und Nachteilen beschreiben"
+          "text": "Describe the three leadership styles, including their advantages and disadvantages"
         },
         {
           "id": "lo-t03-3",
-          "text": "Zusammenhang zwischen Philosophie und Stil erklären"
+          "text": "Explain the relationship between leadership philosophy and leadership style"
         }
       ]
     },
@@ -9424,39 +9430,39 @@
       "id": "c-t04",
       "title": "Trait Approach",
       "topicId": "t04",
-      "orientation": "Einer der ersten systematischen Versuche, Führung zu erforschen: Was zeichnet Führende aus?",
+      "orientation": "One of the first systematic attempts to study leadership: what distinguishes leaders?",
       "sections": [
         {
-          "heading": "Konzept",
-          "body": "Fokus ausschließlich auf dem Leader und seinen angeborenen Eigenschaften („Great Man“-Theorien). Traits sind fix (Intelligenz, Größe) oder schwer veränderbar (Extraversion, emotionale Stabilität). Leader werden geboren, nicht gemacht."
+          "heading": "Concept",
+          "body": "Focuses exclusively on the leader and their innate characteristics (“Great Man” theories). Traits are fixed (intelligence, height) or difficult to change (extraversion, emotional stability). Leaders are born, not made."
         },
         {
-          "heading": "Fünf Haupteigenschaften",
-          "body": "• Intelligence: verbale, perzeptive und schlussfolgernde Fähigkeiten, Problemlösen\n• Self-Confidence: Sicherheit über eigene Kompetenzen, Selbstwert, Glaube an die eigene Wirkung\n• Determination: Wille, die Aufgabe zu erledigen; Initiative, Ausdauer, Drive, ggf. Dominanz\n• Integrity: Ehrlichkeit, Vertrauenswürdigkeit, Charakter\n• Sociability: Suche nach guten Beziehungen; freundlich, offen, taktvoll, diplomatisch"
+          "heading": "Five Major Traits",
+          "body": "• Intelligence: verbal, perceptual and reasoning abilities; problem-solving\n• Self-Confidence: confidence in one's own abilities, self-esteem and belief in one's impact\n• Determination: the drive to complete a task; initiative, persistence, drive and, where relevant, dominance\n• Integrity: honesty, trustworthiness and character\n• Sociability: seeking good relationships; being friendly, outgoing, tactful and diplomatic"
         },
         {
-          "heading": "Big Five, EI, neues Interesse",
-          "body": "Positiv mit Führungswirksamkeit verbunden: Extraversion, Conscientiousness, Openness, niedriger Neuroticism. Agreeableness nur schwach. EI wird als Teil des Trait-Ansatzes diskutiert. Neuere Potenzialmodelle: Curiosity, Insight, Engagement, Determination; Auswahl soll mehr als aktuelle Leistung berücksichtigen."
+          "heading": "Big Five, EI and Renewed Interest",
+          "body": "Positively associated with leadership effectiveness: Extraversion, Conscientiousness, Openness and low Neuroticism. Agreeableness has only a weak association. EI is discussed as part of the Trait Approach. Newer potential models include Curiosity, Insight, Engagement and Determination; selection should consider more than current performance."
         },
         {
-          "heading": "Leadership Potential & Entwicklung (Egon Zehnder)",
-          "body": "Das HBR-Material unterscheidet aktuelle Kompetenz von Entwicklungspotenzial. Vier Potenzialmerkmale sind Curiosity, Insight, Engagement und Determination. Sie sagen voraus, wie sich Führungskräfte entwickeln können. Acht zentrale Leadership Competencies sind Results Orientation, Strategic Orientation, Collaboration & Influence, Team Leadership, Developing Organizational Capabilities, Change Leadership, Market Understanding und Inclusiveness. Organisationen sollen zunächst die für eine Rolle entscheidenden Kompetenzen bestimmen, dann Potenzial und aktuelle Kompetenz getrennt bewerten, eine Growth Map erstellen und passende Entwicklungsgelegenheiten anbieten (z. B. Job Rotation, Stretch Assignments, Coaching und gezielte Unterstützung). Curiosity korreliert mit allen acht Kompetenzen; Insight besonders mit Strategic Orientation und Market Understanding; Determination mit Results Orientation und Change Leadership; Engagement mit Team Leadership, Collaboration & Influence und Developing Organizational Capabilities."
+          "heading": "Leadership Potential & Development (Egon Zehnder)",
+          "body": "The HBR material distinguishes current competence from development potential. Four potential traits are Curiosity, Insight, Engagement and Determination. They help predict how leaders may develop. Eight key Leadership Competencies are Results Orientation, Strategic Orientation, Collaboration & Influence, Team Leadership, Developing Organizational Capabilities, Change Leadership, Market Understanding and Inclusiveness. Organizations should first identify the competencies critical for a role, then assess potential and current competence separately, create a Growth Map and provide suitable development opportunities (e.g. job rotation, stretch assignments, coaching and targeted support). Curiosity correlates with all eight competencies; Insight especially with Strategic Orientation and Market Understanding; Determination with Results Orientation and Change Leadership; Engagement with Team Leadership, Collaboration & Influence and Developing Organizational Capabilities."
         },
         {
-          "heading": "Bewertung",
-          "body": "Stärken: verständlich, große Forschungsbasis, betont den Leader im Führungsprozess, Ausgangspunkt für Profile.\nSchwächen: kein Konsens über die Traits, Situation fehlt, Ergebnisse werden nicht betrachtet, für Training wenig geeignet.\nAnwendung: Talentidentifikation, Auswahlkriterien, Selbsteinschätzung."
+          "heading": "Evaluation",
+          "body": "Strengths: easy to understand, extensive research base, emphasizes the leader in the leadership process and provides a starting point for profiles.\nWeaknesses: no consensus on the traits, ignores the situation and outcomes, and offers limited guidance for training.\nApplications: talent identification, selection criteria and self-assessment."
         }
       ],
       "keyPoints": [
-        "Merkhilfe: Intelligence, Self-Confidence, Determination, Integrity, Sociability",
-        "Es gibt keine universelle, endgültige Trait-Liste",
-        "Potenzial ist nicht dasselbe wie aktuelle Leistung: Curiosity, Insight, Engagement und Determination helfen, künftige Entwicklung einzuschätzen."
+        "Mnemonic: Intelligence, Self-Confidence, Determination, Integrity, Sociability",
+        "There is no definitive, universally valid list of traits.",
+        "Potential is not the same as current performance: Curiosity, Insight, Engagement and Determination help assess future development."
       ],
       "examples": [
-        "A Remarkable Turnaround: Carol Baines zeigt Determination (führt trotz Krebstherapie weiter), Sociability und Integrity."
+        "A Remarkable Turnaround: Carol Baines demonstrates Determination (continues leading despite cancer treatment), Sociability and Integrity."
       ],
       "misconceptions": [
-        "Die fünf Haupteigenschaften sind nicht die Big Five."
+        "The five major traits are not the Big Five."
       ],
       "objectiveIds": [
         "lo-t04-1",
@@ -9467,25 +9473,25 @@
         "src-trait",
         "src-extra"
       ],
-      "summary": "Der Trait Approach fragt, welche relativ stabilen Eigenschaften erfolgreiche Leader kennzeichnen. Die fünf zentralen Traits und die Big Five helfen bei Beschreibung und Auswahl, liefern aber keine universell gültige Erfolgsgarantie.",
+      "summary": "The Trait Approach asks which relatively stable characteristics distinguish successful leaders. The five central traits and the Big Five help describe and select leaders but do not provide a universally valid guarantee of success.",
       "takeaways": [
-        "Die fünf Traits sind Intelligence, Self-Confidence, Determination, Integrity und Sociability.",
-        "Big Five: Extraversion, Conscientiousness, Openness, Agreeableness und Neuroticism.",
-        "Der Ansatz hilft bei Auswahl und Reflexion, vernachlässigt aber Situation und Entwicklung.",
-        "Das HBR-Modell verbindet vier Potenzialmerkmale mit acht rollenabhängigen Leadership Competencies und gezielten Entwicklungsaufgaben."
+        "The five traits are Intelligence, Self-Confidence, Determination, Integrity and Sociability.",
+        "Big Five: Extraversion, Conscientiousness, Openness, Agreeableness and Neuroticism.",
+        "The approach helps with selection and reflection but neglects the situation and development.",
+        "The HBR model links four potential traits to eight role-dependent Leadership Competencies and targeted development assignments."
       ],
       "learningObjectives": [
         {
           "id": "lo-t04-1",
-          "text": "Grundkonzept und fünf Haupteigenschaften erklären"
+          "text": "Explain the core concept and five major traits"
         },
         {
           "id": "lo-t04-2",
-          "text": "Big Five und ihren Bezug zu Leadership einordnen"
+          "text": "Explain the Big Five and their relationship to leadership"
         },
         {
           "id": "lo-t04-3",
-          "text": "Stärken, Schwächen und Anwendung bewerten"
+          "text": "Evaluate strengths, limitations and practical applications"
         }
       ]
     },
