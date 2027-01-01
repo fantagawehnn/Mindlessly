@@ -79,7 +79,8 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('[data-learning-action="open-czech"]').first().click();
       assert.equal(await page.locator(".subnav span").textContent(),"Tschechisch");
       await page.locator(".cz2-shell").waitFor();
-      await page.locator(".cz2-home-hero").waitFor();
+      await page.locator(".cz2-center-header").waitFor();
+      await page.locator(".cz2-center-progress").waitFor();
       assert.equal(await page.locator("[data-cz2-tab]").count(),6,"The Czech learning area should expose six clear destinations");
       await page.locator('[data-cz2-tab="progress"]').click();
       await page.locator(".cz2-progress-hero").waitFor();
