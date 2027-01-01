@@ -76,7 +76,7 @@ test("Mindlessly browser end-to-end",async t=>{
         assert.equal(await nav.getAttribute("aria-current"),"page");
       }
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator('[data-learning-action='open-czech']').first().click();
+      await page.locator("[data-learning-action='open-czech']").first().click();
       assert.equal(await page.locator(".subnav span").textContent(),"Tschechisch");
       await page.locator(".cz2-shell").waitFor();
       await page.locator(".cz2-center-header").waitFor();
@@ -125,7 +125,7 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(await appOffline.locator("h3").count(),0,"App settings should not include redundant explanations");
       assert.equal(await appOffline.locator(".profile-tool-row").first().isVisible(),false,"App actions should stay inside the collapsed section");
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator('[data-learning-action='open-czech']').first().click();
+      await page.locator("[data-learning-action='open-czech']").first().click();
       await page.locator(".cz2-shell").waitFor();
       assert.equal(await page.locator("[data-cz2-tab]").count(),6,"The Czech learning navigation should persist when the user returns");
       await page.locator('#nav button[data-route="Lernen"]').click();
@@ -273,13 +273,13 @@ test("Mindlessly browser end-to-end",async t=>{
     });
     await t.test("Lernprojekte und Abgaben lassen sich direkt aus der Lernübersicht anlegen",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator('[data-learning-action='open-studies']').first().click();
+      await page.locator("[data-learning-action='open-studies']").first().click();
       await page.locator('[data-learning-action="create-project-open"]').first().click();
       await page.locator("#ls-create-name").fill("Übersichts-Klausurprojekt");
       await page.locator("#ls-create-form button[type=submit]").click();
       await page.waitForFunction(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.projects?.some(project=>project.name==="Übersichts-Klausurprojekt"));
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator('[data-learning-action='open-studies']').first().click();
+      await page.locator("[data-learning-action='open-studies']").first().click();
       await page.locator('[data-learning-action="assignment-add"]').first().click();
       await page.locator("#ls-assignment-name").fill("Übersichts-Abgabe");
       await page.locator("#ls-assignment-subject").fill("Sportmanagement");
@@ -348,7 +348,7 @@ test("Mindlessly browser end-to-end",async t=>{
     });
     await t.test("Czech vocabulary create, persist and delete",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator('[data-learning-action='open-czech']').first().click();
+      await page.locator("[data-learning-action='open-czech']").first().click();
       await page.locator('[data-cz2-tab="vocabulary"]').click();
       await page.locator('#cz-words > summary').click();
       await page.locator("#czword").fill("zkouška");await page.locator("#czmeaning").fill("Prüfung");
@@ -358,7 +358,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("[data-czdel=\"zkouška\"]").waitFor();
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator('[data-learning-action='open-czech']').first().click();
+      await page.locator("[data-learning-action='open-czech']").first().click();
       await page.locator('[data-cz2-tab="vocabulary"]').click();
       await page.locator('#cz-words > summary').click();
       await page.locator("[data-czdel=\"zkouška\"]").waitFor();
@@ -368,7 +368,7 @@ test("Mindlessly browser end-to-end",async t=>{
     });
     await t.test("Czech grammar answer is stored",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator('[data-learning-action='open-czech']').first().click();
+      await page.locator("[data-learning-action='open-czech']").first().click();
       await page.locator('[data-cz2-tab="grammar"]').click();
       await page.locator('#cz-practice > summary').click();
       await page.locator('[data-czg="byt1"][data-choice="0"]').click();
@@ -377,14 +377,14 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.match(await page.locator("#cz-practice summary").textContent(),/1\s*\/\s*\d+/,"The grammar section counter should update immediately");
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator('[data-learning-action='open-czech']').first().click();
+      await page.locator("[data-learning-action='open-czech']").first().click();
       await page.locator('[data-cz2-tab="grammar"]').click();
       await page.locator('#cz-practice > summary').click();
       assert.match(await page.locator('[data-czgcard="byt1"] .fb').textContent(),/Richtig/);
     });
     await t.test("Czech placement test assigns a level and course lessons persist",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator('[data-learning-action='open-czech']').first().click();
+      await page.locator("[data-learning-action='open-czech']").first().click();
       await page.locator('[data-cz2-tab="home"]').click();
       await page.locator('[data-cz2-action="start"]').first().click();
       for(let i=0;i<12;i++){
@@ -579,7 +579,7 @@ test("Mindlessly browser end-to-end",async t=>{
     });
     await t.test("complete JSON learning set imports into Studium without modifying other projects",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
-      const openStudy=page.locator('[data-learning-action='open-studies']').first();
+      const openStudy=page.locator("[data-learning-action='open-studies']").first();
       await openStudy.waitFor({state:"visible"});
       await openStudy.click();
       await page.locator("#ls-set-file").setInputFiles({
