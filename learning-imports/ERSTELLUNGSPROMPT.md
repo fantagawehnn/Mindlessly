@@ -159,6 +159,8 @@ Für `image_label` muss jede Frage eine tatsächlich vorhandene Grafik und numme
 ```
 `x` und `y` sind Prozentpositionen (0–100), gemessen von links oben. Alternativ darf `imageUrl` verwendet werden oder `imageMediaId` auf einen `media`-Eintrag vom Typ `image`/`diagram` verweisen. `options` enthält alle Musterbeschriftungen und darf zusätzliche plausible Distraktoren enthalten. Erfinde keine Bild-URLs oder Markierungen; wenn keine geeignete Originalgrafik vorliegt, erstelle keine Bildbeschriftungsfrage.
 
+Für `open_question`, `short_answer`, `essay`, `oral` und `case_study` muss `answer` eine vollständige Musterlösung enthalten. Ergänze nach Möglichkeit `criteria` als Liste konkreter, überprüfbarer Bewertungskriterien. Mindlessly zeigt zuerst ein eigenes Antwortfeld; die Musterlösung und Kriterien werden erst nach dem Aufdecken angezeigt. Die Bewertung erfolgt anschließend durch die lernende Person – erzeuge keine fingierten Punktzahlen oder automatische Bewertung.
+
 ## Medienstruktur
 
 Ein Medieneintrag verwendet:
