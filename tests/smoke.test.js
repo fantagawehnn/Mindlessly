@@ -47,7 +47,9 @@ test("Czech dialogue trainer parses, is reachable from the learning hub and work
   assert.match(czechDialog, /data-czd-continue/);
   assert.match(czechDialog, /data-czd-speak/);
   assert.match(czechDialog, /dialogStats/);
-});\n\ntest("main application JavaScript parses", () => {
+});
+
+test("main application JavaScript parses", () => {
   try { new vm.Script(mainInlineScript(html), {filename:"index-inline.js"}); } catch (error) { throw new Error(error.stack || error.message); }
 });
 
