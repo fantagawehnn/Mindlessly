@@ -291,7 +291,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#ls-assignment-form [data-field="assignment-name"]').fill("Übersichts-Abgabe");
       await page.locator('#ls-assignment-form [data-field="assignment-subject"]').fill("Sportmanagement");
       await page.locator('#ls-assignment-form [data-field="assignment-date"]').fill("2027-01-15");
-      await page.locator("#ls-assignment-form button[type=submit]").click();
+      await page.locator('#ls-assignment-form [data-learning-action="assignment-save"]').click();
       await page.waitForFunction(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.assignments?.some(item=>item.name==="Übersichts-Abgabe"));
     });
     await t.test("Czech vocabulary review appears inline in Start without a separate word card",async()=>{
