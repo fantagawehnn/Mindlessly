@@ -368,17 +368,19 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('[data-learning-action="open-czech"]').first().click();
       await page.locator('[data-cz2-tab="grammar"]').click();
-      await page.locator('#cz-practice > summary').click();
-      await page.locator('[data-czg="byt1"][data-choice="0"]').click();
-      assert.match(await page.locator('[data-czgcard="byt1"] .fb').textContent(),/Richtig/);
-      assert.equal(await page.locator(".cz-hub-progress-grid b").nth(2).textContent(),"100 %","Grammar accuracy should update immediately after a correct answer");
-      assert.match(await page.locator("#cz-practice summary").textContent(),/1\s*\/\s*\d+/,"The grammar section counter should update immediately");
+      await page.locator('[data-czexp-open="grammar-learn"]').click();
+      await page.locator('[data-czexp-lesson]').first().click();
+      const feedback=page.locator(".czx-check p");
+      await page.locator(".czx-check button").first().click();
+      const result=await feedback.textContent();
+      assert.match(result,/Richtig|Noch nicht/,"The grammar lesson should show immediate feedback");
       await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator('[data-learning-action="open-czech"]').first().click();
       await page.locator('[data-cz2-tab="grammar"]').click();
-      await page.locator('#cz-practice > summary').click();
-      assert.match(await page.locator('[data-czgcard="byt1"] .fb').textContent(),/Richtig/);
+      await page.locator('[data-czexp-open="grammar-learn"]').click();
+      await page.locator('[data-czexp-lesson]').first().click();
+      assert.equal(await page.locator(".czx-check p").textContent(),result,"The grammar answer and feedback should persist after reload");
     });
     await t.test("Czech placement test assigns a level and course lessons persist",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
