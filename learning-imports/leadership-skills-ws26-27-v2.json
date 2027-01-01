@@ -37,8 +37,8 @@
     {
       "id": "src-guide",
       "file": "Study Guide - WS 26-27.pdf",
-      "title": "Prüfungsumfang und Format",
-      "location": "S. 1–2"
+      "title": "Exam Scope and Format",
+      "location": "pp. 1–2"
     },
     {
       "id": "src-syl",
@@ -49,8 +49,8 @@
     {
       "id": "src-review",
       "file": "99 - Exam Review.pptx",
-      "title": "Prüfungshinweise",
-      "location": "Folien 2–8"
+      "title": "Exam Guidance",
+      "location": "slides 2–8"
     },
     {
       "id": "src-expl",
@@ -169,13 +169,13 @@
     {
       "id": "src-assign",
       "file": "Self-Assessment-Fragebögen und Assignments (Traits, Skills, Behavior, Styles, Authentic, Servant)",
-      "title": "Ergänzender Hintergrund",
+      "title": "Self-Assessment Questionnaires and Assignments (Traits, Skills, Behavior, Styles, Authentic, Servant)",
       "location": "jeweiliger Fragebogen"
     },
     {
       "id": "src-extra",
       "file": "blake_mouton_managerial_grid.pdf; Turning High-Potentials into Successful Leaders.pdf",
-      "title": "Ergänzende Artikel",
+      "title": "Supplementary Articles",
       "location": "S. 82–85 bzw. HBR 11/12-2017"
     },
     {
@@ -1287,297 +1287,297 @@
     {
       "id": "g-01",
       "term": "Leadership",
-      "definition": "Prozess, in dem eine Person eine Gruppe beeinflusst, um ein gemeinsames Ziel zu erreichen."
+      "definition": "Process in which one person influences a group to achieve a common goal."
     },
     {
       "id": "g-02",
       "term": "Assigned Leadership",
-      "definition": "Führung aufgrund einer Position in der Organisation."
+      "definition": "Leadership based on a position within an organization."
     },
     {
       "id": "g-03",
       "term": "Emergent Leadership",
-      "definition": "Führung, weil andere eine Person als einflussreichstes Mitglied wahrnehmen."
+      "definition": "Leadership that emerges because others perceive a person as the most influential member."
     },
     {
       "id": "g-04",
       "term": "Power",
-      "definition": "Fähigkeit oder Potenzial zu beeinflussen."
+      "definition": "The ability or potential to influence."
     },
     {
       "id": "g-05",
       "term": "Referent Power",
-      "definition": "Macht durch Identifikation und Sympathie."
+      "definition": "Power through identification and likeability."
     },
     {
       "id": "g-06",
       "term": "Expert Power",
-      "definition": "Macht durch wahrgenommene Kompetenz."
+      "definition": "Power through perceived competence."
     },
     {
       "id": "g-07",
       "term": "Legitimate Power",
-      "definition": "Macht durch Status oder formale Autorität."
+      "definition": "Power through status or formal authority."
     },
     {
       "id": "g-08",
       "term": "Reward Power",
-      "definition": "Macht durch die Möglichkeit zu belohnen."
+      "definition": "Power through the ability to provide rewards."
     },
     {
       "id": "g-09",
       "term": "Coercive Power",
-      "definition": "Macht durch die Möglichkeit zu bestrafen."
+      "definition": "Power through the ability to punish."
     },
     {
       "id": "g-10",
       "term": "Information Power",
-      "definition": "Macht durch Besitz benötigten Wissens."
+      "definition": "Power through possession of knowledge others need."
     },
     {
       "id": "g-11",
       "term": "Position Power",
-      "definition": "Macht aus Rang, Amt oder Stellung."
+      "definition": "Power derived from rank, office or position."
     },
     {
       "id": "g-12",
       "term": "Personal Power",
-      "definition": "Einfluss, weil man als sympathisch und kundig gilt."
+      "definition": "Influence based on being perceived as likeable and knowledgeable."
     },
     {
       "id": "g-13",
       "term": "Coercion",
-      "definition": "Andere gegen ihren Willen beeinflussen."
+      "definition": "Influencing others against their will."
     },
     {
       "id": "g-14",
       "term": "GLOBE",
-      "definition": "Global Leadership and Organizational Behavior Effectiveness, Forschungsprojekt zu Führung und Kultur."
+      "definition": "Global Leadership and Organizational Behavior Effectiveness, a research project on leadership and culture."
     },
     {
       "id": "g-15",
       "term": "Leadership Philosophy",
-      "definition": "Persönlicher Führungszugang auf Basis von Annahmen über Menschen, Arbeit und Kultur."
+      "definition": "A personal approach to leadership based on assumptions about people, work and culture."
     },
     {
       "id": "g-16",
       "term": "Leadership Style",
-      "definition": "Verhaltensweisen eines Leaders: was er tut und wie er handelt."
+      "definition": "A leader's behaviors: what they do and how they act."
     },
     {
       "id": "g-17",
       "term": "Theory X",
-      "definition": "Annahme, dass Menschen Arbeit meiden und Kontrolle brauchen."
+      "definition": "Assumption that people dislike and avoid work and therefore need control."
     },
     {
       "id": "g-18",
       "term": "Theory Y",
-      "definition": "Annahme, dass Menschen Arbeit natürlich finden und Verantwortung übernehmen können."
+      "definition": "Assumption that people find work natural and can take responsibility."
     },
     {
       "id": "g-19",
       "term": "Authoritarian",
-      "definition": "Kontrollierender Stil mit Einwegkommunikation."
+      "definition": "Controlling style with one-way communication."
     },
     {
       "id": "g-20",
       "term": "Democratic",
-      "definition": "Kooperativer Stil mit Zweiwegkommunikation."
+      "definition": "Collaborative style with two-way communication."
     },
     {
       "id": "g-21",
       "term": "Laissez-Faire",
-      "definition": "Hands-off-Stil mit minimaler Führung."
+      "definition": "Hands-off style with minimal leadership."
     },
     {
       "id": "g-22",
       "term": "Trait",
-      "definition": "Relativ stabile Eigenschaft einer Person."
+      "definition": "Relatively stable characteristic of a person."
     },
     {
       "id": "g-23",
       "term": "Big Five",
-      "definition": "Extraversion, Conscientiousness, Openness, Agreeableness, Neuroticism."
+      "definition": "Extraversion, Conscientiousness, Openness, Agreeableness and Neuroticism."
     },
     {
       "id": "g-24",
       "term": "Leadership Skill",
-      "definition": "Fähigkeit, Wissen und Kompetenzen zur Zielerreichung zu nutzen."
+      "definition": "Ability to use knowledge and competencies to achieve goals."
     },
     {
       "id": "g-25",
       "term": "Technical Skill",
-      "definition": "Fachwissen und praktisches Können."
+      "definition": "Specialist knowledge and practical ability."
     },
     {
       "id": "g-26",
       "term": "Human Skill",
-      "definition": "Fähigkeit, mit Menschen zu arbeiten."
+      "definition": "Ability to work effectively with people."
     },
     {
       "id": "g-27",
       "term": "Conceptual Skill",
-      "definition": "Fähigkeit, mit Ideen und Zusammenhängen zu arbeiten."
+      "definition": "Ability to work with ideas and relationships between concepts."
     },
     {
       "id": "g-28",
       "term": "Social Judgment",
-      "definition": "Fähigkeit, Menschen und soziale Systeme zu verstehen."
+      "definition": "Ability to understand people and social systems."
     },
     {
       "id": "g-29",
       "term": "Task Behavior",
-      "definition": "Verhalten, das die Zielerreichung erleichtert."
+      "definition": "Behavior that facilitates goal achievement."
     },
     {
       "id": "g-30",
       "term": "Relationship Behavior",
-      "definition": "Verhalten, das Followern Wohlbefinden und Zusammenarbeit ermöglicht."
+      "definition": "Behavior that supports followers' well-being and collaboration."
     },
     {
       "id": "g-31",
       "term": "Initiating Structure",
-      "definition": "Aufgabenbezogenes Verhalten (Ohio State)."
+      "definition": "Task-related behavior (Ohio State)."
     },
     {
       "id": "g-32",
       "term": "Consideration",
-      "definition": "Beziehungsbezogenes Verhalten (Ohio State)."
+      "definition": "Relationship-related behavior (Ohio State)."
     },
     {
       "id": "g-33",
       "term": "Employee Orientation",
-      "definition": "Mitarbeiterorientierung (Michigan)."
+      "definition": "Employee-oriented behavior (Michigan)."
     },
     {
       "id": "g-34",
       "term": "Production Orientation",
-      "definition": "Produktionsorientierung (Michigan)."
+      "definition": "Production-oriented behavior (Michigan)."
     },
     {
       "id": "g-35",
       "term": "Leadership Grid",
-      "definition": "Raster aus Concern for Production und Concern for People (je 1–9)."
+      "definition": "Grid based on Concern for Production and Concern for People (each rated from 1–9)."
     },
     {
       "id": "g-36",
       "term": "Paternalism/Maternalism",
-      "definition": "Nutzung von 1,9 und 9,1 ohne Integration."
+      "definition": "Using 1,9 and 9,1 without integrating the two dimensions."
     },
     {
       "id": "g-37",
       "term": "Opportunism",
-      "definition": "Stilwechsel zum persönlichen Vorteil."
+      "definition": "Changing styles for personal advantage."
     },
     {
       "id": "g-38",
       "term": "Directive Behavior",
-      "definition": "Lenkendes Verhalten: Ziele, Rollen, Anweisungen."
+      "definition": "Directive behavior: goals, roles and instructions."
     },
     {
       "id": "g-39",
       "term": "Supportive Behavior",
-      "definition": "Unterstützendes Verhalten mit Zweiwegkommunikation."
+      "definition": "Supportive behavior involving two-way communication."
     },
     {
       "id": "g-40",
       "term": "Development Level",
-      "definition": "Kompetenz und Commitment für ein bestimmtes Ziel (D1–D4)."
+      "definition": "Competence and commitment for a specific goal (D1–D4)."
     },
     {
       "id": "g-41",
       "term": "Competence",
-      "definition": "Fertigkeiten und Fähigkeiten für eine Aufgabe."
+      "definition": "Skills and abilities required for a task."
     },
     {
       "id": "g-42",
       "term": "Commitment",
-      "definition": "Motivation und Zuversicht für eine Aufgabe."
+      "definition": "Motivation and confidence for a task."
     },
     {
       "id": "g-43",
       "term": "Authentic Leadership",
-      "definition": "Echte, werteorientierte Führung mit ehrlichen Beziehungen."
+      "definition": "Genuine, values-based leadership with honest relationships."
     },
     {
       "id": "g-44",
       "term": "Self-Awareness",
-      "definition": "Verständnis eigener Emotionen, Stärken, Schwächen und Wirkung."
+      "definition": "Understanding one's own emotions, strengths, weaknesses and impact."
     },
     {
       "id": "g-45",
       "term": "Internalized Moral Perspective",
-      "definition": "Orientierung an inneren moralischen Standards."
+      "definition": "Following internal moral standards."
     },
     {
       "id": "g-46",
       "term": "Balanced Processing",
-      "definition": "Objektives Abwägen auch abweichender Sichtweisen."
+      "definition": "Objectively weighing information, including differing perspectives."
     },
     {
       "id": "g-47",
       "term": "Relational Transparency",
-      "definition": "Offenes, ehrliches Zeigen des eigenen Selbst."
+      "definition": "Showing one's authentic self in an open and honest way."
     },
     {
       "id": "g-48",
       "term": "Intrinsic Motivation",
-      "definition": "Antrieb aus Sinn und eigenen Werten."
+      "definition": "Drive based on meaning and personal values."
     },
     {
       "id": "g-49",
       "term": "Extrinsic Motivation",
-      "definition": "Antrieb aus Anerkennung, Status und Belohnung."
+      "definition": "Drive based on recognition, status and rewards."
     },
     {
       "id": "g-50",
       "term": "Critical Life Events",
-      "definition": "Prägende Ereignisse, die Entwicklung auslösen."
+      "definition": "Formative events that trigger development."
     },
     {
       "id": "g-51",
       "term": "Servant Leadership",
-      "definition": "Führung, die die Bedürfnisse der Follower voranstellt."
+      "definition": "Leadership that prioritizes followers' needs."
     },
     {
       "id": "g-52",
       "term": "Stewardship",
-      "definition": "Verantwortungsvolle Treuhänderschaft für das Anvertraute."
+      "definition": "Responsible stewardship of what has been entrusted to one's care."
     },
     {
       "id": "g-53",
       "term": "Foresight",
-      "definition": "Fähigkeit, Kommendes vorauszusehen."
+      "definition": "Ability to anticipate what is coming."
     },
     {
       "id": "g-54",
       "term": "Emotional Intelligence",
-      "definition": "Fähigkeit, Emotionen zu erkennen, zu nutzen und zu steuern."
+      "definition": "Ability to recognize, use and regulate emotions."
     },
     {
       "id": "g-55",
       "term": "Self-Regulation",
-      "definition": "Steuerung störender Impulse und Stimmungen."
+      "definition": "Regulation of disruptive impulses and moods."
     },
     {
       "id": "g-56",
       "term": "Empathy",
-      "definition": "Verstehen der emotionalen Lage anderer."
+      "definition": "Understanding other people's emotional states."
     },
     {
       "id": "g-57",
       "term": "Social Skill",
-      "definition": "Gestalten von Beziehungen und Bewegen anderer in eine Richtung."
+      "definition": "Managing relationships and moving others in a shared direction."
     },
     {
       "id": "g-58",
       "term": "Adaptive Leadership",
-      "definition": "Mobilisieren einer Gruppe zur Anpassung in herausfordernden Umfeldern."
+      "definition": "Mobilizing a group to adapt in challenging environments."
     },
     {
       "id": "g-59",
       "term": "Two-way Communication",
-      "definition": "Wechselseitige Kommunikation mit Rückfragen und Feedback."
+      "definition": "Reciprocal communication involving questions and feedback."
     }
   ],
   "questions": [
@@ -8324,7 +8324,7 @@
   "exams": [
     {
       "id": "exam-1",
-      "title": "Grundlagenprüfung",
+      "title": "Foundations Exam",
       "durationMinutes": 45,
       "questionIds": [
         "q-t01-01",
@@ -8385,12 +8385,12 @@
       "totalPoints": 76,
       "passingPercent": 60,
       "passingPoints": 46,
-      "passingNote": "Vorschlag; eine offizielle Bestehensgrenze ist in den Unterlagen nicht genannt.",
-      "instructions": "Ohne Unterlagen. Auswahlfragen: Punkte nur bei vollständig richtiger Auswahl. Listen vollständig angeben."
+      "passingNote": "Suggested threshold; the materials do not state an official pass mark.",
+      "instructions": "No materials. Multiple-choice questions: points are awarded only for a completely correct selection. Provide complete lists."
     },
     {
       "id": "exam-2",
-      "title": "Gemischte Klausur im Prüfungsformat",
+      "title": "Mixed Exam in Exam Format",
       "durationMinutes": 90,
       "questionIds": [
         "q-t01-03",
@@ -8447,12 +8447,12 @@
       "totalPoints": 111,
       "passingPercent": 60,
       "passingPoints": 67,
-      "passingNote": "Vorschlag; eine offizielle Bestehensgrenze ist in den Unterlagen nicht genannt.",
-      "instructions": "Schriftlich, 90 Minuten wie die echte Prüfung. Kurz-, Listen- und Langantworten. Fachbegriffe auf Englisch verwenden."
+      "passingNote": "Suggested threshold; the materials do not state an official pass mark.",
+      "instructions": "Written, 90 minutes like the actual exam. Short answers, lists and long answers. Use English technical terms."
     },
     {
       "id": "exam-3",
-      "title": "Transfer- und Fallprüfung",
+      "title": "Transfer and Case Exam",
       "durationMinutes": 90,
       "questionIds": [
         "q-t02-12",
@@ -8501,13 +8501,13 @@
       "totalPoints": 108,
       "passingPercent": 60,
       "passingPoints": 65,
-      "passingNote": "Vorschlag; eine offizielle Bestehensgrenze ist in den Unterlagen nicht genannt.",
-      "instructions": "In Fällen: Ansatz nennen, mit Merkmalen aus dem Fall begründen, abgrenzen bzw. bewerten."
+      "passingNote": "Suggested threshold; the materials do not state an official pass mark.",
+      "instructions": "For case questions: name the approach, justify it with case evidence, and distinguish or evaluate it."
     },
     {
       "id": "exam-original-q1",
-      "title": "Originalquiz 1 · Introduction to Leadership",
-      "description": "Alle 34 Originalfragen aus dem Socrative-Quiz. Die doppelte PDF-Kopie wurde nur einmal übernommen.",
+      "title": "Original Quiz 1 · Introduction to Leadership",
+      "description": "All 34 original questions from the Socrative quiz. The duplicate PDF copy was included only once.",
       "questionIds": [
         "original-q1-01",
         "original-q1-02",
@@ -8544,12 +8544,12 @@
         "original-q1-33",
         "original-q1-34"
       ],
-      "instructions": "Bearbeite die Originalfragen in der vorgegebenen Reihenfolge. Achte auf Definitionen, Zuordnungen und die sechs Machtbasen."
+      "instructions": "Complete the original questions in the given order. Focus on definitions, matching and the six bases of power."
     },
     {
       "id": "exam-original-q2",
-      "title": "Originalquiz 2 · Trait & Skills",
-      "description": "Alle 21 Originalfragen aus dem Socrative-Quiz.",
+      "title": "Original Quiz 2 · Trait & Skills",
+      "description": "All 21 original questions from the Socrative quiz.",
       "questionIds": [
         "original-q2-01",
         "original-q2-02",
@@ -8573,12 +8573,12 @@
         "original-q2-20",
         "original-q2-21"
       ],
-      "instructions": "Bearbeite die Originalfragen. Besonders wichtig sind die fünf Leadership Traits, Big Five, Katz und Mumford."
+      "instructions": "Complete the original questions. The five Leadership Traits, Big Five, Katz and Mumford are particularly important."
     },
     {
       "id": "exam-original-q3",
-      "title": "Originalquiz 3 · Emotional Intelligence & Adaptive Leadership",
-      "description": "Alle 14 Originalfragen aus dem Socrative-Quiz.",
+      "title": "Original Quiz 3 · Emotional Intelligence & Adaptive Leadership",
+      "description": "All 14 original questions from the Socrative quiz.",
       "questionIds": [
         "original-q3-01",
         "original-q3-02",
@@ -8595,12 +8595,12 @@
         "original-q3-13",
         "original-q3-14"
       ],
-      "instructions": "Bearbeite die Originalfragen zu den fünf EI-Komponenten und den vier A’s."
+      "instructions": "Complete the original questions on the five EI components and the four A's."
     },
     {
       "id": "exam-original-q4",
-      "title": "Originalquiz 4 · Behavioral & Situational Leadership",
-      "description": "Alle 20 Originalfragen aus dem zusätzlich hochgeladenen Socrative-Quiz. Die Frage zu Opportunism ist mit einem fachlichen Hinweis versehen.",
+      "title": "Original Quiz 4 · Behavioral & Situational Leadership",
+      "description": "All 20 original questions from the additionally uploaded Socrative quiz. The question on Opportunism includes a subject-matter note.",
       "questionIds": [
         "original-q4-01",
         "original-q4-02",
@@ -8623,12 +8623,12 @@
         "original-q4-19",
         "original-q4-20"
       ],
-      "instructions": "Bearbeite die Originalfragen zu Task Behaviors, Relationship Behaviors, Leadership Grid und SLII."
+      "instructions": "Complete the original questions on Task Behaviors, Relationship Behaviors, the Leadership Grid and SLII."
     },
     {
       "id": "exam-original-q5",
-      "title": "Originalquiz 5 · Authentic, Servant & Emotional Intelligence",
-      "description": "Alle 23 Originalfragen aus dem zusätzlich hochgeladenen Socrative-Quiz.",
+      "title": "Original Quiz 5 · Authentic, Servant & Emotional Intelligence",
+      "description": "All 23 original questions from the additionally uploaded Socrative quiz.",
       "questionIds": [
         "original-q5-01",
         "original-q5-02",
@@ -8654,13 +8654,13 @@
         "original-q5-22",
         "original-q5-23"
       ],
-      "instructions": "Bearbeite die Originalfragen zu Authentic Leadership, Servant Leadership und Emotional Intelligence."
+      "instructions": "Complete the original questions on Authentic Leadership, Servant Leadership and Emotional Intelligence."
     }
   ],
   "coverageMatrix": [
     {
       "objectiveId": "lo-t01-1",
-      "objective": "Die Arbeitsdefinition wiedergeben und ihre vier Elemente erklären",
+      "objective": "Recall the working definition and explain its four elements",
       "contentIds": [
         "c-t01"
       ],
@@ -8722,7 +8722,7 @@
     },
     {
       "objectiveId": "lo-t02-2",
-      "objective": "Die sechs Machtbasen erklären und Position/Personal Power zuordnen",
+      "objective": "Explain the six bases of power and classify them as Position/Personal Power",
       "contentIds": [
         "c-t02"
       ],
@@ -8753,7 +8753,7 @@
     },
     {
       "objectiveId": "lo-t02-4",
-      "objective": "Universelle positive und negative Führungsattribute nennen",
+      "objective": "Name universal positive and negative leadership attributes",
       "contentIds": [
         "c-t02"
       ],
@@ -8767,7 +8767,7 @@
     },
     {
       "objectiveId": "lo-t03-1",
-      "objective": "Theory X und Theory Y erklären",
+      "objective": "Explain Theory X and Theory Y",
       "contentIds": [
         "c-t03"
       ],
@@ -8784,7 +8784,7 @@
     },
     {
       "objectiveId": "lo-t03-2",
-      "objective": "Die drei Führungsstile mit Vor- und Nachteilen beschreiben",
+      "objective": "Describe the three leadership styles, including their advantages and disadvantages",
       "contentIds": [
         "c-t03"
       ],
@@ -8801,7 +8801,7 @@
     },
     {
       "objectiveId": "lo-t03-3",
-      "objective": "Zusammenhang zwischen Philosophie und Stil erklären",
+      "objective": "Explain the relationship between philosophy and style",
       "contentIds": [
         "c-t03"
       ],
@@ -8815,7 +8815,7 @@
     },
     {
       "objectiveId": "lo-t04-1",
-      "objective": "Grundkonzept und fünf Haupteigenschaften erklären",
+      "objective": "Explain the core concept and five major traits",
       "contentIds": [
         "c-t04"
       ],
@@ -8847,7 +8847,7 @@
     },
     {
       "objectiveId": "lo-t04-3",
-      "objective": "Stärken, Schwächen und Anwendung bewerten",
+      "objective": "Evaluate strengths, limitations and practical applications",
       "contentIds": [
         "c-t04"
       ],
@@ -8863,7 +8863,7 @@
     },
     {
       "objectiveId": "lo-t05-1",
-      "objective": "Die drei Skills nach Katz und ihre Bedeutung je Managementebene erklären",
+      "objective": "Explain Katz's three skills and their relevance at different management levels",
       "contentIds": [
         "c-t05"
       ],
@@ -8896,7 +8896,7 @@
     },
     {
       "objectiveId": "lo-t05-3",
-      "objective": "Stärken und Kritik bewerten",
+      "objective": "Evaluate strengths and criticism",
       "contentIds": [
         "c-t05"
       ],
@@ -8910,7 +8910,7 @@
     },
     {
       "objectiveId": "lo-t06-1",
-      "objective": "Task- und Relationship-Behaviors erklären",
+      "objective": "Explain Task and Relationship Behaviors",
       "contentIds": [
         "c-t06"
       ],
@@ -8943,7 +8943,7 @@
     },
     {
       "objectiveId": "lo-t06-3",
-      "objective": "Forschungsgrundlagen, Stärken und Kritik darstellen",
+      "objective": "Describe research foundations, strengths and criticism",
       "contentIds": [
         "c-t06"
       ],
@@ -8958,7 +8958,7 @@
     },
     {
       "objectiveId": "lo-t07-1",
-      "objective": "Grundkonzept und die zwei Verhaltensdimensionen erklären",
+      "objective": "Explain the core concept and the two behavioral dimensions",
       "contentIds": [
         "c-t07"
       ],
@@ -8992,7 +8992,7 @@
     },
     {
       "objectiveId": "lo-t07-3",
-      "objective": "Stärken, Kritik und Anwendung bewerten",
+      "objective": "Evaluate strengths, criticism and practical applications",
       "contentIds": [
         "c-t07"
       ],
@@ -9006,7 +9006,7 @@
     },
     {
       "objectiveId": "lo-t08-1",
-      "objective": "Grundkonzept und vier Komponenten erklären",
+      "objective": "Explain the core concept and its four components",
       "contentIds": [
         "c-t08"
       ],
@@ -9054,7 +9054,7 @@
     },
     {
       "objectiveId": "lo-t09-1",
-      "objective": "Grundkonzept und zehn Charakteristika erklären",
+      "objective": "Explain the core concept and ten characteristics",
       "contentIds": [
         "c-t09"
       ],
@@ -9100,7 +9100,7 @@
     },
     {
       "objectiveId": "lo-t10-1",
-      "objective": "EI definieren und ihre Bedeutung für Leadership begründen",
+      "objective": "Define EI and explain its importance for leadership",
       "contentIds": [
         "c-t10"
       ],
@@ -9116,7 +9116,7 @@
     },
     {
       "objectiveId": "lo-t10-2",
-      "objective": "Die fünf Komponenten unterscheiden und in Beispielen erkennen",
+      "objective": "Distinguish the five components and identify them in examples",
       "contentIds": [
         "c-t10"
       ],
@@ -9149,7 +9149,7 @@
     },
     {
       "objectiveId": "lo-t11-2",
-      "objective": "Die 4 A's erklären und anwenden",
+      "objective": "Explain and apply the 4 A's",
       "contentIds": [
         "c-t11"
       ],
@@ -9169,7 +9169,7 @@
     },
     {
       "objectiveId": "lo-t12-1",
-      "objective": "Ablauf und Zweck der Workshop-Übung beschreiben",
+      "objective": "Describe the workshop exercise and its purpose",
       "contentIds": [
         "c-t12"
       ],
@@ -9186,7 +9186,7 @@
     },
     {
       "objectiveId": "lo-t12-2",
-      "objective": "Die Key Takeaways erklären und mit Theorie verknüpfen",
+      "objective": "Explain the key takeaways and connect them to theory",
       "contentIds": [
         "c-t12"
       ],
@@ -9203,7 +9203,7 @@
     },
     {
       "objectiveId": "lo-t13-1",
-      "objective": "Einen Ansatz in einem Fallbeispiel identifizieren und begründen",
+      "objective": "Identify and justify an approach in a case study",
       "contentIds": [
         "c-t13"
       ],
@@ -9220,7 +9220,7 @@
     },
     {
       "objectiveId": "lo-t13-2",
-      "objective": "Gemeinsamkeiten und Unterschiede zwischen Ansätzen erklären",
+      "objective": "Explain similarities and differences between approaches",
       "contentIds": [
         "c-t13"
       ],
