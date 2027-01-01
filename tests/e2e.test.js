@@ -550,6 +550,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.locator('#library-add > summary').click();
       await page.locator("#ktitle").fill("Sicherungs-Testeintrag");await page.locator("#kform button[type=submit]").click();
+      await page.evaluate(()=>{const state=JSON.parse(localStorage.getItem("mindlessly1")||"{}");state.czLearningV2=state.czLearningV2||{};state.czLearningV2.completedLessons=["A1-0"];state.czLearningV2.lessonReviews={"A1-0":{dueAt:Date.now()+86400000,intervalDays:1,reps:0,lapses:0}};localStorage.setItem("mindlessly1",JSON.stringify(state));});
       await page.locator('#nav button[data-route="Profil"]').click();
       await page.locator(".pr-settings details").filter({hasText:"Datensicherung"}).locator("> summary").click();
       const downloadPromise=page.waitForEvent("download");await page.getByRole("button",{name:"Backup herunterladen"}).click();
