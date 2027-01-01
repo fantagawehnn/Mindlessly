@@ -184,7 +184,7 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(cardStyle.border,"0px");
       assert.equal(cardStyle.shadow,"none");
       assert.equal(cardStyle.minHeight,"0px");
-      assert.ok(["rgb(184, 167, 245)","rgb(141, 201, 237)","rgb(255, 255, 255)","rgb(185, 154, 130)","rgb(255, 115, 95)","rgb(244, 215, 124)","rgb(23, 43, 58)"].includes(cardStyle.background),"Card color should follow its content type");
+      assert.ok(["rgb(255, 253, 250)","rgb(247, 250, 239)","rgb(255, 245, 241)","rgb(48, 48, 68)","rgb(36, 44, 56)"].includes(cardStyle.background),"Editorial card background should use the current light/dark palette; got "+cardStyle.background);
       const feedWidth=await page.locator(".start-feed-v6").evaluate(el=>el.getBoundingClientRect().width);
       assert.ok(feedWidth<=640,"Desktop Start feed should be centered and no wider than 640px");
       const originalTheme=await page.evaluate(()=>document.documentElement.dataset.theme||"light");
