@@ -575,7 +575,7 @@ test("Mindlessly browser end-to-end",async t=>{
         throw new Error("Project persisted but view did not open: "+JSON.stringify(debug)+"; "+error.message);
       });
       assert.equal(await page.locator("#up").count(),1,"Study document upload must be available");
-      await page.locator('[data-u="drop"]').click();await page.locator('[data-u="drop"]').click();
+      await page.locator(".ls-project-options summary").click();await page.locator('[data-u="drop"]').click();await page.locator('[data-u="drop"]').click();
       await page.getByRole("heading",{name:"Browser-Testprojekt"}).waitFor({state:"detached"});
     });
     await t.test("PDF.js extracts text from an in-memory PDF",async()=>{
