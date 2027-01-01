@@ -33,7 +33,7 @@ async function freshPage(){
   page.on("console",message=>{if(message.type()==="error"&&!message.text().includes("ERR_INTERNET_DISCONNECTED"))errors.push(message.text());});
   const response=await page.goto(origin,{waitUntil:"domcontentloaded"});
   assert.equal(response?.status(),200,"App entry point must be served successfully");
-  await page.locator("#boot").waitFor({state:"hidden",timeout:10000});
+  await page.locator("#boot").waitFor({state:"hidden",timeout:10000}).catch(async error=>{const diagnostics=await page.evaluate(()=>({readyState:document.readyState,boot:document.querySelector("#boot")?.outerHTML,body:document.body.innerText.slice(0,1200),scripts:[...document.scripts].map(script=>({src:script.src||"inline",loaded:script.readyState||"n/a"})),localStorageKeys:Object.keys(localStorage)})).catch(e=>({evaluateError:e.message}));throw new Error("App startup did not finish. Browser errors: "+JSON.stringify(errors)+"; diagnostics: "+JSON.stringify(diagnostics)+"; "+error.message)});
   await page.waitForFunction(()=>window.JSZip?.loadAsync);
   await page.evaluate(()=>window.pdfReady);
   await page.waitForFunction(()=>window.pdfjsLib?.getDocument);
