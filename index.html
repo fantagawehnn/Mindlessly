@@ -1050,6 +1050,7 @@ body.immersive-feed .home-learning-feed>section[data-czgcard]{
   }
 }
 </style>
+<script src="lib/learning-methodology-v1.js"></script>
 </head><body>
 <header id="hd"></header><main id="m"></main><div id="pop" hidden></div><nav id="nav"></nav><div id="boot" role="status">Deine Daten werden geladen …</div>
 <script>
@@ -1235,11 +1236,9 @@ const STAT=['Neu','Gesehen','Unsicher','Im Lernen','Sicher','Beherrscht'],GAP=[0
 function status(c){const s=Y.st[c.id];if(!s)return 0;if(!s.right&&!s.wrong)return 1;if(s.box<=1)return 2;if(s.box===2)return 3;return s.box>=4&&s.days.length>=3?5:4}
 const cardsOf=p=>Y.cards.filter(c=>c.p===p&&c.ok&&inSel(c)),isDue=c=>Y.st[c.id]?.due<=Date.now(),daysTo=p=>p.date?Math.ceil((new Date(p.date+'T00:00')-Date.now())/DAY):null;
 // g: 0 nicht gewusst, 1 schwer, 2 gut, 3 leicht. recall=false (Auswahl) zählt höchstens bis "Im Lernen"
-function rate(c,g,recall){const s=Y.st[c.id]??={box:0,due:0,right:0,wrong:0,days:[]},ready=!s.due||s.due<=Date.now();
-const day=today(),score=!g?0:g===1?.35:g===2?.75:1;
-s.activityDays=Array.isArray(s.activityDays)?s.activityDays:[];if(!s.activityDays.includes(day))s.activityDays.push(day);s.activityDays=s.activityDays.slice(-30);s.lastReviewedAt=Date.now();
-s.attempts=Array.isArray(s.attempts)?s.attempts:[];s.attempts.push({at:Date.now(),score,recall:!!recall});s.attempts=s.attempts.slice(-12);
-if(!g){s.box=1;s.wrong++;s.due=Date.now()+6e5}else{s.right++;if(ready){const nb=Math.min(recall?5:2,s.box+(g===3?2:g===2?1:s.box?0:1));s.box=Math.max(s.box,nb);if(!s.days.includes(day))s.days.push(day);let d=Date.now()+GAP[s.box]*DAY*(g===1?.5:1);const x=daysTo(Y.projects.find(p=>p.id===c.p)||{});if(x>1)d=Math.min(d,Date.now()+(x-1)*DAY);s.due=d;S.pts+=recall?5:2;if(!S.days.includes(day))S.days.push(day)}}save()}
+function rate(c,g,recall){const now=Date.now(),s=Y.st[c.id]??={box:0,due:0,right:0,wrong:0,days:[]},project=Y.projects.find(p=>p.id===c.p)||{},retry=!!R?.requeued?.has(c.id),mixed=!!R?.list?.some(other=>other.ch!==c.ch);
+window.MindlesslyLearningMethodology.recordReview(c,s,{grade:g,recall:!!recall,retry,mode:R?.mode||'feed-review',mixed,now,examDate:project.date||project.learningSet?.metadata?.examDate||''});
+const day=today();if(g>0){S.pts+=recall?5:2;if(!S.days.includes(day))S.days.push(day)}save()}
 function studyTopicInsights(cards){
  const groups=new Map();
  cards.forEach(card=>{const attempts=Y.st[card.id]?.attempts;if(!Array.isArray(attempts))return;const key=String(card.p)+'::'+String(card.ch||'Allgemein');if(!groups.has(key))groups.set(key,{projectId:card.p,topic:card.ch||'Allgemein',attempts:[]});groups.get(key).attempts.push(...attempts)});
@@ -1276,10 +1275,10 @@ const mc=(R.mode==='tf'||R.mode==='quiz'||R.mode==='exam'&&R.i%2===0)&&c.opts?.l
 return`${btn('end','','Beenden')}<small>${R.i+1} von ${R.list.length}, ${esc(c.kind)}${R.end?`, noch ${Math.ceil((R.end-Date.now())/6e4)} Min.`:''}</small><h2>${esc(c.q)}</h2>${R.show?pic(c.img):""}${R.mode==='tf'?`<p class="lead">Aussage: ${esc(R.st)}</p>`:''}
 ${mc?(R.o??=mix(c.opts.map((t,i)=>[t,i===0]))).map(([t,ok],i)=>`<button data-u="pick" data-v="${i}" style="display:block;width:100%;text-align:left" ${R.show?'disabled':''}>${R.show&&ok?'✓ ':''}${esc(t)}</button>`).join(''):R.mode==='explain'&&!R.show?`<textarea id="ans" rows="5" aria-label="Deine Erklärung" placeholder="Erkläre in eigenen Worten"></textarea>`:''}
 ${R.show?`<p class="lead">${esc(c.a)}</p>${c.why?`<p>${esc(c.why)}</p>`:''}<small>${esc(c.src)}. Beleg: ${esc(c.quote)}. ${c.support==='woertlich'?'Wörtlich belegt':c.support==='abgeleitet'?'Abgeleitet':'Stützung nicht geprüft'}</small><p>${esc(R.fb)}</p>${mc?btn('next','','Weiter'):['Nicht gewusst','Schwer','Gut','Sehr leicht'].map((l,i)=>btn('g',i,l)).join('')}`:mc?'':btn('show','','Antwort zeigen')+(R.mode==='explain'&&AI?btn('judge','','Von Claude prüfen lassen'):'')}`}
-function start(mode){const a=cardsOf(P),due=mix(a.filter(isDue)),fresh=mix(a.filter(c=>status(c)<2)),rest=mix(a.filter(c=>!isDue(c)&&status(c)>=2));
-let l=[...due,...fresh,...rest];if(mode==='weak')l=a.filter(c=>status(c)===2||Y.st[c.id]?.wrong||isDue(c)).sort((x,y)=>status(x)-status(y));if(mode==='exam')l=mix(a);
-R={mode,list:l.filter(c=>(mode!=='tf'||c.opts?.length>1)&&(mode!=='gap'||keyword(c))).slice(0,/^m\d/.test(mode)?Math.round(mode.slice(1)*1.4):20),i:0,log:[],end:mode==='exam'?Date.now()+12e5:0};l=R.list;if(!l.length){R=null;busy='Keine Schwächen offen.'}}
-function step(){R.i++;R.show=false;R.o=null;R.fb='';R.multiSelected=[];R.multiCorrect=null;R.matchSelections={};R.matchOptions=null;R.matchScore=null}
+function start(mode){const a=cardsOf(P),project=Y.projects.find(item=>item.id===P)||{},engine=window.MindlesslyLearningMethodology,ordered=engine?engine.sortCards(a,Y.st,{project,now:Date.now(),interleave:mode==='exam'}):[...mix(a.filter(isDue)),...mix(a.filter(c=>status(c)<2)),...mix(a.filter(c=>!isDue(c)&&status(c)>=2))];
+let l=ordered;if(mode==='weak')l=ordered.filter(c=>status(c)===2||Y.st[c.id]?.wrong||isDue(c));if(mode==='exam')l=engine?engine.sortCards(a,Y.st,{project,now:Date.now(),interleave:true}):mix(a);
+R={mode,list:l.filter(c=>(mode!=='tf'||c.opts?.length>1)&&(mode!=='gap'||keyword(c))).slice(0,/^m\d/.test(mode)?Math.round(mode.slice(1)*1.4):20),i:0,log:[],requeued:new Set(),end:mode==='exam'?Date.now()+12e5:0};l=R.list;if(!l.length){R=null;busy='Keine Schwächen offen.'}}
+function step(){const current=R?.list?.[R.i],state=current&&Y.st[current.id];if(current&&Number(state?.lastGrade)===0&&!R.requeued.has(current.id)){R.requeued.add(current.id);const insertAt=Math.min(R.i+5,R.list.length);if(insertAt>R.i+1)R.list.splice(insertAt,0,current)}R.i++;R.show=false;R.o=null;R.fb='';R.multiSelected=[];R.multiCorrect=null;R.matchSelections={};R.matchOptions=null;R.matchScore=null}
 const lib2=(src,g)=>new Promise((ok,no)=>{if(window[g])return ok();const x=document.createElement('script');x.src=src;x.onload=ok;x.onerror=()=>no(Error('Lesemodul nicht geladen'));document.head.append(x)});
 async function pages(f){const n=f.name.toLowerCase(),xml=t=>new DOMParser().parseFromString(t,'application/xml'),txt=(e,tag)=>[...e.getElementsByTagName(tag)].map(x=>x.textContent);
 if(n.endsWith('.pdf')){await (window.pdfReady||Promise.reject(Error('PDF-Modul nicht initialisiert')));if(!window.pdfjsLib?.getDocument)throw Error('PDF-Modul ist nicht verfügbar. Bitte App-Verbindung prüfen und neu laden.');const d=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,out=[];for(let i=1;i<=d.numPages;i++){const t=await(await d.getPage(i)).getTextContent();out.push([i,t.items.map(x=>x.str).join(' ')])}return out}
@@ -1347,7 +1346,7 @@ else if(u==='feedshow'){b.nextElementSibling.hidden=false;b.hidden=true;return}
 else if(u==='feedg'){rate(Y.cards.find(x=>x.id===b.dataset.id),+v,true);b.parentElement.textContent='Gespeichert.';return}
 save();draw()});
 document.addEventListener('change',e=>{const t=e.target;if(t.matches('[data-ms]')&&R&&R.list[R.i]?.importedType==='multi_select'){const index=Number(t.dataset.ms);const selected=new Set(R.multiSelected||[]);if(t.checked)selected.add(index);else selected.delete(index);R.multiSelected=[...selected];return}if(t.matches('[data-match]')&&R&&R.list[R.i]?.importedType==='matching'){R.matchSelections??={};if(t.value==='')delete R.matchSelections[Number(t.dataset.match)];else R.matchSelections[Number(t.dataset.match)]=Number(t.value);draw();return}if(t.id==='up')upload([...t.files]);if(t.id==='pd'){Y.projects.find(x=>x.id===P).date=t.value;save();draw()}if(t.dataset.e){const c=Y.cards.find(c=>c.id===t.dataset.id);if(c){c[t.dataset.e]=t.value;if(t.dataset.e==='a'&&c.format==='multiple_choice'&&Array.isArray(c.opts))c.opts[0]=t.value;c.qualityIssues=assessStudyCard(c);c.flag=!!c.sourceUnverified||c.qualityIssues.length>0}save()}});
-const feed0=feed;feed=x=>{feed0(x);const due=mix(Y.cards.filter(c=>c.ok&&(isDue(c)||!Y.st[c.id]))).slice(0,3),sec=[...m.querySelectorAll('[data-c]')];
+const feed0=feed;feed=x=>{feed0(x);const eligible=Y.cards.filter(c=>c.ok&&(isDue(c)||!Y.st[c.id])),ordered=window.MindlesslyLearningMethodology?window.MindlesslyLearningMethodology.sortCards(eligible,Y.st,{now:Date.now()}):mix(eligible),due=ordered.slice(0,3),sec=[...m.querySelectorAll('[data-c]')];
 due.forEach((c,i)=>sec[i*3+1]?.insertAdjacentHTML('afterend',`<section data-s><small>Aus deinem Studium: ${esc(c.ch)}</small><h2>${esc(c.q)}</h2>${btn('feedshow','','Antwort zeigen')}<div hidden><p class="lead">${esc(c.a)}</p><small>${esc(c.src)}</small><p>${['Nicht gewusst','Schwer','Gut','Sehr leicht'].map((l,n)=>`<button data-u="feedg" data-v="${n}" data-id="${c.id}">${l}</button>`).join('')}</p></div></section>`))};
 // ---- Endlos-Feed, Sicherung, Sync ----
 S.gen??=[];S.del??={};S.share??=3;const loadGen=()=>S.gen.forEach(c=>C[c.i]=c);loadGen();
