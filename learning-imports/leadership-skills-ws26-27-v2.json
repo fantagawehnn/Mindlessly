@@ -5100,7 +5100,7 @@
         2
       ],
       "modelAnswer": "Trust me; Hurry up; Just come with me",
-      "explanation": "Zusätzlich war „Please be quiet, I need to think“ erlaubt. Erklärende Hinweise und Rückfragen waren es nicht.",
+      "explanation": "The phrase “Please be quiet, I need to think” was also allowed. Explanatory guidance and questions were not allowed.",
       "sourceRefs": [
         {
           "sourceId": "src-work",
@@ -5125,7 +5125,7 @@
       ],
       "type": "true_false",
       "difficulty": "easy",
-      "prompt": "Richtig oder falsch? Begründe: In Runde 2 wechselten die Rollen.",
+      "prompt": "True or false? Explain: The roles were switched in Round 2.",
       "options": [
         "Richtig",
         "Falsch"
@@ -5159,15 +5159,15 @@
       "difficulty": "easy",
       "prompt": "Welche Aussage entspricht den Takeaways?",
       "options": [
-        "Ein Stil passt für alle Gruppen",
-        "Schweigen erhöht stets das Vertrauen",
-        "Führung ist immer eine individuelle Lösung",
+        "One style works for all groups",
+        "Silence always increases trust",
+        "Leadership always requires an individual solution",
         "Kommunikation wirkt nur auf Emotionen, nicht auf Leistung"
       ],
       "correctIndices": [
         2
       ],
-      "modelAnswer": "Führung ist immer eine individuelle Lösung",
+      "modelAnswer": "Leadership always requires an individual solution",
       "explanation": "Never one size fits all.",
       "sourceRefs": [
         {
@@ -5175,9 +5175,9 @@
           "location": "Folie(n) 43"
         }
       ],
-      "answer": "Führung ist immer eine individuelle Lösung",
+      "answer": "Leadership always requires an individual solution",
       "correctOptions": [
-        "Führung ist immer eine individuelle Lösung"
+        "Leadership always requires an individual solution"
       ],
       "sourceId": "src-work",
       "sourceRef": "16 - Effective 2 Way communication in Leadership.pptx",
@@ -5191,9 +5191,9 @@
       ],
       "type": "open",
       "difficulty": "medium",
-      "prompt": "Verknüpfe den Unterschied der beiden Runden mit zwei Konzepten des Kurses.",
-      "modelAnswer": "Zum Beispiel Stile: Runde 1 Einwegkommunikation (autoritär-ähnlich), Runde 2 Zweiweg (democratic-ähnlich). SLII: blinde Follower brauchen klare Directive Behaviors und Support. Jede Verknüpfung begründen.",
-      "explanation": "Transfer; mehrere Lösungen möglich.",
+      "prompt": "Connect the difference between the two rounds to two concepts from the course.",
+      "modelAnswer": "For example, leadership styles: Round 1 involved one-way communication (similar to Authoritarian); Round 2 involved two-way communication (similar to Democratic). SLII: blindfolded followers need clear Directive Behaviors and Support. Justify each connection.",
+      "explanation": "Transfer question; several answers are possible.",
       "sourceRefs": [
         {
           "sourceId": "src-work",
@@ -5204,7 +5204,7 @@
           "location": "Folie(n) 11-12"
         }
       ],
-      "answer": "Zum Beispiel Stile: Runde 1 Einwegkommunikation (autoritär-ähnlich), Runde 2 Zweiweg (democratic-ähnlich). SLII: blinde Follower brauchen klare Directive Behaviors und Support. Jede Verknüpfung begründen.",
+      "answer": "For example, leadership styles: Round 1 involved one-way communication (similar to Authoritarian); Round 2 involved two-way communication (similar to Democratic). SLII: blindfolded followers need clear Directive Behaviors and Support. Justify each connection.",
       "sourceId": "src-work",
       "sourceRef": "16 - Effective 2 Way communication in Leadership.pptx",
       "sourceQuote": "Workshop 2-Wege-Kommunikation · Folien 2–43"
@@ -5217,16 +5217,16 @@
       ],
       "type": "open",
       "difficulty": "medium",
-      "prompt": "Reflektiere: Welche drei Dinge nimmst du für deine eigene Führung aus dem Workshop mit?",
-      "modelAnswer": "Individuelle Antwort. Gute Antworten nennen konkretes Verhalten (z. B. Schritte erklären, Rückfragen einladen, zuhören) und begründen die erwartete Wirkung.",
-      "explanation": "Die Folien fordern drei persönliche Takeaways.",
+      "prompt": "Reflect: What three things will you take from the workshop into your own leadership practice?",
+      "modelAnswer": "Individual answer. Good answers identify specific behaviors (e.g. explaining steps, inviting questions and listening) and explain their expected impact.",
+      "explanation": "The slides ask for three personal takeaways.",
       "sourceRefs": [
         {
           "sourceId": "src-work",
           "location": "Folie(n) 41"
         }
       ],
-      "answer": "Individuelle Antwort. Gute Antworten nennen konkretes Verhalten (z. B. Schritte erklären, Rückfragen einladen, zuhören) und begründen die erwartete Wirkung.",
+      "answer": "Individual answer. Good answers identify specific behaviors (e.g. explaining steps, inviting questions and listening) and explain their expected impact.",
       "sourceId": "src-work",
       "sourceRef": "16 - Effective 2 Way communication in Leadership.pptx",
       "sourceQuote": "Workshop 2-Wege-Kommunikation · Folien 2–43"
@@ -5239,7 +5239,7 @@
       ],
       "type": "true_false",
       "difficulty": "medium",
-      "prompt": "Richtig oder falsch? Begründe: Zweiwegkommunikation ist laut Workshop nur beim demokratischen Stil relevant.",
+      "prompt": "True or false? Explain: According to the workshop, two-way communication is relevant only to the Democratic style.",
       "options": [
         "Richtig",
         "Falsch"
@@ -5247,15 +5247,15 @@
       "correctIndices": [
         1
       ],
-      "modelAnswer": "Falsch. Sie gehört laut Takeaway immer zu erfolgreicher Führung.",
-      "explanation": "Sie gehört laut Takeaway immer zu erfolgreicher Führung.",
+      "modelAnswer": "False. According to the takeaway, it is always part of successful leadership.",
+      "explanation": "According to the takeaway, it is always part of successful leadership.",
       "sourceRefs": [
         {
           "sourceId": "src-work",
           "location": "Folie(n) 43"
         }
       ],
-      "answer": "Falsch. Sie gehört laut Takeaway immer zu erfolgreicher Führung.",
+      "answer": "False. According to the takeaway, it is always part of successful leadership.",
       "correctOptions": [
         "Falsch"
       ],
@@ -5271,7 +5271,7 @@
       ],
       "type": "case",
       "difficulty": "medium",
-      "prompt": "Ein Konzern befördert Personen, weil sie von Natur aus selbstsicher, intelligent und kontaktfreudig sind. Welcher Ansatz? Begründe.",
+      "prompt": "A corporation promotes people because they are naturally confident, intelligent and sociable. Which approach does this illustrate? Explain.",
       "modelAnswer": "Trait Approach: Auswahl nach stabilen Eigenschaften, ohne Situation oder Training.",
       "explanation": "Zwei Belege nennen.",
       "sourceRefs": [
@@ -5283,7 +5283,7 @@
       "answer": "Trait Approach: Auswahl nach stabilen Eigenschaften, ohne Situation oder Training.",
       "sourceId": "src-guide",
       "sourceRef": "Study Guide - WS 26-27.pdf",
-      "sourceQuote": "Prüfungsumfang und Format · S. 1–2"
+      "sourceQuote": "Exam Scope and Format · pp. 1–2"
     },
     {
       "id": "q-t13-02",
@@ -5293,19 +5293,19 @@
       ],
       "type": "case",
       "difficulty": "medium",
-      "prompt": "Eine Organisation trainiert Nachwuchskräfte gezielt in Problemlösen, Fachwissen und sozialem Urteilsvermögen. Welcher Ansatz?",
-      "modelAnswer": "Skills Approach (Competencies nach Mumford): Fähigkeiten sind lernbar.",
-      "explanation": "Abgrenzung zum Trait Approach über Lernbarkeit.",
+      "prompt": "An organization deliberately trains emerging leaders in problem-solving, specialist knowledge and social judgment. Which approach does this illustrate?",
+      "modelAnswer": "Skills Approach (Mumford's Competencies): abilities can be learned.",
+      "explanation": "Distinguish it from the Trait Approach based on learnability.",
       "sourceRefs": [
         {
           "sourceId": "src-skill",
           "location": "Folie(n) 10-19"
         }
       ],
-      "answer": "Skills Approach (Competencies nach Mumford): Fähigkeiten sind lernbar.",
+      "answer": "Skills Approach (Mumford's Competencies): abilities can be learned.",
       "sourceId": "src-guide",
       "sourceRef": "Study Guide - WS 26-27.pdf",
-      "sourceQuote": "Prüfungsumfang und Format · S. 1–2"
+      "sourceQuote": "Exam Scope and Format · pp. 1–2"
     },
     {
       "id": "q-t13-03",
@@ -5327,7 +5327,7 @@
       "answer": "Behavioral Approach: beobachtbares Task- und Relationship-Verhalten.",
       "sourceId": "src-guide",
       "sourceRef": "Study Guide - WS 26-27.pdf",
-      "sourceQuote": "Prüfungsumfang und Format · S. 1–2"
+      "sourceQuote": "Exam Scope and Format · pp. 1–2"
     },
     {
       "id": "q-t13-04",
@@ -5337,19 +5337,19 @@
       ],
       "type": "case",
       "difficulty": "hard",
-      "prompt": "Ein Coach führt eine Neue eng an und lässt dieselbe Person bei einer vertrauten Aufgabe frei arbeiten. Welcher Ansatz? Grenze ab.",
-      "modelAnswer": "Situational (SLII): Stil passt sich aufgabenbezogener Entwicklungsstufe an (S1 vs. S4). Behavioral würde nur das Verhalten beschreiben.",
-      "explanation": "Aufgabenbezug ist der Schlüssel.",
+      "prompt": "A coach closely guides a newcomer but gives the same person freedom on a familiar task. Which approach does this illustrate? Distinguish it from other approaches.",
+      "modelAnswer": "Situational (SLII): the style is adapted to the development level for the specific task (S1 vs. S4). The Behavioral Approach would simply describe the behavior.",
+      "explanation": "The key is the specific task.",
       "sourceRefs": [
         {
           "sourceId": "src-sit",
           "location": "Folie(n) 14"
         }
       ],
-      "answer": "Situational (SLII): Stil passt sich aufgabenbezogener Entwicklungsstufe an (S1 vs. S4). Behavioral würde nur das Verhalten beschreiben.",
+      "answer": "Situational (SLII): the style is adapted to the development level for the specific task (S1 vs. S4). The Behavioral Approach would simply describe the behavior.",
       "sourceId": "src-guide",
       "sourceRef": "Study Guide - WS 26-27.pdf",
-      "sourceQuote": "Prüfungsumfang und Format · S. 1–2"
+      "sourceQuote": "Exam Scope and Format · pp. 1–2"
     },
     {
       "id": "q-t13-05",
@@ -5359,8 +5359,8 @@
       ],
       "type": "case",
       "difficulty": "hard",
-      "prompt": "Ein Coach mit 31 Titeln baut Teamgeist auf, gibt Seniors Verantwortung, ist hart und unterstützend. Analysiere aus zwei Ansätzen.",
-      "modelAnswer": "Zum Beispiel Behavioral: hohes Task- (Trainingsanforderungen) und Relationship-Verhalten (Support, Meetings), nahe 9,9. Servant/Empowerment: Verantwortung und Wachstum der Athleten. Auch Skills oder Trait sind mit Belegen möglich.",
+      "prompt": "A coach with 31 titles builds team spirit, gives senior athletes responsibility, and is both demanding and supportive. Analyze this using two approaches.",
+      "modelAnswer": "For example, Behavioral: high Task Behavior (training demands) and Relationship Behavior (support, meetings), close to 9,9. Servant/Empowerment: responsibility and athlete development. Skills or Trait are also acceptable if supported by evidence.",
       "explanation": "Fall King of the Hill.",
       "sourceRefs": [
         {
@@ -5368,10 +5368,10 @@
           "location": "King of the Hill"
         }
       ],
-      "answer": "Zum Beispiel Behavioral: hohes Task- (Trainingsanforderungen) und Relationship-Verhalten (Support, Meetings), nahe 9,9. Servant/Empowerment: Verantwortung und Wachstum der Athleten. Auch Skills oder Trait sind mit Belegen möglich.",
+      "answer": "For example, Behavioral: high Task Behavior (training demands) and Relationship Behavior (support, meetings), close to 9,9. Servant/Empowerment: responsibility and athlete development. Skills or Trait are also acceptable if supported by evidence.",
       "sourceId": "src-guide",
       "sourceRef": "Study Guide - WS 26-27.pdf",
-      "sourceQuote": "Prüfungsumfang und Format · S. 1–2"
+      "sourceQuote": "Exam Scope and Format · pp. 1–2"
     },
     {
       "id": "q-t13-06",
@@ -5382,7 +5382,7 @@
       "type": "open",
       "difficulty": "medium",
       "prompt": "Vergleiche Trait und Skills Approach.",
-      "modelAnswer": "Gemeinsam: leaderzentriert. Unterschied: Traits angeboren/stabil, Skills erlern- und entwickelbar. Folge: Auswahl vs. Entwicklung. Skills Model enthält auch trait-ähnliche Attribute.",
+      "modelAnswer": "Similarity: both are leader-centred. Difference: Traits are innate/stable, while Skills can be learned and developed. Implication: selection versus development. The Skills Model also includes some trait-like attributes.",
       "explanation": "Beispielfrage aus dem Study Guide.",
       "sourceRefs": [
         {
@@ -5398,10 +5398,10 @@
           "location": "Folie(n) 3"
         }
       ],
-      "answer": "Gemeinsam: leaderzentriert. Unterschied: Traits angeboren/stabil, Skills erlern- und entwickelbar. Folge: Auswahl vs. Entwicklung. Skills Model enthält auch trait-ähnliche Attribute.",
+      "answer": "Similarity: both are leader-centred. Difference: Traits are innate/stable, while Skills can be learned and developed. Implication: selection versus development. The Skills Model also includes some trait-like attributes.",
       "sourceId": "src-guide",
       "sourceRef": "Study Guide - WS 26-27.pdf",
-      "sourceQuote": "Prüfungsumfang und Format · S. 1–2"
+      "sourceQuote": "Exam Scope and Format · pp. 1–2"
     },
     {
       "id": "q-t13-07",
@@ -5431,7 +5431,7 @@
       "answer": "Gemeinsam: zwei Verhaltensarten (task/directive, relationship/supportive). Unterschied: Behavioral beschreibt Verhalten ohne gesicherte Stilvorgabe; SLII schreibt je D-Stufe einen Stil vor und bezieht Follower ein.",
       "sourceId": "src-guide",
       "sourceRef": "Study Guide - WS 26-27.pdf",
-      "sourceQuote": "Prüfungsumfang und Format · S. 1–2"
+      "sourceQuote": "Exam Scope and Format · pp. 1–2"
     },
     {
       "id": "q-t13-08",
@@ -5457,7 +5457,7 @@
       "answer": "Gemeinsam: moralische Dimension, Vertrauen, Beziehungen. Unterschied: Authentic fokussiert Echtheit und Selbstkenntnis des Leaders; Servant den Vorrang und das Wachstum der Follower.",
       "sourceId": "src-guide",
       "sourceRef": "Study Guide - WS 26-27.pdf",
-      "sourceQuote": "Prüfungsumfang und Format · S. 1–2"
+      "sourceQuote": "Exam Scope and Format · pp. 1–2"
     },
     {
       "id": "q-t13-09",
@@ -5467,7 +5467,7 @@
       ],
       "type": "single_choice",
       "difficulty": "medium",
-      "prompt": "Welcher Ansatz ist am klarsten präskriptiv?",
+      "prompt": "Which approach is the most clearly prescriptive?",
       "options": [
         "Trait Approach",
         "Skills Approach",
@@ -5491,7 +5491,7 @@
       ],
       "sourceId": "src-guide",
       "sourceRef": "Study Guide - WS 26-27.pdf",
-      "sourceQuote": "Prüfungsumfang und Format · S. 1–2"
+      "sourceQuote": "Exam Scope and Format · pp. 1–2"
     },
     {
       "id": "q-t13-10",
@@ -5549,7 +5549,7 @@
       "answer": "Trait → Wer ist der Leader?; Skills → Was kann der Leader?; Behavioral → Was tut der Leader?; Situational → Was brauchen diese Follower bei dieser Aufgabe?; Servant → Wie wachsen die Follower?",
       "sourceId": "src-guide",
       "sourceRef": "Study Guide - WS 26-27.pdf",
-      "sourceQuote": "Prüfungsumfang und Format · S. 1–2"
+      "sourceQuote": "Exam Scope and Format · pp. 1–2"
     },
     {
       "id": "q-t02-12",
@@ -5559,16 +5559,16 @@
       ],
       "type": "case",
       "difficulty": "hard",
-      "prompt": "Im Projektteam leitet offiziell Jonas, doch bei Fragen wenden sich alle an Mira, die viel weiß und sich aktiv einbringt. Analysiere die Führungssituation und die Machtbasen.",
-      "modelAnswer": "Jonas: Assigned Leader mit Legitimate Power. Mira: Emergent Leader mit Expert Power (Personal Power); ggf. Information Power, falls sie benötigtes Wissen kontrolliert. Empfehlung: Miras Einfluss einbinden statt gegen ihn arbeiten.",
-      "explanation": "Die Empfehlung ist eine begründete Anwendung.",
+      "prompt": "Jonas is the official leader of a project team, but everyone turns to Mira, who has extensive knowledge and actively contributes, when they have questions. Analyze the leadership situation and the bases of power.",
+      "modelAnswer": "Jonas: Assigned Leader with Legitimate Power. Mira: Emergent Leader with Expert Power (Personal Power), and possibly Information Power if she controls knowledge others need. Recommendation: integrate Mira's influence rather than working against it.",
+      "explanation": "The recommendation should be a reasoned application.",
       "sourceRefs": [
         {
           "sourceId": "src-expl",
           "location": "Folie(n) 20-25"
         }
       ],
-      "answer": "Jonas: Assigned Leader mit Legitimate Power. Mira: Emergent Leader mit Expert Power (Personal Power); ggf. Information Power, falls sie benötigtes Wissen kontrolliert. Empfehlung: Miras Einfluss einbinden statt gegen ihn arbeiten.",
+      "answer": "Jonas: Assigned Leader with Legitimate Power. Mira: Emergent Leader with Expert Power (Personal Power), and possibly Information Power if she controls knowledge others need. Recommendation: integrate Mira's influence rather than working against it.",
       "sourceId": "src-expl",
       "sourceRef": "02 - LS - Leadership Explained.pptx",
       "sourceQuote": "Grundlagen · Folien 2–34"
@@ -5581,8 +5581,8 @@
       ],
       "type": "case",
       "difficulty": "hard",
-      "prompt": "Zwei Bewerber: A ist intelligent und extravertiert, B weniger auffällig, aber neugierig und beharrlich. Vergleiche die Aussagen des klassischen und des neueren Trait-Denkens zum Potenzial.",
-      "modelAnswer": "Klassisch: Haupteigenschaften und Big Five (A hat Vorteile bei Intelligence, Extraversion). Neuer: Curiosity, Insight, Engagement, Determination und langfristiges Potenzial (B hat Belege). Ohne Situation und Ergebnisse ist kein sicheres Urteil möglich.",
+      "prompt": "Two candidates: A is intelligent and extraverted; B is less conspicuous but curious and persistent. Compare what classical and newer Trait thinking would say about their potential.",
+      "modelAnswer": "Classical: major traits and the Big Five (A has advantages in Intelligence and Extraversion). Newer: Curiosity, Insight, Engagement and Determination, as well as long-term potential (B has supporting evidence). No firm judgment is possible without considering the situation and outcomes.",
       "explanation": "Potenzial ist mehr als aktuelle Leistung.",
       "sourceRefs": [
         {
@@ -5590,7 +5590,7 @@
           "location": "Folie(n) 15,22-23"
         }
       ],
-      "answer": "Klassisch: Haupteigenschaften und Big Five (A hat Vorteile bei Intelligence, Extraversion). Neuer: Curiosity, Insight, Engagement, Determination und langfristiges Potenzial (B hat Belege). Ohne Situation und Ergebnisse ist kein sicheres Urteil möglich.",
+      "answer": "Classical: major traits and the Big Five (A has advantages in Intelligence and Extraversion). Newer: Curiosity, Insight, Engagement and Determination, as well as long-term potential (B has supporting evidence). No firm judgment is possible without considering the situation and outcomes.",
       "sourceId": "src-trait",
       "sourceRef": "02 - LS - Trait Approach.pptx",
       "sourceQuote": "Trait Approach · Folien 3–23"
@@ -5604,7 +5604,7 @@
       "type": "case",
       "difficulty": "hard",
       "prompt": "In einer akuten Krise will ein Servant Leader vor jeder Entscheidung Konsens herstellen. Bewerte das Vorgehen und schlage eine Anpassung vor.",
-      "modelAnswer": "Stärke: Einbindung und Empowerment. Risiko: langsame Entscheidungen, unklare Richtung. Anpassung: Bedürfnisse der Follower weiter voranstellen, in der Krise aber klare Richtung geben und Gründe erklären.",
+      "modelAnswer": "Strength: inclusion and empowerment. Risks: slow decisions and unclear direction. Adaptation: continue prioritizing followers' needs, but provide clear direction and explain the reasons during a crisis.",
       "explanation": "Nachteile des Modells auf Fall anwenden.",
       "sourceRefs": [
         {
@@ -5612,7 +5612,7 @@
           "location": "Folie(n) 9"
         }
       ],
-      "answer": "Stärke: Einbindung und Empowerment. Risiko: langsame Entscheidungen, unklare Richtung. Anpassung: Bedürfnisse der Follower weiter voranstellen, in der Krise aber klare Richtung geben und Gründe erklären.",
+      "answer": "Strength: inclusion and empowerment. Risks: slow decisions and unclear direction. Adaptation: continue prioritizing followers' needs, but provide clear direction and explain the reasons during a crisis.",
       "sourceId": "src-serv",
       "sourceRef": "01 - LS - Servant Leadership Revisited.pptx",
       "sourceQuote": "Servant Leadership · Folien 2–9"
@@ -5625,7 +5625,7 @@
       ],
       "type": "true_false",
       "difficulty": "medium",
-      "prompt": "Richtig oder falsch? Begründe: Das Skills Model erklärt genau, wie einzelne Skills zu wirksamer Führungsleistung führen.",
+      "prompt": "True or false? Explain: The Skills Model explains exactly how individual skills lead to effective leadership performance.",
       "options": [
         "Richtig",
         "Falsch"
@@ -5709,7 +5709,7 @@
       "type": "single_choice",
       "prompt": "EVOLUTION OF LEADERSHIP: Which approach states that circumstances dictate the best approach to leadership?",
       "answer": "Situational Approach",
-      "explanation": "Der Situational Approach nimmt an, dass die Situation den passenden Führungsansatz bestimmt.",
+      "explanation": "The Situational Approach assumes that the situation determines the appropriate leadership approach.",
       "options": [
         "Trait Approach",
         "Behavior Approach",
@@ -5824,7 +5824,7 @@
       "type": "short_answer",
       "prompt": "Leadership as a(n) __________ refers to a leader’s capacity to lead.",
       "answer": "Ability",
-      "explanation": "Ability ist die Kapazität zu führen und kann durch Erfahrung entwickelt werden.",
+      "explanation": "Ability is the capacity to lead and can be developed through experience.",
       "options": "",
       "sourceId": "src-q1",
       "sourceRef": "Quiz_Leadership - 01 - Introduction to Leadership.pdf",
@@ -5864,7 +5864,7 @@
       "type": "true_false",
       "prompt": "Leadership skills can be developed over time with practice and learning.",
       "answer": "True",
-      "explanation": "Skills sind Kompetenzen, die durch Übung und Erfahrung entwickelt werden können.",
+      "explanation": "Skills are competencies that can be developed through practice and experience.",
       "options": [
         "True",
         "False"
@@ -5904,7 +5904,7 @@
       "type": "short_answer",
       "prompt": "A leader who begins each team meeting with a team-building activity and has quarterly retreats is focusing on __________.",
       "answer": "Relationship-oriented behavior (building relationships and team cohesion).",
-      "explanation": "Das Beispiel beschreibt beziehungsorientiertes Verhalten. Die im Quiz-PDF erkennbaren Antwortoptionen sind an dieser Stelle uneindeutig; die spätere Behavioral-Approach-Terminologie der Folien unterscheidet Task Behaviors und Relationship Behaviors.",
+      "explanation": "The example describes relationship-oriented behavior. The answer options visible in the quiz PDF are ambiguous at this point; the later terminology in the Behavioral Approach slides distinguishes Task Behaviors and Relationship Behaviors.",
       "options": "",
       "sourceId": "src-q1",
       "sourceRef": "Quiz_Leadership - 01 - Introduction to Leadership.pdf",
@@ -5914,7 +5914,7 @@
         "Klausurrelevant",
         "Socrative"
       ],
-      "sourceNote": "Die Frage wurde als offene Frage übernommen, weil die Antwortoptionen im PDF nicht eindeutig zum Beispiel passen.",
+      "sourceNote": "The question was converted to an open-ended question because the answer options in the PDF do not clearly match the example.",
       "sourceOptions": [
         "Task Behaviors",
         "Process Behaviors",
@@ -5928,7 +5928,7 @@
       "type": "single_choice",
       "prompt": "Leadership and management are…",
       "answer": "More similar than different",
-      "explanation": "Die Kursunterlagen unterscheiden ihre Funktionen, betonen aber auch erhebliche Überschneidungen in der Praxis.",
+      "explanation": "The course materials distinguish their functions but also emphasize considerable overlap in practice.",
       "options": [
         "Technically the same, but functionally different",
         "Technically different, but functionally the same",
@@ -5953,7 +5953,7 @@
       "type": "single_choice",
       "prompt": "According to most academic sources, leadership is about __________ and management is about __________.",
       "answer": "Seeking constructive change; establishing order",
-      "explanation": "Leadership gibt Richtung und ermöglicht Veränderung; Management schafft Ordnung und Konsistenz.",
+      "explanation": "Leadership provides direction and enables change; Management creates order and consistency.",
       "options": [
         "People; process",
         "Power; control",
@@ -5979,7 +5979,7 @@
       "type": "short_answer",
       "prompt": "What is the basis of leadership whereby an individual is perceived by others as the most influential member of a group or organization, regardless of position or title?",
       "answer": "Emergent Leadership",
-      "explanation": "Emergent Leadership entsteht durch wahrgenommenen Einfluss, unabhängig von einer formalen Position.",
+      "explanation": "Emergent Leadership develops through perceived influence, regardless of formal position.",
       "options": "",
       "sourceId": "src-q1",
       "sourceRef": "Quiz_Leadership - 01 - Introduction to Leadership.pdf",
@@ -6013,7 +6013,7 @@
       "type": "single_choice",
       "prompt": "Which base of power is associated with status or formal job authority?",
       "answer": "Legitimate Power",
-      "explanation": "Legitimate Power entsteht aus formaler Autorität oder Position.",
+      "explanation": "Legitimate Power comes from formal authority or position.",
       "options": [
         "Referent Power",
         "Expert Power",
@@ -6040,7 +6040,7 @@
       "type": "single_choice",
       "prompt": "Which base of power is derived from having the capacity to penalize or punish others?",
       "answer": "Coercive Power",
-      "explanation": "Coercive Power beruht auf der Möglichkeit, Sanktionen oder Strafen zu verhängen.",
+      "explanation": "Coercive Power is based on the ability to impose sanctions or punishments.",
       "options": [
         "Referent Power",
         "Expert Power",
@@ -6094,7 +6094,7 @@
       "type": "single_choice",
       "prompt": "Which base of power is based on a leader’s charisma and likability?",
       "answer": "Referent Power",
-      "explanation": "Referent Power beruht auf Identifikation, Sympathie und persönlicher Anziehung.",
+      "explanation": "Referent Power is based on identification, likeability and personal appeal.",
       "options": [
         "Referent Power",
         "Expert Power",
@@ -6206,7 +6206,7 @@
       "type": "short_answer",
       "prompt": "Name five leader attributes considered universally positive across cultures.",
       "answer": "Any five examples: trustworthy, just, honest, foresighted, plans ahead, encouraging, positive, dynamic, motivator, builds confidence, dependable, intelligent, decisive, effective bargainer, win-win problem solver, communicative, informed, administratively skilled, coordinator, team builder, excellence oriented.",
-      "explanation": "Die Kursfolien verweisen auf das GLOBE Project. Fünf passende positive Attribute aus der Folienliste genügen.",
+      "explanation": "The course slides refer to the GLOBE Project. Any five relevant positive attributes from the slide list are sufficient.",
       "options": "",
       "sourceId": "src-q1",
       "sourceRef": "Quiz_Leadership - 01 - Introduction to Leadership.pdf",
@@ -6223,7 +6223,7 @@
       "type": "short_answer",
       "prompt": "Name five leader attributes considered universally negative.",
       "answer": "Any five examples: loner, asocial, noncooperative, irritable, nonexplicit, egocentric, ruthless, dictatorial.",
-      "explanation": "Fünf passende negative Attribute aus der GLOBE-Folienliste genügen.",
+      "explanation": "Any five relevant negative attributes from the GLOBE slide list are sufficient.",
       "options": "",
       "sourceId": "src-q1",
       "sourceRef": "Quiz_Leadership - 01 - Introduction to Leadership.pdf",
@@ -6240,7 +6240,7 @@
       "type": "short_answer",
       "prompt": "A person’s individual approach to leadership based on attitudes about the nature of people, the nature of work, and one’s own cultural outlook is called leadership __________.",
       "answer": "Philosophy",
-      "explanation": "Die Leadership Philosophy prägt Interaktionen, Beziehungen, Macht und Aktivitäten.",
+      "explanation": "Leadership Philosophy shapes interactions, relationships, power and activities.",
       "options": "",
       "sourceId": "src-q1",
       "sourceRef": "Quiz_Leadership - 01 - Introduction to Leadership.pdf",
@@ -6274,7 +6274,7 @@
       "type": "short_answer",
       "prompt": "According to Douglas McGregor, an organization that emphasizes common cultural values, beliefs, and objectives while being highly collaborative is known as a __________ organization.",
       "answer": "Theory Z (William Ouchi)",
-      "explanation": "Die Frage ist in ihrer Zuordnung ungenau: Theory Z stammt von William Ouchi, nicht von Douglas McGregor. Die Vorlesungsfolien kennzeichnen Theory Z ausdrücklich als Zusatzmaterial und nicht prüfungsrelevant.",
+      "explanation": "The attribution in this question is inaccurate: Theory Z was developed by William Ouchi, not Douglas McGregor. The lecture slides explicitly mark Theory Z as supplementary material and not relevant to the exam.",
       "options": "",
       "sourceId": "src-q1",
       "sourceRef": "Quiz_Leadership - 01 - Introduction to Leadership.pdf",
@@ -6284,7 +6284,7 @@
         "Klausurrelevant",
         "Socrative"
       ],
-      "sourceNote": "Originalfrage beibehalten; fachliche Korrekturhinweis wegen falscher Zuschreibung. Theory Z ist laut Folien nicht prüfungsrelevant."
+      "sourceNote": "Original question retained; subject-matter correction note added because the attribution is incorrect. According to the slides, Theory Z is not relevant to the exam."
     },
     {
       "id": "original-q1-29",
@@ -6292,7 +6292,7 @@
       "type": "single_choice",
       "prompt": "According to Douglas McGregor, which theory states that people dislike work, need to be directed and controlled, and prefer security over responsibility?",
       "answer": "Theory X",
-      "explanation": "Theory X nimmt an, dass Menschen Arbeit vermeiden und Kontrolle benötigen.",
+      "explanation": "Theory X assumes that people avoid work and need to be controlled.",
       "options": [
         "Theory X",
         "Theory Y",
@@ -6416,7 +6416,7 @@
       "type": "short_answer",
       "prompt": "Which leadership style is the best to utilize?",
       "answer": "There is no universally best style. An adaptive leader shifts between styles according to the situation, followers, and task.",
-      "explanation": "Die Folien sagen ausdrücklich, dass kein Stil universell anwendbar ist und adaptive Leader je nach Situation wechseln.",
+      "explanation": "The slides explicitly state that no style is universally applicable and that adaptive leaders change their style depending on the situation.",
       "options": "",
       "sourceId": "src-q1",
       "sourceRef": "Quiz_Leadership - 01 - Introduction to Leadership.pdf",
@@ -6426,7 +6426,7 @@
         "Klausurrelevant",
         "Socrative"
       ],
-      "sourceNote": "Die Originalfrage nennt keinen konkreten Kontext. Deshalb ist eine kontextabhängige Antwort fachlich korrekt; keine einzelne Stiloption ist universell richtig.",
+      "sourceNote": "The original question does not specify a context. Therefore, a context-dependent answer is appropriate; no single style option is universally correct.",
       "sourceOptions": [
         "Authoritarian",
         "Democratic",
@@ -6505,7 +6505,7 @@
       "type": "true_false",
       "prompt": "The large body of research on leadership traits has been unable to develop a definitive list of universally applicable leadership traits.",
       "answer": "True",
-      "explanation": "Eine universell gültige, abschließende Trait-Liste konnte die Forschung nicht etablieren.",
+      "explanation": "Research has not established a definitive, universally valid list of traits.",
       "options": [
         "True",
         "False"
@@ -6554,7 +6554,7 @@
       "type": "single_choice",
       "prompt": "Which major leadership trait describes a leader’s interpersonal skills and inclination to seek out pleasant social relationships?",
       "answer": "Sociability",
-      "explanation": "Sociability beschreibt den Wunsch und die Fähigkeit zu positiven sozialen Beziehungen.",
+      "explanation": "Sociability describes the desire and ability to build positive social relationships.",
       "options": [
         "Intelligence",
         "Self-Confidence",
@@ -6580,7 +6580,7 @@
       "type": "single_choice",
       "prompt": "Which major leadership trait describes honesty, trustworthiness, character, and ethical leadership?",
       "answer": "Integrity",
-      "explanation": "Integrity steht für Ehrlichkeit, Vertrauenswürdigkeit und ethischen Charakter.",
+      "explanation": "Integrity represents honesty, trustworthiness and ethical character.",
       "options": [
         "Intelligence",
         "Self-Confidence",
@@ -6606,7 +6606,7 @@
       "type": "single_choice",
       "prompt": "Neuroticism, extraversion, openness, agreeableness, and conscientiousness are collectively known as…",
       "answer": "The Big Five Personality Traits",
-      "explanation": "Das Big-Five-Modell umfasst diese fünf Persönlichkeitsdimensionen.",
+      "explanation": "The Big Five model comprises these five personality dimensions.",
       "options": [
         "Michael Porter’s Five Forces",
         "The Big Five Personality Traits",
@@ -6631,7 +6631,7 @@
       "type": "true_false",
       "prompt": "The Big Five Personality Traits are all equally associated with leadership effectiveness.",
       "answer": "False",
-      "explanation": "Die Folien nennen Extraversion, Conscientiousness, Openness und niedrigen Neuroticism als stärker verbunden; Agreeableness nur schwach.",
+      "explanation": "The slides identify Extraversion, Conscientiousness, Openness and low Neuroticism as more strongly associated with leadership effectiveness; Agreeableness is only weakly associated.",
       "options": [
         "True",
         "False"
@@ -6671,7 +6671,7 @@
       "type": "true_false",
       "prompt": "Despite its age and the antiquated notions of some original research, the trait approach is still useful and applied in organizational leadership today.",
       "answer": "True",
-      "explanation": "Die Folien nennen Talentidentifikation, Auswahlkriterien und Selbsteinschätzung als Anwendungen.",
+      "explanation": "The slides identify talent identification, selection criteria and self-assessment as applications.",
       "options": [
         "True",
         "False"
@@ -6694,7 +6694,7 @@
       "type": "short_answer",
       "prompt": "The ability to use one’s knowledge and competencies to accomplish a set of goals and objectives is called…",
       "answer": "Leadership Skills",
-      "explanation": "Skills bezeichnen entwickelte Kompetenzen zur wirksamen Aufgabenerfüllung.",
+      "explanation": "Skills refer to developed competencies for performing tasks effectively.",
       "options": "",
       "sourceId": "src-q2",
       "sourceRef": "Quiz_Leadership - 2026 - 02 - Trait-Skill.pdf",
@@ -6711,7 +6711,7 @@
       "type": "multi_select",
       "prompt": "The skills approach focuses on which of the following? Select all that apply.",
       "answer": "The Leader",
-      "explanation": "Der Skills Approach ist wie der Trait Approach leader-focused, betont aber entwickelbare Fähigkeiten.",
+      "explanation": "Like the Trait Approach, the Skills Approach is leader-focused, but it emphasizes developable abilities.",
       "options": [
         "The Leader",
         "The Followers",
@@ -6801,7 +6801,7 @@
       "type": "single_choice",
       "prompt": "Which skills involve communicating and interacting with people in an organization?",
       "answer": "Human Skills",
-      "explanation": "Human Skills ermöglichen Zusammenarbeit, Kommunikation und den Umgang mit Menschen.",
+      "explanation": "Human Skills enable collaboration, communication and effective interaction with people.",
       "options": [
         "Technical Skills",
         "Human Skills",
@@ -6825,7 +6825,7 @@
       "type": "true_false",
       "prompt": "According to Katz, technical, human, and conceptual skills are equally important at all leadership levels and all progressively increase as management level rises.",
       "answer": "False",
-      "explanation": "Human Skills sind auf allen Ebenen wichtig; Technical Skills stärker unten, Conceptual Skills stärker im Top-Management.",
+      "explanation": "Human Skills are important at all levels; Technical Skills are more important at lower levels, while Conceptual Skills are more important in top management.",
       "options": [
         "True",
         "False"
@@ -6848,7 +6848,7 @@
       "type": "single_choice",
       "prompt": "Which of the following was NOT one of the three main components of Mumford et al.’s Skills Model?",
       "answer": "Influential Determinants",
-      "explanation": "Die drei Kernkomponenten sind Individual Attributes, Competencies und Leadership Outcomes. Career Experiences und Environmental Influences wirken zusätzlich ein.",
+      "explanation": "The three core components are Individual Attributes, Competencies and Leadership Outcomes. Career Experiences and Environmental Influences also have an impact.",
       "options": [
         "Individual Attributes",
         "Competencies",
@@ -6873,7 +6873,7 @@
       "type": "single_choice",
       "prompt": "According to Mumford et al.’s Skills Model, which component primarily consists of trait-based characteristics that contribute to the potential development of leadership skills?",
       "answer": "Individual Attributes",
-      "explanation": "Individual Attributes umfassen u. a. kognitive Fähigkeiten, Motivation und Persönlichkeit.",
+      "explanation": "Individual Attributes include cognitive abilities, motivation and personality, among other factors.",
       "options": [
         "Individual Attributes",
         "Competencies",
@@ -6897,7 +6897,7 @@
       "type": "single_choice",
       "prompt": "According to Mumford et al.’s Skills Model, which component can be assessed by examining leadership results and organizational performance?",
       "answer": "Leadership Outcomes",
-      "explanation": "Leadership Outcomes umfassen Problemlösung und Performance.",
+      "explanation": "Leadership Outcomes include problem-solving and performance.",
       "options": [
         "Individual Attributes",
         "Competencies",
@@ -6938,7 +6938,7 @@
       "type": "short_answer",
       "prompt": "What are the five components of Emotional Intelligence as described in the article?",
       "answer": "Self-Awareness; Self-Regulation; Motivation; Empathy; Social Skills",
-      "explanation": "Die fünf Komponenten nach Goleman sind Self-Awareness, Self-Regulation, Motivation, Empathy und Social Skills.",
+      "explanation": "According to Goleman, the five components are Self-Awareness, Self-Regulation, Motivation, Empathy and Social Skills.",
       "options": "",
       "sourceId": "src-q3",
       "sourceRef": "Quiz_Leadership Skills - 2026 - EQ Adaptive.pdf",
@@ -6955,7 +6955,7 @@
       "type": "single_choice",
       "prompt": "Developing emotional intelligence involves…",
       "answer": "All of the above",
-      "explanation": "EI-Entwicklung umfasst Selbstwahrnehmung, Wahrnehmung anderer und das Verständnis der eigenen Verhaltenswirkung.",
+      "explanation": "Developing EI involves self-awareness, awareness of others and understanding the impact of one's own behavior.",
       "options": [
         "Understanding your own emotions",
         "Understanding the emotions of others",
@@ -7032,7 +7032,7 @@
       "type": "single_choice",
       "prompt": "Which component of Emotional Intelligence is illustrated? After her fund performs poorly and major clients leave, a portfolio manager learns from the experience and engineers a turnaround instead of blaming external circumstances.",
       "answer": "Motivation",
-      "explanation": "Motivation zeigt sich in Leistungsorientierung, Initiative und dem Antrieb, Ziele trotz Rückschlägen zu erreichen.",
+      "explanation": "Motivation is reflected in achievement orientation, initiative and the drive to reach goals despite setbacks.",
       "options": [
         "Self-Awareness",
         "Self-Regulation",
@@ -7084,7 +7084,7 @@
       "type": "single_choice",
       "prompt": "Which component of Emotional Intelligence is illustrated? After a team presentation fails, its leader resists the urge to scream, considers possible causes, explains consequences, and explores solutions.",
       "answer": "Self-Regulation",
-      "explanation": "Self-Regulation bedeutet, störende Impulse zu kontrollieren und überlegt zu reagieren.",
+      "explanation": "Self-Regulation means controlling disruptive impulses and responding thoughtfully.",
       "options": [
         "Self-Awareness",
         "Self-Regulation",
@@ -7158,7 +7158,7 @@
       "type": "single_choice",
       "prompt": "Which of the 4 A’s means watching out for and identifying likely future needs, trends, and options?",
       "answer": "Anticipation",
-      "explanation": "Anticipation bedeutet, künftige Entwicklungen und Anforderungen früh zu erkennen.",
+      "explanation": "Anticipation means identifying future developments and requirements early.",
       "options": [
         "Accountability",
         "Adaptation",
@@ -7183,7 +7183,7 @@
       "type": "single_choice",
       "prompt": "Which of the 4 A’s means communicating anticipated future needs to team members and stakeholders to build collective understanding and support for action?",
       "answer": "Articulation",
-      "explanation": "Articulation macht erkannte Entwicklungen verständlich und schafft Unterstützung.",
+      "explanation": "Articulation makes identified developments understandable and builds support.",
       "options": [
         "Accountability",
         "Adaptation",
@@ -7233,7 +7233,7 @@
       "type": "single_choice",
       "prompt": "Which of the 4 A’s means including maximum transparency in decision-making and openness to challenges and feedback?",
       "answer": "Accountability",
-      "explanation": "Accountability steht für Transparenz, Verantwortlichkeit und Offenheit für Feedback.",
+      "explanation": "Accountability means transparency, responsibility and openness to feedback.",
       "options": [
         "Accountability",
         "Adaptation",
@@ -7312,7 +7312,7 @@
       ],
       "answer": "Relationship behaviors",
       "modelAnswer": "Relationship behaviors",
-      "explanation": "Relationship Behaviors richten sich auf Menschen, Beziehungen und ein unterstützendes Arbeitsumfeld.",
+      "explanation": "Relationship Behaviors focus on people, relationships and a supportive working environment.",
       "sourceId": "src-q4",
       "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational__270101_133118.pdf",
       "sourceQuote": "Original Socrative Quiz 4 · Question 3",
@@ -7336,7 +7336,7 @@
       ],
       "answer": "Relationship behaviors",
       "modelAnswer": "Relationship behaviors",
-      "explanation": "Soziale Beziehungen und Interaktionen gehören zu Relationship Behaviors.",
+      "explanation": "Social relationships and interactions are part of Relationship Behaviors.",
       "sourceId": "src-q4",
       "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational__270101_133118.pdf",
       "sourceQuote": "Original Socrative Quiz 4 · Question 4",
@@ -7360,7 +7360,7 @@
       ],
       "answer": "Task behaviors",
       "modelAnswer": "Task behaviors",
-      "explanation": "Aufgaben, Prozesse, Richtlinien und Workloads gehören zu Task Behaviors.",
+      "explanation": "Tasks, processes, policies and workloads are part of Task Behaviors.",
       "sourceId": "src-q4",
       "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational__270101_133118.pdf",
       "sourceQuote": "Original Socrative Quiz 4 · Question 5",
@@ -7412,7 +7412,7 @@
       ],
       "answer": "Impoverished Management",
       "modelAnswer": "Impoverished Management",
-      "explanation": "Impoverished Management (1,1) zeigt geringe Sorge für Produktion und Menschen.",
+      "explanation": "Impoverished Management (1,1) shows little concern for production or people.",
       "sourceId": "src-q4",
       "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational__270101_133118.pdf",
       "sourceQuote": "Original Socrative Quiz 4 · Question 7",
@@ -7533,7 +7533,7 @@
       "prompt": "“Opportunism,” when strategically employed as an approach to leadership based on the premise that different circumstances demand different kinds of leadership, is known as ______.",
       "answer": "Situational Leadership",
       "modelAnswer": "Situational Leadership",
-      "explanation": "Die Formulierung ist mehrdeutig: Opportunism im Leadership Grid meint laut ergänzendem Grid-Text die Nutzung von Stilen zum eigenen Vorteil; das Anpassungsprinzip an unterschiedliche Situationen gehört zum Situational Approach.",
+      "explanation": "The wording is ambiguous: according to the supplementary Grid text, Opportunism in the Leadership Grid means using styles for personal advantage; adapting to different situations belongs to the Situational Approach.",
       "sourceId": "src-q4",
       "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational__270101_133118.pdf",
       "sourceQuote": "Original Socrative Quiz 4 · Question 12",
@@ -7542,7 +7542,7 @@
         "Klausurrelevant",
         "Socrative"
       ],
-      "sourceNote": "Die Originalformulierung vermischt Opportunism im Leadership Grid mit dem situativen Anpassen von Führungsverhalten. Beide Begriffe werden in der Erklärung getrennt."
+      "sourceNote": "The original wording conflates Opportunism in the Leadership Grid with adapting leadership behavior to the situation. The explanation distinguishes the two concepts."
     },
     {
       "id": "original-q4-13",
@@ -7580,7 +7580,7 @@
       ],
       "answer": "Delegating (S4)",
       "modelAnswer": "Delegating (S4)",
-      "explanation": "S4 kombiniert wenig direktives und wenig unterstützendes Verhalten.",
+      "explanation": "S4 combines low directive and low supportive behavior.",
       "sourceId": "src-q4",
       "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational__270101_133118.pdf",
       "sourceQuote": "Original Socrative Quiz 4 · Question 14",
@@ -7632,7 +7632,7 @@
       ],
       "answer": "Supporting (S3)",
       "modelAnswer": "Supporting (S3)",
-      "explanation": "S3 bietet viel Unterstützung und wenig Direktive.",
+      "explanation": "S3 provides high support and low directive behavior.",
       "sourceId": "src-q4",
       "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational__270101_133118.pdf",
       "sourceQuote": "Original Socrative Quiz 4 · Question 16",
@@ -7656,7 +7656,7 @@
       ],
       "answer": "True",
       "modelAnswer": "True",
-      "explanation": "Die Entwicklungsstufe ist aufgabenbezogen und kann sich verändern.",
+      "explanation": "The development level is task-specific and can change.",
       "sourceId": "src-q4",
       "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational__270101_133118.pdf",
       "sourceQuote": "Original Socrative Quiz 4 · Question 17",
@@ -7680,7 +7680,7 @@
       ],
       "answer": "False",
       "modelAnswer": "False",
-      "explanation": "Zuerst wird der Entwicklungsstand für die konkrete Aufgabe diagnostiziert; danach wird der passende Stil gewählt.",
+      "explanation": "First, diagnose the development level for the specific task; then select the appropriate style.",
       "sourceId": "src-q4",
       "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational__270101_133118.pdf",
       "sourceQuote": "Original Socrative Quiz 4 · Question 18",
@@ -7706,7 +7706,7 @@
       ],
       "answer": "D4",
       "modelAnswer": "D4",
-      "explanation": "D4 steht für hohe Kompetenz und hohes Commitment.",
+      "explanation": "D4 represents high Competence and high Commitment.",
       "sourceId": "src-q4",
       "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational__270101_133118.pdf",
       "sourceQuote": "Original Socrative Quiz 4 · Question 19",
@@ -7730,9 +7730,9 @@
         "Behavioral Approach",
         "Situational Approach"
       ],
-      "answer": "Individuelle Reflexion: Eine begründete Auswahl mit Bezug auf die eigene Führungsphilosophie und die beruflichen Ziele.",
-      "modelAnswer": "Individuelle Reflexion: Eine begründete Auswahl mit Bezug auf die eigene Führungsphilosophie und die beruflichen Ziele.",
-      "explanation": "Die Originalfrage ist eine persönliche Reflexionsfrage und besitzt keine allgemeingültige Musterlösung.",
+      "answer": "Individual reflection: provide a reasoned selection linked to your own leadership philosophy and professional goals.",
+      "modelAnswer": "Individual reflection: provide a reasoned selection linked to your own leadership philosophy and professional goals.",
+      "explanation": "The original question is a personal reflection question and has no universally valid model answer.",
       "sourceId": "src-q4",
       "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational__270101_133118.pdf",
       "sourceQuote": "Original Socrative Quiz 4 · Question 20",
@@ -7741,7 +7741,7 @@
         "Klausurrelevant",
         "Socrative"
       ],
-      "sourceNote": "Offene persönliche Reflexionsfrage; keine objektiv richtige Antwort."
+      "sourceNote": "Open-ended personal reflection question; there is no objectively correct answer."
     },
     {
       "id": "original-q5-01",
@@ -7782,7 +7782,7 @@
         "Klausurrelevant",
         "Socrative"
       ],
-      "sourceNote": "Offene Originalfrage; die Musterantwort dient als Orientierung, nicht als einzige mögliche Formulierung."
+      "sourceNote": "Open-ended original question; the model answer is a guide, not the only acceptable wording."
     },
     {
       "id": "original-q5-03",
@@ -7826,7 +7826,7 @@
       ],
       "answer": "Goals",
       "modelAnswer": "Goals",
-      "explanation": "Purpose und Values sind explizite Merkmale; Goals ist kein eigenständiges Merkmal in der behandelten Liste.",
+      "explanation": "Purpose and Values are explicit characteristics; Goals is not a separate characteristic in the list covered.",
       "sourceId": "src-q5",
       "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant _270101_133054.pdf",
       "sourceQuote": "Original Socrative Quiz 5 · Question 4",
@@ -7835,7 +7835,7 @@
         "Klausurrelevant",
         "Socrative"
       ],
-      "sourceNote": "Die Antwort orientiert sich an den fünf Merkmalen im Kursmaterial (Purpose, Values, Relationships, Self-Discipline, Heart)."
+      "sourceNote": "The answer follows the five characteristics in the course materials (Purpose, Values, Relationships, Self-Discipline and Heart)."
     },
     {
       "id": "original-q5-05",
@@ -7879,7 +7879,7 @@
       ],
       "answer": "Internalized Moral Perspective",
       "modelAnswer": "Internalized Moral Perspective",
-      "explanation": "Die innere moralische Perspektive richtet Entscheidungen an eigenen Werten statt äußerem Druck aus.",
+      "explanation": "An Internalized Moral Perspective guides decisions according to one's own values rather than external pressure.",
       "sourceId": "src-q5",
       "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant _270101_133054.pdf",
       "sourceQuote": "Original Socrative Quiz 5 · Question 6",
@@ -7905,7 +7905,7 @@
       ],
       "answer": "Balanced Processing",
       "modelAnswer": "Balanced Processing",
-      "explanation": "Balanced Processing bedeutet, Informationen ausgewogen zu prüfen und Gegenpositionen einzubeziehen.",
+      "explanation": "Balanced Processing means evaluating information objectively and including opposing viewpoints.",
       "sourceId": "src-q5",
       "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant _270101_133054.pdf",
       "sourceQuote": "Original Socrative Quiz 5 · Question 7",
@@ -7931,7 +7931,7 @@
       ],
       "answer": "Relational Transparency",
       "modelAnswer": "Relational Transparency",
-      "explanation": "Relational Transparency bedeutet, sich anderen gegenüber offen und angemessen zu zeigen.",
+      "explanation": "Relational Transparency means presenting oneself openly and appropriately to others.",
       "sourceId": "src-q5",
       "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant _270101_133054.pdf",
       "sourceQuote": "Original Socrative Quiz 5 · Question 8",
@@ -7951,7 +7951,7 @@
       "prompt": "In developing your own Authentic Leadership, why is it suggested that you learn from “your own life story”?",
       "answer": "Life stories help identify formative experiences, values, motivations, and turning points. Reflecting on them helps leaders understand how their identity and purpose developed.",
       "modelAnswer": "Life stories help identify formative experiences, values, motivations, and turning points. Reflecting on them helps leaders understand how their identity and purpose developed.",
-      "explanation": "Die Antwort soll erklären, wie Erfahrungen Sinn, Werte, Selbstkenntnis und Führungsverständnis prägen.",
+      "explanation": "The answer should explain how experiences shape meaning, values, self-awareness and one's understanding of leadership.",
       "sourceId": "src-q5",
       "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant _270101_133054.pdf",
       "sourceQuote": "Original Socrative Quiz 5 · Question 9",
@@ -7960,7 +7960,7 @@
         "Klausurrelevant",
         "Socrative"
       ],
-      "sourceNote": "Offene Originalfrage; die Musterantwort dient als Orientierung, nicht als einzige mögliche Formulierung."
+      "sourceNote": "Open-ended original question; the model answer is a guide, not the only acceptable wording."
     },
     {
       "id": "original-q5-10",
@@ -7981,7 +7981,7 @@
         "Klausurrelevant",
         "Socrative"
       ],
-      "sourceNote": "Offene Originalfrage; die Musterantwort dient als Orientierung, nicht als einzige mögliche Formulierung."
+      "sourceNote": "Open-ended original question; the model answer is a guide, not the only acceptable wording."
     },
     {
       "id": "original-q5-11",
@@ -7993,7 +7993,7 @@
       "prompt": "An emerging leadership approach that emphasizes the “caring principle,” with leaders focusing on followers’ needs so that followers become more autonomous, knowledgeable, and like servants themselves.",
       "answer": "Servant Leadership",
       "modelAnswer": "Servant Leadership",
-      "explanation": "Servant Leadership stellt die Bedürfnisse und Entwicklung der Follower an erste Stelle.",
+      "explanation": "Servant Leadership prioritizes followers' needs and development.",
       "sourceId": "src-q5",
       "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant _270101_133054.pdf",
       "sourceQuote": "Original Socrative Quiz 5 · Question 11",
@@ -8043,7 +8043,7 @@
       ],
       "answer": "False",
       "modelAnswer": "False",
-      "explanation": "Das Modell berücksichtigt Kontext und Kultur, Leader-Attribute sowie die Aufnahmebereitschaft der Follower; es ist nicht in jeder Situation automatisch passend.",
+      "explanation": "The model considers context and culture, leader attributes and follower receptivity; it is not automatically suitable in every situation.",
       "sourceId": "src-q5",
       "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant _270101_133054.pdf",
       "sourceQuote": "Original Socrative Quiz 5 · Question 13",
@@ -8099,7 +8099,7 @@
       ],
       "answer": "Emotional Healing",
       "modelAnswer": "Emotional Healing",
-      "explanation": "Emotional Healing nimmt persönliche Belastungen und Probleme der Follower ernst.",
+      "explanation": "Emotional Healing takes followers' personal burdens and problems seriously.",
       "sourceId": "src-q5",
       "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant _270101_133054.pdf",
       "sourceQuote": "Original Socrative Quiz 5 · Question 15",
@@ -8128,7 +8128,7 @@
       ],
       "answer": "Conceptualizing",
       "modelAnswer": "Conceptualizing",
-      "explanation": "Conceptualizing bezeichnet das Verstehen des größeren organisatorischen Zusammenhangs.",
+      "explanation": "Conceptualizing means understanding the broader organizational context.",
       "sourceId": "src-q5",
       "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant _270101_133054.pdf",
       "sourceQuote": "Original Socrative Quiz 5 · Question 16",
@@ -8157,7 +8157,7 @@
       ],
       "answer": "Creating Value for the Community",
       "modelAnswer": "Creating Value for the Community",
-      "explanation": "Dieses Verhalten richtet Führung auf Gemeinwohl und gesellschaftlichen Beitrag aus.",
+      "explanation": "This behavior directs leadership towards the common good and societal contribution.",
       "sourceId": "src-q5",
       "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant _270101_133054.pdf",
       "sourceQuote": "Original Socrative Quiz 5 · Question 17",
@@ -8231,7 +8231,7 @@
       "prompt": "What are the five components of Emotional Intelligence as described in the article?",
       "answer": "Self-Awareness; Self-Regulation; Motivation; Empathy; Social Skills",
       "modelAnswer": "Self-Awareness; Self-Regulation; Motivation; Empathy; Social Skills",
-      "explanation": "Goleman unterscheidet fünf Komponenten emotionaler Intelligenz.",
+      "explanation": "Goleman distinguishes five components of Emotional Intelligence.",
       "sourceId": "src-q5",
       "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant _270101_133054.pdf",
       "sourceQuote": "Original Socrative Quiz 5 · Question 20",
@@ -8310,7 +8310,7 @@
       ],
       "answer": "All of the above",
       "modelAnswer": "All of the above",
-      "explanation": "Alle drei Aspekte gehören zur Entwicklung emotionaler Intelligenz.",
+      "explanation": "All three aspects contribute to the development of Emotional Intelligence.",
       "sourceId": "src-q5",
       "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant _270101_133054.pdf",
       "sourceQuote": "Original Socrative Quiz 5 · Question 23",
