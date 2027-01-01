@@ -11,6 +11,7 @@ const library = readFileSync(join(root, "lib/library-visual-v1.js"), "utf8");
 const startFeedV6 = readFileSync(join(root, "lib/start-feed-redesign-v6.js"), "utf8");
 const experienceV3 = readFileSync(join(root, "lib/experience-design-v3.js"), "utf8");
 const czechCourse = readFileSync(join(root, "lib/czech-course-mastery-v2.js"), "utf8");
+const czechDialog = readFileSync(join(root, "lib/czech-dialog-trainer-v1.js"), "utf8");
 const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
 
 function mainInlineScript(source) {
@@ -37,7 +38,7 @@ test("Czech course mastery engine parses and is available offline", () => {
   assert.match(czechCourse, /finalPassed/);
 });
 
-test("main application JavaScript parses", () => {
+test("Czech dialogue trainer parses, is reachable from the learning hub and works offline", () => {\n  assert.doesNotThrow(() => new vm.Script(czechDialog, {filename:"lib/czech-dialog-trainer-v1.js"}));\n  assert.ok(html.includes("lib/czech-dialog-trainer-v1.js"));\n  assert.ok(sw.includes("\\\"lib/czech-dialog-trainer-v1.js\\\""));\n  assert.match(czechDialog, /Dialogtrainer|Dialoge/);\n  assert.match(czechDialog, /data-czd-answer/);\n  assert.match(czechDialog, /data-czd-continue/);\n  assert.match(czechDialog, /data-czd-speak/);\n  assert.match(czechDialog, /dialogStats/);\n});\n\ntest("main application JavaScript parses", () => {
   try { new vm.Script(mainInlineScript(html), {filename:"index-inline.js"}); } catch (error) { throw new Error(error.stack || error.message); }
 });
 
@@ -301,7 +302,7 @@ test("Start uses the semantic Today discovered feed without the old overview", (
   assert.ok(html.includes('lib/start-feed-redesign-v6.js'));
   assert.doesNotMatch(html, /lib\/start-book-placeholder\.js/);
   assert.ok(sw.includes('"lib/start-feed-redesign-v6.js"'));
-  assert.match(sw, /mindlessly-v54-czech-listening-mastery/);
+  assert.match(sw, /mindlessly-v55-czech-dialog-trainer/);
   assert.doesNotThrow(() => new vm.Script(startFeedV6, {filename:"lib/start-feed-redesign-v6.js"}));
   assert.doesNotMatch(experienceV3, /function startOverview/);
   assert.match(startFeedV6, /window\.renderUnifiedHomeFeed=renderUnifiedHomeFeed/);
@@ -323,7 +324,7 @@ test("Learning overview v6 keeps study planning integrated and Czech as its own 
   assert.doesNotThrow(() => new vm.Script(overview, {filename:"lib/learning-overview-v6.js"}));
   assert.ok(html.includes("lib/learning-overview-v6.js"));
   assert.ok(sw.includes('"lib/learning-overview-v6.js"'));
-  assert.ok(sw.includes("mindlessly-v54-czech-listening-mastery"));
+  assert.ok(sw.includes("mindlessly-v55-czech-dialog-trainer"));
   assert.ok(overview.includes("views.Lernstudio = renderLearningOverviewV7"));
   assert.ok(overview.includes('data-learning-action="create-project-open"'));
   assert.ok(overview.includes('data-learning-action="assignment-add"'));
@@ -404,7 +405,7 @@ test("Learning project experience v2 is loaded, offline cached and preserves the
   const experience = readFileSync(join(root, "lib/learning-project-experience-v2.js"), "utf8");
   assert.ok(html.includes('lib/learning-project-experience-v2.js'));
   assert.ok(sw.includes('"lib/learning-project-experience-v2.js"'));
-  assert.match(sw, /mindlessly-v54-czech-listening-mastery/);
+  assert.match(sw, /mindlessly-v55-czech-dialog-trainer/);
   assert.match(experience, /presentation only/i);
   assert.match(experience, /\.ls-process-mode/);
   assert.match(experience, /Erinnern/);
@@ -426,7 +427,7 @@ test("colorful editorial Start feed artwork is loaded and cached offline", () =>
   assert.match(visual,/start-editorial-image/);
   assert.match(visual,/start-card--knowledge-quiz/);
   assert.match(visual,/MutationObserver/);
-  assert.match(sw,/mindlessly-v54-czech-listening-mastery/);
+  assert.match(sw,/mindlessly-v55-czech-dialog-trainer/);
 });
 
 test("adaptive exam learning path validates v1/v2 imports, prerequisites, question types and media", () => {
