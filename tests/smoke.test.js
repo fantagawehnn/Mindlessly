@@ -423,6 +423,8 @@ test("adaptive exam learning path validates v1/v2 imports, prerequisites, questi
   const engine = sandbox.window.MindlesslyLearningPath;
   const legacySet = JSON.parse(readFileSync(join(root,"learning-imports/leadership-skills-mindlessly-fixed.json"),"utf8"));
   assert.equal(engine.validatePackage(legacySet).questions.length,legacySet.questions.length,"existing v1 learning set must remain importable");
+  const legacyStored={schema:legacySet.schema,version:legacySet.version,metadata:legacySet.metadata,topics:legacySet.topics,questions:legacySet.questions,exams:legacySet.exams,content:legacySet.content,sources:legacySet.sources,glossary:legacySet.glossary};
+  assert.ok(engine.buildPlan(legacyStored,Date.parse("2027-01-01T00:00:00Z")).topicOrder.length,"existing imported projects must gain a path without reimport");
   const sample = {
     schema:"mindlessly-learning-set",version:2,
     metadata:{title:"Testkurs",examDate:"2027-02-01"},
