@@ -143,6 +143,22 @@ Verwende exakt diese oberste Struktur:
 
 Bei Auswahlfragen sind mindestens zwei Optionen notwendig. `correctIndex` bezeichnet bei Single-/Multiple-Choice die richtige Option, sofern das Format eine einzelne richtige Antwort verwendet. Bei offenen Fragen bleibt `options` leer und `correctIndex` null.
 
+Für `image_label` muss jede Frage eine tatsächlich vorhandene Grafik und nummerierbare Zielbereiche enthalten. Verwende diese Struktur:
+```json
+{
+  "type": "image_label",
+  "prompt": "Beschrifte die markierten Strukturen.",
+  "answer": "Die Grafik zeigt …",
+  "image": {"url": "https://example.org/model.png", "alt": "Anatomisches Modell"},
+  "markers": [
+    {"id": "1", "x": 32, "y": 24, "answer": "Struktur A"},
+    {"id": "2", "x": 68, "y": 57, "answer": "Struktur B"}
+  ],
+  "options": ["Struktur A", "Struktur B", "Plausibler Distraktor"]
+}
+```
+`x` und `y` sind Prozentpositionen (0–100), gemessen von links oben. Alternativ darf `imageUrl` verwendet werden oder `imageMediaId` auf einen `media`-Eintrag vom Typ `image`/`diagram` verweisen. `options` enthält alle Musterbeschriftungen und darf zusätzliche plausible Distraktoren enthalten. Erfinde keine Bild-URLs oder Markierungen; wenn keine geeignete Originalgrafik vorliegt, erstelle keine Bildbeschriftungsfrage.
+
 ## Medienstruktur
 
 Ein Medieneintrag verwendet:
