@@ -509,3 +509,15 @@ test("imported multi-select questions retain their options and exact correct sel
   assert.ok(app.includes("multi-submit"));
   assert.ok(app.includes("multi-grade"));
 });
+
+
+test("imported matching questions preserve pairs and use a dedicated pair-matching interaction", () => {
+  const studio = readFileSync(join(root,"lib/learning-studio.js"),"utf8");
+  const app = readFileSync(join(root,"index.html"),"utf8");
+  assert.ok(studio.includes("importedPairs:"));
+  assert.ok(studio.includes("Array.isArray(q.matchingPairs)"));
+  assert.ok(app.includes("function matchingQuestionView(c)"));
+  assert.ok(app.includes("data-match="));
+  assert.ok(app.includes("matching-submit"));
+  assert.ok(app.includes("matching-grade"));
+});
