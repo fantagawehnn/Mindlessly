@@ -12,6 +12,7 @@ const startFeedV6 = readFileSync(join(root, "lib/start-feed-redesign-v6.js"), "u
 const experienceV3 = readFileSync(join(root, "lib/experience-design-v3.js"), "utf8");
 const czechCourse = readFileSync(join(root, "lib/czech-course-mastery-v2.js"), "utf8");
 const czechDialog = readFileSync(join(root, "lib/czech-dialog-trainer-v1.js"), "utf8");
+const mockExamRunner = readFileSync(join(root, "lib/mock-exam-runner-v1.js"), "utf8");
 const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
 
 function mainInlineScript(source) {
@@ -22,6 +23,20 @@ function mainInlineScript(source) {
   assert.notEqual(end, -1, "main inline script must be closed");
   return source.slice(contentStart, end);
 }
+
+test("Leadership mock exams support timed free-text attempts and transparent rubric scoring", () => {
+  assert.doesNotThrow(() => new vm.Script(mockExamRunner, {filename:"lib/mock-exam-runner-v1.js"}));
+  assert.ok(html.includes('lib/mock-exam-runner-v1.js'));
+  assert.ok(sw.includes('"lib/mock-exam-runner-v1.js"'));
+  assert.match(mockExamRunner, /data-me-answer/);
+  assert.match(mockExamRunner, /data-me-submit/);
+  assert.match(mockExamRunner, /data-me-rating/);
+  assert.match(mockExamRunner, /mockExamAttempts/);
+  const course = JSON.parse(readFileSync(join(root,"learning-imports/leadership-skills-ws26-27-v2.json"),"utf8"));
+  assert.equal(course.examPrep.exams.length,3);
+  assert.ok(course.examPrep.exams.every(exam=>exam.durationMinutes===90));
+  assert.ok(course.examPrep.exams.every(exam=>exam.questions.every(question=>question.points>0&&question.prompt&&question.answer)));
+});
 
 test("Czech dialogue trainer parses, is reachable from the learning hub and works offline", () => {
   assert.doesNotThrow(() => new vm.Script(czechDialog, {filename:"lib/czech-dialog-trainer-v1.js"}));
