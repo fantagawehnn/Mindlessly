@@ -567,6 +567,10 @@ test("imported matching questions preserve pairs and use a dedicated pair-matchi
 test("Adaptive successive relearning preserves card state and schedules retrieval by confidence", () => {
   const source=readFileSync(join(root,"lib/learning-methodology-v1.js"),"utf8");
   assert.doesNotThrow(()=>new vm.Script(source,{filename:"learning-methodology-v1.js"}));
+  assert.ok(html.includes("lib/learning-methodology-v1.js"),"the adaptive scheduler must load in the app");
+  assert.ok(sw.includes("\"lib/learning-methodology-v1.js\""),"the adaptive scheduler must be available offline");
+  assert.match(mainInlineScript(html),/MindlesslyLearningMethodology\.recordReview/);
+  assert.match(mainInlineScript(html),/requeued\.add\(current\.id\)/);
   const sandbox={window:{}};
   vm.runInNewContext(source,sandbox);
   const engine=sandbox.window.MindlesslyLearningMethodology;
