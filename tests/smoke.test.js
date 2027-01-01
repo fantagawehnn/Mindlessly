@@ -484,3 +484,15 @@ test("exam-date study schedule derives a daily target only from supplied course 
   const actions=engine.getNextActions(project,{cards:[],stats:{}},Date.parse("2027-01-01T00:00:00Z"));
   assert.equal(actions[0].examUrgency,"high");
 });
+
+
+test("imported multi-select questions retain their options and exact correct selections", () => {
+  const studio = readFileSync(join(root,"lib/learning-studio.js"),"utf8");
+  const app = readFileSync(join(root,"index.html"),"utf8");
+  assert.match(studio,/importedType:String\\(q\\.type \\|\\| 'flashcard'\\)/);
+  assert.match(studio,/importedCorrectIndices/);
+  assert.match(app,/function multiSelectView\\(c\\)/);
+  assert.match(app,/data-ms=/);
+  assert.match(app,/multi-submit/);
+  assert.match(app,/multi-grade/);
+});
