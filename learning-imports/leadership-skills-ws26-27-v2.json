@@ -753,34 +753,34 @@
       "id": "c-t05",
       "title": "Skills Approach",
       "topicId": "t05",
-      "orientation": "Anders als Traits sind Skills lernbar.",
+      "orientation": "Unlike Traits, Skills can be learned.",
       "sections": [
         {
-          "heading": "Konzept",
-          "body": "Leadership Skills: Wissen und Kompetenzen nutzen, um Ziele zu erreichen. Leaderzentriert, Betonung auf erlernbaren Fähigkeiten."
+          "heading": "Concept",
+          "body": "Leadership Skills: using knowledge and competencies to achieve goals. Leader-centred, with an emphasis on learnable abilities."
         },
         {
           "heading": "Katz (1955): Three Skills",
-          "body": "Technical: Wissen und Können in einer Tätigkeit, Werkzeuge und Techniken; am wichtigsten auf unteren Ebenen.\nHuman: mit Menschen arbeiten, Perspektiven wahrnehmen, Kooperation, Vertrauen; auf ALLEN Ebenen wichtig.\nConceptual: mit Ideen und Abstraktem arbeiten, Vision und Strategie formen; am wichtigsten im Top-Management.\nDie relative Bedeutung ändert sich mit der Ebene."
+          "body": "Technical: knowledge and ability in a specific activity, including tools and techniques; most important at lower levels.\nHuman: working with people, understanding perspectives, cooperation and trust; important at ALL levels.\nConceptual: working with ideas and abstractions, shaping vision and strategy; most important in top management.\nTheir relative importance changes with the organizational level."
         },
         {
           "heading": "Skills Model (Mumford et al., 2000)",
-          "body": "Capability-Modell: Zusammenhang von Wissen/Skills und Leistung; viele Menschen haben Führungspotenzial.\nKern: (1) Individual Attributes (General Cognitive Ability, Crystallized Cognitive Ability, Motivation, Personality), (2) Competencies (Problem Solving, Social Judgment, Knowledge), (3) Leadership Outcomes (Problem Solving, Performance).\nEinflüsse: Career Experiences und Environmental Influences (intern: z. B. Technik, Mitarbeiterniveau; extern: z. B. Wirtschaft, Gesellschaft, Naturereignisse).\nSocial Judgment: Perspektivübernahme, soziale Wahrnehmung, Verhaltensflexibilität, soziale Performance.\nGute Problemlösungen sind logisch, wirksam, einzigartig und gehen über die gegebene Information hinaus.\nMotivation: Willingness, Dominance, Social Good."
+          "body": "A capability model: the relationship between knowledge/skills and performance; many people have leadership potential.\nCore components: (1) Individual Attributes (General Cognitive Ability, Crystallized Cognitive Ability, Motivation, Personality), (2) Competencies (Problem Solving, Social Judgment, Knowledge), (3) Leadership Outcomes (Problem Solving, Performance).\nInfluences: Career Experiences and Environmental Influences (internal: e.g. technology, employee skill level; external: e.g. economy, society, natural events).\nSocial Judgment: perspective-taking, social perceptiveness, behavioral flexibility and social performance.\nGood problem solutions are logical, effective, unique and go beyond the information provided.\nMotivation: Willingness, Dominance, Social Good."
         },
         {
-          "heading": "Funktionsweise und Bewertung",
-          "body": "Deskriptiv, nicht präskriptiv; eine „Landkarte“ für Entwicklung.\nStärken: erste Struktur um Skills, Führung für alle zugänglich, breit, passt zu Ausbildungsprogrammen.\nKritik: sehr breit und dadurch unpräzise, schwache Vorhersagekraft, erklärt nicht wie Skills zu Leistung führen, enthält trait-ähnliche Attribute."
+          "heading": "How It Works and Evaluation",
+          "body": "Descriptive, not prescriptive; a “road map” for development.\nStrengths: provides an initial structure for skills, makes leadership accessible to everyone, broad scope and fits training programs.\nCriticism: very broad and therefore imprecise, weak predictive power, does not explain how skills lead to performance and includes trait-like attributes."
         }
       ],
       "keyPoints": [
-        "Human Skills sind auf jeder Ebene wichtig",
-        "Katz = drei Skills; Mumford = Modell mit fünf Komponenten (drei Kern, zwei Einfluss)"
+        "Human Skills are important at every level.",
+        "Katz = three skills; Mumford = a model with five components (three core components and two influences)."
       ],
       "examples": [
-        "Andy's Recipe: Küchenmanagerin Kelly hat starke Technical Skills, muss aber Human Skills entwickeln."
+        "Andy's Recipe: kitchen manager Kelly has strong Technical Skills but needs to develop her Human Skills."
       ],
       "misconceptions": [
-        "Man braucht nicht alle drei Skills gleich stark."
+        "You do not need all three skills to the same extent."
       ],
       "objectiveIds": [
         "lo-t05-1",
@@ -790,24 +790,24 @@
       "sourceRefs": [
         "src-skill"
       ],
-      "summary": "Der Skills Approach betrachtet Führung als entwickelbare Kompetenz. Katz unterscheidet Technical, Human und Conceptual Skills; Mumford erklärt Führungsergebnisse über individuelle Attribute, Kompetenzen und Outcomes sowie Karriere- und Umwelteinflüsse.",
+      "summary": "The Skills Approach views leadership as a competence that can be developed. Katz distinguishes Technical, Human and Conceptual Skills; Mumford explains leadership outcomes through individual attributes, competencies and outcomes, as well as career and environmental influences.",
       "takeaways": [
-        "Katz: Technical Skills sind besonders unten, Conceptual Skills besonders oben und Human Skills auf allen Ebenen wichtig.",
-        "Mumfords drei Kernkomponenten: Individual Attributes, Competencies und Leadership Outcomes.",
-        "Career Experiences und Environmental Influences wirken zusätzlich auf Kompetenzentwicklung und Leistung ein."
+        "Katz: Technical Skills are especially important at lower levels, Conceptual Skills at higher levels, and Human Skills at all levels.",
+        "Mumford's three core components are Individual Attributes, Competencies and Leadership Outcomes.",
+        "Career Experiences and Environmental Influences also affect competence development and performance."
       ],
       "learningObjectives": [
         {
           "id": "lo-t05-1",
-          "text": "Die drei Skills nach Katz und ihre Bedeutung je Managementebene erklären"
+          "text": "Explain Katz's three skills and their relevance at different management levels"
         },
         {
           "id": "lo-t05-2",
-          "text": "Das Skills Model von Mumford et al. beschreiben"
+          "text": "Describe Mumford et al.'s Skills Model"
         },
         {
           "id": "lo-t05-3",
-          "text": "Stärken und Kritik bewerten"
+          "text": "Evaluate strengths and criticism"
         }
       ]
     },
@@ -815,35 +815,35 @@
       "id": "c-t06",
       "title": "Behavioral Approach",
       "topicId": "t06",
-      "orientation": "Der Ansatz verschiebt den Blick von „wer ist der Leader“ zu „was tut der Leader“.",
+      "orientation": "The approach shifts the focus from “who is the leader?” to “what does the leader do?”.",
       "sections": [
         {
-          "heading": "Zwei Verhaltensarten",
-          "body": "Task Behaviors erleichtern die Zielerreichung (Arbeit organisieren, Rollen klären, planen). Relationship Behaviors helfen Followern, sich mit sich selbst, miteinander und mit der Situation wohlzufühlen. Beide sind unabhängig: jeweils hoch oder niedrig möglich."
+          "heading": "Two Types of Behavior",
+          "body": "Task Behaviors facilitate goal achievement (organizing work, clarifying roles, planning). Relationship Behaviors help followers feel comfortable with themselves, each other and the situation. The two are independent: each can be high or low."
         },
         {
-          "heading": "Forschungslinien",
-          "body": "Ohio State (späte 1940er, LBDQ): Initiating Structure (Task) und Consideration (Relationship), zwei unabhängige Kontinua.\nUniversity of Michigan: Production Orientation und Employee Orientation; zuerst als Enden EINES Kontinuums, später unabhängig.\nBlake & Mouton (frühe 1960er): Managerial bzw. Leadership Grid."
+          "heading": "Research Streams",
+          "body": "Ohio State (late 1940s, LBDQ): Initiating Structure (Task) and Consideration (Relationship), two independent continua.\nUniversity of Michigan: Production Orientation and Employee Orientation; initially treated as opposite ends of ONE continuum, later as independent dimensions.\nBlake & Mouton (early 1960s): Managerial or Leadership Grid."
         },
         {
           "heading": "Leadership Grid",
-          "body": "Zwei Achsen 1–9: Concern for Production/Results (horizontal, erste Zahl) und Concern for People (vertikal, zweite Zahl).\n• 9,1 Authority-Compliance: Effizienz, Menschen als Mittel; kontrollierend, fordernd\n• 1,9 Country-Club: Bedürfnisse zuerst, angenehmes Klima, wenig Aufgabenfokus\n• 1,1 Impoverished: minimaler Aufwand; gleichgültig, zurückgezogen\n• 5,5 Middle-of-the-Road: Kompromiss, Konfliktvermeidung\n• 9,9 Team: hohe Beteiligung, Commitment, klare Prioritäten\nZusätzlich: Paternalism/Maternalism (1,9 und 9,1 ohne Integration, „wohlwollender Diktator“) und Opportunism (beliebiger Stil zum eigenen Vorteil). Dominanter Stil plus Backup-Stil unter Druck."
+          "body": "Two axes from 1–9: Concern for Production/Results (horizontal, first number) and Concern for People (vertical, second number).\n• 9,1 Authority-Compliance: efficiency, people as a means; controlling and demanding\n• 1,9 Country-Club: needs first, pleasant climate, little task focus\n• 1,1 Impoverished: minimal effort; indifferent and withdrawn\n• 5,5 Middle-of-the-Road: compromise and conflict avoidance\n• 9,9 Team: high participation, commitment and clear priorities\nIn addition: Paternalism/Maternalism (1,9 and 9,1 without integration, “benevolent dictator”) and Opportunism (any style used for personal advantage). Dominant style plus backup style under pressure."
         },
         {
-          "heading": "Bewertung",
-          "body": "Stärken: großer Wandel der Forschung, gut untersucht, zwei klare Kategorien, heuristischer Wert.\nKritik: Zusammenhang mit Leistung nicht konsistent belegt, kein universell bester Stil, High-High nur begrenzt gestützt, stark US-geprägt.\nAnwendung: Trainings und Selbstreflexion."
+          "heading": "Evaluation",
+          "body": "Strengths: major shift in research, well researched, two clear categories and heuristic value.\nCriticism: relationship with performance not consistently demonstrated, no universally best style, limited support for High-High, strongly US-centred.\nApplication: training and self-reflection."
         }
       ],
       "keyPoints": [
-        "Erste Zahl = Aufgabe, zweite = Menschen",
-        "Der Ansatz beschreibt Verhalten, er schreibt nicht für jede Situation etwas vor"
+        "First number = task/results; second = people.",
+        "The approach describes behavior; it does not prescribe one style for every situation."
       ],
       "examples": [
-        "Eating Lunch Standing Up: Susan Parks ist klar aufgabenorientiert (nahe 9,1); manche schätzen die Struktur, andere vermissen Beziehung."
+        "Eating Lunch Standing Up: Susan Parks is strongly task-oriented (close to 9,1); some appreciate the structure, while others miss the relationship aspect."
       ],
       "misconceptions": [
-        "1,9 und 9,1 nicht vertauschen.",
-        "Opportunism ist nicht dasselbe wie Situational Leadership, auch wenn es anpassungsfähig wirkt."
+        "Do not confuse 1,9 and 9,1.",
+        "Opportunism is not the same as Situational Leadership, even if it may appear adaptive."
       ],
       "objectiveIds": [
         "lo-t06-1",
@@ -853,24 +853,24 @@
       "sourceRefs": [
         "src-behav"
       ],
-      "summary": "Der Behavioral Approach untersucht beobachtbares Führungsverhalten. Task Behaviors und Relationship Behaviors sind unabhängig voneinander; Ohio State, Michigan und das Leadership Grid ordnen diese Verhaltensdimensionen und typische Stile.",
+      "summary": "The Behavioral Approach examines observable leadership behavior. Task Behaviors and Relationship Behaviors are independent; Ohio State, Michigan and the Leadership Grid organize these behavioral dimensions and typical styles.",
       "takeaways": [
-        "Task Behaviors strukturieren die Arbeit; Relationship Behaviors unterstützen Menschen und Beziehungen.",
-        "Ohio State behandelt Initiating Structure und Consideration als unabhängige Dimensionen.",
-        "Im Grid steht die erste Zahl für Results/Production, die zweite für People."
+        "Task Behaviors structure the work; Relationship Behaviors support people and relationships.",
+        "Ohio State treats Initiating Structure and Consideration as independent dimensions.",
+        "In the Grid, the first number represents Results/Production and the second represents People."
       ],
       "learningObjectives": [
         {
           "id": "lo-t06-1",
-          "text": "Task- und Relationship-Behaviors erklären"
+          "text": "Explain Task and Relationship Behaviors"
         },
         {
           "id": "lo-t06-2",
-          "text": "Die Stile des Leadership Grid einordnen"
+          "text": "Classify the styles in the Leadership Grid"
         },
         {
           "id": "lo-t06-3",
-          "text": "Forschungsgrundlagen, Stärken und Kritik darstellen"
+          "text": "Describe the research foundations, strengths and criticism"
         }
       ]
     },
@@ -878,35 +878,35 @@
       "id": "c-t07",
       "title": "Situational Leadership (SLII)",
       "topicId": "t07",
-      "orientation": "Verschiedene Situationen verlangen verschiedene Führung. Der Leader passt sich an.",
+      "orientation": "Different situations require different leadership. The leader adapts.",
       "sections": [
         {
-          "heading": "Konzept",
-          "body": "Fokus auf Situation, Followern und Leader. Zwei Dimensionen:\nDirective: Anweisungen, Ziele, Zeitpläne, Bewertung, Rollen; meist Einwegkommunikation.\nSupportive: Input erfragen, Probleme lösen, loben, zuhören; Zweiwegkommunikation."
+          "heading": "Concept",
+          "body": "Focuses on the situation, followers and leader. Two dimensions:\nDirective: instructions, goals, schedules, evaluation and roles; usually one-way communication.\nSupportive: asking for input, solving problems, praising and listening; two-way communication."
         },
         {
-          "heading": "Vier Stile",
-          "body": "S1 Directing: hoch direktiv, wenig unterstützend\nS2 Coaching: hoch direktiv, hoch unterstützend; Leader entscheidet noch final\nS3 Supporting: wenig direktiv, hoch unterstützend; Follower treffen Alltagsentscheidungen\nS4 Delegating: wenig direktiv, wenig unterstützend; Kontrolle an Follower"
+          "heading": "Four Styles",
+          "body": "S1 Directing: high directive, low supportive\nS2 Coaching: high directive, high supportive; the leader still makes the final decision\nS3 Supporting: low directive, high supportive; followers make day-to-day decisions\nS4 Delegating: low directive, low supportive; control is transferred to followers"
         },
         {
-          "heading": "Entwicklungsstufen",
-          "body": "D1: niedrige Kompetenz, hohes Commitment → S1\nD2: geringe bis etwas Kompetenz, niedriges Commitment → S2\nD3: moderate bis hohe Kompetenz, variables Commitment → S3\nD4: hohe Kompetenz, hohes Commitment → S4\nDie Stufe gilt je Aufgabe bzw. Ziel, ist kein Etikett für die Person und kann steigen oder sinken. Ablauf: erst Stufe diagnostizieren, dann Stil anpassen. Quelle: SLII von Blanchard u. a. als Weiterentwicklung von Hersey & Blanchard."
+          "heading": "Development Levels",
+          "body": "D1: low competence, high commitment → S1\nD2: low to some competence, low commitment → S2\nD3: moderate to high competence, variable commitment → S3\nD4: high competence, high commitment → S4\nThe level applies to a specific task or goal, not to the person as a whole, and can rise or fall. Process: diagnose the level first, then adapt the style. Source: SLII by Blanchard et al., developed from Hersey & Blanchard."
         },
         {
-          "heading": "Bewertung",
-          "body": "Stärken: bekannt, praxisnah, präskriptiv, fordert Flexibilität und individuelle Behandlung.\nKritik: wenig empirische Fundierung, unklare Konzeption von Commitment und Stufen, Replikationen stützen Vorgaben kaum, Demografie nicht berücksichtigt, Einzel- vs. Gruppenführung unklar."
+          "heading": "Evaluation",
+          "body": "Strengths: well known, practical, prescriptive, encourages flexibility and individual treatment.\nCriticism: limited empirical foundation, unclear definitions of commitment and development levels, replications provide little support for the prescriptions, demographics are not considered, and individual vs. group leadership is unclear."
         }
       ],
       "keyPoints": [
-        "D1-S1, D2-S2, D3-S3, D4-S4",
-        "Commitment-Verlauf: hoch – niedrig – variabel – hoch"
+        "D1–S1, D2–S2, D3–S3, D4–S4.",
+        "Commitment pattern: high – low – variable – high."
       ],
       "examples": [
-        "Why Aren't They Listening: Ann gibt neuen, motivierten DJs ohne Rechtskenntnis viel Freiheit. Bei diesem Ziel sind sie D1 und brauchen S1."
+        "Why Aren't They Listening: Ann gives new, motivated DJs a lot of freedom despite their lack of legal knowledge. For this goal, they are D1 and need S1."
       ],
       "misconceptions": [
-        "Supportive ist nicht gleich D-Stufe.",
-        "Dieselbe Person kann bei Aufgabe A D4 und bei Aufgabe B D1 sein."
+        "Supportive behavior is not the same as a D-level.",
+        "The same person can be D4 for task A and D1 for task B."
       ],
       "objectiveIds": [
         "lo-t07-1",
@@ -916,24 +916,24 @@
       "sourceRefs": [
         "src-sit"
       ],
-      "summary": "Situational Leadership verlangt, den Führungsstil an Kompetenz und Commitment der Follower für eine konkrete Aufgabe anzupassen. Die vier Entwicklungsstufen D1–D4 werden den Stilen S1–S4 zugeordnet.",
+      "summary": "Situational Leadership requires leaders to adapt their style to followers' competence and commitment for a specific task. The four development levels D1–D4 are matched with styles S1–S4.",
       "takeaways": [
-        "Diagnose die Entwicklungsstufe für die konkrete Aufgabe, nicht die Person insgesamt.",
+        "Diagnose the development level for the specific task, not the person as a whole.",
         "D1→S1 Directing, D2→S2 Coaching, D3→S3 Supporting, D4→S4 Delegating.",
-        "Directive und Supportive Behavior bilden zwei unterschiedliche Dimensionen."
+        "Directive and Supportive Behavior are two distinct dimensions."
       ],
       "learningObjectives": [
         {
           "id": "lo-t07-1",
-          "text": "Grundkonzept und die zwei Verhaltensdimensionen erklären"
+          "text": "Explain the core concept and the two behavioral dimensions"
         },
         {
           "id": "lo-t07-2",
-          "text": "Entwicklungsstufen D1–D4 bestimmen und den Stil S1–S4 zuordnen"
+          "text": "Identify development levels D1–D4 and match them with styles S1–S4"
         },
         {
           "id": "lo-t07-3",
-          "text": "Stärken, Kritik und Anwendung bewerten"
+          "text": "Evaluate strengths, criticism and practical applications"
         }
       ]
     },
@@ -941,39 +941,39 @@
       "id": "c-t08",
       "title": "Authentic Leadership",
       "topicId": "t08",
-      "orientation": "Im Zentrum steht echte, werteorientierte Führung, die Vertrauen schafft.",
+      "orientation": "At its core, this is genuine, values-based leadership that builds trust.",
       "sections": [
         {
-          "heading": "Konzept",
-          "body": "Legitimität durch ehrliche Beziehungen auf ethischer Grundlage; im Einklang mit Überzeugungen, Emotionen und Präferenzen klar und konsistent handeln. Keine einheitliche Definition: intrapersonal, interpersonal, developmental."
+          "heading": "Concept",
+          "body": "Legitimacy through honest relationships based on ethical foundations; acting clearly and consistently in line with one's beliefs, emotions and preferences. There is no single definition: intrapersonal, interpersonal and developmental perspectives."
         },
         {
-          "heading": "Vier Komponenten (Walumbwa et al.)",
-          "body": "Self-Awareness: eigene Stärken, Schwächen, Werte und Wirkung kennen.\nInternalized Moral Perspective: inneren Werten statt äußerem Druck folgen.\nBalanced Processing: Informationen objektiv prüfen, auch Gegenmeinungen einholen.\nRelational Transparency: sich offen und angemessen zeigen.\nEinflussfaktoren: positive psychologische Kapazitäten (Confidence, Hope, Optimism, Resilience), Moral Reasoning, Critical Life Events."
+          "heading": "Four Components (Walumbwa et al.)",
+          "body": "Self-Awareness: knowing one's strengths, weaknesses, values and impact.\nInternalized Moral Perspective: following internal values rather than external pressure.\nBalanced Processing: evaluating information objectively and seeking opposing views.\nRelational Transparency: presenting oneself openly and appropriately.\nInfluencing factors: positive psychological capacities (Confidence, Hope, Optimism, Resilience), Moral Reasoning and Critical Life Events."
         },
         {
-          "heading": "George: fünf Merkmale",
+          "heading": "George: Five Dimensions",
           "body": "Purpose → Passion; Values → Behavior; Relationships → Connectedness; Self-Discipline → Consistency; Heart → Compassion."
         },
         {
           "heading": "HBR: Discovering Your Authentic Leadership",
-          "body": "125 Interviews; kein universelles Profil. Führung erwächst aus der Lebensgeschichte, man kann nicht durch Nachahmen authentisch sein.\n1. Learning from your life story\n2. Knowing your authentic self (Self-Awareness, Feedback annehmen)\n3. Practicing your values and principles (Werte zeigen sich unter Druck; Prinzipien sind Werte in Aktion)\n4. Balancing extrinsic and intrinsic motivations\n5. Building your support team\n6. Integrating your life by staying grounded\n7. Empowering people to lead"
+          "body": "125 interviews; there is no universal profile. Leadership grows out of one's life story; authenticity cannot be achieved by imitation.\n1. Learning from your life story\n2. Knowing your authentic self (Self-Awareness, accepting feedback)\n3. Practicing your values and principles (values become visible under pressure; principles are values in action)\n4. Balancing extrinsic and intrinsic motivations\n5. Building your support team\n6. Integrating your life by staying grounded\n7. Empowering people to lead"
         },
         {
-          "heading": "Bewertung",
-          "body": "Stärken: erfüllt Bedarf an Vertrauen, gibt Leitlinien, moralische Dimension, entwickelbar, messbar (ALQ, 16 Items).\nKritik: George-Ansatz kaum empirisch geprüft, moralische Komponente unklar, Rolle der psychologischen Kapazitäten umstritten, Wirkung auf Ergebnisse noch wenig belegt, Authentizität kann kontraproduktiv sein."
+          "heading": "Evaluation",
+          "body": "Strengths: meets the need for trust, provides guidelines, includes a moral dimension, can be developed and measured (ALQ, 16 items).\nCriticism: George's approach has barely been empirically tested, the moral component is unclear, the role of psychological capacities is disputed, effects on outcomes are not yet well established, and authenticity can be counterproductive."
         }
       ],
       "keyPoints": [
-        "Vier Komponenten: SA, IMP, BP, RT",
-        "Authentizität ist entwickelbar und ein lebenslanger Prozess"
+        "Four components: SA, IMP, BP, RT.",
+        "Authenticity can be developed and is a lifelong process."
       ],
       "examples": [
-        "Ein Teammitglied wird vor einer Entscheidung ausdrücklich um Widerspruch gebeten: Balanced Processing."
+        "A team member is explicitly invited to disagree before a decision is made: Balanced Processing."
       ],
       "misconceptions": [
-        "Relational Transparency heißt nicht, alles ungefiltert mitzuteilen.",
-        "Fallspezifische Details zu Carla Harris werden nicht geprüft."
+        "Relational Transparency does not mean sharing everything without filtering.",
+        "Case-specific details about Carla Harris are not examined."
       ],
       "objectiveIds": [
         "lo-t08-1",
@@ -983,24 +983,24 @@
       "sourceRefs": [
         "src-george"
       ],
-      "summary": "Authentic Leadership basiert auf Selbstkenntnis, inneren Werten, ausgewogener Informationsverarbeitung und transparenter Beziehungsgestaltung. Die HBR-Lektüre ergänzt die Entwicklung authentischer Führung aus der eigenen Lebensgeschichte und durch Support.",
+      "summary": "Authentic Leadership is based on self-knowledge, internal values, balanced information processing and transparent relationships. The HBR reading adds the development of authentic leadership through one's life story and support network.",
       "takeaways": [
-        "Authentic Leadership umfasst Self-Awareness, Internalized Moral Perspective, Balanced Processing und Relational Transparency.",
-        "George verbindet Purpose, Values, Relationships, Self-Discipline und Heart mit Passion, Behavior, Connectedness, Consistency und Compassion.",
-        "Authentizität entsteht durch Lebensgeschichte, Werte, intrinsische Motivation und unterstützende Beziehungen."
+        "Authentic Leadership includes Self-Awareness, Internalized Moral Perspective, Balanced Processing and Relational Transparency.",
+        "George links Purpose, Values, Relationships, Self-Discipline and Heart with Passion, Behavior, Connectedness, Consistency and Compassion.",
+        "Authenticity develops through one's life story, values, intrinsic motivation and supportive relationships."
       ],
       "learningObjectives": [
         {
           "id": "lo-t08-1",
-          "text": "Grundkonzept und vier Komponenten erklären"
+          "text": "Explain the core concept and its four components"
         },
         {
           "id": "lo-t08-2",
-          "text": "Die Konzepte aus 'Discovering Your Authentic Leadership' anwenden"
+          "text": "Apply the concepts from 'Discovering Your Authentic Leadership'"
         },
         {
           "id": "lo-t08-3",
-          "text": "Praktischen und theoretischen Ansatz samt Kritik unterscheiden"
+          "text": "Distinguish the practical and theoretical approaches and evaluate criticism"
         }
       ]
     },
@@ -1008,34 +1008,34 @@
       "id": "c-t09",
       "title": "Servant Leadership",
       "topicId": "t09",
-      "orientation": "Der Leader dient zuerst den Followern.",
+      "orientation": "The leader serves the followers first.",
       "sections": [
         {
-          "heading": "Konzept",
-          "body": "Follower an erste Stelle, ihre Bedürfnisse sehen, Zielerreichung ermöglichen; nicht Dominanz oder Kontrolle. Follower sollen autonomer, wissender und selbst zu Servants werden. Konsens statt Zwang, soziale Verantwortung, Empowerment. Eine Mischung aus Eigenschaften und Verhalten; Fokus auf Followern, Leader, Beziehung (und Situation)."
+          "heading": "Concept",
+          "body": "Putting followers first, recognizing their needs and enabling them to achieve goals; not dominance or control. Followers should become more autonomous, knowledgeable and eventually servants themselves. Consensus instead of coercion, social responsibility and empowerment. A combination of traits and behavior; focus on followers, leader, relationship (and situation)."
         },
         {
-          "heading": "Zehn Charakteristika",
+          "heading": "Ten Characteristics",
           "body": "Listening, Empathy, Healing, Awareness, Persuasion, Conceptualization, Foresight, Stewardship, Commitment to the Growth of People, Building Community."
         },
         {
-          "heading": "Modell (Figure 10.1)",
+          "heading": "Model (Figure 10.1)",
           "body": "Antecedent Conditions: Context and Culture, Leader Attributes, Follower Receptivity.\nServant Leader Behaviors: Conceptualizing, Emotional Healing, Putting Followers First, Helping Followers Grow and Succeed, Behaving Ethically, Empowering, Creating Value for the Community.\nOutcomes: Follower Performance and Growth, Organizational Performance, Societal Impact."
         },
         {
-          "heading": "Vor- und Nachteile",
-          "body": "Vorteile: Teamarbeit, positives Umfeld, weniger Fluktuation, Agilität, Innovation, starke Kultur, schnelleres Lernen, Führungsnachwuchs.\nNachteile: langsamere Entscheidungen, höherer Trainingsaufwand, unklare Richtung in Krisen, geschmälerte Leader-Rolle. („Ungeeignet für große Organisationen“ ist auf der Folie durchgestrichen.)"
+          "heading": "Advantages and Disadvantages",
+          "body": "Advantages: teamwork, positive environment, lower turnover, agility, innovation, strong culture, faster learning and leadership development.\nDisadvantages: slower decisions, higher training effort, unclear direction in crises and a reduced role for the leader. (“Unsuitable for large organizations” is crossed out on the slide.)"
         }
       ],
       "keyPoints": [
-        "Zehn Charakteristika (Folie 7) und sieben Behaviors (Modell) sind zwei verschiedene Listen",
-        "Die Pyramide wird umgedreht"
+        "The ten characteristics (slide 7) and seven behaviors (model) are two different lists.",
+        "The pyramid is turned upside down."
       ],
       "examples": [
-        "Southwest-Flugbegleiterin steigt selbst aus, um Essen für ein Kind zu holen."
+        "A Southwest flight attendant gets off the plane herself to get food for a child."
       ],
       "misconceptions": [
-        "Dienen bedeutet nicht, auf Ziele oder Führung zu verzichten."
+        "Serving does not mean abandoning goals or leadership."
       ],
       "objectiveIds": [
         "lo-t09-1",
@@ -1045,24 +1045,24 @@
       "sourceRefs": [
         "src-serv"
       ],
-      "summary": "Servant Leadership stellt die Bedürfnisse und das Wachstum der Follower an erste Stelle. Das Modell verbindet Kontext, Leader-Attribute und Follower-Reaktionen mit sieben Verhaltensweisen und Ergebnissen für Follower, Organisation und Gesellschaft.",
+      "summary": "Servant Leadership puts followers' needs and growth first. The model connects context, leader attributes and follower receptivity with seven behaviors and outcomes for followers, the organization and society.",
       "takeaways": [
-        "Servant Leaders stellen Follower zuerst und fördern Autonomie, Wissen und Wachstum.",
-        "Die zehn Charakteristika reichen von Listening und Empathy bis Stewardship und Building Community.",
-        "Das Modell verbindet Antecedent Conditions, Servant Leader Behaviors und Outcomes."
+        "Servant Leaders put followers first and promote autonomy, knowledge and growth.",
+        "The ten characteristics range from Listening and Empathy to Stewardship and Building Community.",
+        "The model connects Antecedent Conditions, Servant Leader Behaviors and Outcomes."
       ],
       "learningObjectives": [
         {
           "id": "lo-t09-1",
-          "text": "Grundkonzept und zehn Charakteristika erklären"
+          "text": "Explain the core concept and ten characteristics"
         },
         {
           "id": "lo-t09-2",
-          "text": "Das Modell mit Antecedents, Behaviors und Outcomes wiedergeben"
+          "text": "Describe the model's antecedents, behaviors and outcomes"
         },
         {
           "id": "lo-t09-3",
-          "text": "Vor- und Nachteile bewerten"
+          "text": "Evaluate advantages and disadvantages"
         }
       ]
     },
@@ -9499,34 +9499,34 @@
       "id": "c-t05",
       "title": "Skills Approach",
       "topicId": "t05",
-      "orientation": "Anders als Traits sind Skills lernbar.",
+      "orientation": "Unlike Traits, Skills can be learned.",
       "sections": [
         {
-          "heading": "Konzept",
-          "body": "Leadership Skills: Wissen und Kompetenzen nutzen, um Ziele zu erreichen. Leaderzentriert, Betonung auf erlernbaren Fähigkeiten."
+          "heading": "Concept",
+          "body": "Leadership Skills: using knowledge and competencies to achieve goals. Leader-centred, with an emphasis on learnable abilities."
         },
         {
           "heading": "Katz (1955): Three Skills",
-          "body": "Technical: Wissen und Können in einer Tätigkeit, Werkzeuge und Techniken; am wichtigsten auf unteren Ebenen.\nHuman: mit Menschen arbeiten, Perspektiven wahrnehmen, Kooperation, Vertrauen; auf ALLEN Ebenen wichtig.\nConceptual: mit Ideen und Abstraktem arbeiten, Vision und Strategie formen; am wichtigsten im Top-Management.\nDie relative Bedeutung ändert sich mit der Ebene."
+          "body": "Technical: knowledge and ability in a specific activity, including tools and techniques; most important at lower levels.\nHuman: working with people, understanding perspectives, cooperation and trust; important at ALL levels.\nConceptual: working with ideas and abstractions, shaping vision and strategy; most important in top management.\nTheir relative importance changes with the organizational level."
         },
         {
           "heading": "Skills Model (Mumford et al., 2000)",
-          "body": "Capability-Modell: Zusammenhang von Wissen/Skills und Leistung; viele Menschen haben Führungspotenzial.\nKern: (1) Individual Attributes (General Cognitive Ability, Crystallized Cognitive Ability, Motivation, Personality), (2) Competencies (Problem Solving, Social Judgment, Knowledge), (3) Leadership Outcomes (Problem Solving, Performance).\nEinflüsse: Career Experiences und Environmental Influences (intern: z. B. Technik, Mitarbeiterniveau; extern: z. B. Wirtschaft, Gesellschaft, Naturereignisse).\nSocial Judgment: Perspektivübernahme, soziale Wahrnehmung, Verhaltensflexibilität, soziale Performance.\nGute Problemlösungen sind logisch, wirksam, einzigartig und gehen über die gegebene Information hinaus.\nMotivation: Willingness, Dominance, Social Good."
+          "body": "A capability model: the relationship between knowledge/skills and performance; many people have leadership potential.\nCore components: (1) Individual Attributes (General Cognitive Ability, Crystallized Cognitive Ability, Motivation, Personality), (2) Competencies (Problem Solving, Social Judgment, Knowledge), (3) Leadership Outcomes (Problem Solving, Performance).\nInfluences: Career Experiences and Environmental Influences (internal: e.g. technology, employee skill level; external: e.g. economy, society, natural events).\nSocial Judgment: perspective-taking, social perceptiveness, behavioral flexibility and social performance.\nGood problem solutions are logical, effective, unique and go beyond the information provided.\nMotivation: Willingness, Dominance, Social Good."
         },
         {
-          "heading": "Funktionsweise und Bewertung",
-          "body": "Deskriptiv, nicht präskriptiv; eine „Landkarte“ für Entwicklung.\nStärken: erste Struktur um Skills, Führung für alle zugänglich, breit, passt zu Ausbildungsprogrammen.\nKritik: sehr breit und dadurch unpräzise, schwache Vorhersagekraft, erklärt nicht wie Skills zu Leistung führen, enthält trait-ähnliche Attribute."
+          "heading": "How It Works and Evaluation",
+          "body": "Descriptive, not prescriptive; a “road map” for development.\nStrengths: provides an initial structure for skills, makes leadership accessible to everyone, broad scope and fits training programs.\nCriticism: very broad and therefore imprecise, weak predictive power, does not explain how skills lead to performance and includes trait-like attributes."
         }
       ],
       "keyPoints": [
-        "Human Skills sind auf jeder Ebene wichtig",
-        "Katz = drei Skills; Mumford = Modell mit fünf Komponenten (drei Kern, zwei Einfluss)"
+        "Human Skills are important at every level.",
+        "Katz = three skills; Mumford = a model with five components (three core components and two influences)."
       ],
       "examples": [
-        "Andy's Recipe: Küchenmanagerin Kelly hat starke Technical Skills, muss aber Human Skills entwickeln."
+        "Andy's Recipe: kitchen manager Kelly has strong Technical Skills but needs to develop her Human Skills."
       ],
       "misconceptions": [
-        "Man braucht nicht alle drei Skills gleich stark."
+        "You do not need all three skills to the same extent."
       ],
       "objectiveIds": [
         "lo-t05-1",
@@ -9536,24 +9536,24 @@
       "sourceRefs": [
         "src-skill"
       ],
-      "summary": "Der Skills Approach betrachtet Führung als entwickelbare Kompetenz. Katz unterscheidet Technical, Human und Conceptual Skills; Mumford erklärt Führungsergebnisse über individuelle Attribute, Kompetenzen und Outcomes sowie Karriere- und Umwelteinflüsse.",
+      "summary": "The Skills Approach views leadership as a competence that can be developed. Katz distinguishes Technical, Human and Conceptual Skills; Mumford explains leadership outcomes through individual attributes, competencies and outcomes, as well as career and environmental influences.",
       "takeaways": [
-        "Katz: Technical Skills sind besonders unten, Conceptual Skills besonders oben und Human Skills auf allen Ebenen wichtig.",
-        "Mumfords drei Kernkomponenten: Individual Attributes, Competencies und Leadership Outcomes.",
-        "Career Experiences und Environmental Influences wirken zusätzlich auf Kompetenzentwicklung und Leistung ein."
+        "Katz: Technical Skills are especially important at lower levels, Conceptual Skills at higher levels, and Human Skills at all levels.",
+        "Mumford's three core components are Individual Attributes, Competencies and Leadership Outcomes.",
+        "Career Experiences and Environmental Influences also affect competence development and performance."
       ],
       "learningObjectives": [
         {
           "id": "lo-t05-1",
-          "text": "Die drei Skills nach Katz und ihre Bedeutung je Managementebene erklären"
+          "text": "Explain Katz's three skills and their relevance at different management levels"
         },
         {
           "id": "lo-t05-2",
-          "text": "Das Skills Model von Mumford et al. beschreiben"
+          "text": "Describe Mumford et al.'s Skills Model"
         },
         {
           "id": "lo-t05-3",
-          "text": "Stärken und Kritik bewerten"
+          "text": "Evaluate strengths and criticism"
         }
       ]
     },
@@ -9561,35 +9561,35 @@
       "id": "c-t06",
       "title": "Behavioral Approach",
       "topicId": "t06",
-      "orientation": "Der Ansatz verschiebt den Blick von „wer ist der Leader“ zu „was tut der Leader“.",
+      "orientation": "The approach shifts the focus from “who is the leader?” to “what does the leader do?”.",
       "sections": [
         {
-          "heading": "Zwei Verhaltensarten",
-          "body": "Task Behaviors erleichtern die Zielerreichung (Arbeit organisieren, Rollen klären, planen). Relationship Behaviors helfen Followern, sich mit sich selbst, miteinander und mit der Situation wohlzufühlen. Beide sind unabhängig: jeweils hoch oder niedrig möglich."
+          "heading": "Two Types of Behavior",
+          "body": "Task Behaviors facilitate goal achievement (organizing work, clarifying roles, planning). Relationship Behaviors help followers feel comfortable with themselves, each other and the situation. The two are independent: each can be high or low."
         },
         {
-          "heading": "Forschungslinien",
-          "body": "Ohio State (späte 1940er, LBDQ): Initiating Structure (Task) und Consideration (Relationship), zwei unabhängige Kontinua.\nUniversity of Michigan: Production Orientation und Employee Orientation; zuerst als Enden EINES Kontinuums, später unabhängig.\nBlake & Mouton (frühe 1960er): Managerial bzw. Leadership Grid."
+          "heading": "Research Streams",
+          "body": "Ohio State (late 1940s, LBDQ): Initiating Structure (Task) and Consideration (Relationship), two independent continua.\nUniversity of Michigan: Production Orientation and Employee Orientation; initially treated as opposite ends of ONE continuum, later as independent dimensions.\nBlake & Mouton (early 1960s): Managerial or Leadership Grid."
         },
         {
           "heading": "Leadership Grid",
-          "body": "Zwei Achsen 1–9: Concern for Production/Results (horizontal, erste Zahl) und Concern for People (vertikal, zweite Zahl).\n• 9,1 Authority-Compliance: Effizienz, Menschen als Mittel; kontrollierend, fordernd\n• 1,9 Country-Club: Bedürfnisse zuerst, angenehmes Klima, wenig Aufgabenfokus\n• 1,1 Impoverished: minimaler Aufwand; gleichgültig, zurückgezogen\n• 5,5 Middle-of-the-Road: Kompromiss, Konfliktvermeidung\n• 9,9 Team: hohe Beteiligung, Commitment, klare Prioritäten\nZusätzlich: Paternalism/Maternalism (1,9 und 9,1 ohne Integration, „wohlwollender Diktator“) und Opportunism (beliebiger Stil zum eigenen Vorteil). Dominanter Stil plus Backup-Stil unter Druck."
+          "body": "Two axes from 1–9: Concern for Production/Results (horizontal, first number) and Concern for People (vertical, second number).\n• 9,1 Authority-Compliance: efficiency, people as a means; controlling and demanding\n• 1,9 Country-Club: needs first, pleasant climate, little task focus\n• 1,1 Impoverished: minimal effort; indifferent and withdrawn\n• 5,5 Middle-of-the-Road: compromise and conflict avoidance\n• 9,9 Team: high participation, commitment and clear priorities\nIn addition: Paternalism/Maternalism (1,9 and 9,1 without integration, “benevolent dictator”) and Opportunism (any style used for personal advantage). Dominant style plus backup style under pressure."
         },
         {
-          "heading": "Bewertung",
-          "body": "Stärken: großer Wandel der Forschung, gut untersucht, zwei klare Kategorien, heuristischer Wert.\nKritik: Zusammenhang mit Leistung nicht konsistent belegt, kein universell bester Stil, High-High nur begrenzt gestützt, stark US-geprägt.\nAnwendung: Trainings und Selbstreflexion."
+          "heading": "Evaluation",
+          "body": "Strengths: major shift in research, well researched, two clear categories and heuristic value.\nCriticism: relationship with performance not consistently demonstrated, no universally best style, limited support for High-High, strongly US-centred.\nApplication: training and self-reflection."
         }
       ],
       "keyPoints": [
-        "Erste Zahl = Aufgabe, zweite = Menschen",
-        "Der Ansatz beschreibt Verhalten, er schreibt nicht für jede Situation etwas vor"
+        "First number = task/results; second = people.",
+        "The approach describes behavior; it does not prescribe one style for every situation."
       ],
       "examples": [
-        "Eating Lunch Standing Up: Susan Parks ist klar aufgabenorientiert (nahe 9,1); manche schätzen die Struktur, andere vermissen Beziehung."
+        "Eating Lunch Standing Up: Susan Parks is strongly task-oriented (close to 9,1); some appreciate the structure, while others miss the relationship aspect."
       ],
       "misconceptions": [
-        "1,9 und 9,1 nicht vertauschen.",
-        "Opportunism ist nicht dasselbe wie Situational Leadership, auch wenn es anpassungsfähig wirkt."
+        "Do not confuse 1,9 and 9,1.",
+        "Opportunism is not the same as Situational Leadership, even if it may appear adaptive."
       ],
       "objectiveIds": [
         "lo-t06-1",
@@ -9601,24 +9601,24 @@
         "src-extra",
         "src-q4"
       ],
-      "summary": "Der Behavioral Approach untersucht beobachtbares Führungsverhalten. Task Behaviors und Relationship Behaviors sind unabhängig voneinander; Ohio State, Michigan und das Leadership Grid ordnen diese Verhaltensdimensionen und typische Stile.",
+      "summary": "The Behavioral Approach examines observable leadership behavior. Task Behaviors and Relationship Behaviors are independent; Ohio State, Michigan and the Leadership Grid organize these behavioral dimensions and typical styles.",
       "takeaways": [
-        "Task Behaviors strukturieren die Arbeit; Relationship Behaviors unterstützen Menschen und Beziehungen.",
-        "Ohio State behandelt Initiating Structure und Consideration als unabhängige Dimensionen.",
-        "Im Grid steht die erste Zahl für Results/Production, die zweite für People."
+        "Task Behaviors structure the work; Relationship Behaviors support people and relationships.",
+        "Ohio State treats Initiating Structure and Consideration as independent dimensions.",
+        "In the Grid, the first number represents Results/Production and the second represents People."
       ],
       "learningObjectives": [
         {
           "id": "lo-t06-1",
-          "text": "Task- und Relationship-Behaviors erklären"
+          "text": "Explain Task and Relationship Behaviors"
         },
         {
           "id": "lo-t06-2",
-          "text": "Die Stile des Leadership Grid einordnen"
+          "text": "Classify the styles in the Leadership Grid"
         },
         {
           "id": "lo-t06-3",
-          "text": "Forschungsgrundlagen, Stärken und Kritik darstellen"
+          "text": "Describe the research foundations, strengths and criticism"
         }
       ]
     },
@@ -9626,35 +9626,35 @@
       "id": "c-t07",
       "title": "Situational Leadership (SLII)",
       "topicId": "t07",
-      "orientation": "Verschiedene Situationen verlangen verschiedene Führung. Der Leader passt sich an.",
+      "orientation": "Different situations require different leadership. The leader adapts.",
       "sections": [
         {
-          "heading": "Konzept",
-          "body": "Fokus auf Situation, Followern und Leader. Zwei Dimensionen:\nDirective: Anweisungen, Ziele, Zeitpläne, Bewertung, Rollen; meist Einwegkommunikation.\nSupportive: Input erfragen, Probleme lösen, loben, zuhören; Zweiwegkommunikation."
+          "heading": "Concept",
+          "body": "Focuses on the situation, followers and leader. Two dimensions:\nDirective: instructions, goals, schedules, evaluation and roles; usually one-way communication.\nSupportive: asking for input, solving problems, praising and listening; two-way communication."
         },
         {
-          "heading": "Vier Stile",
-          "body": "S1 Directing: hoch direktiv, wenig unterstützend\nS2 Coaching: hoch direktiv, hoch unterstützend; Leader entscheidet noch final\nS3 Supporting: wenig direktiv, hoch unterstützend; Follower treffen Alltagsentscheidungen\nS4 Delegating: wenig direktiv, wenig unterstützend; Kontrolle an Follower"
+          "heading": "Four Styles",
+          "body": "S1 Directing: high directive, low supportive\nS2 Coaching: high directive, high supportive; the leader still makes the final decision\nS3 Supporting: low directive, high supportive; followers make day-to-day decisions\nS4 Delegating: low directive, low supportive; control is transferred to followers"
         },
         {
-          "heading": "Entwicklungsstufen",
-          "body": "D1: niedrige Kompetenz, hohes Commitment → S1\nD2: geringe bis etwas Kompetenz, niedriges Commitment → S2\nD3: moderate bis hohe Kompetenz, variables Commitment → S3\nD4: hohe Kompetenz, hohes Commitment → S4\nDie Stufe gilt je Aufgabe bzw. Ziel, ist kein Etikett für die Person und kann steigen oder sinken. Ablauf: erst Stufe diagnostizieren, dann Stil anpassen. Quelle: SLII von Blanchard u. a. als Weiterentwicklung von Hersey & Blanchard."
+          "heading": "Development Levels",
+          "body": "D1: low competence, high commitment → S1\nD2: low to some competence, low commitment → S2\nD3: moderate to high competence, variable commitment → S3\nD4: high competence, high commitment → S4\nThe level applies to a specific task or goal, not to the person as a whole, and can rise or fall. Process: diagnose the level first, then adapt the style. Source: SLII by Blanchard et al., developed from Hersey & Blanchard."
         },
         {
-          "heading": "Bewertung",
-          "body": "Stärken: bekannt, praxisnah, präskriptiv, fordert Flexibilität und individuelle Behandlung.\nKritik: wenig empirische Fundierung, unklare Konzeption von Commitment und Stufen, Replikationen stützen Vorgaben kaum, Demografie nicht berücksichtigt, Einzel- vs. Gruppenführung unklar."
+          "heading": "Evaluation",
+          "body": "Strengths: well known, practical, prescriptive, encourages flexibility and individual treatment.\nCriticism: limited empirical foundation, unclear definitions of commitment and development levels, replications provide little support for the prescriptions, demographics are not considered, and individual vs. group leadership is unclear."
         }
       ],
       "keyPoints": [
-        "D1-S1, D2-S2, D3-S3, D4-S4",
-        "Commitment-Verlauf: hoch – niedrig – variabel – hoch"
+        "D1–S1, D2–S2, D3–S3, D4–S4.",
+        "Commitment pattern: high – low – variable – high."
       ],
       "examples": [
-        "Why Aren't They Listening: Ann gibt neuen, motivierten DJs ohne Rechtskenntnis viel Freiheit. Bei diesem Ziel sind sie D1 und brauchen S1."
+        "Why Aren't They Listening: Ann gives new, motivated DJs a lot of freedom despite their lack of legal knowledge. For this goal, they are D1 and need S1."
       ],
       "misconceptions": [
-        "Supportive ist nicht gleich D-Stufe.",
-        "Dieselbe Person kann bei Aufgabe A D4 und bei Aufgabe B D1 sein."
+        "Supportive behavior is not the same as a D-level.",
+        "The same person can be D4 for task A and D1 for task B."
       ],
       "objectiveIds": [
         "lo-t07-1",
@@ -9665,24 +9665,24 @@
         "src-sit",
         "src-q4"
       ],
-      "summary": "Situational Leadership verlangt, den Führungsstil an Kompetenz und Commitment der Follower für eine konkrete Aufgabe anzupassen. Die vier Entwicklungsstufen D1–D4 werden den Stilen S1–S4 zugeordnet.",
+      "summary": "Situational Leadership requires leaders to adapt their style to followers' competence and commitment for a specific task. The four development levels D1–D4 are matched with styles S1–S4.",
       "takeaways": [
-        "Diagnose die Entwicklungsstufe für die konkrete Aufgabe, nicht die Person insgesamt.",
+        "Diagnose the development level for the specific task, not the person as a whole.",
         "D1→S1 Directing, D2→S2 Coaching, D3→S3 Supporting, D4→S4 Delegating.",
-        "Directive und Supportive Behavior bilden zwei unterschiedliche Dimensionen."
+        "Directive and Supportive Behavior are two distinct dimensions."
       ],
       "learningObjectives": [
         {
           "id": "lo-t07-1",
-          "text": "Grundkonzept und die zwei Verhaltensdimensionen erklären"
+          "text": "Explain the core concept and the two behavioral dimensions"
         },
         {
           "id": "lo-t07-2",
-          "text": "Entwicklungsstufen D1–D4 bestimmen und den Stil S1–S4 zuordnen"
+          "text": "Identify development levels D1–D4 and match them with styles S1–S4"
         },
         {
           "id": "lo-t07-3",
-          "text": "Stärken, Kritik und Anwendung bewerten"
+          "text": "Evaluate strengths, criticism and practical applications"
         }
       ]
     },
@@ -9690,39 +9690,39 @@
       "id": "c-t08",
       "title": "Authentic Leadership",
       "topicId": "t08",
-      "orientation": "Im Zentrum steht echte, werteorientierte Führung, die Vertrauen schafft.",
+      "orientation": "At its core, this is genuine, values-based leadership that builds trust.",
       "sections": [
         {
-          "heading": "Konzept",
-          "body": "Legitimität durch ehrliche Beziehungen auf ethischer Grundlage; im Einklang mit Überzeugungen, Emotionen und Präferenzen klar und konsistent handeln. Keine einheitliche Definition: intrapersonal, interpersonal, developmental."
+          "heading": "Concept",
+          "body": "Legitimacy through honest relationships based on ethical foundations; acting clearly and consistently in line with one's beliefs, emotions and preferences. There is no single definition: intrapersonal, interpersonal and developmental perspectives."
         },
         {
-          "heading": "Vier Komponenten (Walumbwa et al.)",
-          "body": "Self-Awareness: eigene Stärken, Schwächen, Werte und Wirkung kennen.\nInternalized Moral Perspective: inneren Werten statt äußerem Druck folgen.\nBalanced Processing: Informationen objektiv prüfen, auch Gegenmeinungen einholen.\nRelational Transparency: sich offen und angemessen zeigen.\nEinflussfaktoren: positive psychologische Kapazitäten (Confidence, Hope, Optimism, Resilience), Moral Reasoning, Critical Life Events."
+          "heading": "Four Components (Walumbwa et al.)",
+          "body": "Self-Awareness: knowing one's strengths, weaknesses, values and impact.\nInternalized Moral Perspective: following internal values rather than external pressure.\nBalanced Processing: evaluating information objectively and seeking opposing views.\nRelational Transparency: presenting oneself openly and appropriately.\nInfluencing factors: positive psychological capacities (Confidence, Hope, Optimism, Resilience), Moral Reasoning and Critical Life Events."
         },
         {
-          "heading": "George: fünf Merkmale",
+          "heading": "George: Five Dimensions",
           "body": "Purpose → Passion; Values → Behavior; Relationships → Connectedness; Self-Discipline → Consistency; Heart → Compassion."
         },
         {
           "heading": "HBR: Discovering Your Authentic Leadership",
-          "body": "125 Interviews; kein universelles Profil. Führung erwächst aus der Lebensgeschichte, man kann nicht durch Nachahmen authentisch sein.\n1. Learning from your life story\n2. Knowing your authentic self (Self-Awareness, Feedback annehmen)\n3. Practicing your values and principles (Werte zeigen sich unter Druck; Prinzipien sind Werte in Aktion)\n4. Balancing extrinsic and intrinsic motivations\n5. Building your support team\n6. Integrating your life by staying grounded\n7. Empowering people to lead"
+          "body": "125 interviews; there is no universal profile. Leadership grows out of one's life story; authenticity cannot be achieved by imitation.\n1. Learning from your life story\n2. Knowing your authentic self (Self-Awareness, accepting feedback)\n3. Practicing your values and principles (values become visible under pressure; principles are values in action)\n4. Balancing extrinsic and intrinsic motivations\n5. Building your support team\n6. Integrating your life by staying grounded\n7. Empowering people to lead"
         },
         {
-          "heading": "Bewertung",
-          "body": "Stärken: erfüllt Bedarf an Vertrauen, gibt Leitlinien, moralische Dimension, entwickelbar, messbar (ALQ, 16 Items).\nKritik: George-Ansatz kaum empirisch geprüft, moralische Komponente unklar, Rolle der psychologischen Kapazitäten umstritten, Wirkung auf Ergebnisse noch wenig belegt, Authentizität kann kontraproduktiv sein."
+          "heading": "Evaluation",
+          "body": "Strengths: meets the need for trust, provides guidelines, includes a moral dimension, can be developed and measured (ALQ, 16 items).\nCriticism: George's approach has barely been empirically tested, the moral component is unclear, the role of psychological capacities is disputed, effects on outcomes are not yet well established, and authenticity can be counterproductive."
         }
       ],
       "keyPoints": [
-        "Vier Komponenten: SA, IMP, BP, RT",
-        "Authentizität ist entwickelbar und ein lebenslanger Prozess"
+        "Four components: SA, IMP, BP, RT.",
+        "Authenticity can be developed and is a lifelong process."
       ],
       "examples": [
-        "Ein Teammitglied wird vor einer Entscheidung ausdrücklich um Widerspruch gebeten: Balanced Processing."
+        "A team member is explicitly invited to disagree before a decision is made: Balanced Processing."
       ],
       "misconceptions": [
-        "Relational Transparency heißt nicht, alles ungefiltert mitzuteilen.",
-        "Fallspezifische Details zu Carla Harris werden nicht geprüft."
+        "Relational Transparency does not mean sharing everything without filtering.",
+        "Case-specific details about Carla Harris are not examined."
       ],
       "objectiveIds": [
         "lo-t08-1",
@@ -9733,24 +9733,24 @@
         "src-george",
         "src-q5"
       ],
-      "summary": "Authentic Leadership basiert auf Selbstkenntnis, inneren Werten, ausgewogener Informationsverarbeitung und transparenter Beziehungsgestaltung. Die HBR-Lektüre ergänzt die Entwicklung authentischer Führung aus der eigenen Lebensgeschichte und durch Support.",
+      "summary": "Authentic Leadership is based on self-knowledge, internal values, balanced information processing and transparent relationships. The HBR reading adds the development of authentic leadership through one's life story and support network.",
       "takeaways": [
-        "Authentic Leadership umfasst Self-Awareness, Internalized Moral Perspective, Balanced Processing und Relational Transparency.",
-        "George verbindet Purpose, Values, Relationships, Self-Discipline und Heart mit Passion, Behavior, Connectedness, Consistency und Compassion.",
-        "Authentizität entsteht durch Lebensgeschichte, Werte, intrinsische Motivation und unterstützende Beziehungen."
+        "Authentic Leadership includes Self-Awareness, Internalized Moral Perspective, Balanced Processing and Relational Transparency.",
+        "George links Purpose, Values, Relationships, Self-Discipline and Heart with Passion, Behavior, Connectedness, Consistency and Compassion.",
+        "Authenticity develops through one's life story, values, intrinsic motivation and supportive relationships."
       ],
       "learningObjectives": [
         {
           "id": "lo-t08-1",
-          "text": "Grundkonzept und vier Komponenten erklären"
+          "text": "Explain the core concept and its four components"
         },
         {
           "id": "lo-t08-2",
-          "text": "Die Konzepte aus 'Discovering Your Authentic Leadership' anwenden"
+          "text": "Apply the concepts from 'Discovering Your Authentic Leadership'"
         },
         {
           "id": "lo-t08-3",
-          "text": "Praktischen und theoretischen Ansatz samt Kritik unterscheiden"
+          "text": "Distinguish the practical and theoretical approaches and evaluate criticism"
         }
       ]
     },
@@ -9758,34 +9758,34 @@
       "id": "c-t09",
       "title": "Servant Leadership",
       "topicId": "t09",
-      "orientation": "Der Leader dient zuerst den Followern.",
+      "orientation": "The leader serves the followers first.",
       "sections": [
         {
-          "heading": "Konzept",
-          "body": "Follower an erste Stelle, ihre Bedürfnisse sehen, Zielerreichung ermöglichen; nicht Dominanz oder Kontrolle. Follower sollen autonomer, wissender und selbst zu Servants werden. Konsens statt Zwang, soziale Verantwortung, Empowerment. Eine Mischung aus Eigenschaften und Verhalten; Fokus auf Followern, Leader, Beziehung (und Situation)."
+          "heading": "Concept",
+          "body": "Putting followers first, recognizing their needs and enabling them to achieve goals; not dominance or control. Followers should become more autonomous, knowledgeable and eventually servants themselves. Consensus instead of coercion, social responsibility and empowerment. A combination of traits and behavior; focus on followers, leader, relationship (and situation)."
         },
         {
-          "heading": "Zehn Charakteristika",
+          "heading": "Ten Characteristics",
           "body": "Listening, Empathy, Healing, Awareness, Persuasion, Conceptualization, Foresight, Stewardship, Commitment to the Growth of People, Building Community."
         },
         {
-          "heading": "Modell (Figure 10.1)",
+          "heading": "Model (Figure 10.1)",
           "body": "Antecedent Conditions: Context and Culture, Leader Attributes, Follower Receptivity.\nServant Leader Behaviors: Conceptualizing, Emotional Healing, Putting Followers First, Helping Followers Grow and Succeed, Behaving Ethically, Empowering, Creating Value for the Community.\nOutcomes: Follower Performance and Growth, Organizational Performance, Societal Impact."
         },
         {
-          "heading": "Vor- und Nachteile",
-          "body": "Vorteile: Teamarbeit, positives Umfeld, weniger Fluktuation, Agilität, Innovation, starke Kultur, schnelleres Lernen, Führungsnachwuchs.\nNachteile: langsamere Entscheidungen, höherer Trainingsaufwand, unklare Richtung in Krisen, geschmälerte Leader-Rolle. („Ungeeignet für große Organisationen“ ist auf der Folie durchgestrichen.)"
+          "heading": "Advantages and Disadvantages",
+          "body": "Advantages: teamwork, positive environment, lower turnover, agility, innovation, strong culture, faster learning and leadership development.\nDisadvantages: slower decisions, higher training effort, unclear direction in crises and a reduced role for the leader. (“Unsuitable for large organizations” is crossed out on the slide.)"
         }
       ],
       "keyPoints": [
-        "Zehn Charakteristika (Folie 7) und sieben Behaviors (Modell) sind zwei verschiedene Listen",
-        "Die Pyramide wird umgedreht"
+        "The ten characteristics (slide 7) and seven behaviors (model) are two different lists.",
+        "The pyramid is turned upside down."
       ],
       "examples": [
-        "Southwest-Flugbegleiterin steigt selbst aus, um Essen für ein Kind zu holen."
+        "A Southwest flight attendant gets off the plane herself to get food for a child."
       ],
       "misconceptions": [
-        "Dienen bedeutet nicht, auf Ziele oder Führung zu verzichten."
+        "Serving does not mean abandoning goals or leadership."
       ],
       "objectiveIds": [
         "lo-t09-1",
@@ -9796,24 +9796,24 @@
         "src-serv",
         "src-q5"
       ],
-      "summary": "Servant Leadership stellt die Bedürfnisse und das Wachstum der Follower an erste Stelle. Das Modell verbindet Kontext, Leader-Attribute und Follower-Reaktionen mit sieben Verhaltensweisen und Ergebnissen für Follower, Organisation und Gesellschaft.",
+      "summary": "Servant Leadership puts followers' needs and growth first. The model connects context, leader attributes and follower receptivity with seven behaviors and outcomes for followers, the organization and society.",
       "takeaways": [
-        "Servant Leaders stellen Follower zuerst und fördern Autonomie, Wissen und Wachstum.",
-        "Die zehn Charakteristika reichen von Listening und Empathy bis Stewardship und Building Community.",
-        "Das Modell verbindet Antecedent Conditions, Servant Leader Behaviors und Outcomes."
+        "Servant Leaders put followers first and promote autonomy, knowledge and growth.",
+        "The ten characteristics range from Listening and Empathy to Stewardship and Building Community.",
+        "The model connects Antecedent Conditions, Servant Leader Behaviors and Outcomes."
       ],
       "learningObjectives": [
         {
           "id": "lo-t09-1",
-          "text": "Grundkonzept und zehn Charakteristika erklären"
+          "text": "Explain the core concept and ten characteristics"
         },
         {
           "id": "lo-t09-2",
-          "text": "Das Modell mit Antecedents, Behaviors und Outcomes wiedergeben"
+          "text": "Describe the model's antecedents, behaviors and outcomes"
         },
         {
           "id": "lo-t09-3",
-          "text": "Vor- und Nachteile bewerten"
+          "text": "Evaluate advantages and disadvantages"
         }
       ]
     },
