@@ -43,7 +43,7 @@
     {
       "id": "src-syl",
       "file": "Syllabus - Leadership Skills - WS26.pdf",
-      "title": "Modulbeschreibung, Lernziele, Bewertung, Termine",
+      "title": "Module Description, Learning Objectives, Assessment and Dates",
       "location": "S. 1–2"
     },
     {
@@ -55,62 +55,62 @@
     {
       "id": "src-expl",
       "file": "02 - LS - Leadership Explained.pptx",
-      "title": "Grundlagen",
-      "location": "Folien 2–34"
+      "title": "Foundations",
+      "location": "Slides 2–34"
     },
     {
       "id": "src-phil",
       "file": "03 - LS - Understanding Philosophies and Styles of Leadership.pptx",
-      "title": "Philosophie und Stile",
-      "location": "Folien 2–22"
+      "title": "Philosophy and Styles",
+      "location": "Slides 2–22"
     },
     {
       "id": "src-trait",
       "file": "02 - LS - Trait Approach.pptx",
       "title": "Trait Approach",
-      "location": "Folien 3–23"
+      "location": "Slides 3–23"
     },
     {
       "id": "src-skill",
       "file": "03 - LS - Skills Approach.pptx",
       "title": "Skills Approach",
-      "location": "Folien 3–22"
+      "location": "Slides 3–22"
     },
     {
       "id": "src-behav",
       "file": "06 - LS - Behaviorial Approach.pptx",
       "title": "Behavioral Approach",
-      "location": "Folien 2–19"
+      "location": "Slides 2–19"
     },
     {
       "id": "src-sit",
       "file": "07 - LS - Situational Approach.pptx",
       "title": "Situational Leadership",
-      "location": "Folien 2–18"
+      "location": "Slides 2–18"
     },
     {
       "id": "src-carla",
       "file": "02 - LS - Carla Ann Harris at Morgan Stanley.pptx",
-      "title": "Authentic Leadership (Wiederholung)",
-      "location": "Folien 2, 8–9"
+      "title": "Authentic Leadership (Review)",
+      "location": "Slides 2, 8–9"
     },
     {
       "id": "src-serv",
       "file": "01 - LS - Servant Leadership Revisited.pptx",
       "title": "Servant Leadership",
-      "location": "Folien 2–9"
+      "location": "Slides 2–9"
     },
     {
       "id": "src-ei",
       "file": "12 - LS - Emotional Intelligence.pptx",
       "title": "Emotional Intelligence",
-      "location": "Folien 2–7"
+      "location": "Slides 2–7"
     },
     {
       "id": "src-work",
       "file": "16 - Effective 2 Way communication in Leadership.pptx",
-      "title": "Workshop 2-Wege-Kommunikation",
-      "location": "Folien 2–43"
+      "title": "Two-Way Communication Workshop",
+      "location": "Slides 2–43"
     },
     {
       "id": "src-george",
@@ -145,32 +145,32 @@
     {
       "id": "src-q1",
       "file": "Quiz_Leadership - 01 - Introduction to Leadership.pdf",
-      "title": "Socrative-Wiederholungsquiz 1",
-      "location": "Fragen 1–34"
+      "title": "Socrative Review Quiz 1",
+      "location": "Questions 1–34"
     },
     {
       "id": "src-q2",
       "file": "Quiz_Leadership - 2026 - 02 - Trait-Skill.pdf",
-      "title": "Socrative-Wiederholungsquiz 2",
-      "location": "Fragen 1–21"
+      "title": "Socrative Review Quiz 2",
+      "location": "Questions 1–21"
     },
     {
       "id": "src-q3",
       "file": "Quiz_Leadership Skills - 2026 - EQ Adaptive.pdf",
-      "title": "Socrative-Wiederholungsquiz 3",
-      "location": "Fragen 1–14"
+      "title": "Socrative Review Quiz 3",
+      "location": "Questions 1–14"
     },
     {
       "id": "src-cases",
       "file": "Mini-Cases (King of the Hill, A Remarkable Turnaround, Andy's Recipe, Eating Lunch Standing Up, Why Aren't They Listening, Servant Leadership Takes Flight)",
-      "title": "Fallstudien",
-      "location": "jeweils ganzes Dokument"
+      "title": "Case Studies",
+      "location": "Entire document"
     },
     {
       "id": "src-assign",
       "file": "Self-Assessment-Fragebögen und Assignments (Traits, Skills, Behavior, Styles, Authentic, Servant)",
       "title": "Self-Assessment Questionnaires and Assignments (Traits, Skills, Behavior, Styles, Authentic, Servant)",
-      "location": "jeweiliger Fragebogen"
+      "location": "Relevant questionnaire"
     },
     {
       "id": "src-extra",
@@ -182,13 +182,13 @@
       "id": "src-q4",
       "file": "Quiz_Leadership - 2026 - Behavioral - Situational__270101_133118.pdf",
       "title": "Socrative-Wiederholungsquiz 4 · Behavioral & Situational Leadership",
-      "location": "Fragen 1–20"
+      "location": "Questions 1–20"
     },
     {
       "id": "src-q5",
       "file": "Quiz_Leadership Skills - 2026 - Authentic Servant _270101_133054.pdf",
       "title": "Socrative-Wiederholungsquiz 5 · Authentic, Servant Leadership & Emotional Intelligence",
-      "location": "Fragen 1–23"
+      "location": "Questions 1–23"
     },
     {
       "id": "src-adapt-principles",
@@ -8676,7 +8676,7 @@
     },
     {
       "objectiveId": "lo-t01-2",
-      "objective": "Die Entwicklungsphasen der Forschung zeitlich ordnen",
+      "objective": "Put the stages in the development of leadership research in chronological order",
       "contentIds": [
         "c-t01"
       ],
@@ -8691,7 +8691,7 @@
     },
     {
       "objectiveId": "lo-t01-3",
-      "objective": "Aspekte von Leadership (Trait, Ability, Skill, Behavior, Relationship, Process) unterscheiden",
+      "objective": "Distinguish the dimensions of Leadership (Trait, Ability, Skill, Behavior, Relationship, Process)",
       "contentIds": [
         "c-t01"
       ],
@@ -8706,7 +8706,7 @@
     },
     {
       "objectiveId": "lo-t02-1",
-      "objective": "Assigned und Emergent sowie Trait und Process Leadership abgrenzen",
+      "objective": "Distinguish Assigned and Emergent as well as Trait and Process Leadership",
       "contentIds": [
         "c-t02"
       ],
@@ -8738,7 +8738,7 @@
     },
     {
       "objectiveId": "lo-t02-3",
-      "objective": "Leadership von Management und Coercion abgrenzen",
+      "objective": "Distinguish Leadership from Management and Coercion",
       "contentIds": [
         "c-t02"
       ],
@@ -8832,7 +8832,7 @@
     },
     {
       "objectiveId": "lo-t04-2",
-      "objective": "Big Five und ihren Bezug zu Leadership einordnen",
+      "objective": "Explain the Big Five and their relationship to Leadership",
       "contentIds": [
         "c-t04"
       ],
@@ -8881,7 +8881,7 @@
     },
     {
       "objectiveId": "lo-t05-2",
-      "objective": "Das Skills Model von Mumford et al. beschreiben",
+      "objective": "Describe Mumford et al.'s Skills Model",
       "contentIds": [
         "c-t05"
       ],
@@ -8925,7 +8925,7 @@
     },
     {
       "objectiveId": "lo-t06-2",
-      "objective": "Die Stile des Leadership Grid einordnen",
+      "objective": "Classify the styles in the Leadership Grid",
       "contentIds": [
         "c-t06"
       ],
@@ -8973,7 +8973,7 @@
     },
     {
       "objectiveId": "lo-t07-2",
-      "objective": "Entwicklungsstufen D1–D4 bestimmen und den Stil S1–S4 zuordnen",
+      "objective": "Identify development levels D1–D4 and match them with styles S1–S4",
       "contentIds": [
         "c-t07"
       ],
@@ -9022,7 +9022,7 @@
     },
     {
       "objectiveId": "lo-t08-2",
-      "objective": "Die Konzepte aus 'Discovering Your Authentic Leadership' anwenden",
+      "objective": "Apply the concepts from 'Discovering Your Authentic Leadership'",
       "contentIds": [
         "c-t08"
       ],
@@ -9039,7 +9039,7 @@
     },
     {
       "objectiveId": "lo-t08-3",
-      "objective": "Praktischen und theoretischen Ansatz samt Kritik unterscheiden",
+      "objective": "Distinguish the practical and theoretical approaches, including their criticisms",
       "contentIds": [
         "c-t08"
       ],
@@ -9069,7 +9069,7 @@
     },
     {
       "objectiveId": "lo-t09-2",
-      "objective": "Das Modell mit Antecedents, Behaviors und Outcomes wiedergeben",
+      "objective": "Describe the model's Antecedents, Behaviors and Outcomes",
       "contentIds": [
         "c-t09"
       ],
@@ -9085,7 +9085,7 @@
     },
     {
       "objectiveId": "lo-t09-3",
-      "objective": "Vor- und Nachteile bewerten",
+      "objective": "Evaluate advantages and disadvantages",
       "contentIds": [
         "c-t09"
       ],
@@ -9135,7 +9135,7 @@
     },
     {
       "objectiveId": "lo-t11-1",
-      "objective": "Adaptive Leadership definieren",
+      "objective": "Define Adaptive Leadership",
       "contentIds": [
         "c-t11"
       ],
