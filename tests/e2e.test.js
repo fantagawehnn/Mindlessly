@@ -239,7 +239,19 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByRole("heading",{name:"Training adaptation and recovery"}).waitFor();
       await page.locator('[data-save="crossref-10-1000-test-doi"]').first().click();
       await page.locator('#nav button[data-route="Profil"]').click();
+      await page.setViewportSize({width:360,height:800});
       await page.locator(".profile-redesign").waitFor();
+      const profileLayout=await page.evaluate(()=>{
+        const root=document.querySelector(".profile-redesign");
+        const overflowing=[...root.querySelectorAll("*")].filter(el=>{
+          const rect=el.getBoundingClientRect();
+          return rect.width>0&&(rect.left < -1 || rect.right > window.innerWidth+1);
+        }).map(el=>({tag:el.tagName,className:typeof el.className==="string"?el.className:"",right:el.getBoundingClientRect().right}));
+        return {viewport:window.innerWidth,documentWidth:document.documentElement.scrollWidth,overflowing};
+      });
+      assert.ok(profileLayout.documentWidth<=profileLayout.viewport,JSON.stringify(profileLayout));
+      assert.deepEqual(profileLayout.overflowing,[],JSON.stringify(profileLayout));
+      await page.setViewportSize({width:1280,height:800});
       await page.locator('#nav button[data-route="Entdecken"]').click();
       await openDiscoverArchive(page);
       const savedTab=page.locator('[data-tab="Gespeichert"]');
