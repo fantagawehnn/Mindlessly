@@ -105,3 +105,12 @@ At least five clearly labelled, non-persistent test posts per category are avail
 
 ## Czech language-learning center
 The Czech workspace is a complete, self-contained language-learning center within Lernen, separate from Studium. Its overview brings together the learner's actual CEFR placement, next incomplete lesson, due spaced repetitions, vocabulary, grammar, free practice, the A1–C1 course path and skill progress. The next action is derived from existing learner data; without placement, the placement test is the primary entry. Do not invent streaks, XP, daily goals, activity metrics or learning progress. All existing lesson content, vocabulary records, assessment answers, repetition scheduling, offline persistence and navigation remain unchanged. Subpages use the shared neutral Mindlessly surfaces, Manrope/DM Sans typography and restrained violet/crimson/blue accents.
+
+
+## Individual learning project view
+
+A project page is a compact learning workspace, not a long analytics dashboard. Show the project title, optional exam date, one evidence-based progress indicator and due review count. Put one primary continue-learning action directly below it, followed by three compact primary actions: quiz, weak areas and exam simulation. Keep other learning methods available in a collapsed section.
+
+The central content is a concise accordion list of canonical course topics. Opening a topic reveals only its associated lessons and real learning progress. Use the learning set's topic IDs to group lessons; lesson section headings are not separate topics. Avoid duplicate lesson lists.
+
+Preserve detailed analysis, syllabus coverage, summaries, exams, uploads, card editing, drafts and project deletion, but place secondary management and analysis in clearly named collapsed sections. Do not show XP, levels, daily targets or streaks. Keep the page single-column, mobile-first, neutral-surfaced, accessible, responsive and consistent in light and dark themes.

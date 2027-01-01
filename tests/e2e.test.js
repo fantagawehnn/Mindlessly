@@ -575,7 +575,7 @@ test("Mindlessly browser end-to-end",async t=>{
         throw new Error("Project persisted but view did not open: "+JSON.stringify(debug)+"; "+error.message);
       });
       assert.equal(await page.locator("#up").count(),1,"Study document upload must be available");
-      await page.locator('[data-u="drop"]').click();await page.locator('[data-u="drop"]').click();
+      await page.locator(".ls-project-options summary").click();await page.locator('[data-u="drop"]').click();await page.locator('[data-u="drop"]').click();
       await page.getByRole("heading",{name:"Browser-Testprojekt"}).waitFor({state:"detached"});
     });
     await t.test("PDF.js extracts text from an in-memory PDF",async()=>{
@@ -661,6 +661,12 @@ test("Mindlessly browser end-to-end",async t=>{
       const importedProjectCard=page.locator('[data-learning-action="open-project"]').filter({hasText:"Import-Testmodul"});
       if(await importedProjectCard.count()) await importedProjectCard.click();
       await page.getByRole("heading",{name:"Import-Testmodul",level:1}).waitFor();
+      await page.getByRole("heading",{name:"Deine Lerninhalte"}).waitFor();
+      assert.equal(await page.locator(".ls-project-actions-grid .ls-project-action").count(),3,"Project page should show only three primary learning actions");
+      assert.equal(await page.locator(".ls-game-progress").count(),0,"Project overview should not show XP or gamification blocks");
+      assert.equal(await page.locator(".ls-project-topic").count(),1,"Imported lessons should be grouped under their canonical topic, not section headings");
+      await page.locator(".ls-project-topic summary").click();
+      await page.locator('[data-content-open="0"]').waitFor();
       await page.getByRole("heading",{name:"Deine Lerninhalte"}).waitFor();
       await page.locator('[data-content-open="0"]').click();
       await page.getByRole("heading",{name:"Einführung",level:1}).waitFor();

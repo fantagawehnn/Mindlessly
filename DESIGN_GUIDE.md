@@ -245,3 +245,15 @@ Fällige Wiederholungen erhalten hohe Priorität, werden aber — außer der ers
 - Wiederholungen verwenden ausschließlich die vorhandene Spaced-Repetition-Logik. Es werden keine Lernserien, Tagesziele, XP oder Statistiken ohne gespeicherte Datengrundlage erfunden.
 - Unterseiten für Lernpfad, Wortschatz, Grammatik, freies Training, Wiederholung und Fortschritt verwenden dieselben neutralen Oberflächen, Manrope/DM Sans, zurückhaltende violette Akzente und mobile-first Abstände.
 - Alle vorhandenen Inhalte, Einstufungsergebnisse, Wörter, Antworten, Lektionen, Wiederholungszeitpunkte, Lernstände, Offline-Daten und Navigationsziele bleiben erhalten.
+
+
+## 14. Einzelne Lernprojektansicht — kompakt und lernorientiert
+
+- Die Projektseite zeigt zuerst nur Orientierung und den nächsten sinnvollen Lernschritt: Projekttitel, optionalen Klausurtermin, einen fachlich ableitbaren Lernfortschritt und die Zahl fälliger Wiederholungen.
+- Direkt darunter steht eine einzelne primäre Aktion zum Weiterlernen. Die drei zentralen Lernwege Quiz, Schwächen und Prüfungssimulation erscheinen als kompakte Aktionsleiste.
+- Weitere Lernmethoden bleiben verfügbar, werden aber eingeklappt dargestellt.
+- Die Themenübersicht ist der zentrale Inhalt der Projektseite. Jedes Thema ist eine kompakte, aufklappbare Zeile; beim Öffnen erscheinen nur die zugehörigen Lerneinheiten und der vorhandene Lernstand.
+- Lerneinheiten werden über die Themenzuordnung des Lernsets gruppiert. Abschnittsüberschriften innerhalb einer Lektion werden nicht fälschlich als eigenständige Themen dargestellt.
+- Detaillierte Klausuranalyse, Stoffabdeckung, Zusammenfassungen, Prüfungssimulationen, Material-Upload, Lernkartenverwaltung und Entwürfe bleiben erhalten, liegen aber in klar benannten, zunächst geschlossenen Bereichen.
+- Keine XP-, Level-, Tagesziel- oder Streak-Darstellung. Keine doppelten Themen-/Lektionslisten und keine mehrfachen Fortschrittsanzeigen.
+- Mobile-first, eine Spalte, natürliche Inhaltshöhe, neutrale Oberflächen und gezielte violette Akzente. Dark Mode, Tastaturbedienung und Reduced Motion bleiben unterstützt.
