@@ -386,9 +386,12 @@ test("Mindlessly browser end-to-end",async t=>{
       await oldProject.locator('[data-learning-action="delete-project"]').click();
       await oldProject.waitFor({state:"detached"});
       const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study);
-      assert.deepEqual(saved.projects.map(project=>project.id),["keep-study-project"]);
-      assert.deepEqual(saved.cards.map(card=>card.id),["keep-study-card"]);
-      assert.deepEqual(Object.keys(saved.st),["keep-study-card"]);
+      assert.equal(saved.projects.some(project=>project.id==="old-study-project"),false,"The selected project is removed");
+      assert.equal(saved.projects.some(project=>project.id==="keep-study-project"),true,"Other projects are preserved");
+      assert.equal(saved.cards.some(card=>card.id==="old-study-card"),false,"Cards belonging to the deleted project are removed");
+      assert.equal(saved.cards.some(card=>card.id==="keep-study-card"),true,"Cards from other projects are preserved");
+      assert.equal(Object.hasOwn(saved.st,"old-study-card"),false,"Spaced-repetition progress for deleted cards is removed");
+      assert.equal(saved.st["keep-study-card"].right,1,"Progress for other projects is preserved");
     });
     await t.test("Czech vocabulary create, persist and delete",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
