@@ -1260,8 +1260,7 @@ function multiSelectView(c){
  const options=c.importedOptions||[];
  return `${btn('end','','Beenden')}<small>${R.i+1} von ${R.list.length}, Mehrfachauswahl</small><h2>${esc(c.q)}</h2>
  ${options.map((option,index)=>`<label style="display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0"><input type="checkbox" data-ms="${index}" ${(R.multiSelected||[]).includes(index)?'checked':''} ${R.show?'disabled':''} style="width:18px;min-height:18px;margin:2px 0;flex:0 0 auto"><span>${esc(option)}</span></label>`).join('')}
- ${R.show?`<p class="lead">${esc(c.a)}</p>${c.why?`<p>${esc(c.why)}</p>`:''}<p>${esc(R.fb||'Vergleiche deine Auswahl mit der Musterlösung.')}</p>${['Nicht gewusst','Schwer','Gut','Sehr leicht'].map((label,grade)=>btn('multi-grade',grade,label)).join('')}`:
- ${btn('multi-submit','','Antwort prüfen')}`;
+ ${R.show?`<p class="lead">${esc(c.a)}</p>${c.why?`<p>${esc(c.why)}</p>`:''}<p>${esc(R.fb||'Vergleiche deine Auswahl mit der Musterlösung.')}</p>${['Nicht gewusst','Schwer','Gut','Sehr leicht'].map((label,grade)=>btn('multi-grade',grade,label)).join('')}`:btn('multi-submit','','Antwort prüfen')}`;
 }
 function session(){if(R.end&&Date.now()>R.end)R.i=R.list.length;const c=R.list[R.i];if(c&&c.importedType==='multi_select')return multiSelectView(c);if(c&&R.mode==='gap')return gapView(c);if(c&&R.mode==='match')return matchView();if(c&&R.mode==='tf'&&!R.o){const t=Math.random()<.5;R.st=c.opts[t?0:1];R.o=[['Richtig',t],['Falsch',!t]]}if(!c){const by={};R.log.forEach(([k,ok])=>{by[k]??=[0,0];by[k][0]+=ok;by[k][1]++});
 return`<h2>Auswertung</h2><p class="lead">${R.log.filter(x=>x[1]).length} von ${R.log.length} gewusst.</p>${Object.entries(by).map(([k,[a,b]])=>`<p>${esc(k)}: ${a} von ${b}${a/b<.7?'. Wiederholen':''}</p>`).join('')}${btn('end','','Zurück')}`}
