@@ -29,7 +29,7 @@ section[data-c]{padding:0}.body{padding:24px}.lead{font-size:1.25rem;line-height
 .quote{text-align:center;justify-content:center;min-height:52%}.quote::before{content:"„";font:7rem/.8 'Young Serif'}
 .myth .big{font-size:3rem;border:4px double;align-self:flex-start;padding:4px 16px;transform:rotate(-5deg);margin-bottom:32px}
 .book{margin:16px 40px 0;border-radius:4px 16px 16px 4px;box-shadow:inset 14px 0 #0003,8px 10px 0 var(--line);padding-left:32px;min-height:40%}.book h2{font-size:2rem}
-.media-resource{display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:center;margin:18px 0 8px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;background:color-mix(in srgb,var(--c) 12%,var(--card));}.media-resource .media-kind{grid-column:1/-1;font-size:.68rem;letter-spacing:.12em;font-weight:800;color:var(--mute)}.media-resource strong{font-size:.98rem}.media-resource>span:last-child{font-size:1.25rem}.media-resource:hover{border-color:var(--buoy)}.actions{display:flex;gap:8px;margin-bottom:8px;position:sticky;bottom:0;background:var(--bg);padding:8px 0;white-space:nowrap}.actions button{margin:0;border-radius:50px;display:flex;align-items:center;justify-content:center;min-width:48px;padding:10px}.actions [data-a=more]{margin-left:auto;padding:10px 20px}.actions .on svg{fill:currentColor;animation:pop .3s}
+.library-video-preview{position:relative;width:100%;aspect-ratio:16/9;background:#171421;overflow:hidden}.library-video-preview iframe{width:100%;height:100%;border:0}.library-media-card audio,.library-media-card video{display:block;width:100%;max-width:100%;margin:12px 0;border-radius:12px}.library-media-card video{max-height:420px;background:#171421}.media-resource{display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:center;margin:18px 0 8px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;background:color-mix(in srgb,var(--c) 12%,var(--card));}.media-resource .media-kind{grid-column:1/-1;font-size:.68rem;letter-spacing:.12em;font-weight:800;color:var(--mute)}.media-resource strong{font-size:.98rem}.media-resource>span:last-child{font-size:1.25rem}.media-resource:hover{border-color:var(--buoy)}.actions{display:flex;gap:8px;margin-bottom:8px;position:sticky;bottom:0;background:var(--bg);padding:8px 0;white-space:nowrap}.actions button{margin:0;border-radius:50px;display:flex;align-items:center;justify-content:center;min-width:48px;padding:10px}.actions [data-a=more]{margin-left:auto;padding:10px 20px}.actions .on svg{fill:currentColor;animation:pop .3s}
 svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}.more{animation:in .3s;border-top:1px solid var(--line);padding-top:16px}
 .cz{all:unset;cursor:pointer;color:var(--buoy);font-style:italic;border-bottom:2px dotted}.cs{font:italic 1.125rem 'Young Serif';color:var(--buoy)}
 section[data-q] button,section[data-wq] button{display:block;width:100%;text-align:left;margin-bottom:12px}section[data-q],section[data-wq]{display:flex;flex-direction:column;justify-content:safe center}.fb:not(:empty){animation:in .3s}
@@ -1946,6 +1946,14 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
   const kind=x.type==='book'?'book':x.type==='article'?'article':x.type==='podcast'?'podcast':x.type==='audio'?'audio':x.type==='video'?'video':x.type==='note'?'note':'impulse';
   const label=({book:'BUCH',article:'ARTIKEL',podcast:'PODCAST',audio:'AUDIO',video:'VIDEO',note:'NOTIZ',impulse:'IMPULS'})[kind];
   const artwork=cover ? '<div class="library-cover '+kind+'"><img src="'+esc(cover)+'" alt="Cover: '+esc(x.title)+'" loading="lazy"></div>' : '';
+  const mediaUrl=kSafe(x.videoUrl||x.audioUrl||'');
+  let mediaPreview='';
+  if(x.type==='video'&&link){
+   let embed='';
+   try{const u=new URL(link);if(u.hostname==='youtu.be'||u.hostname.endsWith('youtube.com')){const id=u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v')||u.pathname.match(/\/embed\/([^/]+)/)?.[1];if(id&&/^[A-Za-z0-9_-]{6,20}$/.test(id))embed='https://www.youtube-nocookie.com/embed/'+id;}else if(u.hostname.endsWith('vimeo.com')){const id=u.pathname.split('/').filter(Boolean).pop();if(/^\d{5,15}$/.test(id||''))embed='https://player.vimeo.com/video/'+id;}}catch{}
+   if(embed)mediaPreview='<div class="library-video-preview"><iframe src="'+esc(embed)+'" title="Video: '+esc(x.title)+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>';
+   else if(mediaUrl&&/\.(mp4|webm|ogv)(\?|$)/i.test(mediaUrl))mediaPreview='<video controls playsinline preload="metadata" src="'+esc(mediaUrl)+'"></video>';
+  }else if((x.type==='audio'||x.type==='podcast')&&mediaUrl)mediaPreview='<audio controls preload="none" src="'+esc(mediaUrl)+'"></audio>';
   const chapters=Array.isArray(x.chapters)?x.chapters:[];
   const chapterContent=chapters.length
    ? '<div class="library-chapters"><strong>Kapitel</strong>'+chapters.map((chapter,index)=>'<details><summary>Kapitel '+esc(chapter.nr||index+1)+' · '+esc(typeof chapter==='string'?chapter:(chapter.title||'Kapitel'))+'</summary><p>'+esc(typeof chapter==='string'?chapter:(chapter.text||chapter.content||''))+'</p></details>').join('')+'</div>'
@@ -1958,7 +1966,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
    (x.limits?'<p><b>Limitationen</b><br>'+esc(x.limits)+'</p>':'')+
    (x.notes?'<p><b>Meine Notizen</b><br>'+esc(x.notes)+'</p>':'')+
    (link?'<p><a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Originalquelle öffnen ↗</a></p>':'');
-  return '<article class="library-media-card '+kind+'">'+artwork+'<div class="library-media-content">'+
+  return '<article class="library-media-card '+kind+'">'+artwork+mediaPreview+'<div class="library-media-content">'+
    '<div class="library-entry-meta"><span>'+label+'</span><span>·</span><span>'+esc(x.year||'')+'</span></div>'+
    '<h3>'+esc(x.title)+'</h3><p class="library-author">'+esc(x.author||'Autor/in nicht angegeben')+'</p>'+
    (x.origin?'<p class="library-entry-origin">Aus Entdecken · '+esc(x.sourceLabel||'')+'</p>':'')+
