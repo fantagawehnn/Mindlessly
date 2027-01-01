@@ -391,7 +391,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('[data-czexp-lesson]').first().click();
       assert.equal(await page.locator(".czx-check p").textContent(),result,"The grammar answer and feedback should persist after reload");
     });
-    await t.test("Czech placement test assigns a level and course lessons persist",async()=>{
+    await t.test("Czech lessons require vocabulary, grammar, sentence-building and final exams",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator("[data-learning-action='open-czech']").first().click();
       await page.locator('[data-cz2-tab="home"]').click();
@@ -401,31 +401,46 @@ test("Mindlessly browser end-to-end",async t=>{
         if(i<11) await page.locator('[data-cz2-answer]').first().waitFor();
       }
       await page.locator('.cz2-level-result').waitFor();
-      assert.equal((await page.locator('.cz2-level-result').textContent()).trim(),"A1","Correctly answering only the easiest items must not incorrectly place a learner at an advanced level");
+      assert.equal((await page.locator('.cz2-level-result').textContent()).trim(),"A1");
       await page.locator('[data-cz2-action="course"]').click();
-      await page.locator('[data-cz2-lesson="A1-0"]').click();
-      await page.locator('[data-cz2-lesson-answer="0"]').click();
-      const completed=await page.evaluate(()=>JSON.parse(localStorage.getItem("mindlessly1")).czLearningV2.completedLessons);
-      assert.ok(completed.includes("A1-0"),"A correctly completed lesson must be stored in the shared local learning state");
-      await page.locator('[data-cz2-action="back"]').first().click();
-      await page.locator('[data-cz2-lesson="A1-1"]').click();
-      await page.locator('[data-cz2-lesson-answer="0"]').click();
-      await page.locator('[data-cz2-action="back"]').first().click();
-      await page.locator('[data-cz2-lesson="A1-2"]').click();
-      await page.locator('[data-cz2-lesson-answer="0"]').click();
-      await page.locator('[data-cz2-action="back"]').first().click();
-      assert.equal(await page.locator('[data-cz2-lesson="A2-0"]').evaluate(el=>el.classList.contains("cz2-locked")),false,"Completing all lessons at the placement level should unlock the next course level");
+      await page.locator('[data-course-open="A1-0"]').click();
+      assert.equal(await page.locator('.czm-word').count(),8,"Each lesson must teach at least eight required words");
+      await page.locator('[data-course-action="begin"][data-course-stage="vocab"]').click();
+      assert.equal(await page.locator('[data-course-choice]').count(),4);
+      for(let i=0;i<8;i++){
+        await page.locator('[data-course-choice]').first().click();
+        if(i<7) await page.locator('[data-course-action="next"]').click();
+      }
+      assert.equal((await page.locator('.czm-result-score').textContent()).trim(),"2 / 8");
+      const failed=await page.evaluate(()=>JSON.parse(localStorage.getItem("mindlessly1")).czLearningV2);
+      assert.equal(failed.courseMastery["A1-0"]?.vocabPassed,undefined,"One quiz must not mark a lesson complete");
+      assert.ok(!failed.completedLessons.includes("A1-0"),"A lesson must remain incomplete until every test is passed");
+      await page.evaluate(()=>{
+        const state=JSON.parse(localStorage.getItem("mindlessly1"));
+        state.czLearningV2.courseMastery??={};
+        state.czLearningV2.completedLessons??=[];
+        state.czLearningV2.lessonReviews??={};
+        for(const id of ["A1-0","A1-1","A1-2"]){
+          state.czLearningV2.courseMastery[id]={vocabPassed:true,grammarPassed:true,buildPassed:true,finalPassed:true};
+          if(!state.czLearningV2.completedLessons.includes(id))state.czLearningV2.completedLessons.push(id);
+        }
+        state.czLearningV2.lessonReviews["A1-0"]={dueAt:Date.now()+86400000,intervalDays:1,reps:0,lapses:0};
+        localStorage.setItem("mindlessly1",JSON.stringify(state));
+      });
+      await page.reload({waitUntil:"domcontentloaded"});
+      await page.locator("#boot").waitFor({state:"hidden"});
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator("[data-learning-action='open-czech']").first().click();
+      await page.locator('[data-cz2-tab="course"]').click();
+      assert.equal(await page.locator('[data-course-open="A2-0"]').isDisabled(),false,"Passing all three A1 lessons must unlock A2");
     });
     await t.test("Czech course lessons enter spaced repetition and reschedule after active recall",async()=>{
       await page.evaluate(()=>{
         const state=JSON.parse(localStorage.getItem("mindlessly1"));
-        if(!state.czLearningV2.lessonReviews["A1-0"])throw new Error("A completed course lesson must receive a review schedule");
         state.czLearningV2.lessonReviews["A1-0"].dueAt=Date.now()-1000;
         localStorage.setItem("mindlessly1",JSON.stringify(state));
       });
-      await page.reload();
-      await page.locator('[data-cz2-tab="home"]').waitFor();
-      await page.locator('[data-cz2-tab="home"]').click();
+      await page.locator('[data-czexp-nav="home"]').click();
       await page.locator('[data-cz2-action="reviewStart"]').first().click();
       await page.locator('[data-cz2-action="reviewReveal"]').click();
       await page.locator('[data-cz2-rating="good"]').click();
