@@ -25,7 +25,10 @@
       "Die drei unterschiedlichen Original-Socrative-Quizzes sind vollständig als eigene klausurrelevante Fragenblöcke übernommen: Introduction to Leadership (34 Fragen), Trait & Skills (21 Fragen), Emotional Intelligence & Adaptive Leadership (14 Fragen).",
       "Die Datei „Quiz_Leadership  01  Introduction to Leadership.pdf“ ist inhaltlich identisch mit „Quiz_Leadership - 01 - Introduction to Leadership.pdf“ und wurde nicht doppelt gezählt.",
       "Originalfragen bleiben als solche markiert. Bei mehrdeutigen oder fachlich fehlerhaft formulierten Quizitems ist ein sourceNote hinterlegt; die Antwort erklärt die fachlich korrekte Einordnung.",
-      "Die thematischen Zusammenfassungen sind als 13 strukturierte Lerneinheiten verfügbar und orientieren sich an Study Guide, Vorlesungsfolien, den zugehörigen Northouse-Kapiteln und HBR-Artikeln."
+      "Die thematischen Zusammenfassungen sind als 13 strukturierte Lerneinheiten verfügbar und orientieren sich an Study Guide, Vorlesungsfolien, den zugehörigen Northouse-Kapiteln und HBR-Artikeln.",
+      "Zusätzliche Uploads geprüft: Das weitere Trait-Skills-Quiz ist inhaltlich identisch mit Originalquiz 2; das weitere EQ-Adaptive-Quiz ist identisch mit Originalquiz 3. Beide wurden nicht doppelt gezählt.",
+      "Zwei zusätzliche Originalquiz-Blöcke wurden ergänzt: Behavioral & Situational Leadership (20 Fragen) sowie Authentic, Servant Leadership & Emotional Intelligence (23 Fragen). Die Originalformulierungen wurden sprachlich nur dort geglättet, wo OCR-Zeichenfehler die Lesbarkeit beeinträchtigten.",
+      "Das Adaptive-Leadership-Material enthält zusätzlich fünf Umsetzungsprinzipien aus dem HBR-Artikel. Der Study Guide nennt als Prüfungsumfang jedoch ausdrücklich das Konzept und die 4 A’s; die fünf Prinzipien sind deshalb als ergänzende Vertiefung gekennzeichnet."
     ],
     "courseKey": "leadership-skills-ws26-27"
   },
@@ -173,6 +176,24 @@
       "file": "blake_mouton_managerial_grid.pdf; Turning High-Potentials into Successful Leaders.pdf",
       "title": "Ergänzende Artikel",
       "location": "S. 82–85 bzw. HBR 11/12-2017"
+    },
+    {
+      "id": "src-q4",
+      "file": "Quiz_Leadership - 2026 - Behavioral - Situational.pdf",
+      "title": "Socrative-Wiederholungsquiz 4 · Behavioral & Situational Leadership",
+      "location": "Fragen 1–20"
+    },
+    {
+      "id": "src-q5",
+      "file": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "title": "Socrative-Wiederholungsquiz 5 · Authentic, Servant Leadership & Emotional Intelligence",
+      "location": "Fragen 1–23"
+    },
+    {
+      "id": "src-adapt-principles",
+      "file": "5 Principles to Guide Adaptive Leadership.pdf",
+      "title": "Ergänzende Vertiefung zu Adaptive Leadership",
+      "location": "gesamter Artikel"
     }
   ],
   "topics": [
@@ -7217,6 +7238,1074 @@
       "correctOptions": [
         "Accountability"
       ]
+    },
+    {
+      "id": "original-q4-01",
+      "topicId": "t06",
+      "objectiveIds": [
+        "lo-t06-1"
+      ],
+      "type": "single_choice",
+      "prompt": "Approach to leadership focusing on the observable actions of the leader.",
+      "options": [
+        "Behavioral Approach",
+        "Critical Approach",
+        "Situational Approach",
+        "Authentic Approach"
+      ],
+      "answer": "Behavioral Approach",
+      "modelAnswer": "Behavioral Approach",
+      "explanation": "Der Behavioral Approach untersucht beobachtbares Verhalten von Leadern.",
+      "sourceId": "src-q4",
+      "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational.pdf",
+      "sourceQuote": "Original Socrative Quiz 4 · Question 1",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q4-02",
+      "topicId": "t06",
+      "objectiveIds": [
+        "lo-t06-1"
+      ],
+      "type": "short_answer",
+      "prompt": "Which two types of leadership behaviors are the focus of the behavioral approach to leadership?",
+      "answer": "Task behaviors; Relationship behaviors",
+      "modelAnswer": "Task behaviors; Relationship behaviors",
+      "explanation": "Die beiden Dimensionen sind aufgaben- und beziehungsorientiertes Verhalten.",
+      "sourceId": "src-q4",
+      "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational.pdf",
+      "sourceQuote": "Original Socrative Quiz 4 · Question 2",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q4-03",
+      "topicId": "t06",
+      "objectiveIds": [
+        "lo-t06-1"
+      ],
+      "type": "single_choice",
+      "prompt": "Leadership behavior focusing on people and including such observable actions as team building, developing organizational commitment and trust, and providing good working conditions.",
+      "options": [
+        "Task behaviors",
+        "Relationship behaviors"
+      ],
+      "answer": "Relationship behaviors",
+      "modelAnswer": "Relationship behaviors",
+      "explanation": "Relationship Behaviors richten sich auf Menschen, Beziehungen und ein unterstützendes Arbeitsumfeld.",
+      "sourceId": "src-q4",
+      "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational.pdf",
+      "sourceQuote": "Original Socrative Quiz 4 · Question 3",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q4-04",
+      "topicId": "t06",
+      "objectiveIds": [
+        "lo-t06-1"
+      ],
+      "type": "single_choice",
+      "prompt": "Leadership behavior focusing on promoting good social relations and interactions.",
+      "options": [
+        "Task behaviors",
+        "Relationship behaviors"
+      ],
+      "answer": "Relationship behaviors",
+      "modelAnswer": "Relationship behaviors",
+      "explanation": "Soziale Beziehungen und Interaktionen gehören zu Relationship Behaviors.",
+      "sourceId": "src-q4",
+      "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational.pdf",
+      "sourceQuote": "Original Socrative Quiz 4 · Question 4",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q4-05",
+      "topicId": "t06",
+      "objectiveIds": [
+        "lo-t06-1"
+      ],
+      "type": "single_choice",
+      "prompt": "Leadership behavior focusing on the task, including attention to policy decisions, processes, workloads, etc.",
+      "options": [
+        "Task behaviors",
+        "Relationship behaviors"
+      ],
+      "answer": "Task behaviors",
+      "modelAnswer": "Task behaviors",
+      "explanation": "Aufgaben, Prozesse, Richtlinien und Workloads gehören zu Task Behaviors.",
+      "sourceId": "src-q4",
+      "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational.pdf",
+      "sourceQuote": "Original Socrative Quiz 4 · Question 5",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q4-06",
+      "topicId": "t06",
+      "objectiveIds": [
+        "lo-t06-2"
+      ],
+      "type": "multi_select",
+      "prompt": "Which leadership behaviors are addressed in the Leadership Grid?",
+      "options": [
+        "Task behaviors",
+        "Relationship behaviors"
+      ],
+      "answer": "Task behaviors; Relationship behaviors",
+      "modelAnswer": "Task behaviors; Relationship behaviors",
+      "explanation": "Das Grid betrachtet Concern for Production und Concern for People und damit beide Dimensionen.",
+      "sourceId": "src-q4",
+      "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational.pdf",
+      "sourceQuote": "Original Socrative Quiz 4 · Question 6",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ],
+      "sourceNote": "Die Frage ist in der Singularform uneindeutig. Das Leadership Grid stellt beide Dimensionen dar: Concern for Production (Task) und Concern for People (Relationship)."
+    },
+    {
+      "id": "original-q4-07",
+      "topicId": "t06",
+      "objectiveIds": [
+        "lo-t06-2"
+      ],
+      "type": "single_choice",
+      "prompt": "According to the Leadership Grid, which style is characterized by minimal effort exerted by a leader to get work done, with little concern for both the task and interpersonal relationships?",
+      "options": [
+        "Authority-Compliance Management",
+        "Impoverished Management",
+        "Middle of the Road Management",
+        "Country Club Management",
+        "Team Management"
+      ],
+      "answer": "Impoverished Management",
+      "modelAnswer": "Impoverished Management",
+      "explanation": "Impoverished Management (1,1) zeigt geringe Sorge für Produktion und Menschen.",
+      "sourceId": "src-q4",
+      "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational.pdf",
+      "sourceQuote": "Original Socrative Quiz 4 · Question 7",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q4-08",
+      "topicId": "t06",
+      "objectiveIds": [
+        "lo-t06-2"
+      ],
+      "type": "single_choice",
+      "prompt": "According to the Leadership Grid, which style is characterized by high attention to relationship concerns and low concern for production?",
+      "options": [
+        "Authority-Compliance Management",
+        "Impoverished Management",
+        "Middle of the Road Management",
+        "Country Club Management",
+        "Team Management"
+      ],
+      "answer": "Country Club Management",
+      "modelAnswer": "Country Club Management",
+      "explanation": "Country Club Management (1,9) priorisiert Menschen bei geringem Produktionsfokus.",
+      "sourceId": "src-q4",
+      "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational.pdf",
+      "sourceQuote": "Original Socrative Quiz 4 · Question 8",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q4-09",
+      "topicId": "t06",
+      "objectiveIds": [
+        "lo-t06-2"
+      ],
+      "type": "single_choice",
+      "prompt": "According to the Leadership Grid, which style is characterized by moderate levels of both concern for people and concern for results?",
+      "options": [
+        "Authority-Compliance Management",
+        "Impoverished Management",
+        "Middle of the Road Management",
+        "Country Club Management",
+        "Team Management"
+      ],
+      "answer": "Middle of the Road Management",
+      "modelAnswer": "Middle of the Road Management",
+      "explanation": "Middle-of-the-Road Management (5,5) versucht einen Kompromiss zwischen beiden Dimensionen.",
+      "sourceId": "src-q4",
+      "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational.pdf",
+      "sourceQuote": "Original Socrative Quiz 4 · Question 9",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q4-10",
+      "topicId": "t06",
+      "objectiveIds": [
+        "lo-t06-2"
+      ],
+      "type": "single_choice",
+      "prompt": "According to the Leadership Grid, which style best describes a leader who subscribes to Douglas McGregor’s Theory X philosophy of management?",
+      "options": [
+        "Authority-Compliance Management",
+        "Impoverished Management",
+        "Middle of the Road Management",
+        "Country Club Management",
+        "Team Management"
+      ],
+      "answer": "Authority-Compliance Management",
+      "modelAnswer": "Authority-Compliance Management",
+      "explanation": "Authority-Compliance (9,1) ist stark auf Produktion und Kontrolle ausgerichtet und passt zu Theory X.",
+      "sourceId": "src-q4",
+      "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational.pdf",
+      "sourceQuote": "Original Socrative Quiz 4 · Question 10",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q4-11",
+      "topicId": "t06",
+      "objectiveIds": [
+        "lo-t06-2"
+      ],
+      "type": "short_answer",
+      "prompt": "According to the Leadership Grid, what is the name for the style of leadership used by a leader who selects among the various styles to suit their own needs in achieving a particular goal?",
+      "answer": "Opportunistic Management",
+      "modelAnswer": "Opportunistic Management",
+      "explanation": "Opportunism nutzt wechselnde Stile zum eigenen Vorteil.",
+      "sourceId": "src-q4",
+      "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational.pdf",
+      "sourceQuote": "Original Socrative Quiz 4 · Question 11",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q4-12",
+      "topicId": "t06",
+      "objectiveIds": [
+        "lo-t06-2"
+      ],
+      "type": "short_answer",
+      "prompt": "“Opportunism,” when strategically employed as an approach to leadership based on the premise that different circumstances demand different kinds of leadership, is known as ______.",
+      "answer": "Situational Leadership",
+      "modelAnswer": "Situational Leadership",
+      "explanation": "Die Formulierung ist mehrdeutig: Opportunism im Leadership Grid meint laut ergänzendem Grid-Text die Nutzung von Stilen zum eigenen Vorteil; das Anpassungsprinzip an unterschiedliche Situationen gehört zum Situational Approach.",
+      "sourceId": "src-q4",
+      "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational.pdf",
+      "sourceQuote": "Original Socrative Quiz 4 · Question 12",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ],
+      "sourceNote": "Die Originalformulierung vermischt Opportunism im Leadership Grid mit dem situativen Anpassen von Führungsverhalten. Beide Begriffe werden in der Erklärung getrennt."
+    },
+    {
+      "id": "original-q4-13",
+      "topicId": "t07",
+      "objectiveIds": [
+        "lo-t07-1"
+      ],
+      "type": "short_answer",
+      "prompt": "What are the two types of leadership behavior according to the SLII Model of Situational Leadership?",
+      "answer": "Directive behavior; Supportive behavior",
+      "modelAnswer": "Directive behavior; Supportive behavior",
+      "explanation": "SLII unterscheidet Directive und Supportive Behaviors.",
+      "sourceId": "src-q4",
+      "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational.pdf",
+      "sourceQuote": "Original Socrative Quiz 4 · Question 13",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q4-14",
+      "topicId": "t07",
+      "objectiveIds": [
+        "lo-t07-2"
+      ],
+      "type": "single_choice",
+      "prompt": "According to the SLII Model, which leadership style relates to a low level of directive behavior and a low level of supportive behavior?",
+      "options": [
+        "Directing (S1)",
+        "Coaching (S2)",
+        "Supporting (S3)",
+        "Delegating (S4)"
+      ],
+      "answer": "Delegating (S4)",
+      "modelAnswer": "Delegating (S4)",
+      "explanation": "S4 kombiniert wenig direktives und wenig unterstützendes Verhalten.",
+      "sourceId": "src-q4",
+      "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational.pdf",
+      "sourceQuote": "Original Socrative Quiz 4 · Question 14",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q4-15",
+      "topicId": "t07",
+      "objectiveIds": [
+        "lo-t07-2"
+      ],
+      "type": "single_choice",
+      "prompt": "According to the SLII Model, which leadership style would be used for a Development Level 1 (D1) individual with low competence and high commitment?",
+      "options": [
+        "Directing (S1)",
+        "Coaching (S2)",
+        "Supporting (S3)",
+        "Delegating (S4)"
+      ],
+      "answer": "Directing (S1)",
+      "modelAnswer": "Directing (S1)",
+      "explanation": "D1 wird S1 Directing zugeordnet.",
+      "sourceId": "src-q4",
+      "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational.pdf",
+      "sourceQuote": "Original Socrative Quiz 4 · Question 15",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q4-16",
+      "topicId": "t07",
+      "objectiveIds": [
+        "lo-t07-2"
+      ],
+      "type": "single_choice",
+      "prompt": "According to the SLII Model, which leadership style is used for a more developed individual who requires a high level of support but less directive behavior?",
+      "options": [
+        "Directing (S1)",
+        "Coaching (S2)",
+        "Supporting (S3)",
+        "Delegating (S4)"
+      ],
+      "answer": "Supporting (S3)",
+      "modelAnswer": "Supporting (S3)",
+      "explanation": "S3 bietet viel Unterstützung und wenig Direktive.",
+      "sourceId": "src-q4",
+      "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational.pdf",
+      "sourceQuote": "Original Socrative Quiz 4 · Question 16",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q4-17",
+      "topicId": "t07",
+      "objectiveIds": [
+        "lo-t07-2"
+      ],
+      "type": "true_false",
+      "prompt": "According to the SLII Model, followers move up and down in development levels based on their competence and commitment to a given task.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "modelAnswer": "True",
+      "explanation": "Die Entwicklungsstufe ist aufgabenbezogen und kann sich verändern.",
+      "sourceId": "src-q4",
+      "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational.pdf",
+      "sourceQuote": "Original Socrative Quiz 4 · Question 17",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q4-18",
+      "topicId": "t07",
+      "objectiveIds": [
+        "lo-t07-2"
+      ],
+      "type": "true_false",
+      "prompt": "When applying Situational Leadership, the first task of a leader is to determine which leadership style to apply to a given situation.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": "False",
+      "modelAnswer": "False",
+      "explanation": "Zuerst wird der Entwicklungsstand für die konkrete Aufgabe diagnostiziert; danach wird der passende Stil gewählt.",
+      "sourceId": "src-q4",
+      "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational.pdf",
+      "sourceQuote": "Original Socrative Quiz 4 · Question 18",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q4-19",
+      "topicId": "t07",
+      "objectiveIds": [
+        "lo-t07-2"
+      ],
+      "type": "single_choice",
+      "prompt": "According to the SLII Model, which development level corresponds to a follower who exhibits a high level of competence and a high level of commitment?",
+      "options": [
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ],
+      "answer": "D4",
+      "modelAnswer": "D4",
+      "explanation": "D4 steht für hohe Kompetenz und hohes Commitment.",
+      "sourceId": "src-q4",
+      "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational.pdf",
+      "sourceQuote": "Original Socrative Quiz 4 · Question 19",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q4-20",
+      "topicId": "t13",
+      "objectiveIds": [
+        "lo-t13-1"
+      ],
+      "type": "open",
+      "prompt": "Of the approaches to leadership we have seen so far, which approach do you find most suited to your individual leadership philosophy and career goals?",
+      "options": [
+        "Task Approach",
+        "Skills Approach",
+        "Behavioral Approach",
+        "Situational Approach"
+      ],
+      "answer": "Individuelle Reflexion: Eine begründete Auswahl mit Bezug auf die eigene Führungsphilosophie und die beruflichen Ziele.",
+      "modelAnswer": "Individuelle Reflexion: Eine begründete Auswahl mit Bezug auf die eigene Führungsphilosophie und die beruflichen Ziele.",
+      "explanation": "Die Originalfrage ist eine persönliche Reflexionsfrage und besitzt keine allgemeingültige Musterlösung.",
+      "sourceId": "src-q4",
+      "sourceRef": "Quiz_Leadership - 2026 - Behavioral - Situational.pdf",
+      "sourceQuote": "Original Socrative Quiz 4 · Question 20",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ],
+      "sourceNote": "Offene persönliche Reflexionsfrage; keine objektiv richtige Antwort."
+    },
+    {
+      "id": "original-q5-01",
+      "topicId": "t08",
+      "objectiveIds": [
+        "lo-t08-1"
+      ],
+      "type": "short_answer",
+      "prompt": "An emerging approach to leadership that emphasizes building the leader’s legitimacy through honest relationships with followers and is built on ethical foundations.",
+      "answer": "Authentic Leadership",
+      "modelAnswer": "Authentic Leadership",
+      "explanation": "Authentic Leadership beruht auf ehrlichen Beziehungen und einer ethischen Grundlage.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 1",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q5-02",
+      "topicId": "t08",
+      "objectiveIds": [
+        "lo-t08-1"
+      ],
+      "type": "open",
+      "prompt": "In your own words, describe the concept of “Authentic Leadership”.",
+      "answer": "Authentic Leadership means leading in a way that is genuine and consistent with one’s self-awareness, internal values, balanced processing of information, and transparent relationships.",
+      "modelAnswer": "Authentic Leadership means leading in a way that is genuine and consistent with one’s self-awareness, internal values, balanced processing of information, and transparent relationships.",
+      "explanation": "Die Antwort soll Echtheit, Selbstkenntnis, Werte, ausgewogene Informationsverarbeitung und transparente Beziehungen verbinden.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 2",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ],
+      "sourceNote": "Offene Originalfrage; die Musterantwort dient als Orientierung, nicht als einzige mögliche Formulierung."
+    },
+    {
+      "id": "original-q5-03",
+      "topicId": "t08",
+      "objectiveIds": [
+        "lo-t08-1"
+      ],
+      "type": "single_choice",
+      "prompt": "Authentic Leadership focuses on…",
+      "options": [
+        "followers first",
+        "leadership outcomes",
+        "leadership for change",
+        "leadership that is genuine"
+      ],
+      "answer": "leadership that is genuine",
+      "modelAnswer": "leadership that is genuine",
+      "explanation": "Authentic Leadership betont die Echtheit des Leaders.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 3",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q5-04",
+      "topicId": "t08",
+      "objectiveIds": [
+        "lo-t08-1"
+      ],
+      "type": "single_choice",
+      "prompt": "Which is NOT a characteristic of Authentic Leadership?",
+      "options": [
+        "Purpose",
+        "Values",
+        "Ethics",
+        "Goals"
+      ],
+      "answer": "Goals",
+      "modelAnswer": "Goals",
+      "explanation": "Purpose und Values sind explizite Merkmale; Goals ist kein eigenständiges Merkmal in der behandelten Liste.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 4",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ],
+      "sourceNote": "Die Antwort orientiert sich an den fünf Merkmalen im Kursmaterial (Purpose, Values, Relationships, Self-Discipline, Heart)."
+    },
+    {
+      "id": "original-q5-05",
+      "topicId": "t08",
+      "objectiveIds": [
+        "lo-t08-1"
+      ],
+      "type": "single_choice",
+      "prompt": "I am continually reflecting on how my decisions as a leader impact others and assessing how my core values, emotions, and motives reflect organizational goals. Which component of authentic leadership am I using?",
+      "options": [
+        "Relational Transparency",
+        "Self-Awareness",
+        "Balanced Processing",
+        "Internalized Moral Perspective"
+      ],
+      "answer": "Self-Awareness",
+      "modelAnswer": "Self-Awareness",
+      "explanation": "Self-Awareness umfasst die Kenntnis eigener Werte, Emotionen, Motive und Wirkung.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 5",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q5-06",
+      "topicId": "t08",
+      "objectiveIds": [
+        "lo-t08-1"
+      ],
+      "type": "single_choice",
+      "prompt": "I have a well-defined ethical foundation that I use to guide my decision-making regardless of the situation or influence of external pressures. Which quality of authentic leadership am I using?",
+      "options": [
+        "Relational Transparency",
+        "Self-Awareness",
+        "Balanced Processing",
+        "Internalized Moral Perspective"
+      ],
+      "answer": "Internalized Moral Perspective",
+      "modelAnswer": "Internalized Moral Perspective",
+      "explanation": "Die innere moralische Perspektive richtet Entscheidungen an eigenen Werten statt äußerem Druck aus.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 6",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q5-07",
+      "topicId": "t08",
+      "objectiveIds": [
+        "lo-t08-1"
+      ],
+      "type": "single_choice",
+      "prompt": "I actively seek opinions and criticisms that conflict with my own ideas and points of view. I use these viewpoints to gain a better perspective. Which quality of authentic leadership am I using?",
+      "options": [
+        "Relational Transparency",
+        "Self-Awareness",
+        "Balanced Processing",
+        "Internalized Moral Perspective"
+      ],
+      "answer": "Balanced Processing",
+      "modelAnswer": "Balanced Processing",
+      "explanation": "Balanced Processing bedeutet, Informationen ausgewogen zu prüfen und Gegenpositionen einzubeziehen.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 7",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q5-08",
+      "topicId": "t08",
+      "objectiveIds": [
+        "lo-t08-1"
+      ],
+      "type": "single_choice",
+      "prompt": "In my interactions with followers, I find it useful to share my thought process and reasoning, as well as the beliefs that guide my decision-making. Which quality of authentic leadership am I using?",
+      "options": [
+        "Relational Transparency",
+        "Self-Awareness",
+        "Balanced Processing",
+        "Internalized Moral Perspective"
+      ],
+      "answer": "Relational Transparency",
+      "modelAnswer": "Relational Transparency",
+      "explanation": "Relational Transparency bedeutet, sich anderen gegenüber offen und angemessen zu zeigen.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 8",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q5-09",
+      "topicId": "t08",
+      "objectiveIds": [
+        "lo-t08-2"
+      ],
+      "type": "open",
+      "prompt": "In developing your own Authentic Leadership, why is it suggested that you learn from “your own life story”?",
+      "answer": "Life stories help identify formative experiences, values, motivations, and turning points. Reflecting on them helps leaders understand how their identity and purpose developed.",
+      "modelAnswer": "Life stories help identify formative experiences, values, motivations, and turning points. Reflecting on them helps leaders understand how their identity and purpose developed.",
+      "explanation": "Die Antwort soll erklären, wie Erfahrungen Sinn, Werte, Selbstkenntnis und Führungsverständnis prägen.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 9",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ],
+      "sourceNote": "Offene Originalfrage; die Musterantwort dient als Orientierung, nicht als einzige mögliche Formulierung."
+    },
+    {
+      "id": "original-q5-10",
+      "topicId": "t08",
+      "objectiveIds": [
+        "lo-t08-2"
+      ],
+      "type": "open",
+      "prompt": "Why is it important to “know your authentic self”?",
+      "answer": "Self-knowledge helps leaders recognize their values, strengths, weaknesses, emotions, and motives so that their behavior remains consistent and credible.",
+      "modelAnswer": "Self-knowledge helps leaders recognize their values, strengths, weaknesses, emotions, and motives so that their behavior remains consistent and credible.",
+      "explanation": "Die Antwort soll Selbstwahrnehmung und konsistentes Handeln verbinden.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 10",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ],
+      "sourceNote": "Offene Originalfrage; die Musterantwort dient als Orientierung, nicht als einzige mögliche Formulierung."
+    },
+    {
+      "id": "original-q5-11",
+      "topicId": "t09",
+      "objectiveIds": [
+        "lo-t09-1"
+      ],
+      "type": "short_answer",
+      "prompt": "An emerging leadership approach that emphasizes the “caring principle,” with leaders focusing on followers’ needs so that followers become more autonomous, knowledgeable, and like servants themselves.",
+      "answer": "Servant Leadership",
+      "modelAnswer": "Servant Leadership",
+      "explanation": "Servant Leadership stellt die Bedürfnisse und Entwicklung der Follower an erste Stelle.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 11",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q5-12",
+      "topicId": "t09",
+      "objectiveIds": [
+        "lo-t09-1"
+      ],
+      "type": "single_choice",
+      "prompt": "Which of the following is NOT one of the basic concepts of Servant Leadership?",
+      "options": [
+        "Putting followers first",
+        "Seeing to followers’ needs",
+        "Facilitating goal accomplishment and achievement",
+        "Exerting coercive influence"
+      ],
+      "answer": "Exerting coercive influence",
+      "modelAnswer": "Exerting coercive influence",
+      "explanation": "Servant Leadership betont Empowerment und Konsens statt Zwang und Dominanz.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 12",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q5-13",
+      "topicId": "t09",
+      "objectiveIds": [
+        "lo-t09-2"
+      ],
+      "type": "true_false",
+      "prompt": "When applied correctly, Servant Leadership can be successful in all situations.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": "False",
+      "modelAnswer": "False",
+      "explanation": "Das Modell berücksichtigt Kontext und Kultur, Leader-Attribute sowie die Aufnahmebereitschaft der Follower; es ist nicht in jeder Situation automatisch passend.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 13",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q5-14",
+      "topicId": "t09",
+      "objectiveIds": [
+        "lo-t09-2"
+      ],
+      "type": "multi_select",
+      "prompt": "Which conditions are necessary to consider for the Model of Servant Leadership discussed in the course?",
+      "options": [
+        "Context & Culture",
+        "Organizational Size",
+        "Management Level",
+        "Leader Attributes",
+        "Follower Receptivity"
+      ],
+      "answer": "Context & Culture; Leader Attributes; Follower Receptivity",
+      "modelAnswer": "Context & Culture; Leader Attributes; Follower Receptivity",
+      "explanation": "Das Modell nennt Context and Culture, Leader Attributes und Follower Receptivity als Antecedent Conditions.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 14",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q5-15",
+      "topicId": "t09",
+      "objectiveIds": [
+        "lo-t09-2"
+      ],
+      "type": "single_choice",
+      "prompt": "SERVANT LEADER BEHAVIORS: Behavior recognizing that followers perform better, achieve more, and thrive when they are unburdened by problems and issues.",
+      "options": [
+        "Conceptualizing",
+        "Emotional Healing",
+        "Putting Followers First",
+        "Helping Followers Grow & Succeed",
+        "Behaving Ethically",
+        "Empowering",
+        "Creating Value for the Community"
+      ],
+      "answer": "Emotional Healing",
+      "modelAnswer": "Emotional Healing",
+      "explanation": "Emotional Healing nimmt persönliche Belastungen und Probleme der Follower ernst.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 15",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q5-16",
+      "topicId": "t09",
+      "objectiveIds": [
+        "lo-t09-2"
+      ],
+      "type": "single_choice",
+      "prompt": "SERVANT LEADER BEHAVIORS: Understanding the “big picture” of the organization.",
+      "options": [
+        "Conceptualizing",
+        "Emotional Healing",
+        "Putting Followers First",
+        "Helping Followers Grow & Succeed",
+        "Behaving Ethically",
+        "Empowering",
+        "Creating Value for the Community"
+      ],
+      "answer": "Conceptualizing",
+      "modelAnswer": "Conceptualizing",
+      "explanation": "Conceptualizing bezeichnet das Verstehen des größeren organisatorischen Zusammenhangs.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 16",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q5-17",
+      "topicId": "t09",
+      "objectiveIds": [
+        "lo-t09-2"
+      ],
+      "type": "single_choice",
+      "prompt": "SERVANT LEADER BEHAVIORS: Striving to improve the area through direct action or indirectly through good corporate citizenship.",
+      "options": [
+        "Conceptualizing",
+        "Emotional Healing",
+        "Putting Followers First",
+        "Helping Followers Grow & Succeed",
+        "Behaving Ethically",
+        "Empowering",
+        "Creating Value for the Community"
+      ],
+      "answer": "Creating Value for the Community",
+      "modelAnswer": "Creating Value for the Community",
+      "explanation": "Dieses Verhalten richtet Führung auf Gemeinwohl und gesellschaftlichen Beitrag aus.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 17",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q5-18",
+      "topicId": "t09",
+      "objectiveIds": [
+        "lo-t09-2"
+      ],
+      "type": "single_choice",
+      "prompt": "SERVANT LEADER BEHAVIORS: Acting in accordance with guidelines, values, and principles in leadership behavior.",
+      "options": [
+        "Conceptualizing",
+        "Emotional Healing",
+        "Putting Followers First",
+        "Helping Followers Grow & Succeed",
+        "Behaving Ethically",
+        "Empowering",
+        "Creating Value for the Community"
+      ],
+      "answer": "Behaving Ethically",
+      "modelAnswer": "Behaving Ethically",
+      "explanation": "Behaving Ethically bedeutet, das eigene Verhalten an ethischen Werten und Prinzipien auszurichten.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 18",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q5-19",
+      "topicId": "t10",
+      "objectiveIds": [
+        "lo-t10-1"
+      ],
+      "type": "single_choice",
+      "prompt": "What just happened here?",
+      "options": [
+        "Nick has gone crazy",
+        "Romanelli has gone crazy",
+        "We are trying to illustrate the concept of Emotional Intelligence"
+      ],
+      "answer": "We are trying to illustrate the concept of Emotional Intelligence",
+      "modelAnswer": "We are trying to illustrate the concept of Emotional Intelligence",
+      "explanation": "Die Frage bezieht sich auf das im Kurs verwendete Beispiel zur Veranschaulichung emotionaler Intelligenz.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 19",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q5-20",
+      "topicId": "t10",
+      "objectiveIds": [
+        "lo-t10-2"
+      ],
+      "type": "short_answer",
+      "prompt": "What are the five components of Emotional Intelligence as described in the article?",
+      "answer": "Self-Awareness; Self-Regulation; Motivation; Empathy; Social Skills",
+      "modelAnswer": "Self-Awareness; Self-Regulation; Motivation; Empathy; Social Skills",
+      "explanation": "Goleman unterscheidet fünf Komponenten emotionaler Intelligenz.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 20",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q5-21",
+      "topicId": "t10",
+      "objectiveIds": [
+        "lo-t10-1"
+      ],
+      "type": "single_choice",
+      "prompt": "The capability to recognize one’s own emotions and those of others, discern between different feelings, use emotional information to guide thinking and behavior, and manage emotions to adapt or achieve goals is…",
+      "options": [
+        "Authentic Leadership",
+        "Servant Leadership",
+        "Emotional Intelligence",
+        "Differential Leadership"
+      ],
+      "answer": "Emotional Intelligence",
+      "modelAnswer": "Emotional Intelligence",
+      "explanation": "Dies ist die Kursdefinition von Emotional Intelligence.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 21",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q5-22",
+      "topicId": "t10",
+      "objectiveIds": [
+        "lo-t10-2"
+      ],
+      "type": "single_choice",
+      "prompt": "Which component of Emotional Intelligence is illustrated? A manager knows tight deadlines bring out the worst in him, so he plans his time to get work done well in advance.",
+      "options": [
+        "Self-Awareness",
+        "Self-Regulation",
+        "Motivation",
+        "Empathy",
+        "Social Skills"
+      ],
+      "answer": "Self-Regulation",
+      "modelAnswer": "Self-Regulation",
+      "explanation": "Der Manager steuert seine Reaktion durch vorausschauende Planung.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 22",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
+    },
+    {
+      "id": "original-q5-23",
+      "topicId": "t10",
+      "objectiveIds": [
+        "lo-t10-2"
+      ],
+      "type": "single_choice",
+      "prompt": "Developing emotional intelligence involves…",
+      "options": [
+        "Understanding your own emotions",
+        "Understanding the emotions of others",
+        "Understanding how your own emotions affect your behavior",
+        "All of the above"
+      ],
+      "answer": "All of the above",
+      "modelAnswer": "All of the above",
+      "explanation": "Alle drei Aspekte gehören zur Entwicklung emotionaler Intelligenz.",
+      "sourceId": "src-q5",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - Authentic Servant .pdf",
+      "sourceQuote": "Original Socrative Quiz 5 · Question 23",
+      "tags": [
+        "Originalquiz",
+        "Klausurrelevant",
+        "Socrative"
+      ]
     }
   ],
   "exams": [
@@ -7494,6 +8583,65 @@
         "original-q3-14"
       ],
       "instructions": "Bearbeite die Originalfragen zu den fünf EI-Komponenten und den vier A’s."
+    },
+    {
+      "id": "exam-original-q4",
+      "title": "Originalquiz 4 · Behavioral & Situational Leadership",
+      "description": "Alle 20 Originalfragen aus dem zusätzlich hochgeladenen Socrative-Quiz. Die Frage zu Opportunism ist mit einem fachlichen Hinweis versehen.",
+      "questionIds": [
+        "original-q4-01",
+        "original-q4-02",
+        "original-q4-03",
+        "original-q4-04",
+        "original-q4-05",
+        "original-q4-06",
+        "original-q4-07",
+        "original-q4-08",
+        "original-q4-09",
+        "original-q4-10",
+        "original-q4-11",
+        "original-q4-12",
+        "original-q4-13",
+        "original-q4-14",
+        "original-q4-15",
+        "original-q4-16",
+        "original-q4-17",
+        "original-q4-18",
+        "original-q4-19",
+        "original-q4-20"
+      ],
+      "instructions": "Bearbeite die Originalfragen zu Task Behaviors, Relationship Behaviors, Leadership Grid und SLII."
+    },
+    {
+      "id": "exam-original-q5",
+      "title": "Originalquiz 5 · Authentic, Servant & Emotional Intelligence",
+      "description": "Alle 23 Originalfragen aus dem zusätzlich hochgeladenen Socrative-Quiz.",
+      "questionIds": [
+        "original-q5-01",
+        "original-q5-02",
+        "original-q5-03",
+        "original-q5-04",
+        "original-q5-05",
+        "original-q5-06",
+        "original-q5-07",
+        "original-q5-08",
+        "original-q5-09",
+        "original-q5-10",
+        "original-q5-11",
+        "original-q5-12",
+        "original-q5-13",
+        "original-q5-14",
+        "original-q5-15",
+        "original-q5-16",
+        "original-q5-17",
+        "original-q5-18",
+        "original-q5-19",
+        "original-q5-20",
+        "original-q5-21",
+        "original-q5-22",
+        "original-q5-23"
+      ],
+      "instructions": "Bearbeite die Originalfragen zu Authentic Leadership, Servant Leadership und Emotional Intelligence."
     }
   ],
   "coverageMatrix": [
@@ -8290,13 +9438,18 @@
           "body": "Positiv mit Führungswirksamkeit verbunden: Extraversion, Conscientiousness, Openness, niedriger Neuroticism. Agreeableness nur schwach. EI wird als Teil des Trait-Ansatzes diskutiert. Neuere Potenzialmodelle: Curiosity, Insight, Engagement, Determination; Auswahl soll mehr als aktuelle Leistung berücksichtigen."
         },
         {
+          "heading": "Leadership Potential & Entwicklung (Egon Zehnder)",
+          "body": "Das HBR-Material unterscheidet aktuelle Kompetenz von Entwicklungspotenzial. Vier Potenzialmerkmale sind Curiosity, Insight, Engagement und Determination. Sie sagen voraus, wie sich Führungskräfte entwickeln können. Acht zentrale Leadership Competencies sind Results Orientation, Strategic Orientation, Collaboration & Influence, Team Leadership, Developing Organizational Capabilities, Change Leadership, Market Understanding und Inclusiveness. Organisationen sollen zunächst die für eine Rolle entscheidenden Kompetenzen bestimmen, dann Potenzial und aktuelle Kompetenz getrennt bewerten, eine Growth Map erstellen und passende Entwicklungsgelegenheiten anbieten (z. B. Job Rotation, Stretch Assignments, Coaching und gezielte Unterstützung). Curiosity korreliert mit allen acht Kompetenzen; Insight besonders mit Strategic Orientation und Market Understanding; Determination mit Results Orientation und Change Leadership; Engagement mit Team Leadership, Collaboration & Influence und Developing Organizational Capabilities."
+        },
+        {
           "heading": "Bewertung",
           "body": "Stärken: verständlich, große Forschungsbasis, betont den Leader im Führungsprozess, Ausgangspunkt für Profile.\nSchwächen: kein Konsens über die Traits, Situation fehlt, Ergebnisse werden nicht betrachtet, für Training wenig geeignet.\nAnwendung: Talentidentifikation, Auswahlkriterien, Selbsteinschätzung."
         }
       ],
       "keyPoints": [
         "Merkhilfe: Intelligence, Self-Confidence, Determination, Integrity, Sociability",
-        "Es gibt keine universelle, endgültige Trait-Liste"
+        "Es gibt keine universelle, endgültige Trait-Liste",
+        "Potenzial ist nicht dasselbe wie aktuelle Leistung: Curiosity, Insight, Engagement und Determination helfen, künftige Entwicklung einzuschätzen."
       ],
       "examples": [
         "A Remarkable Turnaround: Carol Baines zeigt Determination (führt trotz Krebstherapie weiter), Sociability und Integrity."
@@ -8310,13 +9463,15 @@
         "lo-t04-3"
       ],
       "sourceRefs": [
-        "src-trait"
+        "src-trait",
+        "src-extra"
       ],
       "summary": "Der Trait Approach fragt, welche relativ stabilen Eigenschaften erfolgreiche Leader kennzeichnen. Die fünf zentralen Traits und die Big Five helfen bei Beschreibung und Auswahl, liefern aber keine universell gültige Erfolgsgarantie.",
       "takeaways": [
         "Die fünf Traits sind Intelligence, Self-Confidence, Determination, Integrity und Sociability.",
         "Big Five: Extraversion, Conscientiousness, Openness, Agreeableness und Neuroticism.",
-        "Der Ansatz hilft bei Auswahl und Reflexion, vernachlässigt aber Situation und Entwicklung."
+        "Der Ansatz hilft bei Auswahl und Reflexion, vernachlässigt aber Situation und Entwicklung.",
+        "Das HBR-Modell verbindet vier Potenzialmerkmale mit acht rollenabhängigen Leadership Competencies und gezielten Entwicklungsaufgaben."
       ],
       "learningObjectives": [
         {
@@ -8435,7 +9590,9 @@
         "lo-t06-3"
       ],
       "sourceRefs": [
-        "src-behav"
+        "src-behav",
+        "src-extra",
+        "src-q4"
       ],
       "summary": "Der Behavioral Approach untersucht beobachtbares Führungsverhalten. Task Behaviors und Relationship Behaviors sind unabhängig voneinander; Ohio State, Michigan und das Leadership Grid ordnen diese Verhaltensdimensionen und typische Stile.",
       "takeaways": [
@@ -8498,7 +9655,8 @@
         "lo-t07-3"
       ],
       "sourceRefs": [
-        "src-sit"
+        "src-sit",
+        "src-q4"
       ],
       "summary": "Situational Leadership verlangt, den Führungsstil an Kompetenz und Commitment der Follower für eine konkrete Aufgabe anzupassen. Die vier Entwicklungsstufen D1–D4 werden den Stilen S1–S4 zugeordnet.",
       "takeaways": [
@@ -8565,7 +9723,8 @@
         "lo-t08-3"
       ],
       "sourceRefs": [
-        "src-george"
+        "src-george",
+        "src-q5"
       ],
       "summary": "Authentic Leadership basiert auf Selbstkenntnis, inneren Werten, ausgewogener Informationsverarbeitung und transparenter Beziehungsgestaltung. Die HBR-Lektüre ergänzt die Entwicklung authentischer Führung aus der eigenen Lebensgeschichte und durch Support.",
       "takeaways": [
@@ -8627,7 +9786,8 @@
         "lo-t09-3"
       ],
       "sourceRefs": [
-        "src-serv"
+        "src-serv",
+        "src-q5"
       ],
       "summary": "Servant Leadership stellt die Bedürfnisse und das Wachstum der Follower an erste Stelle. Das Modell verbindet Kontext, Leader-Attribute und Follower-Reaktionen mit sieben Verhaltensweisen und Ergebnissen für Follower, Organisation und Gesellschaft.",
       "takeaways": [
@@ -8688,7 +9848,8 @@
         "lo-t10-2"
       ],
       "sourceRefs": [
-        "src-ei"
+        "src-ei",
+        "src-q5"
       ],
       "summary": "Emotional Intelligence beschreibt, eigene und fremde Emotionen zu erkennen und für Denken, Verhalten und Anpassung zu nutzen. Goleman unterscheidet fünf Komponenten, die durch Übung und Feedback gestärkt werden können.",
       "takeaways": [
@@ -8711,7 +9872,7 @@
       "id": "c-t11",
       "title": "Adaptive Leadership",
       "topicId": "t11",
-      "orientation": "Führung in Umfeldern, die ständig Anpassung verlangen. Achtung: Dazu liegt nur das Quiz vor.",
+      "orientation": "Adaptive Leadership verbindet vorausschauende Anpassung mit kollektiver Mobilisierung. Neben den prüfungsrelevanten 4 A’s stellt die Vorlesung fünf Prinzipien zur Umsetzung vor.",
       "sections": [
         {
           "heading": "Definition",
@@ -8720,10 +9881,15 @@
         {
           "heading": "4 A's",
           "body": "Anticipation: künftige Bedürfnisse, Trends und Optionen erkennen.\nArticulation: diese an Team und Stakeholder kommunizieren, um Verständnis und Unterstützung zu schaffen.\nAdaptation: kontinuierlich lernen und Reaktionen anpassen.\nAccountability: maximale Transparenz bei Entscheidungen, Offenheit für Kritik und Feedback."
+        },
+        {
+          "heading": "Fünf Prinzipien zur Umsetzung (ergänzende Vertiefung)",
+          "body": "1. Evidence-based learning and adaptation: Lernen und Anpassungen auf Evidenz stützen.\\n2. Stress-test assumptions: zugrunde liegende Theorien, Annahmen und Überzeugungen kritisch prüfen.\\n3. Streamline deliberative decision making: überlegte Entscheidungsprozesse vereinfachen und handlungsfähig halten.\\n4. Strengthen transparency, inclusion and accountability: Transparenz, Einbeziehung und Verantwortlichkeit stärken.\\n5. Mobilize collective action: gemeinsames Handeln ermöglichen und mobilisieren.\\nDiese fünf Prinzipien ergänzen die 4 A’s. Der Study Guide nennt ausdrücklich Konzept und 4 A’s als Prüfungsumfang; die fünf Prinzipien sind als zusätzliche Vorlesungsvertiefung markiert."
         }
       ],
       "keyPoints": [
-        "Anticipation → Articulation → Adaptation → Accountability"
+        "Anticipation → Articulation → Adaptation → Accountability",
+        "Zusatzvertiefung: evidenzbasiert lernen, Annahmen prüfen, Entscheidungsprozesse fokussieren, Transparenz/Inklusion/Verantwortung stärken und kollektives Handeln mobilisieren."
       ],
       "examples": [
         "Ein Sportevent-Team erkennt ein Hitzerisiko, erklärt es den Partnern, passt den Zeitplan an und legt die Gründe offen."
@@ -8736,13 +9902,15 @@
         "lo-t11-2"
       ],
       "sourceRefs": [
-        "src-q3"
+        "src-q3",
+        "src-adapt-principles"
       ],
       "summary": "Adaptive Leadership mobilisiert Gruppen, sich in herausfordernden Umfeldern anzupassen und zu gedeihen. Die vier A’s bilden einen Kreislauf aus Zukunftserkennung, Kommunikation, Anpassung und Verantwortlichkeit.",
       "takeaways": [
         "Anticipation erkennt zukünftige Bedürfnisse, Trends und Optionen.",
         "Articulation kommuniziert sie; Adaptation verändert Reaktionen durch Lernen.",
-        "Accountability bedeutet Transparenz und Offenheit für Herausforderungen und Feedback."
+        "Accountability bedeutet Transparenz und Offenheit für Herausforderungen und Feedback.",
+        "Die fünf Umsetzungsprinzipien ergänzen die 4 A’s; sie sind im Study Guide nicht separat als Prüfungsstoff aufgeführt."
       ],
       "learningObjectives": [
         {
