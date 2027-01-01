@@ -257,3 +257,13 @@ Fällige Wiederholungen erhalten hohe Priorität, werden aber — außer der ers
 - Detaillierte Klausuranalyse, Stoffabdeckung, Zusammenfassungen, Prüfungssimulationen, Material-Upload, Lernkartenverwaltung und Entwürfe bleiben erhalten, liegen aber in klar benannten, zunächst geschlossenen Bereichen.
 - Keine XP-, Level-, Tagesziel- oder Streak-Darstellung. Keine doppelten Themen-/Lektionslisten und keine mehrfachen Fortschrittsanzeigen.
 - Mobile-first, eine Spalte, natürliche Inhaltshöhe, neutrale Oberflächen und gezielte violette Akzente. Dark Mode, Tastaturbedienung und Reduced Motion bleiben unterstützt.
+
+
+## 15. Adaptive Successive Relearning
+
+- Wiederholungen starten mit fälligen Karten und wiederkehrenden Fehlern. Neue Karten folgen der hinterlegten Themenreihenfolge; explizite Voraussetzungen werden respektiert, nicht erfunden.
+- Neue Themen werden zunächst mit aktivem Abruf aufgebaut. Erst nach einem ersten erfolgreichen Abruf der Karten eines Themas werden neue Themen freigegeben; danach werden Themen gemischt.
+- Eine falsche Antwort kommt nach vier anderen Karten erneut. Wird sie erneut falsch beantwortet, wird sie für den nächsten Tag terminiert.
+- Richtige, aber schwierige Antworten werden nach einem Tag wiederholt; gute Abrufe nach drei Tagen; sehr sichere Abrufe nach 7, 14, 30 und anschließend 45 Tagen.
+- Eine Themenstufe „Gesichert“ setzt erfolgreiche aktive Abrufe an mindestens zwei unterschiedlichen Tagen und mindestens einen erfolgreichen gemischten Abruf voraus.
+- Der Start-Feed und die Lernprojekt-Sitzung verwenden dieselbe Reihenfolge. Bestehende Karten-IDs, Lernverläufe und `Y.st`-Datensätze bleiben erhalten; die Methodik ergänzt nur Metadaten.
