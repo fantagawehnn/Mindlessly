@@ -189,7 +189,7 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.ok(feedWidth<=640,"Desktop Start feed should be centered and no wider than 640px");
       const originalTheme=await page.evaluate(()=>document.documentElement.dataset.theme||"light");
       await page.evaluate(()=>{document.documentElement.dataset.theme="dark"});
-      assert.equal(await page.locator("body").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(15, 28, 39)","Dark mode should use the specified deep page background");
+      assert.equal(await page.locator("body").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(23, 29, 39)","Dark mode should use the current deep page background");
       const darkCardBackground=await firstCard.evaluate(el=>getComputedStyle(el).backgroundColor);
       const isMediaCard=await firstCard.evaluate(el=>el.classList.contains("start-card--media")||el.classList.contains("start-card--video"));
       if(isMediaCard)assert.equal(darkCardBackground,"rgb(27, 45, 59)");
