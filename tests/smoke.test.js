@@ -412,3 +412,53 @@ test("colorful editorial Start feed artwork is loaded and cached offline", () =>
   assert.match(visual,/MutationObserver/);
   assert.match(sw,/mindlessly-v50-editorial-feed/);
 });
+
+test("adaptive exam learning path validates v1/v2 imports, prerequisites, question types and media", () => {
+  const engineSource = readFileSync(join(root, "lib/learning-path-engine-v1.js"), "utf8");
+  assert.doesNotThrow(() => new vm.Script(engineSource, {filename:"learning-path-engine-v1.js"}));
+  assert.ok(html.includes('lib/learning-path-engine-v1.js'));
+  assert.ok(sw.includes('"lib/learning-path-engine-v1.js"'));
+  const sandbox = {window:{}};
+  vm.runInNewContext(engineSource, sandbox);
+  const engine = sandbox.window.MindlesslyLearningPath;
+  const sample = {
+    schema:"mindlessly-learning-set",version:2,
+    metadata:{title:"Testkurs",examDate:"2027-02-01"},
+    sources:[{id:"s1",file:"skript.pdf"}],
+    topics:[
+      {id:"a",title:"Grundlagen",prerequisites:[]},
+      {id:"b",title:"Anwendung",prerequisites:["a"]}
+    ],
+    lessons:[{id:"l1",topicId:"a",title:"Grundlagen",summary:"Erklärung"}],
+    media:[{id:"m1",topicId:"a",type:"diagram",url:"media/diagram.svg"}],
+    questions:[
+      {id:"q1",topicId:"a",type:"multiple_choice",prompt:"Welche Antwort?",answer:"A",options:["A","B"],sourceId:"s1"},
+      {id:"q2",topicId:"b",type:"case_study",prompt:"Wende das Modell an.",answer:"Begründete Anwendung."}
+    ],
+    exams:[{id:"exam1",title:"Probeklausur",questionIds:["q1","q2"],durationMinutes:60}]
+  };
+  const validated=engine.validatePackage(sample);
+  const plan=engine.buildPlan(validated,Date.parse("2027-01-01T00:00:00Z"));
+  assert.deepEqual(Array.from(plan.topicOrder),["a","b"]);
+  assert.ok(plan.steps.some(step=>step.type==="media"&&step.topicId==="a"));
+  assert.ok(plan.steps.some(step=>step.type==="practice"&&step.topicId==="b"));
+  const project={id:"p1",learningSet:{...sample,learningPath:plan}};
+  const first=engine.recordAssessment(project,"a",{score:1,confidence:1,source:"quiz"},Date.parse("2027-01-01T00:00:00Z"));
+  assert.equal(first.mastery,100);
+  assert.equal(first.attempts,1);
+  assert.equal(first.nextReviewAt,"2027-01-08T00:00:00.000Z");
+  const actions=engine.getNextActions(project,{cards:[],stats:{}},Date.parse("2027-01-01T00:00:00Z"));
+  assert.ok(actions.some(action=>action.topicId==="a"));
+  assert.throws(()=>engine.validatePackage({...sample,topics:[{id:"a",title:"A",prerequisites:["b"]},{id:"b",title:"B",prerequisites:["a"]}]}),/Kreis/);
+  assert.throws(()=>engine.validatePackage({...sample,questions:[{...sample.questions[0],sourceId:"missing"}]}),/unbekannte Quelle/);
+});
+
+test("Study import integrates a generated path while preserving existing project and review state", () => {
+  const learning=readFileSync(join(root,"lib/learning-studio.js"),"utf8");
+  assert.match(learning,/MindlesslyLearningPath\.validatePackage/);
+  assert.match(learning,/MindlesslyLearningPath\.buildPlan/);
+  assert.match(learning,/learningPath:/);
+  assert.match(learning,/data-learning-action="study-topic"/);
+  assert.match(learning,/set\.lessons \|\| set\.content/);
+  assert.match(learning,/set\.media/);
+});
