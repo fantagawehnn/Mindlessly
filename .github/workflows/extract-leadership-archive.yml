@@ -41,11 +41,58 @@ jobs:
           find "$output" -type f -print
           test "$(find "$output" -type f | wc -l)" -gt 0
 
+      - name: Extract searchable text from course documents
+        run: |
+          python -m pip install --quiet pypdf python-docx python-pptx
+          python - <<'PY'
+          from pathlib import Path
+          from pypdf import PdfReader
+          from docx import Document
+          from pptx import Presentation
+          source = Path("course-materials/leadership-skills/extracted")
+          target = Path("course-materials/leadership-skills/extracted-text")
+          target.mkdir(parents=True, exist_ok=True)
+          for path in sorted(source.rglob("*")):
+              if not path.is_file():
+                  continue
+              suffix = path.suffix.lower()
+              chunks = []
+              try:
+                  if suffix == ".pdf":
+                      reader = PdfReader(str(path))
+                      for i, page in enumerate(reader.pages, 1):
+                          value = (page.extract_text() or "").strip()
+                          if value:
+                              chunks.append(f"## Page {i}\\n\\n{value}")
+                  elif suffix == ".docx":
+                      doc = Document(str(path))
+                      chunks = [p.text.strip() for p in doc.paragraphs if p.text.strip()]
+                      for table in doc.tables:
+                          for row in table.rows:
+                              chunks.append(" | ".join(cell.text.strip() for cell in row.cells))
+                  elif suffix == ".pptx":
+                      deck = Presentation(str(path))
+                      for i, slide in enumerate(deck.slides, 1):
+                          texts = [shape.text.strip() for shape in slide.shapes if getattr(shape, "has_text_frame", False) and shape.text.strip()]
+                          if texts:
+                              chunks.append(f"## Slide {i}\\n\\n" + "\\n\\n".join(texts))
+                  else:
+                      continue
+                  if chunks:
+                      out = target / (path.stem + ".md")
+                      out.write_text("# " + path.name + "\\n\\n" + "\\n\\n".join(chunks) + "\\n", encoding="utf-8")
+              except Exception as exc:
+                  print(f"WARNING: Could not extract {path.name}: {exc}")
+          count = len(list(target.glob("*.md")))
+          print(f"Extracted text from {count} course documents")
+          if count == 0:
+              raise SystemExit("No course text was extracted")
+
       - name: Commit extracted files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "course-materials/leadership-skills/extracted"
+          git add "course-materials/leadership-skills/extracted" "course-materials/leadership-skills/extracted-text"
           if ! git diff --cached --quiet; then
             git commit -m "Extract Leadership Skills course archive"
             git pull --rebase origin main
