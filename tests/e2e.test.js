@@ -193,7 +193,7 @@ test("Mindlessly browser end-to-end",async t=>{
       const darkCardBackground=await firstCard.evaluate(el=>getComputedStyle(el).backgroundColor);
       const isMediaCard=await firstCard.evaluate(el=>el.classList.contains("start-card--media")||el.classList.contains("start-card--video"));
       if(isMediaCard)assert.equal(darkCardBackground,"rgb(27, 45, 59)");
-      else assert.equal(darkCardBackground,cardStyle.background,"Semantic colored cards should keep their light-mode color in dark mode");
+      else assert.equal(darkCardBackground,"rgb(36, 44, 56)","Semantic cards should use the dark editorial surface in dark mode");
       await page.evaluate(theme=>{document.documentElement.dataset.theme=theme},originalTheme);
       assert.ok(firstBatchCount>=8,"The initial Start feed should include a substantial set of existing knowledge cards");
       assert.equal(await page.locator(".start-feed-v6 [data-a]").count(),0,"Feed cards must not expose save, like, share or detail action buttons");
