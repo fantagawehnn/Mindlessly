@@ -374,12 +374,14 @@ test("intelligent Start feed covers seven categories with five ephemeral test po
   assert.match(intelligence, /window\.appendHomeFeedBatch = function/);
 });
 
-test("Learning projects include interactive matching, audio playback and derived gamification", () => {
+test("Learning projects include interactive matching, audio playback and a compact project view", () => {
   const process = readFileSync(join(root, "lib/learning-process-redesign.js"), "utf8");
   assert.doesNotThrow(() => new vm.Script(process, {filename:"learning-process-redesign.js"}));
   assert.match(process, /MATCH-CHALLENGE/);
   assert.match(process, /SpeechSynthesisUtterance/);
-  assert.match(process, /DEIN LERNLEVEL/);
+  assert.match(process, /ls-project-clean/);
+  assert.match(process, /ls-project-topic/);
+  assert.doesNotMatch(process, /DEIN LERNLEVEL|XP bis Level/);
   assert.match(process, /data-match-side/);
   assert.match(process, /const answerTiles = matchState\.answerOrder\.map/);
   assert.match(process, /answerOrder:mix\(pairs\)/);
