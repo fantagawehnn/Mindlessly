@@ -114,3 +114,8 @@ A project page is a compact learning workspace, not a long analytics dashboard. 
 The central content is a concise accordion list of canonical course topics. Opening a topic reveals only its associated lessons and real learning progress. Use the learning set's topic IDs to group lessons; lesson section headings are not separate topics. Avoid duplicate lesson lists.
 
 Preserve detailed analysis, syllabus coverage, summaries, exams, uploads, card editing, drafts and project deletion, but place secondary management and analysis in clearly named collapsed sections. Do not show XP, levels, daily targets or streaks. Keep the page single-column, mobile-first, neutral-surfaced, accessible, responsive and consistent in light and dark themes.
+
+
+## Adaptive Successive Relearning
+
+The study scheduler prioritizes overdue reviews and repeated errors, then introduces new cards in the supplied topic order. Explicit prerequisite relationships are respected; no dependencies are invented. Learners establish a first successful active recall in a topic before new topics are introduced, then practice interleaves across established topics. A first incorrect answer is re-asked after four other cards; a repeated error is scheduled for the next day. Correct-but-difficult answers return after one day, good recall after three days, and confident recall uses 7/14/30/45-day intervals. Topic mastery is derived from existing card attempts: “Gesichert” requires successful active recall on at least two different days and a successful mixed-topic recall. The Start feed and project sessions share this ordering. Existing card IDs, review history and stored per-card state are preserved.
