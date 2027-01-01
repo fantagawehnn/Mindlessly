@@ -5880,7 +5880,13 @@
         "Klausurrelevant",
         "Socrative"
       ],
-      "sourceNote": "Die Frage wurde als offene Frage übernommen, weil die Antwortoptionen im PDF nicht eindeutig zum Beispiel passen."
+      "sourceNote": "Die Frage wurde als offene Frage übernommen, weil die Antwortoptionen im PDF nicht eindeutig zum Beispiel passen.",
+      "sourceOptions": [
+        "Task Behaviors",
+        "Process Behaviors",
+        "Skill Acquisition",
+        "Trait Awareness"
+      ]
     },
     {
       "id": "original-q1-13",
@@ -6386,7 +6392,13 @@
         "Klausurrelevant",
         "Socrative"
       ],
-      "sourceNote": "Die Originalfrage nennt keinen konkreten Kontext. Deshalb ist eine kontextabhängige Antwort fachlich korrekt; keine einzelne Stiloption ist universell richtig."
+      "sourceNote": "Die Originalfrage nennt keinen konkreten Kontext. Deshalb ist eine kontextabhängige Antwort fachlich korrekt; keine einzelne Stiloption ist universell richtig.",
+      "sourceOptions": [
+        "Authoritarian",
+        "Democratic",
+        "Laissez-Faire",
+        "Disconnected Coordination"
+      ]
     },
     {
       "id": "original-q2-01",
