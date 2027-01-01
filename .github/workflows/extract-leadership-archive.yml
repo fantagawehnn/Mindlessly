@@ -48,5 +48,6 @@ jobs:
           git add "course-materials/leadership-skills/extracted"
           if ! git diff --cached --quiet; then
             git commit -m "Extract Leadership Skills course archive"
+            git pull --rebase origin main
             git push
           fi
