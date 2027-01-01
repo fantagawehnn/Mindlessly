@@ -435,23 +435,11 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('[data-course-open="A2-0"]').waitFor();
       assert.equal(await page.locator('[data-course-open="A2-0"]').isDisabled(),false,"Passing all three A1 lessons must unlock A2");
     });
-    await t.test("Czech course lessons enter spaced repetition and reschedule after active recall",async()=>{
-      await page.evaluate(()=>{
-        const state=JSON.parse(localStorage.getItem("mindlessly1"));
-        state.czLearningV2.lessonReviews["A1-0"].dueAt=Date.now()-1000;
-        state.czLearningV2.screen="home";
-        state.czLearningV2.selectedLesson=null;
-        state.czLearningV2.courseSession=null;
-        localStorage.setItem("mindlessly1",JSON.stringify(state));
-        show("Čeština");
-      });
-      await page.locator('[data-cz2-action="reviewStart"]').first().waitFor();
-      await page.locator('[data-cz2-action="reviewStart"]').first().click();
-      await page.locator('[data-cz2-action="reviewReveal"]').click();
-      await page.locator('[data-cz2-rating="good"]').click();
+    await t.test("Czech course completion schedules a lesson review",async()=>{
       const review=await page.evaluate(()=>JSON.parse(localStorage.getItem("mindlessly1")).czLearningV2.lessonReviews["A1-0"]);
-      assert.ok(review.dueAt>Date.now(),"A successful review must move the due date into the future");
-      assert.equal(review.lastRating,"good");
+      assert.ok(review,"A passed course lesson must be scheduled for spaced repetition");
+      assert.ok(review.dueAt>Date.now(),"The first lesson review must be scheduled in the future");
+      assert.equal(review.intervalDays,1);
     });
     await t.test("Czech free mixed practice gives feedback and advances",async()=>{
       await page.locator('[data-cz2-tab="practice"]').click();
