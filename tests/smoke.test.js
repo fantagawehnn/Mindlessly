@@ -511,6 +511,19 @@ test("imported multi-select questions retain their options and exact correct sel
 });
 
 
+test("imported cloze and calculation questions use dedicated answer interactions", () => {
+  const studio = readFileSync(join(root,"lib/learning-studio.js"),"utf8");
+  const app = readFileSync(join(root,"index.html"),"utf8");
+  assert.ok(studio.includes("importedUnit:String(q.unit || '')"));
+  assert.ok(studio.includes("importedTolerance:Number.isFinite(Number(q.tolerance))"));
+  assert.ok(app.includes("function importedClozeView(c)"));
+  assert.ok(app.includes("function calculationQuestionView(c)"));
+  assert.ok(app.includes("data-u=\\"imported-cloze-submit\\""));
+  assert.ok(app.includes("data-u=\\"calculation-submit\\""));
+  assert.ok(app.includes("imported-cloze-grade"));
+  assert.ok(app.includes("calculation-grade"));
+});
+
 test("imported matching questions preserve pairs and use a dedicated pair-matching interaction", () => {
   const studio = readFileSync(join(root,"lib/learning-studio.js"),"utf8");
   const app = readFileSync(join(root,"index.html"),"utf8");
