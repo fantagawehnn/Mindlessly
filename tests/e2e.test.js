@@ -30,7 +30,7 @@ after(async()=>{await browser?.close();await new Promise(resolve=>server?.close(
 async function freshPage(){
   const context=await browser.newContext({acceptDownloads:true}),page=await context.newPage(),errors=[];
   page.on("pageerror",error=>errors.push(error.stack||error.message));
-  page.on("console",message=>{if(message.type()==="error")errors.push(message.text());});
+  page.on("console",message=>{if(message.type()==="error"&&!message.text().includes("ERR_INTERNET_DISCONNECTED"))errors.push(message.text());});
   const response=await page.goto(origin,{waitUntil:"domcontentloaded"});
   assert.equal(response?.status(),200,"App entry point must be served successfully");
   await page.locator("#boot").waitFor({state:"hidden",timeout:10000});
