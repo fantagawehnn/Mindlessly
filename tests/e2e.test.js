@@ -662,6 +662,12 @@ test("Mindlessly browser end-to-end",async t=>{
       if(await importedProjectCard.count()) await importedProjectCard.click();
       await page.getByRole("heading",{name:"Import-Testmodul",level:1}).waitFor();
       await page.getByRole("heading",{name:"Deine Lerninhalte"}).waitFor();
+      assert.equal(await page.locator(".ls-project-actions-grid .ls-project-action").count(),3,"Project page should show only three primary learning actions");
+      assert.equal(await page.locator(".ls-game-progress").count(),0,"Project overview should not show XP or gamification blocks");
+      assert.equal(await page.locator(".ls-project-topic").count(),1,"Imported lessons should be grouped under their canonical topic, not section headings");
+      await page.locator(".ls-project-topic summary").click();
+      await page.locator('[data-content-open="0"]').waitFor();
+      await page.getByRole("heading",{name:"Deine Lerninhalte"}).waitFor();
       await page.locator('[data-content-open="0"]').click();
       await page.getByRole("heading",{name:"Einführung",level:1}).waitFor();
       await page.getByRole("heading",{name:"Definition",level:3}).waitFor();
