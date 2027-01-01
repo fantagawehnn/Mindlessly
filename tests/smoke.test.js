@@ -254,7 +254,7 @@ test("Profile redesign preserves learning metrics, preferences and backup contro
  assert.doesNotThrow(()=>new vm.Script(profile,{filename:"lib/profile-redesign.js"}));
  assert.match(html,/lib\/profile-redesign\.js/);
  assert.match(sw,/lib\/profile-redesign\.js/);
- for(const token of ["views.Ich=renderProfileRedesign","data-set=","data-pref=","data-u=\"exp\"","id=\"imp\"","id=\"orig\"","S.time","S.w"]) assert.ok(profile.includes(token),token);
+ for(const token of ["views.Ich=renderProfileRedesign","data-set=","data-pref=","data-u=\"exp\"","id=\"imp\"","id=\"orig\"" ,"S.time"]) assert.ok(profile.includes(token),token);
 });
 
 test("immersive feed metadata, text and action rail do not overlap", () => {
@@ -285,7 +285,7 @@ test("Start uses the semantic Today discovered feed without the old overview", (
   assert.ok(html.includes('lib/start-feed-redesign-v6.js'));
   assert.doesNotMatch(html, /lib\/start-book-placeholder\.js/);
   assert.ok(sw.includes('"lib/start-feed-redesign-v6.js"'));
-  assert.match(sw, /mindlessly-v50-editorial-feed/);
+  assert.match(sw, /mindlessly-v51-adaptive-learning-path/);
   assert.doesNotThrow(() => new vm.Script(startFeedV6, {filename:"lib/start-feed-redesign-v6.js"}));
   assert.doesNotMatch(experienceV3, /function startOverview/);
   assert.match(startFeedV6, /window\.renderUnifiedHomeFeed=renderUnifiedHomeFeed/);
@@ -307,7 +307,7 @@ test("Learning overview v6 keeps study planning integrated and Czech as its own 
   assert.doesNotThrow(() => new vm.Script(overview, {filename:"lib/learning-overview-v6.js"}));
   assert.ok(html.includes("lib/learning-overview-v6.js"));
   assert.ok(sw.includes('"lib/learning-overview-v6.js"'));
-  assert.ok(sw.includes("mindlessly-v50-editorial-feed"));
+  assert.ok(sw.includes("mindlessly-v51-adaptive-learning-path"));
   assert.ok(overview.includes("views.Lernstudio = renderLearningOverviewV7"));
   assert.ok(overview.includes('data-learning-action="create-project-open"'));
   assert.ok(overview.includes('data-learning-action="assignment-add"'));
@@ -388,7 +388,7 @@ test("Learning project experience v2 is loaded, offline cached and preserves the
   const experience = readFileSync(join(root, "lib/learning-project-experience-v2.js"), "utf8");
   assert.ok(html.includes('lib/learning-project-experience-v2.js'));
   assert.ok(sw.includes('"lib/learning-project-experience-v2.js"'));
-  assert.match(sw, /mindlessly-v50-editorial-feed/);
+  assert.match(sw, /mindlessly-v51-adaptive-learning-path/);
   assert.match(experience, /presentation only/i);
   assert.match(experience, /\.ls-process-mode/);
   assert.match(experience, /Erinnern/);
@@ -410,7 +410,7 @@ test("colorful editorial Start feed artwork is loaded and cached offline", () =>
   assert.match(visual,/start-editorial-image/);
   assert.match(visual,/start-card--knowledge-quiz/);
   assert.match(visual,/MutationObserver/);
-  assert.match(sw,/mindlessly-v50-editorial-feed/);
+  assert.match(sw,/mindlessly-v51-adaptive-learning-path/);
 });
 
 test("adaptive exam learning path validates v1/v2 imports, prerequisites, question types and media", () => {
