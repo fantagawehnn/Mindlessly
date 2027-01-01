@@ -12,6 +12,7 @@ const startFeedV6 = readFileSync(join(root, "lib/start-feed-redesign-v6.js"), "u
 const experienceV3 = readFileSync(join(root, "lib/experience-design-v3.js"), "utf8");
 const czechCourse = readFileSync(join(root, "lib/czech-course-mastery-v2.js"), "utf8");
 const czechDialog = readFileSync(join(root, "lib/czech-dialog-trainer-v1.js"), "utf8");
+const mockExamRunner = readFileSync(join(root, "lib/mock-exam-runner-v1.js"), "utf8");
 const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
 
 function mainInlineScript(source) {
@@ -22,6 +23,31 @@ function mainInlineScript(source) {
   assert.notEqual(end, -1, "main inline script must be closed");
   return source.slice(contentStart, end);
 }
+
+test("Leadership mock exams support timed free-text attempts and transparent rubric scoring", () => {
+  assert.doesNotThrow(() => new vm.Script(mockExamRunner, {filename:"lib/mock-exam-runner-v1.js"}));
+  assert.ok(html.includes('lib/mock-exam-runner-v1.js'));
+  assert.ok(sw.includes('"lib/mock-exam-runner-v1.js"'));
+  assert.match(mockExamRunner, /data-me-answer/);
+  assert.match(mockExamRunner, /data-me-submit/);
+  assert.match(mockExamRunner, /data-me-rating/);
+  assert.match(mockExamRunner, /mockExamAttempts/);
+  const sandbox = {window:{},document:{createElement:()=>({}),head:{appendChild(){}},addEventListener(){}}};
+  vm.runInNewContext(mockExamRunner,sandbox);
+  const grading = sandbox.window.MindlesslyMockExam;
+  const sampleQuestion = {points:5,rubric:["Accurate definition (2)","Four elements explained (3)"]};
+  assert.deepEqual(Array.from(grading.weightsFor(sampleQuestion)),[2,3]);
+  const sampleScore = grading.evaluate({questions:[sampleQuestion]},{0:{0:"1",1:"0.5"}});
+  assert.equal(sampleScore.earned,3.5);
+  assert.equal(sampleScore.percent,70);
+  assert.equal(sampleScore.complete,true);
+  const seed = readFileSync(join(root,"lib/leadership-course-seed.js"),"utf8");
+  assert.match(seed,/mockExamAttempts: project && project\.learningSet && project\.learningSet\.mockExamAttempts/);
+  const course = JSON.parse(readFileSync(join(root,"learning-imports/leadership-skills-ws26-27-v2.json"),"utf8"));
+  assert.equal(course.examPrep.exams.length,3);
+  assert.ok(course.examPrep.exams.every(exam=>exam.durationMinutes===90));
+  assert.ok(course.examPrep.exams.every(exam=>exam.questions.every(question=>question.points>0&&question.prompt&&question.answer)));
+});
 
 test("Czech dialogue trainer parses, is reachable from the learning hub and works offline", () => {
   assert.doesNotThrow(() => new vm.Script(czechDialog, {filename:"lib/czech-dialog-trainer-v1.js"}));
@@ -312,7 +338,7 @@ test("Start uses the semantic Today discovered feed without the old overview", (
   assert.ok(html.includes('lib/start-feed-redesign-v6.js'));
   assert.doesNotMatch(html, /lib\/start-book-placeholder\.js/);
   assert.ok(sw.includes('"lib/start-feed-redesign-v6.js"'));
-  assert.match(sw, /mindlessly-v57-adaptive-learning/);
+  assert.match(sw, /mindlessly-v59-mock-exams/);
   assert.doesNotThrow(() => new vm.Script(startFeedV6, {filename:"lib/start-feed-redesign-v6.js"}));
   assert.doesNotMatch(experienceV3, /function startOverview/);
   assert.match(startFeedV6, /window\.renderUnifiedHomeFeed=renderUnifiedHomeFeed/);
@@ -334,7 +360,7 @@ test("Learning overview v6 keeps study planning integrated and Czech as its own 
   assert.doesNotThrow(() => new vm.Script(overview, {filename:"lib/learning-overview-v6.js"}));
   assert.ok(html.includes("lib/learning-overview-v6.js"));
   assert.ok(sw.includes('"lib/learning-overview-v6.js"'));
-  assert.ok(sw.includes("mindlessly-v57-adaptive-learning"));
+  assert.ok(sw.includes("mindlessly-v59-mock-exams"));
   assert.ok(overview.includes("views.Lernstudio = renderLearningOverviewV7"));
   assert.ok(overview.includes('data-learning-action="create-project-open"'));
   assert.ok(overview.includes('data-learning-action="assignment-add"'));
@@ -417,7 +443,7 @@ test("Learning project experience v2 is loaded, offline cached and preserves the
   const experience = readFileSync(join(root, "lib/learning-project-experience-v2.js"), "utf8");
   assert.ok(html.includes('lib/learning-project-experience-v2.js'));
   assert.ok(sw.includes('"lib/learning-project-experience-v2.js"'));
-  assert.match(sw, /mindlessly-v57-adaptive-learning/);
+  assert.match(sw, /mindlessly-v59-mock-exams/);
   assert.match(experience, /presentation only/i);
   assert.match(experience, /\.ls-process-mode/);
   assert.match(experience, /Erinnern/);
@@ -439,7 +465,7 @@ test("colorful editorial Start feed artwork is loaded and cached offline", () =>
   assert.match(visual,/start-editorial-image/);
   assert.match(visual,/start-card--knowledge-quiz/);
   assert.match(visual,/MutationObserver/);
-  assert.match(sw,/mindlessly-v57-adaptive-learning/);
+  assert.match(sw,/mindlessly-v59-mock-exams/);
 });
 
 test("adaptive exam learning path validates v1/v2 imports, prerequisites, question types and media", () => {
@@ -551,15 +577,29 @@ test("Leadership Skills course includes complete topic summaries and every origi
   }
   assert.ok(course.questions.filter(question => question.id.startsWith("original-")).every(question => question.sourceId && question.sourceRef && question.sourceQuote));
   assert.deepEqual(course.questions.find(question => question.id === "original-q1-12").sourceOptions, ["Task Behaviors","Process Behaviors","Skill Acquisition","Trait Awareness"]);
-  assert.equal(course.metadata.courseRevision, 4);
+  assert.equal(course.metadata.courseRevision, 5);
+  assert.equal(course.metadata.language, "en");
+  assert.equal(course.metadata.title, "leadershipskills");
+  assert.equal(course.examPrep.cases.length, 11);
+  assert.equal(course.examPrep.comparisons.length, 6);
+  assert.equal(course.examPrep.openQuestions.length, 15);
+  assert.equal(course.examPrep.exams.length, 3);
+  assert.ok(course.examPrep.exams.every(exam => exam.durationMinutes === 90 && exam.totalPoints === 100 && exam.questions.length === 9));
   assert.match(seed, /const matchingProjects = store\.projects\.filter\(hasLegacyCourse\)/);
-  assert.match(seed, /store\.cards = store\.cards\.filter\(card => !replacedProjectIds\.has\(String\(card\.p\)\)\)/);
-  assert.match(seed, /delete store\.st\[card\.id\]/);
+  assert.match(seed, /Keep the original card ID and SRS state/);
+  assert.doesNotMatch(seed, /removedCards\.forEach/);
+  assert.match(seed, /examPrep: raw\.examPrep \|\| null/);
   assert.match(seed, /const learningPath = window\.MindlesslyLearningPath\.buildPlan\(set\)/);
   assert.doesNotMatch(seed, /mergeLearningPath/);
   assert.doesNotThrow(() => new vm.Script(seed, {filename:"leadership-course-seed.js"}));
   assert.ok(html.includes('lib/leadership-course-seed.js'));
   assert.ok(sw.includes('"learning-imports/leadership-skills-ws26-27-v2.json"'));
+  const studio = readFileSync(join(root, "lib/learning-studio.js"), "utf8");
+  assert.match(studio, /examPrep: parsed\.examPrep \|\| null/);
+  assert.match(studio, /Full mock exams/);
+  assert.match(studio, /Case studies/);
+  assert.match(studio, /Comparison sheets/);
+  assert.match(studio, /Open-answer practice/);
 });
 
 
