@@ -563,6 +563,21 @@ test("Leadership Skills course includes complete topic summaries and every origi
 });
 
 
+test("imported cloze and calculation questions use dedicated answer interactions", () => {
+  const czech = readFileSync(join(root,"lib/czech-course-mastery-v2.js"),"utf8");
+  assert.ok(czech.includes("].filter(Array.isArray).map(a=>"));
+  const studio = readFileSync(join(root,"lib/learning-studio.js"),"utf8");
+  const app = readFileSync(join(root,"index.html"),"utf8");
+  assert.ok(studio.includes("importedUnit:String(q.unit || '')"));
+  assert.ok(studio.includes("importedTolerance:Number.isFinite(Number(q.tolerance))"));
+  assert.ok(app.includes("function importedClozeView(c)"));
+  assert.ok(app.includes("function calculationQuestionView(c)"));
+  assert.ok(app.includes("btn('imported-cloze-submit'"));
+  assert.ok(app.includes("btn('calculation-submit'"));
+  assert.ok(app.includes("imported-cloze-grade"));
+  assert.ok(app.includes("calculation-grade"));
+});
+
 test("imported matching questions preserve pairs and use a dedicated pair-matching interaction", () => {
   const studio = readFileSync(join(root,"lib/learning-studio.js"),"utf8");
   const app = readFileSync(join(root,"index.html"),"utf8");
