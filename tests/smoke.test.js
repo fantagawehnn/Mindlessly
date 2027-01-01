@@ -466,3 +466,21 @@ test("Study import integrates a generated path while preserving existing project
   assert.match(learning,/set\.lessons \|\| set\.content/);
   assert.match(learning,/set\.media/);
 });
+
+
+test("exam-date study schedule derives a daily target only from supplied course estimates", () => {
+  const source = readFileSync(join(root,"lib/learning-path-engine-v1.js"),"utf8");
+  const sandbox = {window:{}};
+  vm.runInNewContext(source,sandbox);
+  const engine=sandbox.window.MindlesslyLearningPath;
+  const set={metadata:{examDate:"2027-01-11",estimatedStudyMinutes:600}};
+  const schedule=engine.buildExamSchedule(set,Date.parse("2027-01-01T00:00:00Z"));
+  assert.equal(schedule.examDate,"2027-01-11");
+  assert.equal(schedule.daysUntilExam,11);
+  assert.equal(schedule.dailyMinutes,55);
+  assert.equal(engine.buildExamSchedule({metadata:{examDate:"2027-01-11"}},Date.parse("2027-01-01T00:00:00Z")).dailyMinutes,null);
+  assert.equal(engine.buildExamSchedule({metadata:{}},Date.parse("2027-01-01T00:00:00Z")),null);
+  const project={id:"p",learningSet:{metadata:{examDate:"2027-01-05"},topics:[{id:"a",title:"Grundlagen",prerequisites:[]}],questions:[{id:"q",topicId:"a"}],lessons:[{id:"l",topicId:"a"}],learningPath:{topicOrder:["a"],progress:{},assessments:[]}}};
+  const actions=engine.getNextActions(project,{cards:[],stats:{}},Date.parse("2027-01-01T00:00:00Z"));
+  assert.equal(actions[0].examUrgency,"high");
+});
