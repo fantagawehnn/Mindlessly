@@ -1070,34 +1070,34 @@
       "id": "c-t10",
       "title": "Emotional Intelligence",
       "topicId": "t10",
-      "orientation": "Kognitive und fachliche Fähigkeiten allein genügen nicht.",
+      "orientation": "Cognitive and technical skills alone are not enough.",
       "sections": [
         {
           "heading": "Definition",
-          "body": "Fähigkeit, eigene und fremde Emotionen zu erkennen, zu unterscheiden und zu benennen, emotionale Information für Denken und Handeln zu nutzen und Emotionen zu steuern, um sich anzupassen oder Ziele zu erreichen."
+          "body": "The ability to recognize, distinguish and label one's own and other people's emotions; use emotional information in thinking and action; and regulate emotions to adapt or achieve goals."
         },
         {
-          "heading": "Bedeutung",
-          "body": "Goleman: IQ und Fachwissen sind Schwellenfähigkeiten, EI unterscheidet Spitzenführungskräfte. In seiner Analyse war EI auf allen Ebenen doppelt so wichtig wie die anderen Bestandteile; auf höchsten Ebenen wächst ihre Bedeutung."
+          "heading": "Importance",
+          "body": "Goleman: IQ and technical expertise are threshold competencies; EI distinguishes outstanding leaders. In his analysis, EI was twice as important as the other components at every level; its importance increases at the highest levels."
         },
         {
-          "heading": "Fünf Komponenten",
-          "body": "Self-Awareness: eigene Emotionen, Stärken, Schwächen, Werte und Wirkung verstehen.\nSelf-Regulation: störende Impulse steuern, erst denken, dann handeln.\nMotivation: Leistung um ihrer selbst willen, über Geld und Status hinaus.\nEmpathy: die emotionale Lage anderer verstehen und berücksichtigen.\nSocial Skill: Beziehungen steuern, Netzwerke, gemeinsame Basis; Menschen in eine Richtung bewegen.\nDie ersten drei sind Selbstmanagement, die letzten zwei Umgang mit anderen."
+          "heading": "Five Components",
+          "body": "Self-Awareness: understanding one's own emotions, strengths, weaknesses, values and impact.\nSelf-Regulation: controlling disruptive impulses; thinking before acting.\nMotivation: striving for achievement for its own sake, beyond money and status.\nEmpathy: understanding and considering other people's emotional states.\nSocial Skill: managing relationships and networks, finding common ground and moving people in a shared direction.\nThe first three relate to self-management; the last two relate to dealing with others."
         },
         {
-          "heading": "Lernbarkeit",
-          "body": "Teils angeboren, entwickelbar durch Ausdauer, Übung und Feedback; nimmt mit dem Alter zu. Wirksames Training braucht Motivation, lange Praxis und Rückmeldung."
+          "heading": "Can It Be Learned?",
+          "body": "Partly innate, but developable through persistence, practice and feedback; it increases with age. Effective training requires motivation, long-term practice and feedback."
         }
       ],
       "keyPoints": [
         "SA – SR – M – E – SS",
-        "EI ist angeboren UND entwickelbar"
+        "EI is both innate AND developable."
       ],
       "examples": [
-        "Ein Manager, der weiß, dass Zeitdruck ihn reizbar macht, plant früh."
+        "A manager who knows that time pressure makes them irritable plans ahead."
       ],
       "misconceptions": [
-        "Empathie heißt nicht, allen zu gefallen."
+        "Empathy does not mean trying to please everyone."
       ],
       "objectiveIds": [
         "lo-t10-1",
@@ -1106,20 +1106,20 @@
       "sourceRefs": [
         "src-ei"
       ],
-      "summary": "Emotional Intelligence beschreibt, eigene und fremde Emotionen zu erkennen und für Denken, Verhalten und Anpassung zu nutzen. Goleman unterscheidet fünf Komponenten, die durch Übung und Feedback gestärkt werden können.",
+      "summary": "Emotional Intelligence describes the ability to recognize one's own and others' emotions and use them in thinking, behavior and adaptation. Goleman distinguishes five components that can be strengthened through practice and feedback.",
       "takeaways": [
-        "Die fünf EI-Komponenten sind Self-Awareness, Self-Regulation, Motivation, Empathy und Social Skills.",
-        "Self-Awareness, Self-Regulation und Motivation betreffen Selbstmanagement; Empathy und Social Skills den Umgang mit anderen.",
-        "EI ist entwickelbar, braucht aber Übung, Ausdauer und Feedback."
+        "The five EI components are Self-Awareness, Self-Regulation, Motivation, Empathy and Social Skills.",
+        "Self-Awareness, Self-Regulation and Motivation concern self-management; Empathy and Social Skills concern interactions with others.",
+        "EI can be developed, but it requires practice, persistence and feedback."
       ],
       "learningObjectives": [
         {
           "id": "lo-t10-1",
-          "text": "EI definieren und ihre Bedeutung für Leadership begründen"
+          "text": "Define EI and explain its importance for leadership"
         },
         {
           "id": "lo-t10-2",
-          "text": "Die fünf Komponenten unterscheiden und in Beispielen erkennen"
+          "text": "Distinguish the five components and identify them in examples"
         }
       ]
     },
@@ -1127,25 +1127,30 @@
       "id": "c-t11",
       "title": "Adaptive Leadership",
       "topicId": "t11",
-      "orientation": "Führung in Umfeldern, die ständig Anpassung verlangen. Achtung: Dazu liegt nur das Quiz vor.",
+      "orientation": "Adaptive Leadership combines forward-looking adaptation with collective mobilization. In addition to the exam-relevant 4 A's, the lecture presents five implementation principles.",
       "sections": [
         {
           "heading": "Definition",
-          "body": "Ein Führungsansatz, bei dem eine Gruppe mobilisiert wird, sich in herausfordernden Umfeldern anzupassen und zu gedeihen (adapt and thrive)."
+          "body": "A leadership approach in which a group is mobilized to adapt and thrive in challenging environments."
         },
         {
-          "heading": "4 A's",
-          "body": "Anticipation: künftige Bedürfnisse, Trends und Optionen erkennen.\nArticulation: diese an Team und Stakeholder kommunizieren, um Verständnis und Unterstützung zu schaffen.\nAdaptation: kontinuierlich lernen und Reaktionen anpassen.\nAccountability: maximale Transparenz bei Entscheidungen, Offenheit für Kritik und Feedback."
+          "heading": "The 4 A's",
+          "body": "Anticipation: identify future needs, trends and options.\nArticulation: communicate these to the team and stakeholders to build understanding and support.\nAdaptation: learn continuously and adjust responses.\nAccountability: maximum transparency in decisions and openness to criticism and feedback."
+        },
+        {
+          "heading": "Five Implementation Principles (Supplementary Material)",
+          "body": "1. Evidence-based learning and adaptation: continuously evaluate measures based on outcomes. Set clear success criteria, collect relevant operational data continuously and determine which changes in data or trends should trigger adaptation. Include different professional perspectives.\n2. Stress-test underlying theories, assumptions, and beliefs: systematically question assumptions and hypotheses and test them against possible future scenarios rather than using them as unquestioned foundations for decisions.\n3. Streamline deliberative decision making: keep decision-making processes open, dynamic and capable of action. Explain assumptions, the information base and reasons for decisions; avoid silo thinking and paralyzing risk aversion.\n4. Strengthen transparency, inclusion, and accountability: make decisions and the information available at the time traceable, involve relevant stakeholders including affected groups, acknowledge mistakes openly and use after-action reviews to support learning and trust.\n5. Mobilize collective action: promote cross-sector and cross-level collaboration, partnerships and dialogue. Identify shared goals and opportunities for action across organizational silos and enable joint action.\nThe HBR authors derive these principles from the response to the Covid-19 crisis; they are also intended to support longer-term recovery and resilience. The Study Guide explicitly lists the concept and the 4 A's as exam scope; the five principles are marked as supplementary material."
         }
       ],
       "keyPoints": [
-        "Anticipation → Articulation → Adaptation → Accountability"
+        "Anticipation → Articulation → Adaptation → Accountability",
+        "Supplementary material: learn from evidence, test assumptions, focus decision-making, strengthen transparency/inclusion/accountability and mobilize collective action."
       ],
       "examples": [
-        "Ein Sportevent-Team erkennt ein Hitzerisiko, erklärt es den Partnern, passt den Zeitplan an und legt die Gründe offen."
+        "An event team identifies a heat risk, explains it to partners, adjusts the schedule and makes the reasons transparent."
       ],
       "misconceptions": [
-        "Adaptive Leadership ist nicht mit SLII gleichzusetzen: SLII passt den Stil an den Entwicklungsstand an, Adaptive mobilisiert zur Anpassung an Herausforderungen."
+        "Adaptive Leadership is not the same as SLII: SLII adapts the style to followers' development level, while Adaptive Leadership mobilizes people to adapt to challenges."
       ],
       "objectiveIds": [
         "lo-t11-1",
@@ -1154,50 +1159,51 @@
       "sourceRefs": [
         "src-q3"
       ],
-      "summary": "Adaptive Leadership mobilisiert Gruppen, sich in herausfordernden Umfeldern anzupassen und zu gedeihen. Die vier A’s bilden einen Kreislauf aus Zukunftserkennung, Kommunikation, Anpassung und Verantwortlichkeit.",
+      "summary": "Adaptive Leadership mobilizes groups to adapt and thrive in challenging environments. The four A's form a cycle of anticipating the future, communicating, adapting and taking accountability.",
       "takeaways": [
-        "Anticipation erkennt zukünftige Bedürfnisse, Trends und Optionen.",
-        "Articulation kommuniziert sie; Adaptation verändert Reaktionen durch Lernen.",
-        "Accountability bedeutet Transparenz und Offenheit für Herausforderungen und Feedback."
+        "Anticipation identifies future needs, trends and options.",
+        "Articulation communicates them; Adaptation changes responses through learning.",
+        "Accountability means transparency and openness to challenges and feedback.",
+        "The five implementation principles supplement the 4 A's; the Study Guide does not list them separately as exam content."
       ],
       "learningObjectives": [
         {
           "id": "lo-t11-1",
-          "text": "Adaptive Leadership definieren"
+          "text": "Define Adaptive Leadership"
         },
         {
           "id": "lo-t11-2",
-          "text": "Die 4 A's erklären und anwenden"
+          "text": "Explain and apply the 4 A's"
         }
       ]
     },
     {
       "id": "c-t12",
-      "title": "Leadership Workshop: 2-Wege-Kommunikation",
+      "title": "Leadership Workshop: Two-Way Communication",
       "topicId": "t12",
-      "orientation": "Der Workshop zeigt erlebbar, wie Kommunikation Leistung und Emotionen beeinflusst.",
+      "orientation": "The workshop demonstrates how communication affects performance and emotions.",
       "sections": [
         {
-          "heading": "Zweck",
-          "body": "Wir beeinflussen durch Kommunikation. Was, wie und warum kommuniziert wird, macht einen Unterschied."
+          "heading": "Purpose",
+          "body": "We influence others through communication. What is communicated, how and why makes a difference."
         },
         {
-          "heading": "Übung",
-          "body": "Drei Rollen (Leader, Follower, Observer), Follower mit verbundenen Augen an einer Schnur durch einen Hindernisparcours, Zeit und Emotionen werden erfasst. Runde 1: fast keine Kommunikation (nur „Trust me“, „Just come with me“, „Hurry up“, „Please be quiet, I need to think“). Rollentausch. Runde 2: Leader dürfen frei kommunizieren und Fragen beantworten."
+          "heading": "Exercise",
+          "body": "Three roles (Leader, Follower, Observer); the Follower is blindfolded and guided along a rope through an obstacle course; time and emotions are recorded. Round 1: almost no communication (only “Trust me”, “Just come with me”, “Hurry up”, “Please be quiet, I need to think”). Roles are switched. Round 2: Leaders may communicate freely and answer questions."
         },
         {
           "heading": "Takeaways",
-          "body": "1. Alles, was ein Leader tut, wirkt auf die Leistung.\n2. Erfolgreiche Führung beinhaltet immer Zweiwegkommunikation.\n3. Führung ist nie „one size fits all“."
+          "body": "1. Everything a leader does affects performance.\n2. Successful leadership always involves two-way communication.\n3. Leadership is never “one size fits all”."
         }
       ],
       "keyPoints": [
-        "Two-way communication ist Kern erfolgreicher Führung"
+        "Two-way communication is central to successful leadership."
       ],
       "examples": [
-        "Runde 1 ähnelt Einweg-Führung; Runde 2 zeigt Zweiwegkommunikation."
+        "Round 1 resembles one-way leadership; Round 2 demonstrates two-way communication."
       ],
       "misconceptions": [
-        "Die Folien nennen keine Messergebnisse der Runden. Eigene Beobachtungen selbst ergänzen."
+        "The slides do not provide measured results from the rounds. Add your own observations separately."
       ],
       "objectiveIds": [
         "lo-t12-1",
@@ -1206,50 +1212,50 @@
       "sourceRefs": [
         "src-work"
       ],
-      "summary": "Der Workshop machte den Einfluss von Kommunikation auf Leistung und Emotionen praktisch erfahrbar. Der Vergleich zweier Hindernisparcours-Runden zeigte, warum erfolgreiche Führung Zweiwegkommunikation und situationsgerechtes Verhalten benötigt.",
+      "summary": "The workshop made the influence of communication on performance and emotions tangible. Comparing two obstacle-course rounds showed why successful leadership requires two-way communication and situation-appropriate behavior.",
       "takeaways": [
-        "Kommunikation ist ein zentrales Mittel, mit dem Leader Einfluss nehmen.",
-        "Die Übung verglich minimale Kommunikation mit einer zweiten Runde mit freierer Kommunikation.",
-        "Die Workshop-Takeaways: Handlungen wirken auf Leistung, erfolgreiche Führung nutzt Zweiwegkommunikation und ist nie one-size-fits-all."
+        "Communication is a central tool leaders use to exert influence.",
+        "The exercise compared minimal communication with a second round allowing freer communication.",
+        "Workshop takeaways: actions affect performance, successful leadership uses two-way communication, and leadership is never one-size-fits-all."
       ],
       "learningObjectives": [
         {
           "id": "lo-t12-1",
-          "text": "Ablauf und Zweck der Workshop-Übung beschreiben"
+          "text": "Describe the workshop exercise and its purpose"
         },
         {
           "id": "lo-t12-2",
-          "text": "Die Key Takeaways erklären und mit Theorie verknüpfen"
+          "text": "Explain the key takeaways and connect them to theory"
         }
       ]
     },
     {
       "id": "c-t13",
-      "title": "Vergleich & Anwendung aller Ansätze",
+      "title": "Comparing & Applying All Leadership Approaches",
       "topicId": "t13",
-      "orientation": "In der Prüfung musst du Ansätze am Beispiel erkennen, begründen und vergleichen.",
+      "orientation": "In the exam, you must identify, justify and compare approaches using examples.",
       "sections": [
         {
-          "heading": "Erkennungsfragen",
-          "body": "Geht es um angeborene Eigenschaften? Trait. Um erlernbare Kompetenzen? Skills. Um beobachtbares Verhalten? Behavioral. Um Anpassung an Follower und Aufgabe? Situational. Um Werte, Selbstkenntnis, Transparenz? Authentic. Um das Wachstum der Follower zuerst? Servant."
+          "heading": "Recognition Questions",
+          "body": "Is it about innate characteristics? Trait. Learnable competencies? Skills. Observable behavior? Behavioral. Adapting to followers and the task? Situational. Values, self-awareness and transparency? Authentic. Prioritizing followers' growth? Servant."
         },
         {
-          "heading": "Antwortschema",
-          "body": "1. Ansatz nennen. 2. Kernidee in einem Satz. 3. Zwei Belege aus dem Fall mit dem Konzept verbinden. 4. Kurz gegen den nächstliegenden Ansatz abgrenzen."
+          "heading": "Answer Structure",
+          "body": "1. Name the approach. 2. Explain its core idea in one sentence. 3. Connect two pieces of case evidence to the concept. 4. Briefly distinguish it from the closest related approach."
         },
         {
-          "heading": "Zentrale Vergleiche",
-          "body": "Trait vs. Skills: beide leaderzentriert; fix/angeboren vs. lernbar.\nBehavioral vs. Situational: beide nutzen aufgaben- und beziehungsbezogenes Verhalten; Behavioral beschreibt, SLII schreibt je nach Entwicklungsstufe einen Stil vor.\nAuthentic vs. Servant: beide mit moralischer Dimension; Authentic betont Echtheit des Leaders, Servant den Vorrang der Follower."
+          "heading": "Key Comparisons",
+          "body": "Trait vs. Skills: both are leader-centred; fixed/innate vs. learnable.\nBehavioral vs. Situational: both use task- and relationship-related behavior; Behavioral describes behavior, while SLII prescribes a style based on development level.\nAuthentic vs. Servant: both have a moral dimension; Authentic emphasizes the leader's genuineness, Servant prioritizes followers."
         }
       ],
       "keyPoints": [
-        "Immer begründen, nicht nur benennen"
+        "Always justify your answer; do not merely name the approach."
       ],
       "examples": [
-        "King of the Hill: Coach Denny Hill lässt sich aus Trait-, Skills-, Behavioral- und relationaler Sicht analysieren."
+        "King of the Hill: Coach Denny Hill can be analyzed from Trait, Skills, Behavioral and relational perspectives."
       ],
       "misconceptions": [
-        "Ein Fall kann mehrere Ansätze zeigen. Wähle den mit den stärksten Belegen."
+        "A case can illustrate several approaches. Choose the one supported by the strongest evidence."
       ],
       "objectiveIds": [
         "lo-t13-1",
@@ -1258,21 +1264,21 @@
       "sourceRefs": [
         "src-guide"
       ],
-      "summary": "Bei Fallfragen muss der passende Ansatz anhand konkreter Hinweise erkannt und begründet werden. Eine gute Antwort nennt den Ansatz, erklärt seine Kernidee, belegt sie am Fall und grenzt ihn von einem ähnlichen Ansatz ab.",
+      "summary": "In case-based questions, the appropriate approach must be identified and justified using specific clues. A strong answer names the approach, explains its core idea, supports it with case evidence and distinguishes it from a similar approach.",
       "takeaways": [
-        "Trait: Wer ist der Leader? Skills: Was kann der Leader? Behavioral: Was tut der Leader?",
-        "Situational: Was brauchen diese Follower bei dieser Aufgabe? Authentic: Handelt der Leader wertebasiert und transparent?",
-        "Servant: Wie werden Bedürfnisse und Wachstum der Follower priorisiert?",
-        "Antwortschema: Ansatz nennen, Kernidee erklären, zwei Fallbelege nutzen und einen ähnlichen Ansatz abgrenzen."
+        "Trait: Who is the leader? Skills: What can the leader do? Behavioral: What does the leader do?",
+        "Situational: What do these followers need for this task? Authentic: Does the leader act in a values-based and transparent way?",
+        "Servant: How are followers' needs and growth prioritized?",
+        "Answer structure: name the approach, explain the core idea, use two pieces of case evidence and distinguish a similar approach."
       ],
       "learningObjectives": [
         {
           "id": "lo-t13-1",
-          "text": "Einen Ansatz in einem Fallbeispiel identifizieren und begründen"
+          "text": "Identify and justify an approach in a case study"
         },
         {
           "id": "lo-t13-2",
-          "text": "Gemeinsamkeiten und Unterschiede zwischen Ansätzen erklären"
+          "text": "Explain similarities and differences between leadership approaches"
         }
       ]
     }
@@ -9821,34 +9827,34 @@
       "id": "c-t10",
       "title": "Emotional Intelligence",
       "topicId": "t10",
-      "orientation": "Kognitive und fachliche Fähigkeiten allein genügen nicht.",
+      "orientation": "Cognitive and technical skills alone are not enough.",
       "sections": [
         {
           "heading": "Definition",
-          "body": "Fähigkeit, eigene und fremde Emotionen zu erkennen, zu unterscheiden und zu benennen, emotionale Information für Denken und Handeln zu nutzen und Emotionen zu steuern, um sich anzupassen oder Ziele zu erreichen."
+          "body": "The ability to recognize, distinguish and label one's own and other people's emotions; use emotional information in thinking and action; and regulate emotions to adapt or achieve goals."
         },
         {
-          "heading": "Bedeutung",
-          "body": "Goleman: IQ und Fachwissen sind Schwellenfähigkeiten, EI unterscheidet Spitzenführungskräfte. In seiner Analyse war EI auf allen Ebenen doppelt so wichtig wie die anderen Bestandteile; auf höchsten Ebenen wächst ihre Bedeutung."
+          "heading": "Importance",
+          "body": "Goleman: IQ and technical expertise are threshold competencies; EI distinguishes outstanding leaders. In his analysis, EI was twice as important as the other components at every level; its importance increases at the highest levels."
         },
         {
-          "heading": "Fünf Komponenten",
-          "body": "Self-Awareness: eigene Emotionen, Stärken, Schwächen, Werte und Wirkung verstehen.\nSelf-Regulation: störende Impulse steuern, erst denken, dann handeln.\nMotivation: Leistung um ihrer selbst willen, über Geld und Status hinaus.\nEmpathy: die emotionale Lage anderer verstehen und berücksichtigen.\nSocial Skill: Beziehungen steuern, Netzwerke, gemeinsame Basis; Menschen in eine Richtung bewegen.\nDie ersten drei sind Selbstmanagement, die letzten zwei Umgang mit anderen."
+          "heading": "Five Components",
+          "body": "Self-Awareness: understanding one's own emotions, strengths, weaknesses, values and impact.\nSelf-Regulation: controlling disruptive impulses; thinking before acting.\nMotivation: striving for achievement for its own sake, beyond money and status.\nEmpathy: understanding and considering other people's emotional states.\nSocial Skill: managing relationships and networks, finding common ground and moving people in a shared direction.\nThe first three relate to self-management; the last two relate to dealing with others."
         },
         {
-          "heading": "Lernbarkeit",
-          "body": "Teils angeboren, entwickelbar durch Ausdauer, Übung und Feedback; nimmt mit dem Alter zu. Wirksames Training braucht Motivation, lange Praxis und Rückmeldung."
+          "heading": "Can It Be Learned?",
+          "body": "Partly innate, but developable through persistence, practice and feedback; it increases with age. Effective training requires motivation, long-term practice and feedback."
         }
       ],
       "keyPoints": [
         "SA – SR – M – E – SS",
-        "EI ist angeboren UND entwickelbar"
+        "EI is both innate AND developable."
       ],
       "examples": [
-        "Ein Manager, der weiß, dass Zeitdruck ihn reizbar macht, plant früh."
+        "A manager who knows that time pressure makes them irritable plans ahead."
       ],
       "misconceptions": [
-        "Empathie heißt nicht, allen zu gefallen."
+        "Empathy does not mean trying to please everyone."
       ],
       "objectiveIds": [
         "lo-t10-1",
@@ -9858,20 +9864,20 @@
         "src-ei",
         "src-q5"
       ],
-      "summary": "Emotional Intelligence beschreibt, eigene und fremde Emotionen zu erkennen und für Denken, Verhalten und Anpassung zu nutzen. Goleman unterscheidet fünf Komponenten, die durch Übung und Feedback gestärkt werden können.",
+      "summary": "Emotional Intelligence describes the ability to recognize one's own and others' emotions and use them in thinking, behavior and adaptation. Goleman distinguishes five components that can be strengthened through practice and feedback.",
       "takeaways": [
-        "Die fünf EI-Komponenten sind Self-Awareness, Self-Regulation, Motivation, Empathy und Social Skills.",
-        "Self-Awareness, Self-Regulation und Motivation betreffen Selbstmanagement; Empathy und Social Skills den Umgang mit anderen.",
-        "EI ist entwickelbar, braucht aber Übung, Ausdauer und Feedback."
+        "The five EI components are Self-Awareness, Self-Regulation, Motivation, Empathy and Social Skills.",
+        "Self-Awareness, Self-Regulation and Motivation concern self-management; Empathy and Social Skills concern interactions with others.",
+        "EI can be developed, but it requires practice, persistence and feedback."
       ],
       "learningObjectives": [
         {
           "id": "lo-t10-1",
-          "text": "EI definieren und ihre Bedeutung für Leadership begründen"
+          "text": "Define EI and explain its importance for leadership"
         },
         {
           "id": "lo-t10-2",
-          "text": "Die fünf Komponenten unterscheiden und in Beispielen erkennen"
+          "text": "Distinguish the five components and identify them in examples"
         }
       ]
     },
@@ -9879,30 +9885,30 @@
       "id": "c-t11",
       "title": "Adaptive Leadership",
       "topicId": "t11",
-      "orientation": "Adaptive Leadership verbindet vorausschauende Anpassung mit kollektiver Mobilisierung. Neben den prüfungsrelevanten 4 A’s stellt die Vorlesung fünf Prinzipien zur Umsetzung vor.",
+      "orientation": "Adaptive Leadership combines forward-looking adaptation with collective mobilization. In addition to the exam-relevant 4 A's, the lecture presents five implementation principles.",
       "sections": [
         {
           "heading": "Definition",
-          "body": "Ein Führungsansatz, bei dem eine Gruppe mobilisiert wird, sich in herausfordernden Umfeldern anzupassen und zu gedeihen (adapt and thrive)."
+          "body": "A leadership approach in which a group is mobilized to adapt and thrive in challenging environments."
         },
         {
-          "heading": "4 A's",
-          "body": "Anticipation: künftige Bedürfnisse, Trends und Optionen erkennen.\nArticulation: diese an Team und Stakeholder kommunizieren, um Verständnis und Unterstützung zu schaffen.\nAdaptation: kontinuierlich lernen und Reaktionen anpassen.\nAccountability: maximale Transparenz bei Entscheidungen, Offenheit für Kritik und Feedback."
+          "heading": "The 4 A's",
+          "body": "Anticipation: identify future needs, trends and options.\nArticulation: communicate these to the team and stakeholders to build understanding and support.\nAdaptation: learn continuously and adjust responses.\nAccountability: maximum transparency in decisions and openness to criticism and feedback."
         },
         {
-          "heading": "Fünf Prinzipien zur Umsetzung (ergänzende Vertiefung)",
-          "body": "1. Evidence-based learning and adaptation: Maßnahmen laufend anhand von Ergebnissen prüfen. Dafür klare Erfolgskriterien festlegen, relevante operative Daten kontinuierlich sammeln und bestimmen, welche Veränderungen in Daten oder Trends eine Anpassung auslösen. Unterschiedliche Fachperspektiven einbeziehen.\\n2. Stress-test underlying theories, assumptions, and beliefs: Annahmen und Hypothesen systematisch hinterfragen und mit möglichen Zukunftsszenarien testen, statt sie ungeprüft zur Grundlage von Entscheidungen zu machen.\\n3. Streamline deliberative decision making: Entscheidungsprozesse offen, dynamisch und handlungsfähig halten. Annahmen, Informationsgrundlage und Entscheidungsgründe erklären; Silodenken und lähmende Risikoaversion vermeiden.\\n4. Strengthen transparency, inclusion, and accountability: Entscheidungen und ihre damalige Informationsgrundlage nachvollziehbar machen, relevante Stakeholder einschließlich betroffener Gruppen beteiligen, Fehler offen anerkennen und After-Action-Reviews für Lernen und Vertrauen nutzen.\\n5. Mobilize collective action: sektor- und ebenenübergreifende Zusammenarbeit, Partnerschaften und Dialog fördern. Gemeinsame Ziele und Handlungsmöglichkeiten über organisatorische Silos hinweg identifizieren und gemeinsames Handeln ermöglichen.\\nDie HBR-Autor:innen leiten diese Prinzipien aus der Covid-19-Krisenbewältigung ab; sie sollen auch längerfristige Erholung und Resilienz unterstützen. Der Study Guide nennt ausdrücklich Konzept und 4 A’s als Prüfungsumfang; die fünf Prinzipien sind als ergänzende Vertiefung gekennzeichnet."
+          "heading": "Five Implementation Principles (Supplementary Material)",
+          "body": "1. Evidence-based learning and adaptation: continuously evaluate measures based on outcomes. Set clear success criteria, collect relevant operational data continuously and determine which changes in data or trends should trigger adaptation. Include different professional perspectives.\n2. Stress-test underlying theories, assumptions, and beliefs: systematically question assumptions and hypotheses and test them against possible future scenarios rather than using them as unquestioned foundations for decisions.\n3. Streamline deliberative decision making: keep decision-making processes open, dynamic and capable of action. Explain assumptions, the information base and reasons for decisions; avoid silo thinking and paralyzing risk aversion.\n4. Strengthen transparency, inclusion, and accountability: make decisions and the information available at the time traceable, involve relevant stakeholders including affected groups, acknowledge mistakes openly and use after-action reviews to support learning and trust.\n5. Mobilize collective action: promote cross-sector and cross-level collaboration, partnerships and dialogue. Identify shared goals and opportunities for action across organizational silos and enable joint action.\nThe HBR authors derive these principles from the response to the Covid-19 crisis; they are also intended to support longer-term recovery and resilience. The Study Guide explicitly lists the concept and the 4 A's as exam scope; the five principles are marked as supplementary material."
         }
       ],
       "keyPoints": [
         "Anticipation → Articulation → Adaptation → Accountability",
-        "Zusatzvertiefung: evidenzbasiert lernen, Annahmen prüfen, Entscheidungsprozesse fokussieren, Transparenz/Inklusion/Verantwortung stärken und kollektives Handeln mobilisieren."
+        "Supplementary material: learn from evidence, test assumptions, focus decision-making, strengthen transparency/inclusion/accountability and mobilize collective action."
       ],
       "examples": [
-        "Ein Sportevent-Team erkennt ein Hitzerisiko, erklärt es den Partnern, passt den Zeitplan an und legt die Gründe offen."
+        "An event team identifies a heat risk, explains it to partners, adjusts the schedule and makes the reasons transparent."
       ],
       "misconceptions": [
-        "Adaptive Leadership ist nicht mit SLII gleichzusetzen: SLII passt den Stil an den Entwicklungsstand an, Adaptive mobilisiert zur Anpassung an Herausforderungen."
+        "Adaptive Leadership is not the same as SLII: SLII adapts the style to followers' development level, while Adaptive Leadership mobilizes people to adapt to challenges."
       ],
       "objectiveIds": [
         "lo-t11-1",
@@ -9912,51 +9918,51 @@
         "src-q3",
         "src-adapt-principles"
       ],
-      "summary": "Adaptive Leadership mobilisiert Gruppen, sich in herausfordernden Umfeldern anzupassen und zu gedeihen. Die vier A’s bilden einen Kreislauf aus Zukunftserkennung, Kommunikation, Anpassung und Verantwortlichkeit.",
+      "summary": "Adaptive Leadership mobilizes groups to adapt and thrive in challenging environments. The four A's form a cycle of anticipating the future, communicating, adapting and taking accountability.",
       "takeaways": [
-        "Anticipation erkennt zukünftige Bedürfnisse, Trends und Optionen.",
-        "Articulation kommuniziert sie; Adaptation verändert Reaktionen durch Lernen.",
-        "Accountability bedeutet Transparenz und Offenheit für Herausforderungen und Feedback.",
-        "Die fünf Umsetzungsprinzipien ergänzen die 4 A’s; sie sind im Study Guide nicht separat als Prüfungsstoff aufgeführt."
+        "Anticipation identifies future needs, trends and options.",
+        "Articulation communicates them; Adaptation changes responses through learning.",
+        "Accountability means transparency and openness to challenges and feedback.",
+        "The five implementation principles supplement the 4 A's; the Study Guide does not list them separately as exam content."
       ],
       "learningObjectives": [
         {
           "id": "lo-t11-1",
-          "text": "Adaptive Leadership definieren"
+          "text": "Define Adaptive Leadership"
         },
         {
           "id": "lo-t11-2",
-          "text": "Die 4 A's erklären und anwenden"
+          "text": "Explain and apply the 4 A's"
         }
       ]
     },
     {
       "id": "c-t12",
-      "title": "Leadership Workshop: 2-Wege-Kommunikation",
+      "title": "Leadership Workshop: Two-Way Communication",
       "topicId": "t12",
-      "orientation": "Der Workshop zeigt erlebbar, wie Kommunikation Leistung und Emotionen beeinflusst.",
+      "orientation": "The workshop demonstrates how communication affects performance and emotions.",
       "sections": [
         {
-          "heading": "Zweck",
-          "body": "Wir beeinflussen durch Kommunikation. Was, wie und warum kommuniziert wird, macht einen Unterschied."
+          "heading": "Purpose",
+          "body": "We influence others through communication. What is communicated, how and why makes a difference."
         },
         {
-          "heading": "Übung",
-          "body": "Drei Rollen (Leader, Follower, Observer), Follower mit verbundenen Augen an einer Schnur durch einen Hindernisparcours, Zeit und Emotionen werden erfasst. Runde 1: fast keine Kommunikation (nur „Trust me“, „Just come with me“, „Hurry up“, „Please be quiet, I need to think“). Rollentausch. Runde 2: Leader dürfen frei kommunizieren und Fragen beantworten."
+          "heading": "Exercise",
+          "body": "Three roles (Leader, Follower, Observer); the Follower is blindfolded and guided along a rope through an obstacle course; time and emotions are recorded. Round 1: almost no communication (only “Trust me”, “Just come with me”, “Hurry up”, “Please be quiet, I need to think”). Roles are switched. Round 2: Leaders may communicate freely and answer questions."
         },
         {
           "heading": "Takeaways",
-          "body": "1. Alles, was ein Leader tut, wirkt auf die Leistung.\n2. Erfolgreiche Führung beinhaltet immer Zweiwegkommunikation.\n3. Führung ist nie „one size fits all“."
+          "body": "1. Everything a leader does affects performance.\n2. Successful leadership always involves two-way communication.\n3. Leadership is never “one size fits all”."
         }
       ],
       "keyPoints": [
-        "Two-way communication ist Kern erfolgreicher Führung"
+        "Two-way communication is central to successful leadership."
       ],
       "examples": [
-        "Runde 1 ähnelt Einweg-Führung; Runde 2 zeigt Zweiwegkommunikation."
+        "Round 1 resembles one-way leadership; Round 2 demonstrates two-way communication."
       ],
       "misconceptions": [
-        "Die Folien nennen keine Messergebnisse der Runden. Eigene Beobachtungen selbst ergänzen."
+        "The slides do not provide measured results from the rounds. Add your own observations separately."
       ],
       "objectiveIds": [
         "lo-t12-1",
@@ -9965,50 +9971,50 @@
       "sourceRefs": [
         "src-work"
       ],
-      "summary": "Der Workshop machte den Einfluss von Kommunikation auf Leistung und Emotionen praktisch erfahrbar. Der Vergleich zweier Hindernisparcours-Runden zeigte, warum erfolgreiche Führung Zweiwegkommunikation und situationsgerechtes Verhalten benötigt.",
+      "summary": "The workshop made the influence of communication on performance and emotions tangible. Comparing two obstacle-course rounds showed why successful leadership requires two-way communication and situation-appropriate behavior.",
       "takeaways": [
-        "Kommunikation ist ein zentrales Mittel, mit dem Leader Einfluss nehmen.",
-        "Die Übung verglich minimale Kommunikation mit einer zweiten Runde mit freierer Kommunikation.",
-        "Die Workshop-Takeaways: Handlungen wirken auf Leistung, erfolgreiche Führung nutzt Zweiwegkommunikation und ist nie one-size-fits-all."
+        "Communication is a central tool leaders use to exert influence.",
+        "The exercise compared minimal communication with a second round allowing freer communication.",
+        "Workshop takeaways: actions affect performance, successful leadership uses two-way communication, and leadership is never one-size-fits-all."
       ],
       "learningObjectives": [
         {
           "id": "lo-t12-1",
-          "text": "Ablauf und Zweck der Workshop-Übung beschreiben"
+          "text": "Describe the workshop exercise and its purpose"
         },
         {
           "id": "lo-t12-2",
-          "text": "Die Key Takeaways erklären und mit Theorie verknüpfen"
+          "text": "Explain the key takeaways and connect them to theory"
         }
       ]
     },
     {
       "id": "c-t13",
-      "title": "Vergleich & Anwendung aller Ansätze",
+      "title": "Comparing & Applying All Leadership Approaches",
       "topicId": "t13",
-      "orientation": "In der Prüfung musst du Ansätze am Beispiel erkennen, begründen und vergleichen.",
+      "orientation": "In the exam, you must identify, justify and compare approaches using examples.",
       "sections": [
         {
-          "heading": "Erkennungsfragen",
-          "body": "Geht es um angeborene Eigenschaften? Trait. Um erlernbare Kompetenzen? Skills. Um beobachtbares Verhalten? Behavioral. Um Anpassung an Follower und Aufgabe? Situational. Um Werte, Selbstkenntnis, Transparenz? Authentic. Um das Wachstum der Follower zuerst? Servant."
+          "heading": "Recognition Questions",
+          "body": "Is it about innate characteristics? Trait. Learnable competencies? Skills. Observable behavior? Behavioral. Adapting to followers and the task? Situational. Values, self-awareness and transparency? Authentic. Prioritizing followers' growth? Servant."
         },
         {
-          "heading": "Antwortschema",
-          "body": "1. Ansatz nennen. 2. Kernidee in einem Satz. 3. Zwei Belege aus dem Fall mit dem Konzept verbinden. 4. Kurz gegen den nächstliegenden Ansatz abgrenzen."
+          "heading": "Answer Structure",
+          "body": "1. Name the approach. 2. Explain its core idea in one sentence. 3. Connect two pieces of case evidence to the concept. 4. Briefly distinguish it from the closest related approach."
         },
         {
-          "heading": "Zentrale Vergleiche",
-          "body": "Trait vs. Skills: beide leaderzentriert; fix/angeboren vs. lernbar.\nBehavioral vs. Situational: beide nutzen aufgaben- und beziehungsbezogenes Verhalten; Behavioral beschreibt, SLII schreibt je nach Entwicklungsstufe einen Stil vor.\nAuthentic vs. Servant: beide mit moralischer Dimension; Authentic betont Echtheit des Leaders, Servant den Vorrang der Follower."
+          "heading": "Key Comparisons",
+          "body": "Trait vs. Skills: both are leader-centred; fixed/innate vs. learnable.\nBehavioral vs. Situational: both use task- and relationship-related behavior; Behavioral describes behavior, while SLII prescribes a style based on development level.\nAuthentic vs. Servant: both have a moral dimension; Authentic emphasizes the leader's genuineness, Servant prioritizes followers."
         }
       ],
       "keyPoints": [
-        "Immer begründen, nicht nur benennen"
+        "Always justify your answer; do not merely name the approach."
       ],
       "examples": [
-        "King of the Hill: Coach Denny Hill lässt sich aus Trait-, Skills-, Behavioral- und relationaler Sicht analysieren."
+        "King of the Hill: Coach Denny Hill can be analyzed from Trait, Skills, Behavioral and relational perspectives."
       ],
       "misconceptions": [
-        "Ein Fall kann mehrere Ansätze zeigen. Wähle den mit den stärksten Belegen."
+        "A case can illustrate several approaches. Choose the one supported by the strongest evidence."
       ],
       "objectiveIds": [
         "lo-t13-1",
@@ -10017,21 +10023,21 @@
       "sourceRefs": [
         "src-guide"
       ],
-      "summary": "Bei Fallfragen muss der passende Ansatz anhand konkreter Hinweise erkannt und begründet werden. Eine gute Antwort nennt den Ansatz, erklärt seine Kernidee, belegt sie am Fall und grenzt ihn von einem ähnlichen Ansatz ab.",
+      "summary": "In case-based questions, the appropriate approach must be identified and justified using specific clues. A strong answer names the approach, explains its core idea, supports it with case evidence and distinguishes it from a similar approach.",
       "takeaways": [
-        "Trait: Wer ist der Leader? Skills: Was kann der Leader? Behavioral: Was tut der Leader?",
-        "Situational: Was brauchen diese Follower bei dieser Aufgabe? Authentic: Handelt der Leader wertebasiert und transparent?",
-        "Servant: Wie werden Bedürfnisse und Wachstum der Follower priorisiert?",
-        "Antwortschema: Ansatz nennen, Kernidee erklären, zwei Fallbelege nutzen und einen ähnlichen Ansatz abgrenzen."
+        "Trait: Who is the leader? Skills: What can the leader do? Behavioral: What does the leader do?",
+        "Situational: What do these followers need for this task? Authentic: Does the leader act in a values-based and transparent way?",
+        "Servant: How are followers' needs and growth prioritized?",
+        "Answer structure: name the approach, explain the core idea, use two pieces of case evidence and distinguish a similar approach."
       ],
       "learningObjectives": [
         {
           "id": "lo-t13-1",
-          "text": "Einen Ansatz in einem Fallbeispiel identifizieren und begründen"
+          "text": "Identify and justify an approach in a case study"
         },
         {
           "id": "lo-t13-2",
-          "text": "Gemeinsamkeiten und Unterschiede zwischen Ansätzen erklären"
+          "text": "Explain similarities and differences between leadership approaches"
         }
       ]
     }
