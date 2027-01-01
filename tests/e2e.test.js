@@ -284,7 +284,12 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('[data-learning-action="create-project-open"]').first().click();
       await page.locator("#ls-create-name").fill("Übersichts-Klausurprojekt");
       await page.locator("#ls-create-form button[type=submit]").click();
-      await page.waitForFunction(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.projects?.some(project=>project.name==="Übersichts-Klausurprojekt"));
+      try {
+        await page.waitForFunction(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.projects?.some(project=>project.name==="Übersichts-Klausurprojekt"),null,{timeout:5000});
+      } catch (error) {
+        const state = await page.evaluate(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}"));
+        throw new Error("Project creation did not persist. Projects: "+JSON.stringify((state.study?.projects||[]).map(project=>project.name))+"; dialog open: "+await page.locator("#ls-create-dialog").evaluate(dialog=>dialog.open));
+      }
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator("[data-learning-action='open-studies']").first().click();
       await page.locator('[data-learning-action="assignment-add"]').first().click();
@@ -349,8 +354,9 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(await review.locator('[data-home-study-rate]:disabled').count(),2,"A completed review cannot be rated twice");
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator("[data-learning-action='open-studies']").first().click();
-      await page.locator(".ls-study-project-actions").waitFor();
-      await page.locator('.ls-study-project-actions [data-mode="exam"]').click();
+      const feedProject = page.locator(".ls-study-project").filter({hasText:"Feed-Klausur"});
+      await feedProject.locator(".ls-study-project-actions").waitFor();
+      await feedProject.locator('.ls-study-project-actions [data-mode="exam"]').click();
       await page.getByRole("heading",{name:"Was bedeutet aktiver Abruf?"}).waitFor();
     });
     await t.test("Czech vocabulary create, persist and delete",async()=>{
