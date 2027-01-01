@@ -31,7 +31,7 @@
       "The Adaptive Leadership materials also include five implementation principles from the HBR article. The Study Guide explicitly lists the concept and the 4 A's as exam scope; the five principles are therefore marked as supplementary material."
     ],
     "courseKey": "leadership-skills-ws26-27",
-    "courseRevision": 4
+    "courseRevision": 5
   },
   "sources": [
     {
@@ -10041,5 +10041,801 @@
         }
       ]
     }
-  ]
+  ],
+  "examPrep": {
+    "version": 1,
+    "overview": {
+      "title": "Exam Preparation",
+      "description": "A focused practice pack for the 90-minute written exam. Practise definitions, structured lists, comparisons and theory-based case analysis. Model answers are guidance, not the only acceptable wording."
+    },
+    "comparisons": [
+      {
+        "title": "Trait vs. Skills Approach",
+        "focus": "What leaders are like vs. what leaders can learn to do.",
+        "rows": [
+          [
+            "Core question",
+            "Which personal characteristics distinguish leaders?",
+            "Which competencies enable effective leadership?"
+          ],
+          [
+            "Main focus",
+            "Relatively stable traits such as intelligence, self-confidence, determination, integrity and sociability.",
+            "Technical, human and conceptual skills (Katz); competencies and individual attributes (Mumford)."
+          ],
+          [
+            "Development",
+            "Traits are comparatively stable, although they can develop.",
+            "Skills can be learned and developed through experience and training."
+          ],
+          [
+            "Strength",
+            "Highlights relevant personal qualities and selection.",
+            "Offers a developmental perspective and practical training implications."
+          ],
+          [
+            "Limitation",
+            "Does not fully explain context or how traits translate into behaviour.",
+            "Complex models can be difficult to apply; skills alone do not guarantee effectiveness."
+          ]
+        ],
+        "prompt": "A company selects a team leader for high confidence and integrity, then trains the person in conflict management. Explain how both approaches apply."
+      },
+      {
+        "title": "Behavioral vs. Situational Leadership",
+        "focus": "General patterns of behaviour vs. adapting behaviour to follower development.",
+        "rows": [
+          [
+            "Central idea",
+            "Leadership effectiveness is linked to task and relationship behaviours.",
+            "Effective behaviour depends on the follower's competence and commitment for a specific task."
+          ],
+          [
+            "Key dimensions",
+            "Initiating structure and consideration; task and relationship orientation.",
+            "Directive and supportive behaviour; development levels D1–D4 and styles S1–S4."
+          ],
+          [
+            "Context",
+            "Studies behaviour patterns and their outcomes.",
+            "Explicitly diagnoses the situation and adapts the style."
+          ],
+          [
+            "Practical use",
+            "Reflect on and balance task focus and people focus.",
+            "Choose a suitable style for a person and task, then reassess development."
+          ],
+          [
+            "Limitation",
+            "No single behaviour combination is best in every context.",
+            "Diagnosis can be subjective; empirical support and simplicity are debated."
+          ]
+        ],
+        "prompt": "A skilled employee is new to a task and highly motivated. Compare what each approach would advise."
+      },
+      {
+        "title": "Leadership vs. Management",
+        "focus": "Influence and direction vs. planning and coordination; overlapping, not mutually exclusive.",
+        "rows": [
+          [
+            "Primary purpose",
+            "Create direction, align people and motivate change.",
+            "Plan, organise, coordinate and maintain reliable operations."
+          ],
+          [
+            "Typical activities",
+            "Develop vision, influence, build relationships and support change.",
+            "Set schedules, allocate resources, monitor performance and solve operational problems."
+          ],
+          [
+            "Power / influence",
+            "Can emerge without a formal position.",
+            "Often linked to formal organisational responsibility."
+          ],
+          [
+            "Overlap",
+            "Leaders also plan and coordinate; managers also influence and motivate.",
+            "Both are needed for sustainable organisational performance."
+          ]
+        ],
+        "prompt": "Explain why a project can be well managed but poorly led, or well led but poorly managed."
+      },
+      {
+        "title": "Authentic vs. Servant Leadership",
+        "focus": "Self-aware, values-based leadership vs. prioritising follower growth and well-being.",
+        "rows": [
+          [
+            "Core orientation",
+            "Act in accordance with one's values and demonstrate genuine, transparent leadership.",
+            "Put followers' needs, development and flourishing at the centre."
+          ],
+          [
+            "Key elements",
+            "Self-awareness, internalised moral perspective, balanced processing and relational transparency.",
+            "Listening, empathy, healing, awareness, persuasion, conceptualisation, foresight, stewardship, commitment to growth and community building."
+          ],
+          [
+            "Outcome emphasis",
+            "Trust, consistency and meaningful relationships.",
+            "Follower development, empowerment and community outcomes."
+          ],
+          [
+            "Risk / criticism",
+            "Authenticity can be interpreted too narrowly; leaders' values may still be problematic.",
+            "Can be difficult to balance follower needs with organisational demands."
+          ]
+        ],
+        "prompt": "A leader openly acknowledges a mistake and then mentors a junior colleague. Which approach is visible, and what additional evidence would distinguish them?"
+      },
+      {
+        "title": "Authoritarian vs. Democratic vs. Laissez-Faire",
+        "focus": "Decision authority and participation.",
+        "rows": [
+          [
+            "Decision-making",
+            "Leader decides and directs.",
+            "Leader involves the group and facilitates shared decisions.",
+            "Group has substantial autonomy; leader intervenes minimally."
+          ],
+          [
+            "Communication",
+            "Primarily top-down.",
+            "Two-way and participative.",
+            "Limited direction and coordination."
+          ],
+          [
+            "Potential benefit",
+            "Fast decisions and clarity in urgent situations.",
+            "Commitment, information sharing and ownership.",
+            "Autonomy for highly capable, self-directed teams."
+          ],
+          [
+            "Potential risk",
+            "Low participation, dependence and reduced ownership.",
+            "Slower decisions or conflict if consensus is overused.",
+            "Role ambiguity, low coordination and lack of support."
+          ]
+        ],
+        "prompt": "Recommend a style for an emergency and for an experienced self-managing team. Justify both choices."
+      },
+      {
+        "title": "Adaptive vs. Situational Leadership",
+        "focus": "Mobilising learning for complex change vs. matching style to development level.",
+        "rows": [
+          [
+            "Problem",
+            "Adaptive challenges require learning, changed values or new ways of working; technical problems have known solutions.",
+            "The leader adapts direction and support to a follower's competence and commitment for a task."
+          ],
+          [
+            "Leader's role",
+            "Mobilise people to face difficult realities, experiment and develop adaptive capacity.",
+            "Diagnose development level and provide a matching leadership style."
+          ],
+          [
+            "Process",
+            "Observe, interpret, intervene; regulate distress and keep attention on the challenge.",
+            "Assess D1–D4; select S1–S4; monitor and adapt."
+          ],
+          [
+            "Caution",
+            "Do not treat every problem as technical or provide the answer too early.",
+            "Do not label a person globally; development is task-specific."
+          ]
+        ],
+        "prompt": "A department must change its culture after a merger. Explain why adaptive leadership may be more suitable than simply applying SLII."
+      }
+    ],
+    "cases": [
+      {
+        "topic": "Foundations and power",
+        "title": "The informal expert",
+        "scenario": "A newly appointed department head has formal authority. However, staff continue to seek advice from a respected senior analyst who has no management title. The analyst influences decisions through expertise and trust.",
+        "tasks": [
+          "Identify assigned and emergent leadership in the case.",
+          "Classify the analyst's likely power bases and explain why formal position is not required.",
+          "Distinguish leadership from management in the department head's role."
+        ],
+        "model": "The department head holds assigned leadership through the formal role. The analyst demonstrates emergent leadership because colleagues recognise and follow the person's influence. Expert power and referent power are likely: colleagues value the analyst's knowledge and trustworthiness. The department head may coordinate resources and processes (management), while leadership also requires creating direction, aligning people and influencing shared goals.",
+        "criteria": [
+          "Correctly distinguishes assigned and emergent leadership.",
+          "Uses expert and referent power with evidence from the scenario.",
+          "Explains the overlap and distinction between leadership and management."
+        ]
+      },
+      {
+        "topic": "Philosophies and styles",
+        "title": "The control-oriented supervisor",
+        "scenario": "A supervisor assumes employees avoid responsibility and must be monitored closely. Instructions are detailed, decisions remain centralised and mistakes are punished. A new team member proposes a more participative approach.",
+        "tasks": [
+          "Connect the supervisor's assumptions to Theory X or Theory Y.",
+          "Identify the leadership style and two likely consequences.",
+          "Recommend a change and justify it."
+        ],
+        "model": "The assumptions reflect Theory X: employees are viewed as needing direction and control. The behaviour is predominantly authoritarian. It can create clarity and speed in some situations, but may reduce autonomy, intrinsic motivation and upward communication. A more participative approach aligned with Theory Y could invite ideas, delegate suitable decisions and build responsibility, while retaining clear expectations.",
+        "criteria": [
+          "Accurately explains Theory X assumptions.",
+          "Identifies authoritarian behaviour and balanced consequences.",
+          "Makes a context-sensitive recommendation rather than claiming one style is always best."
+        ]
+      },
+      {
+        "topic": "Trait approach",
+        "title": "The charismatic candidate",
+        "scenario": "Two candidates apply for a leadership role. One is confident, sociable and persuasive but has a record of avoiding responsibility. The other is less charismatic but demonstrates integrity, determination and reliable judgement.",
+        "tasks": [
+          "Use the Trait Approach to compare the candidates.",
+          "Explain why one visible trait is insufficient to predict effectiveness.",
+          "Name one limitation of trait-based selection."
+        ],
+        "model": "The Trait Approach examines personal characteristics associated with leadership, including intelligence, self-confidence, determination, integrity and sociability. Confidence and sociability may help influence others, but avoiding responsibility raises concerns about determination and integrity. The second candidate shows traits more consistently associated with responsible leadership. Trait profiles do not guarantee effectiveness because context, skills, behaviour and follower needs also matter.",
+        "criteria": [
+          "Uses multiple relevant traits.",
+          "Connects evidence to the case rather than relying on charisma.",
+          "Explains context and prediction limitations."
+        ]
+      },
+      {
+        "topic": "Skills approach",
+        "title": "Promotion without preparation",
+        "scenario": "A technically excellent specialist is promoted to manage a cross-functional unit. The person understands the work but struggles to resolve conflict, communicate with colleagues and connect daily decisions to the organisation's strategy.",
+        "tasks": [
+          "Apply Katz's three-skill model.",
+          "Identify the most urgent development needs.",
+          "Explain how the Skills Model broadens the analysis."
+        ],
+        "model": "The new manager has strong technical skills but needs stronger human skills to work effectively with people and resolve conflict. Conceptual skills are also underdeveloped because the manager struggles to connect operational decisions to organisational strategy. Katz argues that the relative importance of these skills varies by management level. Mumford's Skills Model adds competencies such as problem-solving, social judgement and knowledge, shaped by individual attributes and experience.",
+        "criteria": [
+          "Correctly defines technical, human and conceptual skills.",
+          "Prioritises human and conceptual development with reasons.",
+          "Explains at least one additional element of Mumford's model."
+        ]
+      },
+      {
+        "topic": "Behavioral approach",
+        "title": "Targets without trust",
+        "scenario": "A team leader sets precise targets, checks every task and gives frequent instructions. Deadlines are met, but employees report low trust and little opportunity to contribute. Another manager spends time listening and supporting staff but rarely clarifies responsibilities.",
+        "tasks": [
+          "Classify both managers using task and relationship behaviour.",
+          "Explain the likely trade-off in each case.",
+          "Recommend a balanced response."
+        ],
+        "model": "The first manager shows high task-oriented behaviour (initiating structure) and comparatively low consideration. The second shows stronger relationship behaviour (consideration) but weak task structure. The first may achieve short-term clarity while damaging trust; the second may create a supportive climate but leave roles and goals unclear. A balanced approach clarifies expectations and accountability while listening, supporting and involving employees.",
+        "criteria": [
+          "Correctly identifies task and relationship behaviours.",
+          "Explains consequences without treating either dimension as inherently wrong.",
+          "Provides a balanced and actionable recommendation."
+        ]
+      },
+      {
+        "topic": "Situational leadership",
+        "title": "Different people, different tasks",
+        "scenario": "A manager assigns a new graduate a task the graduate has never performed; the graduate is enthusiastic but inexperienced. An experienced colleague is capable of the task but has recently lost confidence after a setback.",
+        "tasks": [
+          "Diagnose the likely development level for each person and task.",
+          "Match an appropriate S1–S4 style.",
+          "Explain why the manager should reassess rather than apply one style to everyone."
+        ],
+        "model": "The graduate may be D1: low competence with high commitment, suggesting S1 (directing: high direction, low support). The experienced colleague may be D3: high competence with variable commitment, suggesting S3 (supporting: low direction, high support). These are task-specific diagnoses, not fixed labels for people. The manager should monitor competence and commitment and adjust the style as development changes.",
+        "criteria": [
+          "Uses task-specific D-level diagnosis.",
+          "Matches D1–S1 and D3–S3 correctly.",
+          "Explains reassessment and avoids fixed personality labels."
+        ]
+      },
+      {
+        "topic": "Authentic leadership",
+        "title": "Values under pressure",
+        "scenario": "A director discovers that a popular project is producing misleading results. Although senior colleagues want to publish the positive headline, the director shares the full evidence, explains the decision openly and invites critical review before changing the project.",
+        "tasks": [
+          "Identify the four components of authentic leadership in the case.",
+          "Explain how the director demonstrates values-based action.",
+          "Discuss one limitation or challenge of authentic leadership."
+        ],
+        "model": "The director demonstrates an internalised moral perspective by resisting pressure to misrepresent results; relational transparency by communicating openly; balanced processing by inviting critical review; and self-awareness by recognising the implications of the decision and personal values. Authentic leadership can build trust, but authenticity alone does not ensure sound judgement: a leader's values may be flawed, and transparency must be balanced with confidentiality.",
+        "criteria": [
+          "Names all four components accurately.",
+          "Links each component to specific evidence.",
+          "Includes a balanced critical point."
+        ]
+      },
+      {
+        "topic": "Servant leadership",
+        "title": "Growth before credit",
+        "scenario": "A team leader gives credit to employees, listens to their concerns, removes barriers, mentors junior staff and encourages the team to contribute to the local community. The leader avoids using authority to dominate discussions.",
+        "tasks": [
+          "Identify at least five servant-leadership characteristics.",
+          "Explain the relationship between leader behaviour and follower outcomes.",
+          "Discuss one organisational tension."
+        ],
+        "model": "The behaviours reflect listening, empathy, awareness, persuasion, stewardship, commitment to the growth of people and building community. Servant leadership puts follower development and well-being at the centre. Supportive behaviours can increase empowerment, trust and development, which may contribute to stronger team and community outcomes. A tension can arise when individual needs conflict with deadlines, limited resources or organisational performance requirements.",
+        "criteria": [
+          "Identifies five or more characteristics correctly.",
+          "Explains antecedents/behaviours/outcomes coherently.",
+          "Recognises a realistic organisational trade-off."
+        ]
+      },
+      {
+        "topic": "Emotional intelligence",
+        "title": "The tense negotiation",
+        "scenario": "During a difficult negotiation, a leader notices rising frustration, pauses before responding, recognises that a colleague feels excluded, and reframes the discussion around shared interests. The leader maintains motivation despite a setback.",
+        "tasks": [
+          "Identify Goleman's five EI components in the scenario.",
+          "Explain how EI contributes to leadership effectiveness.",
+          "Distinguish empathy from social skill."
+        ],
+        "model": "Self-awareness is recognising one's own frustration; self-regulation is pausing before reacting; empathy is recognising the colleague's feeling of exclusion; social skill is reframing the discussion and building cooperation; motivation is persisting despite the setback. EI helps leaders understand and manage emotions in themselves and others. Empathy concerns understanding others' feelings, while social skill uses that understanding to manage relationships and achieve constructive interaction.",
+        "criteria": [
+          "Names all five components.",
+          "Maps evidence to each component accurately.",
+          "Clearly distinguishes empathy and social skill."
+        ]
+      },
+      {
+        "topic": "Adaptive leadership",
+        "title": "A change without a ready-made answer",
+        "scenario": "A non-profit organisation loses public trust after a major change in community expectations. There is no technical fix. Staff disagree about the organisation's identity, priorities and relationships with stakeholders.",
+        "tasks": [
+          "Explain why this is an adaptive rather than purely technical challenge.",
+          "Apply the 4 A's to the situation.",
+          "Describe how the leader can keep people engaged without taking over the solution."
+        ],
+        "model": "The challenge requires learning and changes in values, priorities and relationships; it cannot be solved by applying an established technical procedure. The 4 A's can be used to assess the situation, analyse competing perspectives and underlying assumptions, act through experiments and stakeholder engagement, and adapt based on feedback. The leader should regulate distress, keep attention on the real challenge, protect space for diverse voices and help stakeholders develop their own solutions.",
+        "criteria": [
+          "Distinguishes adaptive and technical challenges.",
+          "Explains and applies all 4 A's as taught in the course.",
+          "Shows how responsibility and learning remain with stakeholders."
+        ]
+      },
+      {
+        "topic": "Two-way communication",
+        "title": "The misunderstood instruction",
+        "scenario": "A project lead gives a detailed briefing and assumes the team understands. Several weeks later, the deliverable is wrong. Team members say they were unsure but did not feel comfortable asking questions.",
+        "tasks": [
+          "Explain why the communication was not genuinely two-way.",
+          "Propose a feedback loop and two techniques to improve understanding.",
+          "Connect the response to leadership behaviour."
+        ],
+        "model": "The briefing was mainly one-way: the leader transmitted information but did not verify shared understanding or create psychological safety for questions. A feedback loop could include open questions, active listening, paraphrasing, teach-back and a clear invitation to challenge assumptions. The leader should check understanding, respond without blame and clarify roles. This combines relationship-oriented behaviour with task clarity.",
+        "criteria": [
+          "Identifies the missing feedback and safety.",
+          "Provides concrete two-way communication techniques.",
+          "Connects communication to both task and relationship behaviours."
+        ]
+      }
+    ],
+    "openQuestions": [
+      {
+        "type": "Short answer",
+        "topic": "Foundations",
+        "prompt": "Define leadership and explain its four key elements.",
+        "answer": "Leadership is a process whereby an individual influences a group of individuals to achieve a common goal. The elements are process (ongoing interaction), influence, groups and common goals."
+      },
+      {
+        "type": "Short answer",
+        "topic": "Power",
+        "prompt": "Distinguish expert power from referent power.",
+        "answer": "Expert power comes from perceived knowledge or expertise. Referent power comes from identification with, admiration for or respect toward a person."
+      },
+      {
+        "type": "Listing",
+        "topic": "Trait approach",
+        "prompt": "List the five major leadership traits commonly discussed in the Trait Approach.",
+        "answer": "Intelligence, self-confidence, determination, integrity and sociability."
+      },
+      {
+        "type": "Short answer",
+        "topic": "Skills approach",
+        "prompt": "Name Katz's three skills and briefly define each.",
+        "answer": "Technical skills concern specific methods and tasks; human skills concern working effectively with people; conceptual skills concern understanding complex ideas and the organisation as a whole."
+      },
+      {
+        "type": "Listing",
+        "topic": "Behavioral approach",
+        "prompt": "List the two broad behavioural dimensions in the Behavioral Approach.",
+        "answer": "Task-oriented behaviour (initiating structure) and relationship-oriented behaviour (consideration)."
+      },
+      {
+        "type": "Short answer",
+        "topic": "Situational leadership",
+        "prompt": "What is the difference between directive and supportive behaviour in SLII?",
+        "answer": "Directive behaviour structures and guides task performance through instructions, goals and monitoring. Supportive behaviour listens, encourages, facilitates involvement and builds confidence."
+      },
+      {
+        "type": "Listing",
+        "topic": "Situational leadership",
+        "prompt": "List the four development levels and their corresponding leadership styles.",
+        "answer": "D1–S1 Directing; D2–S2 Coaching; D3–S3 Supporting; D4–S4 Delegating."
+      },
+      {
+        "type": "Listing",
+        "topic": "Authentic leadership",
+        "prompt": "List the four components of authentic leadership.",
+        "answer": "Self-awareness, internalised moral perspective, balanced processing and relational transparency."
+      },
+      {
+        "type": "Listing",
+        "topic": "Servant leadership",
+        "prompt": "Name five characteristics of servant leadership.",
+        "answer": "Any five of: listening, empathy, healing, awareness, persuasion, conceptualisation, foresight, stewardship, commitment to the growth of people and building community."
+      },
+      {
+        "type": "Listing",
+        "topic": "Emotional intelligence",
+        "prompt": "List Goleman's five components of emotional intelligence.",
+        "answer": "Self-awareness, self-regulation, motivation, empathy and social skill."
+      },
+      {
+        "type": "Short answer",
+        "topic": "Adaptive leadership",
+        "prompt": "Distinguish a technical problem from an adaptive challenge.",
+        "answer": "A technical problem can be addressed with existing expertise, procedures or authority. An adaptive challenge requires learning, changes in values or behaviour, and participation by the people affected."
+      },
+      {
+        "type": "Short answer",
+        "topic": "Two-way communication",
+        "prompt": "Explain two techniques that help a leader check shared understanding.",
+        "answer": "Paraphrasing asks the receiver to restate the message in their own words; teach-back asks them to explain the next steps. Open questions and active listening also reveal misunderstandings."
+      },
+      {
+        "type": "Long answer",
+        "topic": "Comparison",
+        "prompt": "Compare the Trait and Skills Approaches. Explain their assumptions, practical implications and limitations.",
+        "answer": "A strong answer defines both approaches, contrasts personal characteristics with developable competencies, uses examples, explains strengths and limitations, and concludes that traits and skills can complement one another."
+      },
+      {
+        "type": "Long answer",
+        "topic": "Application",
+        "prompt": "A team is highly capable but disengaged after repeated organisational changes. Analyse the situation using Behavioral, Situational and Adaptive Leadership.",
+        "answer": "A strong answer distinguishes task and relationship behaviour, diagnoses competence and commitment for the relevant task before selecting an SLII style, and assesses whether the wider change is an adaptive challenge requiring stakeholder learning. Recommendations should be evidence-based and reassessed."
+      },
+      {
+        "type": "Long answer",
+        "topic": "Critical reflection",
+        "prompt": "Evaluate how Authentic, Servant Leadership and Emotional Intelligence can complement one another in a leadership role.",
+        "answer": "A strong answer explains authentic leadership's four components, servant leadership's follower-centred orientation and EI's five capabilities, then shows how they can reinforce trust, development and relationships while recognising tensions, limitations and the need for context-sensitive judgement."
+      }
+    ],
+    "exams": [
+      {
+        "id": "mock-1",
+        "title": "Mock Exam 1 · Foundations and Core Approaches",
+        "durationMinutes": 90,
+        "totalPoints": 100,
+        "instructions": "Answer all nine questions. Short answers: concise and precise. Listing questions: provide the complete requested list. Long answers: structure your argument, apply theory to the case and justify your conclusions. Suggested time: 15 minutes short answers, 20 minutes listings, 55 minutes long answers.",
+        "questions": [
+          {
+            "type": "Short answer",
+            "points": 5,
+            "timeMinutes": 4,
+            "prompt": "Define leadership and explain the four elements of the definition.",
+            "answer": "Leadership is a process whereby an individual influences a group of individuals to achieve a common goal. Explain process, influence, group and common goals.",
+            "rubric": [
+              "Accurate definition (2)",
+              "Four elements explained (3)"
+            ]
+          },
+          {
+            "type": "Short answer",
+            "points": 5,
+            "timeMinutes": 4,
+            "prompt": "Distinguish assigned from emergent leadership and give one example of each.",
+            "answer": "Assigned leadership follows a formal position; emergent leadership develops through group recognition and influence. Examples: appointed department head; respected informal expert.",
+            "rubric": [
+              "Correct distinction (3)",
+              "Relevant examples (2)"
+            ]
+          },
+          {
+            "type": "Short answer",
+            "points": 5,
+            "timeMinutes": 4,
+            "prompt": "Explain the difference between technical and human skills.",
+            "answer": "Technical skills involve methods and task-specific expertise; human skills involve working effectively with individuals and groups.",
+            "rubric": [
+              "Technical skill (2)",
+              "Human skill (2)",
+              "Clear distinction (1)"
+            ]
+          },
+          {
+            "type": "Short answer",
+            "points": 5,
+            "timeMinutes": 3,
+            "prompt": "What is referent power?",
+            "answer": "Influence based on followers' admiration, respect or identification with the leader.",
+            "rubric": [
+              "Accurate definition (4)",
+              "Clear phrasing (1)"
+            ]
+          },
+          {
+            "type": "Listing",
+            "points": 10,
+            "timeMinutes": 7,
+            "prompt": "List Katz's three skills and give one sentence explaining each.",
+            "answer": "Technical, human and conceptual skills, with an accurate explanation of each.",
+            "rubric": [
+              "Three correct skills (3)",
+              "Three accurate explanations (6)",
+              "Clarity (1)"
+            ]
+          },
+          {
+            "type": "Listing",
+            "points": 10,
+            "timeMinutes": 7,
+            "prompt": "List the five major traits in the Trait Approach.",
+            "answer": "Intelligence, self-confidence, determination, integrity and sociability.",
+            "rubric": [
+              "2 points per correct trait"
+            ]
+          },
+          {
+            "type": "Listing",
+            "points": 10,
+            "timeMinutes": 6,
+            "prompt": "List the four components of authentic leadership.",
+            "answer": "Self-awareness, internalised moral perspective, balanced processing and relational transparency.",
+            "rubric": [
+              "2.5 points per correct component"
+            ]
+          },
+          {
+            "type": "Long answer",
+            "points": 25,
+            "timeMinutes": 27,
+            "prompt": "Compare the Trait and Skills Approaches. Explain their central assumptions, practical value and limitations. Use an example to show how the approaches may complement one another.",
+            "answer": "A high-quality answer defines the Trait Approach and its five major traits; explains Katz's technical, human and conceptual skills and may refer to Mumford; contrasts relatively stable personal characteristics with developable competencies; evaluates selection and development implications; notes context and prediction limitations; and applies the comparison to a realistic leadership example.",
+            "rubric": [
+              "Definitions and central assumptions (6)",
+              "Accurate comparison (6)",
+              "Strengths and limitations (6)",
+              "Relevant application (5)",
+              "Structure and clarity (2)"
+            ]
+          },
+          {
+            "type": "Long answer",
+            "points": 25,
+            "timeMinutes": 28,
+            "prompt": "A newly promoted manager is technically strong but struggles to build trust, resolve conflict and connect team decisions to organisational priorities. Analyse the situation using the Skills Approach and Behavioral Approach. Recommend a development plan and justify it.",
+            "answer": "Identify a technical strength and gaps in human and conceptual skills. Use task and relationship behaviour to explain the manager's focus and deficits. Recommend training and practice in communication, conflict resolution, strategic thinking, feedback and delegation. Explain how task clarity and relationship support should be developed together and how progress will be reviewed.",
+            "rubric": [
+              "Correct Skills Approach analysis (7)",
+              "Correct Behavioral Approach analysis (6)",
+              "Practical development plan (6)",
+              "Justification and evaluation (4)",
+              "Structure (2)"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mock-2",
+        "title": "Mock Exam 2 · Behaviour, Context and Application",
+        "durationMinutes": 90,
+        "totalPoints": 100,
+        "instructions": "Answer all nine questions. Apply concepts to the details given; do not merely name theories. Suggested time: 15 minutes short answers, 20 minutes listings, 55 minutes long answers.",
+        "questions": [
+          {
+            "type": "Short answer",
+            "points": 5,
+            "timeMinutes": 4,
+            "prompt": "Distinguish task-oriented from relationship-oriented leadership behaviour.",
+            "answer": "Task-oriented behaviour clarifies goals, roles, procedures and performance; relationship-oriented behaviour supports, listens to and develops people.",
+            "rubric": [
+              "Task behaviour (2)",
+              "Relationship behaviour (2)",
+              "Clear contrast (1)"
+            ]
+          },
+          {
+            "type": "Short answer",
+            "points": 5,
+            "timeMinutes": 4,
+            "prompt": "Why is development level in SLII task-specific?",
+            "answer": "A follower can have different competence and commitment across tasks. The leader should diagnose the particular task rather than assign a fixed label to the person.",
+            "rubric": [
+              "Different tasks produce different levels (3)",
+              "Avoids fixed person labels (2)"
+            ]
+          },
+          {
+            "type": "Short answer",
+            "points": 5,
+            "timeMinutes": 4,
+            "prompt": "Explain what makes a challenge adaptive rather than technical.",
+            "answer": "It requires learning and changes in values, priorities or behaviour; no established expert procedure can solve it alone.",
+            "rubric": [
+              "Learning/change (3)",
+              "No ready-made technical fix (2)"
+            ]
+          },
+          {
+            "type": "Short answer",
+            "points": 5,
+            "timeMinutes": 3,
+            "prompt": "Distinguish empathy from social skill in emotional intelligence.",
+            "answer": "Empathy is understanding other people's feelings and perspectives; social skill is using interpersonal understanding to build relationships and guide interaction.",
+            "rubric": [
+              "Empathy (2)",
+              "Social skill (2)",
+              "Distinction (1)"
+            ]
+          },
+          {
+            "type": "Listing",
+            "points": 10,
+            "timeMinutes": 7,
+            "prompt": "List the four SLII development levels and their matching styles.",
+            "answer": "D1–S1 Directing; D2–S2 Coaching; D3–S3 Supporting; D4–S4 Delegating.",
+            "rubric": [
+              "2.5 points per correct pairing"
+            ]
+          },
+          {
+            "type": "Listing",
+            "points": 10,
+            "timeMinutes": 7,
+            "prompt": "List Goleman's five components of emotional intelligence.",
+            "answer": "Self-awareness, self-regulation, motivation, empathy and social skill.",
+            "rubric": [
+              "2 points per correct component"
+            ]
+          },
+          {
+            "type": "Listing",
+            "points": 10,
+            "timeMinutes": 6,
+            "prompt": "Name five characteristics of servant leadership.",
+            "answer": "Any five of listening, empathy, healing, awareness, persuasion, conceptualisation, foresight, stewardship, commitment to growth and building community.",
+            "rubric": [
+              "2 points per valid characteristic"
+            ]
+          },
+          {
+            "type": "Long answer",
+            "points": 25,
+            "timeMinutes": 27,
+            "prompt": "Compare the Behavioral and Situational Approaches. Explain their behavioural dimensions, how they account for context and their practical limitations.",
+            "answer": "Define task and relationship behaviour in the Behavioral Approach. Explain SLII's directive and supportive behaviour, D1–D4 and S1–S4. Compare the behavioural focus with task-specific diagnosis and adaptation. Discuss the value of behavioural awareness and situational flexibility, alongside limitations such as no universally best behaviour, subjective diagnosis and debated empirical support.",
+            "rubric": [
+              "Accurate definitions (6)",
+              "Comparison of dimensions and context (7)",
+              "Practical implications (5)",
+              "Limitations (5)",
+              "Structure (2)"
+            ]
+          },
+          {
+            "type": "Long answer",
+            "points": 25,
+            "timeMinutes": 28,
+            "prompt": "A capable project team has become disengaged after a merger. Members disagree about the organisation's future and avoid raising concerns. Analyse the case using Situational Leadership, Adaptive Leadership and Emotional Intelligence. Propose a justified response.",
+            "answer": "Diagnose competence and commitment for specific tasks before choosing an SLII style; do not label the whole team. Recognise that identity and priorities after a merger may be adaptive challenges requiring stakeholder learning. Use EI to regulate one's own reactions, show empathy, sustain motivation and facilitate social relationships. Create safe two-way dialogue, run experiments, review feedback and adapt.",
+            "rubric": [
+              "Situational diagnosis and application (6)",
+              "Adaptive challenge and 4 A's or equivalent process (7)",
+              "EI application (5)",
+              "Integrated recommendations (5)",
+              "Structure (2)"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mock-3",
+        "title": "Mock Exam 3 · Values, People and Integrated Leadership",
+        "durationMinutes": 90,
+        "totalPoints": 100,
+        "instructions": "Answer all nine questions. For long answers, integrate theories and evaluate trade-offs. Suggested time: 15 minutes short answers, 20 minutes listings, 55 minutes long answers.",
+        "questions": [
+          {
+            "type": "Short answer",
+            "points": 5,
+            "timeMinutes": 4,
+            "prompt": "Explain internalised moral perspective in authentic leadership.",
+            "answer": "It means using internal values and moral standards to guide decisions rather than simply conforming to external pressure.",
+            "rubric": [
+              "Internal values (2)",
+              "Independence from external pressure (2)",
+              "Clarity (1)"
+            ]
+          },
+          {
+            "type": "Short answer",
+            "points": 5,
+            "timeMinutes": 4,
+            "prompt": "What is stewardship in servant leadership?",
+            "answer": "Stewardship is taking responsibility for the organisation and its resources while serving the wider community and future stakeholders.",
+            "rubric": [
+              "Responsibility (2)",
+              "Service / wider community (3)"
+            ]
+          },
+          {
+            "type": "Short answer",
+            "points": 5,
+            "timeMinutes": 4,
+            "prompt": "Explain self-regulation as a component of emotional intelligence.",
+            "answer": "Self-regulation is managing disruptive emotions and impulses and responding thoughtfully rather than reacting automatically.",
+            "rubric": [
+              "Managing emotions/impulses (3)",
+              "Thoughtful response (2)"
+            ]
+          },
+          {
+            "type": "Short answer",
+            "points": 5,
+            "timeMinutes": 3,
+            "prompt": "Why is two-way communication more than simply giving people an opportunity to speak?",
+            "answer": "It requires listening, feedback, checking shared understanding and responding to what is heard; communication changes through interaction.",
+            "rubric": [
+              "Listening and feedback (2)",
+              "Checking understanding / responding (3)"
+            ]
+          },
+          {
+            "type": "Listing",
+            "points": 10,
+            "timeMinutes": 7,
+            "prompt": "List the four components of authentic leadership.",
+            "answer": "Self-awareness, internalised moral perspective, balanced processing and relational transparency.",
+            "rubric": [
+              "2.5 points per correct component"
+            ]
+          },
+          {
+            "type": "Listing",
+            "points": 10,
+            "timeMinutes": 7,
+            "prompt": "List five practices or characteristics of servant leadership.",
+            "answer": "Any five of listening, empathy, healing, awareness, persuasion, conceptualisation, foresight, stewardship, commitment to growth and building community.",
+            "rubric": [
+              "2 points per valid characteristic"
+            ]
+          },
+          {
+            "type": "Listing",
+            "points": 10,
+            "timeMinutes": 6,
+            "prompt": "List Goleman's five components of emotional intelligence.",
+            "answer": "Self-awareness, self-regulation, motivation, empathy and social skill.",
+            "rubric": [
+              "2 points per correct component"
+            ]
+          },
+          {
+            "type": "Long answer",
+            "points": 25,
+            "timeMinutes": 27,
+            "prompt": "Compare Authentic and Servant Leadership. Explain their core orientations, key components, intended outcomes and potential limitations.",
+            "answer": "Authentic leadership emphasises self-awareness, internalised moral perspective, balanced processing and relational transparency. Servant leadership prioritises follower needs and growth through characteristics such as listening, empathy, stewardship and community building. Both can support trust and development but differ in their central orientation. Evaluate authenticity and values, competing organisational demands and practical tensions.",
+            "rubric": [
+              "Accurate definitions and components (8)",
+              "Similarities and differences (6)",
+              "Outcomes and application (5)",
+              "Limitations / critical evaluation (4)",
+              "Structure (2)"
+            ]
+          },
+          {
+            "type": "Long answer",
+            "points": 25,
+            "timeMinutes": 28,
+            "prompt": "A leader must announce an unpopular restructuring. Staff are anxious, some feel excluded and the reasons for change are uncertain. Develop an integrated leadership response using Authentic Leadership, Servant Leadership, Emotional Intelligence and two-way communication.",
+            "answer": "Be transparent about evidence and uncertainty, explain values and decision criteria, invite balanced input and acknowledge limits. Listen empathetically, support affected staff and protect dignity and development. Use self-awareness and self-regulation to manage reactions, empathy to understand concerns, and social skill to facilitate constructive dialogue. Use questions, paraphrasing and teach-back to check understanding. Distinguish what is decided from what can still be shaped, and follow up on commitments.",
+            "rubric": [
+              "Authentic leadership applied accurately (5)",
+              "Servant leadership applied accurately (5)",
+              "EI components applied (5)",
+              "Two-way communication and practical steps (6)",
+              "Critical balance and structure (4)"
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }
