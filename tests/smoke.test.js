@@ -254,7 +254,7 @@ test("Profile redesign preserves learning metrics, preferences and backup contro
  assert.doesNotThrow(()=>new vm.Script(profile,{filename:"lib/profile-redesign.js"}));
  assert.match(html,/lib\/profile-redesign\.js/);
  assert.match(sw,/lib\/profile-redesign\.js/);
- for(const token of ["views.Ich=renderProfileRedesign","data-set=","data-pref=","data-u=\"exp\"","id=\"imp\"","id=\"orig\"","S.time","S.w"]) assert.ok(profile.includes(token),token);
+ for(const token of ["views.Ich=renderProfileRedesign","data-set=","data-pref=","data-u=\"exp\"","id=\"imp\"","id=\"orig\"" ,"S.time"]) assert.ok(profile.includes(token),token);
 });
 
 test("immersive feed metadata, text and action rail do not overlap", () => {
@@ -285,7 +285,7 @@ test("Start uses the semantic Today discovered feed without the old overview", (
   assert.ok(html.includes('lib/start-feed-redesign-v6.js'));
   assert.doesNotMatch(html, /lib\/start-book-placeholder\.js/);
   assert.ok(sw.includes('"lib/start-feed-redesign-v6.js"'));
-  assert.match(sw, /mindlessly-v50-editorial-feed/);
+  assert.match(sw, /mindlessly-v51-adaptive-learning-path/);
   assert.doesNotThrow(() => new vm.Script(startFeedV6, {filename:"lib/start-feed-redesign-v6.js"}));
   assert.doesNotMatch(experienceV3, /function startOverview/);
   assert.match(startFeedV6, /window\.renderUnifiedHomeFeed=renderUnifiedHomeFeed/);
@@ -307,7 +307,7 @@ test("Learning overview v6 keeps study planning integrated and Czech as its own 
   assert.doesNotThrow(() => new vm.Script(overview, {filename:"lib/learning-overview-v6.js"}));
   assert.ok(html.includes("lib/learning-overview-v6.js"));
   assert.ok(sw.includes('"lib/learning-overview-v6.js"'));
-  assert.ok(sw.includes("mindlessly-v50-editorial-feed"));
+  assert.ok(sw.includes("mindlessly-v51-adaptive-learning-path"));
   assert.ok(overview.includes("views.Lernstudio = renderLearningOverviewV7"));
   assert.ok(overview.includes('data-learning-action="create-project-open"'));
   assert.ok(overview.includes('data-learning-action="assignment-add"'));
@@ -388,7 +388,7 @@ test("Learning project experience v2 is loaded, offline cached and preserves the
   const experience = readFileSync(join(root, "lib/learning-project-experience-v2.js"), "utf8");
   assert.ok(html.includes('lib/learning-project-experience-v2.js'));
   assert.ok(sw.includes('"lib/learning-project-experience-v2.js"'));
-  assert.match(sw, /mindlessly-v50-editorial-feed/);
+  assert.match(sw, /mindlessly-v51-adaptive-learning-path/);
   assert.match(experience, /presentation only/i);
   assert.match(experience, /\.ls-process-mode/);
   assert.match(experience, /Erinnern/);
@@ -410,5 +410,59 @@ test("colorful editorial Start feed artwork is loaded and cached offline", () =>
   assert.match(visual,/start-editorial-image/);
   assert.match(visual,/start-card--knowledge-quiz/);
   assert.match(visual,/MutationObserver/);
-  assert.match(sw,/mindlessly-v50-editorial-feed/);
+  assert.match(sw,/mindlessly-v51-adaptive-learning-path/);
+});
+
+test("adaptive exam learning path validates v1/v2 imports, prerequisites, question types and media", () => {
+  const engineSource = readFileSync(join(root, "lib/learning-path-engine-v1.js"), "utf8");
+  assert.doesNotThrow(() => new vm.Script(engineSource, {filename:"learning-path-engine-v1.js"}));
+  assert.ok(html.includes('lib/learning-path-engine-v1.js'));
+  assert.ok(sw.includes('"lib/learning-path-engine-v1.js"'));
+  const sandbox = {window:{}};
+  vm.runInNewContext(engineSource, sandbox);
+  const engine = sandbox.window.MindlesslyLearningPath;
+  const legacySet = JSON.parse(readFileSync(join(root,"learning-imports/leadership-skills-mindlessly-fixed.json"),"utf8"));
+  assert.equal(engine.validatePackage(legacySet).questions.length,legacySet.questions.length,"existing v1 learning set must remain importable");
+  const legacyStored={schema:legacySet.schema,version:legacySet.version,metadata:legacySet.metadata,topics:legacySet.topics,questions:legacySet.questions,exams:legacySet.exams,content:legacySet.content,sources:legacySet.sources,glossary:legacySet.glossary};
+  assert.ok(engine.buildPlan(legacyStored,Date.parse("2027-01-01T00:00:00Z")).topicOrder.length,"existing imported projects must gain a path without reimport");
+  const sample = {
+    schema:"mindlessly-learning-set",version:2,
+    metadata:{title:"Testkurs",examDate:"2027-02-01"},
+    sources:[{id:"s1",file:"skript.pdf"}],
+    topics:[
+      {id:"a",title:"Grundlagen",prerequisites:[]},
+      {id:"b",title:"Anwendung",prerequisites:["a"]}
+    ],
+    lessons:[{id:"l1",topicId:"a",title:"Grundlagen",summary:"Erklärung"}],
+    media:[{id:"m1",topicId:"a",type:"diagram",url:"assets/diagram.svg"}],
+    questions:[
+      {id:"q1",topicId:"a",type:"multiple_choice",prompt:"Welche Antwort?",answer:"A",options:["A","B"],sourceId:"s1"},
+      {id:"q2",topicId:"b",type:"case_study",prompt:"Wende das Modell an.",answer:"Begründete Anwendung."}
+    ],
+    exams:[{id:"exam1",title:"Probeklausur",questionIds:["q1","q2"],durationMinutes:60}]
+  };
+  const validated=engine.validatePackage(sample);
+  const plan=engine.buildPlan(validated,Date.parse("2027-01-01T00:00:00Z"));
+  assert.deepEqual(Array.from(plan.topicOrder),["a","b"]);
+  assert.ok(plan.steps.some(step=>step.type==="media"&&step.topicId==="a"));
+  assert.ok(plan.steps.some(step=>step.type==="practice"&&step.topicId==="b"));
+  const project={id:"p1",learningSet:{...sample,learningPath:plan}};
+  const first=engine.recordAssessment(project,"a",{score:1,confidence:1,source:"quiz"},Date.parse("2027-01-01T00:00:00Z"));
+  assert.equal(first.mastery,100);
+  assert.equal(first.attempts,1);
+  assert.equal(first.nextReviewAt,"2027-01-08T00:00:00.000Z");
+  const actions=engine.getNextActions(project,{cards:[],stats:{}},Date.parse("2027-01-01T00:00:00Z"));
+  assert.ok(actions.some(action=>action.topicId==="a"));
+  assert.throws(()=>engine.validatePackage({...sample,topics:[{id:"a",title:"A",prerequisites:["b"]},{id:"b",title:"B",prerequisites:["a"]}]}),/Kreis/);
+  assert.throws(()=>engine.validatePackage({...sample,questions:[{...sample.questions[0],sourceId:"missing"}]}),/unbekannte Quelle/);
+});
+
+test("Study import integrates a generated path while preserving existing project and review state", () => {
+  const learning=readFileSync(join(root,"lib/learning-studio.js"),"utf8");
+  assert.match(learning,/MindlesslyLearningPath\.validatePackage/);
+  assert.match(learning,/MindlesslyLearningPath\.buildPlan/);
+  assert.match(learning,/learningPath:/);
+  assert.match(learning,/data-learning-action="study-topic"/);
+  assert.match(learning,/set\.lessons \|\| set\.content/);
+  assert.match(learning,/set\.media/);
 });

@@ -121,7 +121,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#library-content .library-masonry-item").filter({hasText:"Test Book Cover"}).waitFor();
       await page.locator('#nav button[data-route="Profil"]').click();
       await page.locator(".pr-head").waitFor();
-      assert.match(await page.locator(".pr-head h1").textContent(),/Profil/);
+      assert.equal((await page.locator(".pr-head h1").textContent()).trim(),"Dein Bereich");
       const appOffline=page.locator(".pr-settings details").filter({hasText:"App & Offline"});
       assert.equal(await appOffline.locator("h3").count(),0,"App settings should not include redundant explanations");
       assert.equal(await appOffline.locator(".profile-tool-row").first().isVisible(),false,"App actions should stay inside the collapsed section");
@@ -256,7 +256,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Sammlung"]').click();
       await page.locator("#library-search-v1").waitFor();
       await page.locator('#nav button[data-route="Profil"]').click();
-      await page.getByRole("heading",{name:"Profil"}).waitFor();
+      await page.getByRole("heading",{name:"Dein Bereich"}).waitFor();
     });
     await t.test("Learning Studio overview connects playful modes with the existing Czech and Study areas",async()=>{
       await page.reload({waitUntil:"domcontentloaded"});
@@ -544,7 +544,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#ktitle").fill("Sicherungs-Testeintrag");await page.locator("#kform button[type=submit]").click();
       await page.locator('#nav button[data-route="Profil"]').click();
       await page.locator(".pr-settings details").filter({hasText:"Datensicherung"}).locator("> summary").click();
-      const downloadPromise=page.waitForEvent("download");await page.getByRole("button",{name:"Sicherung herunterladen"}).click();
+      const downloadPromise=page.waitForEvent("download");await page.getByRole("button",{name:"Backup herunterladen"}).click();
       const download=await downloadPromise,path=await download.path();assert.ok(path,"Backup download should produce a file");
       const backup=await readFile(path,"utf8"),parsed=JSON.parse(backup);
       assert.ok(parsed.knowledge?.items?.some(item=>item.title==="Sicherungs-Testeintrag"));
