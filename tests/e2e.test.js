@@ -360,6 +360,39 @@ test("Mindlessly browser end-to-end",async t=>{
       await feedProject.locator('.ls-study-project-actions [data-mode="exam"]').click();
       await page.getByRole("heading",{name:"Was bedeutet aktiver Abruf?"}).waitFor();
     });
+    await t.test("study projects can be deleted without affecting other projects",async()=>{
+      await page.evaluate(()=>{
+        const state=JSON.parse(localStorage.getItem("mindlessly1")||"{}");
+        state.study={
+          projects:[{id:"old-study-project",name:"Altes Lernprojekt",date:"2027-01-15"},{id:"keep-study-project",name:"Bleibt erhalten",date:"2027-02-01"}],
+          cards:[
+            {id:"old-study-card",p:"old-study-project",ok:true,q:"Alte Frage",a:"Alte Antwort"},
+            {id:"keep-study-card",p:"keep-study-project",ok:true,q:"Andere Frage",a:"Andere Antwort"}
+          ],
+          st:{"old-study-card":{right:3,wrong:1,due:123},"keep-study-card":{right:1,wrong:0,due:456}}
+        };
+        localStorage.setItem("mindlessly1",JSON.stringify(state));
+      });
+      await page.reload({waitUntil:"domcontentloaded"});
+      await page.locator("#boot").waitFor({state:"hidden",timeout:10000});
+      await page.locator('#nav button[data-route="Lernen"]').click();
+      await page.locator("[data-learning-action='open-studies']").first().click();
+      const oldProject=page.locator(".ls-study-project").filter({hasText:"Altes Lernprojekt"});
+      await oldProject.waitFor();
+      page.once("dialog",dialog=>dialog.dismiss());
+      await oldProject.locator('[data-learning-action="delete-project"]').click();
+      await oldProject.waitFor();
+      page.once("dialog",dialog=>dialog.accept());
+      await oldProject.locator('[data-learning-action="delete-project"]').click();
+      await oldProject.waitFor({state:"detached"});
+      const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study);
+      assert.equal(saved.projects.some(project=>project.id==="old-study-project"),false,"The selected project is removed");
+      assert.equal(saved.projects.some(project=>project.id==="keep-study-project"),true,"Other projects are preserved");
+      assert.equal(saved.cards.some(card=>card.id==="old-study-card"),false,"Cards belonging to the deleted project are removed");
+      assert.equal(saved.cards.some(card=>card.id==="keep-study-card"),true,"Cards from other projects are preserved");
+      assert.equal(Object.hasOwn(saved.st,"old-study-card"),false,"Spaced-repetition progress for deleted cards is removed");
+      assert.equal(saved.st["keep-study-card"].right,1,"Progress for other projects is preserved");
+    });
     await t.test("Czech vocabulary create, persist and delete",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator("[data-learning-action='open-czech']").first().click();
