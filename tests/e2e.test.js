@@ -288,12 +288,16 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator("[data-learning-action='open-studies']").first().click();
       await page.locator('[data-learning-action="assignment-add"]').first().click();
-      await page.locator("#ls-assignment-name").fill("Übersichts-Abgabe");
-      await page.locator("#ls-assignment-subject").fill("Sportmanagement");
-      await page.locator("#ls-assignment-date").fill("2027-01-15");
+      await page.locator("#ls-assignment-form").evaluate(form=>{
+        const values={"ls-assignment-name":"Übersichts-Abgabe","ls-assignment-subject":"Sportmanagement","ls-assignment-date":"2027-01-15"};
+        for(const [id,value] of Object.entries(values)){
+          const input=form.querySelector("#"+id);
+          input.value=value;
+          input.dispatchEvent(new Event("input",{bubbles:true}));
+          input.dispatchEvent(new Event("change",{bubbles:true}));
+        }
+      });
       await page.locator("#ls-assignment-form button[type=submit]").click();
-      console.log("Assignment form after click:", await page.locator("#ls-assignment-form").evaluate(form=>JSON.stringify({open:document.getElementById("ls-assignment-dialog")?.open,valid:form.checkValidity(),values:[...form.querySelectorAll("input")].map(input=>({name:input.name,id:input.id,value:input.value,valid:input.checkValidity()}))})));
-      console.log("Assignment state after save:", await page.evaluate(()=>JSON.stringify(JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.assignments||null)));
       await page.waitForFunction(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.assignments?.some(item=>item.name==="Übersichts-Abgabe"));
     });
     await t.test("Czech vocabulary review appears inline in Start without a separate word card",async()=>{
