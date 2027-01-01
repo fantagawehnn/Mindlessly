@@ -1,0 +1,2 @@
+# 99 - Exam Review.pptx\n\n## Slide 1\n\nExam Review & Discussionleadership skills\n\nSCEM.vzM.2025\n\n## Slide 2\n\nSemester Test\n\n## Slide 3\n\nSemester Test\n\n## Slide 4\n\nSemester Test\n\n## Slide 5\n\nSemester Test\n\n## Slide 6\n\nSemester Test\n\n## Slide 7\n\nSemester Test\n\n## Slide 8\n\nSemester Test\n\n## Slide 9\n\nQuestions?\n\n## Slide 10\n\nSocrative Review\n\nRoom: SCEM25
+Leadership Skills – 2026 - EQ, Adaptive\n\n## Slide 11\n\nExam Review & Discussionleadership skills\n\nSCEM.vzM.2025\n
