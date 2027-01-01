@@ -489,10 +489,10 @@ test("exam-date study schedule derives a daily target only from supplied course 
 test("imported multi-select questions retain their options and exact correct selections", () => {
   const studio = readFileSync(join(root,"lib/learning-studio.js"),"utf8");
   const app = readFileSync(join(root,"index.html"),"utf8");
-  assert.match(studio,/importedType:String\\(q\\.type \\|\\| 'flashcard'\\)/);
-  assert.match(studio,/importedCorrectIndices/);
-  assert.match(app,/function multiSelectView\\(c\\)/);
-  assert.match(app,/data-ms=/);
-  assert.match(app,/multi-submit/);
-  assert.match(app,/multi-grade/);
+  assert.ok(studio.includes("importedType:String(q.type || 'flashcard')"));
+  assert.ok(studio.includes("importedCorrectIndices"));
+  assert.ok(app.includes("function multiSelectView(c)"));
+  assert.ok(app.includes("data-ms="));
+  assert.ok(app.includes("multi-submit"));
+  assert.ok(app.includes("multi-grade"));
 });
