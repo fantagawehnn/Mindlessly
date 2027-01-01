@@ -502,6 +502,26 @@
       ],
       "sourceRefs": [
         "src-expl"
+      ],
+      "summary": "Leadership wird im Kurs als Prozess verstanden, in dem eine Person eine Gruppe durch Einfluss zu einem gemeinsamen Ziel führt. Die Forschung entwickelte sich von angeborenen Eigenschaften über Verhalten und Situationen hin zu Beziehungen und neueren Führungsansätzen.",
+      "takeaways": [
+        "Die Kursdefinition enthält vier Elemente: Process, Influence, Group und Common Goal.",
+        "Trait beschreibt eine relativ stabile Eigenschaft; Ability und Skill können entwickelt werden.",
+        "Die sechs Forschungslinien unterscheiden sich vor allem darin, worauf sie den Fokus legen."
+      ],
+      "learningObjectives": [
+        {
+          "id": "lo-t01-1",
+          "text": "Die Arbeitsdefinition wiedergeben und ihre vier Elemente erklären"
+        },
+        {
+          "id": "lo-t01-2",
+          "text": "Die Entwicklungsphasen der Forschung zeitlich ordnen"
+        },
+        {
+          "id": "lo-t01-3",
+          "text": "Aspekte von Leadership (Trait, Ability, Skill, Behavior, Relationship, Process) unterscheiden"
+        }
       ]
     },
     {
@@ -550,6 +570,30 @@
       ],
       "sourceRefs": [
         "src-expl"
+      ],
+      "summary": "Führung kann über Eigenschaften oder Interaktion erklärt werden und formal zugewiesen oder informell entstehen. French und Raven unterscheiden sechs Machtbasen; wichtig ist außerdem die Abgrenzung von konstruktivem Einfluss und coercion.",
+      "takeaways": [
+        "Assigned Leadership beruht auf einer Position; Emergent Leadership auf wahrgenommenem Einfluss.",
+        "Referent und Expert Power sind Personal Power; Legitimate, Reward, Coercive und Information Power sind Position Power.",
+        "Coercion dient den Zielen des Leaders und widerspricht dem gemeinsamen Ziel der Kursdefinition."
+      ],
+      "learningObjectives": [
+        {
+          "id": "lo-t02-1",
+          "text": "Assigned und Emergent sowie Trait und Process Leadership abgrenzen"
+        },
+        {
+          "id": "lo-t02-2",
+          "text": "Die sechs Machtbasen erklären und Position/Personal Power zuordnen"
+        },
+        {
+          "id": "lo-t02-3",
+          "text": "Leadership von Management und Coercion abgrenzen"
+        },
+        {
+          "id": "lo-t02-4",
+          "text": "Universelle positive und negative Führungsattribute nennen"
+        }
       ]
     },
     {
@@ -593,6 +637,26 @@
       ],
       "sourceRefs": [
         "src-phil"
+      ],
+      "summary": "Eine Führungsphilosophie beschreibt die Annahmen eines Leaders über Menschen und Arbeit. McGregors Theory X und Y prägen den bevorzugten Stil; Authoritarian, Democratic und Laissez-Faire unterscheiden sich in Kontrolle, Beteiligung und Kommunikation.",
+      "takeaways": [
+        "Theory X nimmt Kontrollbedarf an; Theory Y vertraut auf Verantwortung und Selbststeuerung.",
+        "Authoritarian ähnelt Theory X; Democratic ähnelt Theory Y; Laissez-Faire ist von beiden verschieden.",
+        "Kein Stil ist universell am besten; adaptive Leader wechseln je nach Situation."
+      ],
+      "learningObjectives": [
+        {
+          "id": "lo-t03-1",
+          "text": "Theory X und Theory Y erklären"
+        },
+        {
+          "id": "lo-t03-2",
+          "text": "Die drei Führungsstile mit Vor- und Nachteilen beschreiben"
+        },
+        {
+          "id": "lo-t03-3",
+          "text": "Zusammenhang zwischen Philosophie und Stil erklären"
+        }
       ]
     },
     {
@@ -635,6 +699,26 @@
       ],
       "sourceRefs": [
         "src-trait"
+      ],
+      "summary": "Der Trait Approach fragt, welche relativ stabilen Eigenschaften erfolgreiche Leader kennzeichnen. Die fünf zentralen Traits und die Big Five helfen bei Beschreibung und Auswahl, liefern aber keine universell gültige Erfolgsgarantie.",
+      "takeaways": [
+        "Die fünf Traits sind Intelligence, Self-Confidence, Determination, Integrity und Sociability.",
+        "Big Five: Extraversion, Conscientiousness, Openness, Agreeableness und Neuroticism.",
+        "Der Ansatz hilft bei Auswahl und Reflexion, vernachlässigt aber Situation und Entwicklung."
+      ],
+      "learningObjectives": [
+        {
+          "id": "lo-t04-1",
+          "text": "Grundkonzept und fünf Haupteigenschaften erklären"
+        },
+        {
+          "id": "lo-t04-2",
+          "text": "Big Five und ihren Bezug zu Leadership einordnen"
+        },
+        {
+          "id": "lo-t04-3",
+          "text": "Stärken, Schwächen und Anwendung bewerten"
+        }
       ]
     },
     {
@@ -677,6 +761,26 @@
       ],
       "sourceRefs": [
         "src-skill"
+      ],
+      "summary": "Der Skills Approach betrachtet Führung als entwickelbare Kompetenz. Katz unterscheidet Technical, Human und Conceptual Skills; Mumford erklärt Führungsergebnisse über individuelle Attribute, Kompetenzen und Outcomes sowie Karriere- und Umwelteinflüsse.",
+      "takeaways": [
+        "Katz: Technical Skills sind besonders unten, Conceptual Skills besonders oben und Human Skills auf allen Ebenen wichtig.",
+        "Mumfords drei Kernkomponenten: Individual Attributes, Competencies und Leadership Outcomes.",
+        "Career Experiences und Environmental Influences wirken zusätzlich auf Kompetenzentwicklung und Leistung ein."
+      ],
+      "learningObjectives": [
+        {
+          "id": "lo-t05-1",
+          "text": "Die drei Skills nach Katz und ihre Bedeutung je Managementebene erklären"
+        },
+        {
+          "id": "lo-t05-2",
+          "text": "Das Skills Model von Mumford et al. beschreiben"
+        },
+        {
+          "id": "lo-t05-3",
+          "text": "Stärken und Kritik bewerten"
+        }
       ]
     },
     {
@@ -720,6 +824,26 @@
       ],
       "sourceRefs": [
         "src-behav"
+      ],
+      "summary": "Der Behavioral Approach untersucht beobachtbares Führungsverhalten. Task Behaviors und Relationship Behaviors sind unabhängig voneinander; Ohio State, Michigan und das Leadership Grid ordnen diese Verhaltensdimensionen und typische Stile.",
+      "takeaways": [
+        "Task Behaviors strukturieren die Arbeit; Relationship Behaviors unterstützen Menschen und Beziehungen.",
+        "Ohio State behandelt Initiating Structure und Consideration als unabhängige Dimensionen.",
+        "Im Grid steht die erste Zahl für Results/Production, die zweite für People."
+      ],
+      "learningObjectives": [
+        {
+          "id": "lo-t06-1",
+          "text": "Task- und Relationship-Behaviors erklären"
+        },
+        {
+          "id": "lo-t06-2",
+          "text": "Die Stile des Leadership Grid einordnen"
+        },
+        {
+          "id": "lo-t06-3",
+          "text": "Forschungsgrundlagen, Stärken und Kritik darstellen"
+        }
       ]
     },
     {
@@ -763,6 +887,26 @@
       ],
       "sourceRefs": [
         "src-sit"
+      ],
+      "summary": "Situational Leadership verlangt, den Führungsstil an Kompetenz und Commitment der Follower für eine konkrete Aufgabe anzupassen. Die vier Entwicklungsstufen D1–D4 werden den Stilen S1–S4 zugeordnet.",
+      "takeaways": [
+        "Diagnose die Entwicklungsstufe für die konkrete Aufgabe, nicht die Person insgesamt.",
+        "D1→S1 Directing, D2→S2 Coaching, D3→S3 Supporting, D4→S4 Delegating.",
+        "Directive und Supportive Behavior bilden zwei unterschiedliche Dimensionen."
+      ],
+      "learningObjectives": [
+        {
+          "id": "lo-t07-1",
+          "text": "Grundkonzept und die zwei Verhaltensdimensionen erklären"
+        },
+        {
+          "id": "lo-t07-2",
+          "text": "Entwicklungsstufen D1–D4 bestimmen und den Stil S1–S4 zuordnen"
+        },
+        {
+          "id": "lo-t07-3",
+          "text": "Stärken, Kritik und Anwendung bewerten"
+        }
       ]
     },
     {
@@ -810,6 +954,26 @@
       ],
       "sourceRefs": [
         "src-george"
+      ],
+      "summary": "Authentic Leadership basiert auf Selbstkenntnis, inneren Werten, ausgewogener Informationsverarbeitung und transparenter Beziehungsgestaltung. Die HBR-Lektüre ergänzt die Entwicklung authentischer Führung aus der eigenen Lebensgeschichte und durch Support.",
+      "takeaways": [
+        "Authentic Leadership umfasst Self-Awareness, Internalized Moral Perspective, Balanced Processing und Relational Transparency.",
+        "George verbindet Purpose, Values, Relationships, Self-Discipline und Heart mit Passion, Behavior, Connectedness, Consistency und Compassion.",
+        "Authentizität entsteht durch Lebensgeschichte, Werte, intrinsische Motivation und unterstützende Beziehungen."
+      ],
+      "learningObjectives": [
+        {
+          "id": "lo-t08-1",
+          "text": "Grundkonzept und vier Komponenten erklären"
+        },
+        {
+          "id": "lo-t08-2",
+          "text": "Die Konzepte aus 'Discovering Your Authentic Leadership' anwenden"
+        },
+        {
+          "id": "lo-t08-3",
+          "text": "Praktischen und theoretischen Ansatz samt Kritik unterscheiden"
+        }
       ]
     },
     {
@@ -852,6 +1016,26 @@
       ],
       "sourceRefs": [
         "src-serv"
+      ],
+      "summary": "Servant Leadership stellt die Bedürfnisse und das Wachstum der Follower an erste Stelle. Das Modell verbindet Kontext, Leader-Attribute und Follower-Reaktionen mit sieben Verhaltensweisen und Ergebnissen für Follower, Organisation und Gesellschaft.",
+      "takeaways": [
+        "Servant Leaders stellen Follower zuerst und fördern Autonomie, Wissen und Wachstum.",
+        "Die zehn Charakteristika reichen von Listening und Empathy bis Stewardship und Building Community.",
+        "Das Modell verbindet Antecedent Conditions, Servant Leader Behaviors und Outcomes."
+      ],
+      "learningObjectives": [
+        {
+          "id": "lo-t09-1",
+          "text": "Grundkonzept und zehn Charakteristika erklären"
+        },
+        {
+          "id": "lo-t09-2",
+          "text": "Das Modell mit Antecedents, Behaviors und Outcomes wiedergeben"
+        },
+        {
+          "id": "lo-t09-3",
+          "text": "Vor- und Nachteile bewerten"
+        }
       ]
     },
     {
@@ -893,6 +1077,22 @@
       ],
       "sourceRefs": [
         "src-ei"
+      ],
+      "summary": "Emotional Intelligence beschreibt, eigene und fremde Emotionen zu erkennen und für Denken, Verhalten und Anpassung zu nutzen. Goleman unterscheidet fünf Komponenten, die durch Übung und Feedback gestärkt werden können.",
+      "takeaways": [
+        "Die fünf EI-Komponenten sind Self-Awareness, Self-Regulation, Motivation, Empathy und Social Skills.",
+        "Self-Awareness, Self-Regulation und Motivation betreffen Selbstmanagement; Empathy und Social Skills den Umgang mit anderen.",
+        "EI ist entwickelbar, braucht aber Übung, Ausdauer und Feedback."
+      ],
+      "learningObjectives": [
+        {
+          "id": "lo-t10-1",
+          "text": "EI definieren und ihre Bedeutung für Leadership begründen"
+        },
+        {
+          "id": "lo-t10-2",
+          "text": "Die fünf Komponenten unterscheiden und in Beispielen erkennen"
+        }
       ]
     },
     {
@@ -925,6 +1125,22 @@
       ],
       "sourceRefs": [
         "src-q3"
+      ],
+      "summary": "Adaptive Leadership mobilisiert Gruppen, sich in herausfordernden Umfeldern anzupassen und zu gedeihen. Die vier A’s bilden einen Kreislauf aus Zukunftserkennung, Kommunikation, Anpassung und Verantwortlichkeit.",
+      "takeaways": [
+        "Anticipation erkennt zukünftige Bedürfnisse, Trends und Optionen.",
+        "Articulation kommuniziert sie; Adaptation verändert Reaktionen durch Lernen.",
+        "Accountability bedeutet Transparenz und Offenheit für Herausforderungen und Feedback."
+      ],
+      "learningObjectives": [
+        {
+          "id": "lo-t11-1",
+          "text": "Adaptive Leadership definieren"
+        },
+        {
+          "id": "lo-t11-2",
+          "text": "Die 4 A's erklären und anwenden"
+        }
       ]
     },
     {
@@ -961,6 +1177,22 @@
       ],
       "sourceRefs": [
         "src-work"
+      ],
+      "summary": "Der Workshop machte den Einfluss von Kommunikation auf Leistung und Emotionen praktisch erfahrbar. Der Vergleich zweier Hindernisparcours-Runden zeigte, warum erfolgreiche Führung Zweiwegkommunikation und situationsgerechtes Verhalten benötigt.",
+      "takeaways": [
+        "Kommunikation ist ein zentrales Mittel, mit dem Leader Einfluss nehmen.",
+        "Die Übung verglich minimale Kommunikation mit einer zweiten Runde mit freierer Kommunikation.",
+        "Die Workshop-Takeaways: Handlungen wirken auf Leistung, erfolgreiche Führung nutzt Zweiwegkommunikation und ist nie one-size-fits-all."
+      ],
+      "learningObjectives": [
+        {
+          "id": "lo-t12-1",
+          "text": "Ablauf und Zweck der Workshop-Übung beschreiben"
+        },
+        {
+          "id": "lo-t12-2",
+          "text": "Die Key Takeaways erklären und mit Theorie verknüpfen"
+        }
       ]
     },
     {
@@ -997,6 +1229,23 @@
       ],
       "sourceRefs": [
         "src-guide"
+      ],
+      "summary": "Bei Fallfragen muss der passende Ansatz anhand konkreter Hinweise erkannt und begründet werden. Eine gute Antwort nennt den Ansatz, erklärt seine Kernidee, belegt sie am Fall und grenzt ihn von einem ähnlichen Ansatz ab.",
+      "takeaways": [
+        "Trait: Wer ist der Leader? Skills: Was kann der Leader? Behavioral: Was tut der Leader?",
+        "Situational: Was brauchen diese Follower bei dieser Aufgabe? Authentic: Handelt der Leader wertebasiert und transparent?",
+        "Servant: Wie werden Bedürfnisse und Wachstum der Follower priorisiert?",
+        "Antwortschema: Ansatz nennen, Kernidee erklären, zwei Fallbelege nutzen und einen ähnlichen Ansatz abgrenzen."
+      ],
+      "learningObjectives": [
+        {
+          "id": "lo-t13-1",
+          "text": "Einen Ansatz in einem Fallbeispiel identifizieren und begründen"
+        },
+        {
+          "id": "lo-t13-2",
+          "text": "Gemeinsamkeiten und Unterschiede zwischen Ansätzen erklären"
+        }
       ]
     }
   ],
@@ -7854,7 +8103,12 @@
       "sourceRefs": [
         "src-expl"
       ],
-      "summary": "Leadership is a process whereby an individual influences a group of individuals to achieve a common goal. 1. Trait Approach (um 1900, „Great Man“, erneutes Interesse 1980er/2000er): angeborene Eigenschaften, leaderzentriert",
+      "summary": "Leadership wird im Kurs als Prozess verstanden, in dem eine Person eine Gruppe durch Einfluss zu einem gemeinsamen Ziel führt. Die Forschung entwickelte sich von angeborenen Eigenschaften über Verhalten und Situationen hin zu Beziehungen und neueren Führungsansätzen.",
+      "takeaways": [
+        "Die Kursdefinition enthält vier Elemente: Process, Influence, Group und Common Goal.",
+        "Trait beschreibt eine relativ stabile Eigenschaft; Ability und Skill können entwickelt werden.",
+        "Die sechs Forschungslinien unterscheiden sich vor allem darin, worauf sie den Fokus legen."
+      ],
       "learningObjectives": [
         {
           "id": "lo-t01-1",
@@ -7917,7 +8171,12 @@
       "sourceRefs": [
         "src-expl"
       ],
-      "summary": "Trait-Perspektive: Führung liegt IN wenigen Menschen (born leaders). Process-Perspektive: Führung entsteht in der Interaktion und ist lernbar (made leaders). Assigned: Führung durch eine Position (Teamleiter, Manager, Abteilungsleiter). Emergent: andere nehmen jemanden als einflussreichstes Mitglied wahr, unabhängig vom Titel. Entsteht mit der Zeit durch Kommunikation und Verhalten, z. B. verbale Beteiligung und Informiertsein.",
+      "summary": "Führung kann über Eigenschaften oder Interaktion erklärt werden und formal zugewiesen oder informell entstehen. French und Raven unterscheiden sechs Machtbasen; wichtig ist außerdem die Abgrenzung von konstruktivem Einfluss und coercion.",
+      "takeaways": [
+        "Assigned Leadership beruht auf einer Position; Emergent Leadership auf wahrgenommenem Einfluss.",
+        "Referent und Expert Power sind Personal Power; Legitimate, Reward, Coercive und Information Power sind Position Power.",
+        "Coercion dient den Zielen des Leaders und widerspricht dem gemeinsamen Ziel der Kursdefinition."
+      ],
       "learningObjectives": [
         {
           "id": "lo-t02-1",
@@ -7979,7 +8238,12 @@
       "sourceRefs": [
         "src-phil"
       ],
-      "summary": "Persönlicher Zugang zu Führung, gegründet auf Einstellungen zur Natur des Menschen, zur Arbeit und auf die eigene kulturelle Sicht. Sie prägt Interaktionen, Beziehungen, Macht und Aktivitäten. Douglas McGregor (MIT Sloan, The Human Side of Enterprise, 1960).",
+      "summary": "Eine Führungsphilosophie beschreibt die Annahmen eines Leaders über Menschen und Arbeit. McGregors Theory X und Y prägen den bevorzugten Stil; Authoritarian, Democratic und Laissez-Faire unterscheiden sich in Kontrolle, Beteiligung und Kommunikation.",
+      "takeaways": [
+        "Theory X nimmt Kontrollbedarf an; Theory Y vertraut auf Verantwortung und Selbststeuerung.",
+        "Authoritarian ähnelt Theory X; Democratic ähnelt Theory Y; Laissez-Faire ist von beiden verschieden.",
+        "Kein Stil ist universell am besten; adaptive Leader wechseln je nach Situation."
+      ],
       "learningObjectives": [
         {
           "id": "lo-t03-1",
@@ -8036,7 +8300,12 @@
       "sourceRefs": [
         "src-trait"
       ],
-      "summary": "Fokus ausschließlich auf dem Leader und seinen angeborenen Eigenschaften („Great Man“-Theorien). Traits sind fix (Intelligenz, Größe) oder schwer veränderbar (Extraversion, emotionale Stabilität). Leader werden geboren, nicht gemacht. • Intelligence: verbale, perzeptive und schlussfolgernde Fähigkeiten, Problemlösen",
+      "summary": "Der Trait Approach fragt, welche relativ stabilen Eigenschaften erfolgreiche Leader kennzeichnen. Die fünf zentralen Traits und die Big Five helfen bei Beschreibung und Auswahl, liefern aber keine universell gültige Erfolgsgarantie.",
+      "takeaways": [
+        "Die fünf Traits sind Intelligence, Self-Confidence, Determination, Integrity und Sociability.",
+        "Big Five: Extraversion, Conscientiousness, Openness, Agreeableness und Neuroticism.",
+        "Der Ansatz hilft bei Auswahl und Reflexion, vernachlässigt aber Situation und Entwicklung."
+      ],
       "learningObjectives": [
         {
           "id": "lo-t04-1",
@@ -8093,7 +8362,12 @@
       "sourceRefs": [
         "src-skill"
       ],
-      "summary": "Leadership Skills: Wissen und Kompetenzen nutzen, um Ziele zu erreichen. Leaderzentriert, Betonung auf erlernbaren Fähigkeiten. Technical: Wissen und Können in einer Tätigkeit, Werkzeuge und Techniken; am wichtigsten auf unteren Ebenen.",
+      "summary": "Der Skills Approach betrachtet Führung als entwickelbare Kompetenz. Katz unterscheidet Technical, Human und Conceptual Skills; Mumford erklärt Führungsergebnisse über individuelle Attribute, Kompetenzen und Outcomes sowie Karriere- und Umwelteinflüsse.",
+      "takeaways": [
+        "Katz: Technical Skills sind besonders unten, Conceptual Skills besonders oben und Human Skills auf allen Ebenen wichtig.",
+        "Mumfords drei Kernkomponenten: Individual Attributes, Competencies und Leadership Outcomes.",
+        "Career Experiences und Environmental Influences wirken zusätzlich auf Kompetenzentwicklung und Leistung ein."
+      ],
       "learningObjectives": [
         {
           "id": "lo-t05-1",
@@ -8151,7 +8425,12 @@
       "sourceRefs": [
         "src-behav"
       ],
-      "summary": "Task Behaviors erleichtern die Zielerreichung (Arbeit organisieren, Rollen klären, planen). Relationship Behaviors helfen Followern, sich mit sich selbst, miteinander und mit der Situation wohlzufühlen. Beide sind unabhängig: jeweils hoch oder niedrig möglich. Ohio State (späte 1940er, LBDQ): Initiating Structure (Task) und Consideration (Relationship), zwei unabhängige Kontinua.",
+      "summary": "Der Behavioral Approach untersucht beobachtbares Führungsverhalten. Task Behaviors und Relationship Behaviors sind unabhängig voneinander; Ohio State, Michigan und das Leadership Grid ordnen diese Verhaltensdimensionen und typische Stile.",
+      "takeaways": [
+        "Task Behaviors strukturieren die Arbeit; Relationship Behaviors unterstützen Menschen und Beziehungen.",
+        "Ohio State behandelt Initiating Structure und Consideration als unabhängige Dimensionen.",
+        "Im Grid steht die erste Zahl für Results/Production, die zweite für People."
+      ],
       "learningObjectives": [
         {
           "id": "lo-t06-1",
@@ -8209,7 +8488,12 @@
       "sourceRefs": [
         "src-sit"
       ],
-      "summary": "Fokus auf Situation, Followern und Leader. Zwei Dimensionen: S1 Directing: hoch direktiv, wenig unterstützend",
+      "summary": "Situational Leadership verlangt, den Führungsstil an Kompetenz und Commitment der Follower für eine konkrete Aufgabe anzupassen. Die vier Entwicklungsstufen D1–D4 werden den Stilen S1–S4 zugeordnet.",
+      "takeaways": [
+        "Diagnose die Entwicklungsstufe für die konkrete Aufgabe, nicht die Person insgesamt.",
+        "D1→S1 Directing, D2→S2 Coaching, D3→S3 Supporting, D4→S4 Delegating.",
+        "Directive und Supportive Behavior bilden zwei unterschiedliche Dimensionen."
+      ],
       "learningObjectives": [
         {
           "id": "lo-t07-1",
@@ -8271,7 +8555,12 @@
       "sourceRefs": [
         "src-george"
       ],
-      "summary": "Legitimität durch ehrliche Beziehungen auf ethischer Grundlage; im Einklang mit Überzeugungen, Emotionen und Präferenzen klar und konsistent handeln. Keine einheitliche Definition: intrapersonal, interpersonal, developmental. Self-Awareness: eigene Stärken, Schwächen, Werte und Wirkung kennen.",
+      "summary": "Authentic Leadership basiert auf Selbstkenntnis, inneren Werten, ausgewogener Informationsverarbeitung und transparenter Beziehungsgestaltung. Die HBR-Lektüre ergänzt die Entwicklung authentischer Führung aus der eigenen Lebensgeschichte und durch Support.",
+      "takeaways": [
+        "Authentic Leadership umfasst Self-Awareness, Internalized Moral Perspective, Balanced Processing und Relational Transparency.",
+        "George verbindet Purpose, Values, Relationships, Self-Discipline und Heart mit Passion, Behavior, Connectedness, Consistency und Compassion.",
+        "Authentizität entsteht durch Lebensgeschichte, Werte, intrinsische Motivation und unterstützende Beziehungen."
+      ],
       "learningObjectives": [
         {
           "id": "lo-t08-1",
@@ -8328,7 +8617,12 @@
       "sourceRefs": [
         "src-serv"
       ],
-      "summary": "Follower an erste Stelle, ihre Bedürfnisse sehen, Zielerreichung ermöglichen; nicht Dominanz oder Kontrolle. Follower sollen autonomer, wissender und selbst zu Servants werden. Konsens statt Zwang, soziale Verantwortung, Empowerment. Eine Mischung aus Eigenschaften und Verhalten; Fokus auf Followern, Leader, Beziehung (und Situation). Listening, Empathy, Healing, Awareness, Persuasion, Conceptualization, Foresight, Stewardship, Commitment to the Growth of People, Building Community.",
+      "summary": "Servant Leadership stellt die Bedürfnisse und das Wachstum der Follower an erste Stelle. Das Modell verbindet Kontext, Leader-Attribute und Follower-Reaktionen mit sieben Verhaltensweisen und Ergebnissen für Follower, Organisation und Gesellschaft.",
+      "takeaways": [
+        "Servant Leaders stellen Follower zuerst und fördern Autonomie, Wissen und Wachstum.",
+        "Die zehn Charakteristika reichen von Listening und Empathy bis Stewardship und Building Community.",
+        "Das Modell verbindet Antecedent Conditions, Servant Leader Behaviors und Outcomes."
+      ],
       "learningObjectives": [
         {
           "id": "lo-t09-1",
@@ -8384,7 +8678,12 @@
       "sourceRefs": [
         "src-ei"
       ],
-      "summary": "Fähigkeit, eigene und fremde Emotionen zu erkennen, zu unterscheiden und zu benennen, emotionale Information für Denken und Handeln zu nutzen und Emotionen zu steuern, um sich anzupassen oder Ziele zu erreichen. Goleman: IQ und Fachwissen sind Schwellenfähigkeiten, EI unterscheidet Spitzenführungskräfte. In seiner Analyse war EI auf allen Ebenen doppelt so wichtig wie die anderen Bestandteile; auf höchsten Ebenen wächst ihre Bedeutung.",
+      "summary": "Emotional Intelligence beschreibt, eigene und fremde Emotionen zu erkennen und für Denken, Verhalten und Anpassung zu nutzen. Goleman unterscheidet fünf Komponenten, die durch Übung und Feedback gestärkt werden können.",
+      "takeaways": [
+        "Die fünf EI-Komponenten sind Self-Awareness, Self-Regulation, Motivation, Empathy und Social Skills.",
+        "Self-Awareness, Self-Regulation und Motivation betreffen Selbstmanagement; Empathy und Social Skills den Umgang mit anderen.",
+        "EI ist entwickelbar, braucht aber Übung, Ausdauer und Feedback."
+      ],
       "learningObjectives": [
         {
           "id": "lo-t10-1",
@@ -8427,7 +8726,12 @@
       "sourceRefs": [
         "src-q3"
       ],
-      "summary": "Ein Führungsansatz, bei dem eine Gruppe mobilisiert wird, sich in herausfordernden Umfeldern anzupassen und zu gedeihen (adapt and thrive). Anticipation: künftige Bedürfnisse, Trends und Optionen erkennen.",
+      "summary": "Adaptive Leadership mobilisiert Gruppen, sich in herausfordernden Umfeldern anzupassen und zu gedeihen. Die vier A’s bilden einen Kreislauf aus Zukunftserkennung, Kommunikation, Anpassung und Verantwortlichkeit.",
+      "takeaways": [
+        "Anticipation erkennt zukünftige Bedürfnisse, Trends und Optionen.",
+        "Articulation kommuniziert sie; Adaptation verändert Reaktionen durch Lernen.",
+        "Accountability bedeutet Transparenz und Offenheit für Herausforderungen und Feedback."
+      ],
       "learningObjectives": [
         {
           "id": "lo-t11-1",
@@ -8474,7 +8778,12 @@
       "sourceRefs": [
         "src-work"
       ],
-      "summary": "Wir beeinflussen durch Kommunikation. Was, wie und warum kommuniziert wird, macht einen Unterschied. Drei Rollen (Leader, Follower, Observer), Follower mit verbundenen Augen an einer Schnur durch einen Hindernisparcours, Zeit und Emotionen werden erfasst. Runde 1: fast keine Kommunikation (nur „Trust me“, „Just come with me“, „Hurry up“, „Please be quiet, I need to think“). Rollentausch. Runde 2: Leader dürfen frei kommunizieren und Fragen beantworten.",
+      "summary": "Der Workshop machte den Einfluss von Kommunikation auf Leistung und Emotionen praktisch erfahrbar. Der Vergleich zweier Hindernisparcours-Runden zeigte, warum erfolgreiche Führung Zweiwegkommunikation und situationsgerechtes Verhalten benötigt.",
+      "takeaways": [
+        "Kommunikation ist ein zentrales Mittel, mit dem Leader Einfluss nehmen.",
+        "Die Übung verglich minimale Kommunikation mit einer zweiten Runde mit freierer Kommunikation.",
+        "Die Workshop-Takeaways: Handlungen wirken auf Leistung, erfolgreiche Führung nutzt Zweiwegkommunikation und ist nie one-size-fits-all."
+      ],
       "learningObjectives": [
         {
           "id": "lo-t12-1",
@@ -8521,7 +8830,13 @@
       "sourceRefs": [
         "src-guide"
       ],
-      "summary": "Geht es um angeborene Eigenschaften? Trait. Um erlernbare Kompetenzen? Skills. Um beobachtbares Verhalten? Behavioral. Um Anpassung an Follower und Aufgabe? Situational. Um Werte, Selbstkenntnis, Transparenz? Authentic. Um das Wachstum der Follower zuerst? Servant. 1. Ansatz nennen. 2. Kernidee in einem Satz. 3. Zwei Belege aus dem Fall mit dem Konzept verbinden. 4. Kurz gegen den nächstliegenden Ansatz abgrenzen.",
+      "summary": "Bei Fallfragen muss der passende Ansatz anhand konkreter Hinweise erkannt und begründet werden. Eine gute Antwort nennt den Ansatz, erklärt seine Kernidee, belegt sie am Fall und grenzt ihn von einem ähnlichen Ansatz ab.",
+      "takeaways": [
+        "Trait: Wer ist der Leader? Skills: Was kann der Leader? Behavioral: Was tut der Leader?",
+        "Situational: Was brauchen diese Follower bei dieser Aufgabe? Authentic: Handelt der Leader wertebasiert und transparent?",
+        "Servant: Wie werden Bedürfnisse und Wachstum der Follower priorisiert?",
+        "Antwortschema: Ansatz nennen, Kernidee erklären, zwei Fallbelege nutzen und einen ähnlichen Ansatz abgrenzen."
+      ],
       "learningObjectives": [
         {
           "id": "lo-t13-1",
