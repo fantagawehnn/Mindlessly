@@ -1,6 +1,6 @@
 {
   "schema": "mindlessly-learning-set",
-  "version": 2,
+  "version": 3,
   "metadata": {
     "title": "Leadership Skills – Semesterklausur WS 2026/27",
     "description": "Vollständiger, quellengebundener Prüfungskurs zu Leadership Skills (FH Kufstein Tirol, Mark Romanelli, WS 2026/27). Thematische Lernzusammenfassungen auf Deutsch mit englischen Fachbegriffen, Original-Socrative-Quizfragen und ergänzenden Transferaufgaben.",
@@ -30,7 +30,8 @@
       "Zwei zusätzliche Originalquiz-Blöcke wurden ergänzt: Behavioral & Situational Leadership (20 Fragen) sowie Authentic, Servant Leadership & Emotional Intelligence (23 Fragen). Die Originalformulierungen wurden sprachlich nur dort geglättet, wo OCR-Zeichenfehler die Lesbarkeit beeinträchtigten.",
       "Das Adaptive-Leadership-Material enthält zusätzlich fünf Umsetzungsprinzipien aus dem HBR-Artikel. Der Study Guide nennt als Prüfungsumfang jedoch ausdrücklich das Konzept und die 4 A’s; die fünf Prinzipien sind deshalb als ergänzende Vertiefung gekennzeichnet."
     ],
-    "courseKey": "leadership-skills-ws26-27"
+    "courseKey": "leadership-skills-ws26-27",
+    "courseRevision": 3
   },
   "sources": [
     {
