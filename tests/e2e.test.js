@@ -30,6 +30,7 @@ after(async()=>{await browser?.close();await new Promise(resolve=>server?.close(
 async function freshPage(){
   const context=await browser.newContext({acceptDownloads:true}),page=await context.newPage(),errors=[];
   page.on("pageerror",error=>errors.push(error.stack||error.message));
+  page.on("console",message=>{if(message.type()==="error")errors.push(message.text());});
   const response=await page.goto(origin,{waitUntil:"domcontentloaded"});
   assert.equal(response?.status(),200,"App entry point must be served successfully");
   await page.locator("#boot").waitFor({state:"hidden",timeout:10000});
@@ -263,7 +264,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator(".learning-studio").waitFor();
       assert.equal(await page.locator(".subnav").count(),0,"The Learning Studio overview should not add a second navigation row");
-      await page.locator(".ls-dashboard-stats").waitFor();
+      try { await page.locator(".ls-dashboard-stats").waitFor({timeout:10000}); } catch (error) { throw new Error("Learning overview did not render. Main content: "+(await page.locator("#m").innerText().catch(()=>"(unavailable)"))+"; browser errors: "+errors.join(" | ")); }
       assert.deepEqual((await page.locator(".ls-feed-section-head h2").allTextContents()).map(x=>x.trim()),["Klausuren","Wiederholungen","Abgaben","Deine Lernbereiche"]);
       await page.locator("[data-learning-action='open-czech']").click();
       await page.locator(".cz2-shell").waitFor();
