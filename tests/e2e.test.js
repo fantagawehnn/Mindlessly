@@ -264,8 +264,12 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator(".learning-studio").waitFor();
       assert.equal(await page.locator(".subnav").count(),0,"The Learning Studio overview should not add a second navigation row");
-      try { await page.locator(".ls-dashboard-stats").waitFor({timeout:10000}); } catch (error) { throw new Error("Learning overview did not render. Main content: "+(await page.locator("#m").innerText().catch(()=>"(unavailable)"))+"; browser errors: "+errors.join(" | ")); }
-      assert.deepEqual((await page.locator(".ls-feed-section-head h2").allTextContents()).map(x=>x.trim()),["Klausuren","Wiederholungen","Abgaben","Deine Lernbereiche"]);
+      await page.locator(".lo7-study-stats").waitFor();
+      assert.equal(await page.locator(".lo7-study-heading h2").textContent(),"Studium");
+      const overviewSections=(await page.locator(".lo7-section-head h2").allTextContents()).map(x=>x.trim());
+      assert.ok(overviewSections.includes("Heute Wissen festigen"),"The overview should show the next learning step");
+      assert.ok(overviewSections.includes("Lernprojekte"),"The overview should show study projects");
+      await page.locator(".lo7-czech-card").waitFor();
       await page.locator("[data-learning-action='open-czech']").click();
       await page.locator(".cz2-shell").waitFor();
       await page.locator('#nav button[data-route="Lernen"]').click();
