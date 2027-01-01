@@ -538,6 +538,12 @@ test("Leadership Skills course includes complete topic summaries and every origi
   }
   assert.ok(course.questions.filter(question => question.id.startsWith("original-")).every(question => question.sourceId && question.sourceRef && question.sourceQuote));
   assert.deepEqual(course.questions.find(question => question.id === "original-q1-12").sourceOptions, ["Task Behaviors","Process Behaviors","Skill Acquisition","Trait Awareness"]);
+  assert.equal(course.metadata.courseRevision, 4);
+  assert.match(seed, /const matchingProjects = store\.projects\.filter\(hasLegacyCourse\)/);
+  assert.match(seed, /store\.cards = store\.cards\.filter\(card => !replacedProjectIds\.has\(String\(card\.p\)\)\)/);
+  assert.match(seed, /delete store\.st\[card\.id\]/);
+  assert.match(seed, /const learningPath = window\.MindlesslyLearningPath\.buildPlan\(set\)/);
+  assert.doesNotMatch(seed, /mergeLearningPath/);
   assert.doesNotThrow(() => new vm.Script(seed, {filename:"leadership-course-seed.js"}));
   assert.ok(html.includes('lib/leadership-course-seed.js'));
   assert.ok(sw.includes('"learning-imports/leadership-skills-ws26-27-v2.json"'));
