@@ -294,9 +294,9 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("[data-learning-action='open-studies']").first().click();
       await page.locator('[data-learning-action="assignment-add"]').first().click();
       const assignmentForm = page.locator("#ls-assignment-form");
-      await assignmentForm.locator('[name="name"]').fill("Übersichts-Abgabe");
-      await assignmentForm.locator('[name="subject"]').fill("Sportmanagement");
-      await assignmentForm.locator('[name="date"]').fill("2027-01-15");
+      await assignmentForm.locator('[data-field="assignment-name"]').fill("Übersichts-Abgabe");
+      await assignmentForm.locator('[data-field="assignment-subject"]').fill("Sportmanagement");
+      await assignmentForm.locator('[data-field="assignment-date"]').fill("2027-01-15");
       await assignmentForm.locator('button[type=submit]').click();
       try {
         await page.waitForFunction(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.assignments?.some(item=>item.name==="Übersichts-Abgabe"),null,{timeout:5000});
@@ -304,9 +304,9 @@ test("Mindlessly browser end-to-end",async t=>{
         const state = await page.evaluate(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}"));
         const formDetails = await page.locator("#ls-assignment-form").evaluate(form => ({
           inputs:Array.from(form.querySelectorAll("input")).map(input=>({id:input.id,name:input.name,value:input.value})),
-          queryName:form.querySelector('[name="name"]')?.value,
-          querySubject:form.querySelector('[name="subject"]')?.value,
-          queryDate:form.querySelector('[name="date"]')?.value
+          queryName:form.querySelector('[data-field="assignment-name"]')?.value,
+          querySubject:form.querySelector('[data-field="assignment-subject"]')?.value,
+          queryDate:form.querySelector('[data-field="assignment-date"]')?.value
         }));
         throw new Error("Assignment creation did not persist. Assignments: "+JSON.stringify(state.study?.assignments||[])+"; dialog open: "+await page.locator("#ls-assignment-dialog").evaluate(dialog=>dialog.open)+"; form details: "+JSON.stringify(formDetails));
       }
