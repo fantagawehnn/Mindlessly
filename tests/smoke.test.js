@@ -38,7 +38,16 @@ test("Czech course mastery engine parses and is available offline", () => {
   assert.match(czechCourse, /finalPassed/);
 });
 
-test("Czech dialogue trainer parses, is reachable from the learning hub and works offline", () => {\n  assert.doesNotThrow(() => new vm.Script(czechDialog, {filename:"lib/czech-dialog-trainer-v1.js"}));\n  assert.ok(html.includes("lib/czech-dialog-trainer-v1.js"));\n  assert.ok(sw.includes("\\\"lib/czech-dialog-trainer-v1.js\\\""));\n  assert.match(czechDialog, /Dialogtrainer|Dialoge/);\n  assert.match(czechDialog, /data-czd-answer/);\n  assert.match(czechDialog, /data-czd-continue/);\n  assert.match(czechDialog, /data-czd-speak/);\n  assert.match(czechDialog, /dialogStats/);\n});\n\ntest("main application JavaScript parses", () => {
+test("Czech dialogue trainer parses, is reachable from the learning hub and works offline", () => {
+  assert.doesNotThrow(() => new vm.Script(czechDialog, {filename:"lib/czech-dialog-trainer-v1.js"}));
+  assert.ok(html.includes("lib/czech-dialog-trainer-v1.js"));
+  assert.ok(sw.includes('"lib/czech-dialog-trainer-v1.js"'));
+  assert.match(czechDialog, /Dialogtrainer|Dialoge/);
+  assert.match(czechDialog, /data-czd-answer/);
+  assert.match(czechDialog, /data-czd-continue/);
+  assert.match(czechDialog, /data-czd-speak/);
+  assert.match(czechDialog, /dialogStats/);
+});\n\ntest("main application JavaScript parses", () => {
   try { new vm.Script(mainInlineScript(html), {filename:"index-inline.js"}); } catch (error) { throw new Error(error.stack || error.message); }
 });
 
