@@ -32,6 +32,17 @@ test("Leadership mock exams support timed free-text attempts and transparent rub
   assert.match(mockExamRunner, /data-me-submit/);
   assert.match(mockExamRunner, /data-me-rating/);
   assert.match(mockExamRunner, /mockExamAttempts/);
+  const sandbox = {window:{},document:{createElement:()=>({}),head:{appendChild(){}},addEventListener(){}}};
+  vm.runInNewContext(mockExamRunner,sandbox);
+  const grading = sandbox.window.MindlesslyMockExam;
+  const sampleQuestion = {points:5,rubric:["Accurate definition (2)","Four elements explained (3)"]};
+  assert.deepEqual(Array.from(grading.weightsFor(sampleQuestion)),[2,3]);
+  const sampleScore = grading.evaluate({questions:[sampleQuestion]},{0:{0:"1",1:"0.5"}});
+  assert.equal(sampleScore.earned,3.5);
+  assert.equal(sampleScore.percent,70);
+  assert.equal(sampleScore.complete,true);
+  const seed = readFileSync(join(root,"lib/leadership-course-seed.js"),"utf8");
+  assert.match(seed,/mockExamAttempts: project && project\.learningSet && project\.learningSet\.mockExamAttempts/);
   const course = JSON.parse(readFileSync(join(root,"learning-imports/leadership-skills-ws26-27-v2.json"),"utf8"));
   assert.equal(course.examPrep.exams.length,3);
   assert.ok(course.examPrep.exams.every(exam=>exam.durationMinutes===90));
