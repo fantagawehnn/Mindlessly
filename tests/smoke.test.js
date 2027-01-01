@@ -10,6 +10,7 @@ const sw = readFileSync(join(root, "sw.js"), "utf8");
 const library = readFileSync(join(root, "lib/library-visual-v1.js"), "utf8");
 const startFeedV6 = readFileSync(join(root, "lib/start-feed-redesign-v6.js"), "utf8");
 const experienceV3 = readFileSync(join(root, "lib/experience-design-v3.js"), "utf8");
+const czechCourse = readFileSync(join(root, "lib/czech-course-mastery-v2.js"), "utf8");
 const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
 
 function mainInlineScript(source) {
@@ -20,6 +21,18 @@ function mainInlineScript(source) {
   assert.notEqual(end, -1, "main inline script must be closed");
   return source.slice(contentStart, end);
 }
+
+test("Czech course mastery engine parses and is available offline", () => {
+  assert.doesNotThrow(() => new vm.Script(czechCourse, {filename:"lib/czech-course-mastery-v2.js"}));
+  assert.ok(html.includes("lib/czech-course-mastery-v2.js"));
+  assert.ok(sw.includes("\"lib/czech-course-mastery-v2.js\""));
+  assert.match(czechCourse, /Pflichtwortschatz/);
+  assert.match(czechCourse, /Wortschatzprüfung/);
+  assert.match(czechCourse, /Grammatikprüfung/);
+  assert.match(czechCourse, /Satzbauprüfung/);
+  assert.match(czechCourse, /Abschlusstest/);
+  assert.match(czechCourse, /finalPassed/);
+});
 
 test("main application JavaScript parses", () => {
   try { new vm.Script(mainInlineScript(html), {filename:"index-inline.js"}); } catch (error) { throw new Error(error.stack || error.message); }
