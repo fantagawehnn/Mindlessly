@@ -2,33 +2,33 @@
   "schema": "mindlessly-learning-set",
   "version": 2,
   "metadata": {
-    "title": "Leadership Skills – Semesterklausur WS 2026/27",
-    "description": "Vollständiger, quellengebundener Prüfungskurs zu Leadership Skills (FH Kufstein Tirol, Mark Romanelli, WS 2026/27). Thematische Lernzusammenfassungen auf Deutsch mit englischen Fachbegriffen, Original-Socrative-Quizfragen und ergänzenden Transferaufgaben.",
-    "language": "de",
+    "title": "Leadership Skills – Final Exam WS 2026/27",
+    "description": "Complete, source-based Leadership Skills exam course (FH Kufstein Tirol, Mark Romanelli, WS 2026/27). English study summaries, original Socrative quiz questions and additional transfer tasks.",
+    "language": "en",
     "level": "Master",
     "examDate": "2027-01-20",
-    "examType": "Klausur (schriftlich, 90 Minuten; Long answer, Short answer, Listing)",
+    "examType": "Written exam (90 minutes; long-answer, short-answer and listing questions)",
     "estimatedStudyMinutes": 900,
     "learningObjectives": [
-      "Führung allgemein sowie klassische und neuere Führungsansätze erklären und diskutieren",
-      "Den eigenen Führungsansatz reflektieren",
-      "Ansätze in Beispielen erkennen, begründen und vergleichen"
+      "Explain and discuss leadership in general, including classical and contemporary leadership approaches.",
+      "Reflect on one's own leadership approach.",
+      "Identify, justify and compare leadership approaches in practical examples."
     ],
     "notes": [
-      "Uhrzeit widersprüchlich: Study Guide 09:30–11:00; Syllabus und Exam-Review-Folien 10:30–12:00. Vor der Prüfung in Moodle prüfen.",
-      "Carla Ann Harris: Laut Study Guide werden keine fallspezifischen Details geprüft.",
-      "Adaptive Leadership: Nur Review-Quiz und Study Guide vorhanden, keine Folien.",
-      "Folie zum Grid schreibt „Paternalism / Materialism“; laut Northouse korrekt „Paternalism/Maternalism“.",
-      "Folie zu EI nennt „What Makes a Great Leader?“ (Juni 1996); der vorliegende Artikel heißt „What Makes a Leader?“ (Best of HBR 1998).",
-      "Quiz 1, Frage 28 verbindet McGregor mit einer Organisationsform; das passt zu Theory Z (Ouchi), laut Folien nicht prüfungsrelevant.",
-      "Gescannte Artikel und Buchkapitel wurden per Texterkennung gelesen; Literaturverzeichnisse, Fallteile der Buchkapitel und Werbeseiten wurden nicht ausgewertet. Persönliche Testergebnisse und Semesterprojekt-Reflexionen sind kein Lernstoff.",
-      "Die drei unterschiedlichen Original-Socrative-Quizzes sind vollständig als eigene klausurrelevante Fragenblöcke übernommen: Introduction to Leadership (34 Fragen), Trait & Skills (21 Fragen), Emotional Intelligence & Adaptive Leadership (14 Fragen).",
-      "Die Datei „Quiz_Leadership  01  Introduction to Leadership.pdf“ ist inhaltlich identisch mit „Quiz_Leadership - 01 - Introduction to Leadership.pdf“ und wurde nicht doppelt gezählt.",
-      "Originalfragen bleiben als solche markiert. Bei mehrdeutigen oder fachlich fehlerhaft formulierten Quizitems ist ein sourceNote hinterlegt; die Antwort erklärt die fachlich korrekte Einordnung.",
-      "Die thematischen Zusammenfassungen sind als 13 strukturierte Lerneinheiten verfügbar und orientieren sich an Study Guide, Vorlesungsfolien, den zugehörigen Northouse-Kapiteln und HBR-Artikeln.",
-      "Zusätzliche Uploads geprüft: Das weitere Trait-Skills-Quiz ist inhaltlich identisch mit Originalquiz 2; das weitere EQ-Adaptive-Quiz ist identisch mit Originalquiz 3. Beide wurden nicht doppelt gezählt.",
-      "Zwei zusätzliche Originalquiz-Blöcke wurden ergänzt: Behavioral & Situational Leadership (20 Fragen) sowie Authentic, Servant Leadership & Emotional Intelligence (23 Fragen). Die Originalformulierungen wurden sprachlich nur dort geglättet, wo OCR-Zeichenfehler die Lesbarkeit beeinträchtigten.",
-      "Das Adaptive-Leadership-Material enthält zusätzlich fünf Umsetzungsprinzipien aus dem HBR-Artikel. Der Study Guide nennt als Prüfungsumfang jedoch ausdrücklich das Konzept und die 4 A’s; die fünf Prinzipien sind deshalb als ergänzende Vertiefung gekennzeichnet."
+      "Exam time discrepancy: the Study Guide states 09:30–11:00, while the syllabus and exam-review slides state 10:30–12:00. Check Moodle before the exam.",
+      "Carla Ann Harris: according to the Study Guide, case-specific details are not part of the exam.",
+      "Adaptive Leadership: only the review quiz and Study Guide are available; no lecture slides were provided.",
+      "The slide labels the grid style 'Paternalism / Materialism'; Northouse uses the correct term 'Paternalism/Maternalism'.",
+      "The EI slide refers to 'What Makes a Great Leader?' (June 1996); the supplied article is 'What Makes a Leader?' (Best of HBR 1998).",
+      "Quiz 1, question 28 links McGregor to an organizational form; this relates to Theory Z (Ouchi), which the slides identify as outside the exam scope.",
+      "Scanned articles and book chapters were processed using OCR. Bibliographies, case sections in book chapters and advertisements were not evaluated. Personal test results and semester-project reflections are not exam material.",
+      "The three distinct original Socrative quizzes are included in full as exam-relevant question blocks: Introduction to Leadership (34 questions), Trait & Skills (21 questions), and Emotional Intelligence & Adaptive Leadership (14 questions).",
+      "The file 'Quiz_Leadership  01  Introduction to Leadership.pdf' is identical in content to 'Quiz_Leadership - 01 - Introduction to Leadership.pdf' and was not counted twice.",
+      "Original questions remain labelled as such. Ambiguous or technically inaccurate quiz items include a source note; the answer explains the academically correct interpretation.",
+      "The thematic summaries are available as 13 structured learning units and are based on the Study Guide, lecture slides, the relevant Northouse chapters and HBR articles.",
+      "Additional uploads were checked: the extra Trait-Skills quiz is identical to original quiz 2, and the extra EQ-Adaptive quiz is identical to original quiz 3. Neither was counted twice.",
+      "Two additional original quiz blocks were added: Behavioral & Situational Leadership (20 questions) and Authentic, Servant Leadership & Emotional Intelligence (23 questions). Original wording was edited only where OCR errors affected readability.",
+      "The Adaptive Leadership materials also include five implementation principles from the HBR article. The Study Guide explicitly lists the concept and the 4 A's as exam scope; the five principles are therefore marked as supplementary material."
     ],
     "courseKey": "leadership-skills-ws26-27",
     "courseRevision": 4
@@ -200,20 +200,20 @@
   "topics": [
     {
       "id": "t01",
-      "title": "Grundlagen & Entwicklung der Leadership-Forschung",
-      "description": "Arbeitsdefinition, Aspekte von Leadership, historische Ansätze",
+      "title": "Foundations & Development of Leadership Research",
+      "description": "Working definition, dimensions of leadership and historical approaches",
       "learningObjectives": [
         {
           "id": "lo-t01-1",
-          "text": "Die Arbeitsdefinition wiedergeben und ihre vier Elemente erklären"
+          "text": "State the working definition and explain its four elements"
         },
         {
           "id": "lo-t01-2",
-          "text": "Die Entwicklungsphasen der Forschung zeitlich ordnen"
+          "text": "Put the stages in the development of leadership research in chronological order"
         },
         {
           "id": "lo-t01-3",
-          "text": "Aspekte von Leadership (Trait, Ability, Skill, Behavior, Relationship, Process) unterscheiden"
+          "text": "Distinguish the dimensions of leadership (Trait, Ability, Skill, Behavior, Relationship, Process)"
         }
       ],
       "prerequisites": [],
@@ -221,24 +221,24 @@
     },
     {
       "id": "t02",
-      "title": "Formen, Macht & Abgrenzungen",
-      "description": "Trait vs. Process, Assigned vs. Emergent, Machtbasen, Coercion, Management",
+      "title": "Forms of Leadership, Power & Key Distinctions",
+      "description": "Trait vs. Process; Assigned vs. Emergent; power bases; coercion; management",
       "learningObjectives": [
         {
           "id": "lo-t02-1",
-          "text": "Assigned und Emergent sowie Trait und Process Leadership abgrenzen"
+          "text": "Distinguish Assigned and Emergent as well as Trait and Process Leadership"
         },
         {
           "id": "lo-t02-2",
-          "text": "Die sechs Machtbasen erklären und Position/Personal Power zuordnen"
+          "text": "Explain the six power bases and classify them as Position or Personal Power"
         },
         {
           "id": "lo-t02-3",
-          "text": "Leadership von Management und Coercion abgrenzen"
+          "text": "Distinguish Leadership from Management and Coercion"
         },
         {
           "id": "lo-t02-4",
-          "text": "Universelle positive und negative Führungsattribute nennen"
+          "text": "Name universal positive and negative leadership attributes"
         }
       ],
       "prerequisites": [
@@ -248,20 +248,20 @@
     },
     {
       "id": "t03",
-      "title": "Führungsphilosophie & Führungsstile",
-      "description": "McGregor Theory X/Y; Authoritarian, Democratic, Laissez-Faire",
+      "title": "Leadership Philosophy & Leadership Styles",
+      "description": "McGregor's Theory X/Y; Authoritarian, Democratic and Laissez-Faire styles",
       "learningObjectives": [
         {
           "id": "lo-t03-1",
-          "text": "Theory X und Theory Y erklären"
+          "text": "Explain Theory X and Theory Y"
         },
         {
           "id": "lo-t03-2",
-          "text": "Die drei Führungsstile mit Vor- und Nachteilen beschreiben"
+          "text": "Describe the three leadership styles, including their advantages and disadvantages"
         },
         {
           "id": "lo-t03-3",
-          "text": "Zusammenhang zwischen Philosophie und Stil erklären"
+          "text": "Explain the relationship between leadership philosophy and leadership style"
         }
       ],
       "prerequisites": [
@@ -272,19 +272,19 @@
     {
       "id": "t04",
       "title": "Trait Approach",
-      "description": "Fünf Haupteigenschaften, Big Five, Stärken und Schwächen",
+      "description": "Five major traits, the Big Five, strengths and limitations",
       "learningObjectives": [
         {
           "id": "lo-t04-1",
-          "text": "Grundkonzept und fünf Haupteigenschaften erklären"
+          "text": "Explain the core concept and five major traits"
         },
         {
           "id": "lo-t04-2",
-          "text": "Big Five und ihren Bezug zu Leadership einordnen"
+          "text": "Explain the Big Five and their relationship to leadership"
         },
         {
           "id": "lo-t04-3",
-          "text": "Stärken, Schwächen und Anwendung bewerten"
+          "text": "Evaluate strengths, limitations and practical applications"
         }
       ],
       "prerequisites": [
@@ -295,19 +295,19 @@
     {
       "id": "t05",
       "title": "Skills Approach",
-      "description": "Katz' Three Skills, Skills Model von Mumford et al.",
+      "description": "Katz's Three Skills and the Skills Model by Mumford et al.",
       "learningObjectives": [
         {
           "id": "lo-t05-1",
-          "text": "Die drei Skills nach Katz und ihre Bedeutung je Managementebene erklären"
+          "text": "Explain Katz's three skills and their relevance at different management levels"
         },
         {
           "id": "lo-t05-2",
-          "text": "Das Skills Model von Mumford et al. beschreiben"
+          "text": "Describe the Skills Model by Mumford et al."
         },
         {
           "id": "lo-t05-3",
-          "text": "Stärken und Kritik bewerten"
+          "text": "Evaluate strengths and criticism"
         }
       ],
       "prerequisites": [
@@ -318,19 +318,19 @@
     {
       "id": "t06",
       "title": "Behavioral Approach",
-      "description": "Task/Relationship, Ohio State, Michigan, Leadership Grid",
+      "description": "Task and relationship behaviors, Ohio State, Michigan and the Leadership Grid",
       "learningObjectives": [
         {
           "id": "lo-t06-1",
-          "text": "Task- und Relationship-Behaviors erklären"
+          "text": "Explain task and relationship behaviors"
         },
         {
           "id": "lo-t06-2",
-          "text": "Die Stile des Leadership Grid einordnen"
+          "text": "Classify the styles in the Leadership Grid"
         },
         {
           "id": "lo-t06-3",
-          "text": "Forschungsgrundlagen, Stärken und Kritik darstellen"
+          "text": "Describe the research foundations, strengths and criticism"
         }
       ],
       "prerequisites": [
@@ -341,19 +341,19 @@
     {
       "id": "t07",
       "title": "Situational Leadership (SLII)",
-      "description": "Directive/Supportive Behaviors, S1–S4, D1–D4",
+      "description": "Directive and supportive behaviors, S1–S4 and D1–D4",
       "learningObjectives": [
         {
           "id": "lo-t07-1",
-          "text": "Grundkonzept und die zwei Verhaltensdimensionen erklären"
+          "text": "Explain the core concept and the two behavioral dimensions"
         },
         {
           "id": "lo-t07-2",
-          "text": "Entwicklungsstufen D1–D4 bestimmen und den Stil S1–S4 zuordnen"
+          "text": "Identify development levels D1–D4 and match them with styles S1–S4"
         },
         {
           "id": "lo-t07-3",
-          "text": "Stärken, Kritik und Anwendung bewerten"
+          "text": "Evaluate strengths, criticism and practical applications"
         }
       ],
       "prerequisites": [
@@ -364,19 +364,19 @@
     {
       "id": "t08",
       "title": "Authentic Leadership",
-      "description": "Vier Komponenten, George-Ansatz, HBR-Artikel",
+      "description": "Four components, George's approach and HBR article",
       "learningObjectives": [
         {
           "id": "lo-t08-1",
-          "text": "Grundkonzept und vier Komponenten erklären"
+          "text": "Explain the core concept and its four components"
         },
         {
           "id": "lo-t08-2",
-          "text": "Die Konzepte aus 'Discovering Your Authentic Leadership' anwenden"
+          "text": "Apply the concepts from 'Discovering Your Authentic Leadership'"
         },
         {
           "id": "lo-t08-3",
-          "text": "Praktischen und theoretischen Ansatz samt Kritik unterscheiden"
+          "text": "Distinguish the practical and theoretical approaches and evaluate criticism"
         }
       ],
       "prerequisites": [
@@ -387,19 +387,19 @@
     {
       "id": "t09",
       "title": "Servant Leadership",
-      "description": "Zehn Charakteristika, Modell, Vor- und Nachteile",
+      "description": "Ten characteristics, the model, advantages and disadvantages",
       "learningObjectives": [
         {
           "id": "lo-t09-1",
-          "text": "Grundkonzept und zehn Charakteristika erklären"
+          "text": "Explain the core concept and ten characteristics"
         },
         {
           "id": "lo-t09-2",
-          "text": "Das Modell mit Antecedents, Behaviors und Outcomes wiedergeben"
+          "text": "Describe the model's antecedents, behaviors and outcomes"
         },
         {
           "id": "lo-t09-3",
-          "text": "Vor- und Nachteile bewerten"
+          "text": "Evaluate advantages and disadvantages"
         }
       ],
       "prerequisites": [
@@ -410,15 +410,15 @@
     {
       "id": "t10",
       "title": "Emotional Intelligence",
-      "description": "Definition und fünf Komponenten nach Goleman",
+      "description": "Definition and Goleman's five components",
       "learningObjectives": [
         {
           "id": "lo-t10-1",
-          "text": "EI definieren und ihre Bedeutung für Leadership begründen"
+          "text": "Define Emotional Intelligence and explain its importance for leadership"
         },
         {
           "id": "lo-t10-2",
-          "text": "Die fünf Komponenten unterscheiden und in Beispielen erkennen"
+          "text": "Distinguish the five components and identify them in examples"
         }
       ],
       "prerequisites": [],
@@ -427,15 +427,15 @@
     {
       "id": "t11",
       "title": "Adaptive Leadership",
-      "description": "Konzept und 4 A's",
+      "description": "Core concept and the 4 A's",
       "learningObjectives": [
         {
           "id": "lo-t11-1",
-          "text": "Adaptive Leadership definieren"
+          "text": "Define Adaptive Leadership"
         },
         {
           "id": "lo-t11-2",
-          "text": "Die 4 A's erklären und anwenden"
+          "text": "Explain and apply the 4 A's"
         }
       ],
       "prerequisites": [
@@ -445,16 +445,16 @@
     },
     {
       "id": "t12",
-      "title": "Leadership Workshop: 2-Wege-Kommunikation",
-      "description": "Übung, Beobachtungen, Takeaways",
+      "title": "Leadership Workshop: Two-Way Communication",
+      "description": "Exercise, observations and takeaways",
       "learningObjectives": [
         {
           "id": "lo-t12-1",
-          "text": "Ablauf und Zweck der Workshop-Übung beschreiben"
+          "text": "Describe the workshop exercise and its purpose"
         },
         {
           "id": "lo-t12-2",
-          "text": "Die Key Takeaways erklären und mit Theorie verknüpfen"
+          "text": "Explain the key takeaways and connect them to theory"
         }
       ],
       "prerequisites": [
@@ -464,16 +464,16 @@
     },
     {
       "id": "t13",
-      "title": "Vergleich & Anwendung aller Ansätze",
-      "description": "Ansätze am Beispiel erkennen, begründen und vergleichen",
+      "title": "Comparing & Applying Leadership Approaches",
+      "description": "Identify, justify and compare approaches using examples",
       "learningObjectives": [
         {
           "id": "lo-t13-1",
-          "text": "Einen Ansatz in einem Fallbeispiel identifizieren und begründen"
+          "text": "Identify and justify a leadership approach in a case study"
         },
         {
           "id": "lo-t13-2",
-          "text": "Gemeinsamkeiten und Unterschiede zwischen Ansätzen erklären"
+          "text": "Explain similarities and differences between leadership approaches"
         }
       ],
       "prerequisites": [
