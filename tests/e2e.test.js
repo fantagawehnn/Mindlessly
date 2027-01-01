@@ -302,7 +302,13 @@ test("Mindlessly browser end-to-end",async t=>{
         await page.waitForFunction(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.assignments?.some(item=>item.name==="Übersichts-Abgabe"),null,{timeout:5000});
       } catch (error) {
         const state = await page.evaluate(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}"));
-        throw new Error("Assignment creation did not persist. Assignments: "+JSON.stringify(state.study?.assignments||[])+"; dialog open: "+await page.locator("#ls-assignment-dialog").evaluate(dialog=>dialog.open)+"; form values: "+JSON.stringify(await page.locator("#ls-assignment-form").evaluate(form=>({name:form.elements.name.value,subject:form.elements.subject.value,date:form.elements.date.value}))));
+        const formDetails = await page.locator("#ls-assignment-form").evaluate(form => ({
+          inputs:Array.from(form.querySelectorAll("input")).map(input=>({id:input.id,name:input.name,value:input.value})),
+          queryName:form.querySelector('[name="name"]')?.value,
+          querySubject:form.querySelector('[name="subject"]')?.value,
+          queryDate:form.querySelector('[name="date"]')?.value
+        }));
+        throw new Error("Assignment creation did not persist. Assignments: "+JSON.stringify(state.study?.assignments||[])+"; dialog open: "+await page.locator("#ls-assignment-dialog").evaluate(dialog=>dialog.open)+"; form details: "+JSON.stringify(formDetails));
       }
     });
     await t.test("Czech vocabulary review appears inline in Start without a separate word card",async()=>{
