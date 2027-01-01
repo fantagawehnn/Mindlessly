@@ -1,0 +1,52 @@
+name: Extract Leadership Skills archive
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/extract-leadership-archive.yml"
+      - "course-materials/leadership-skills/Leadership skills (1).zip"
+      - "course-materials/leadership-skills/Leadership skills (1).z*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install 7-Zip
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full
+
+      - name: Test and extract split archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_dir="course-materials/leadership-skills"
+          archive="$source_dir/Leadership skills (1).zip"
+          output="$source_dir/extracted"
+          test -f "$archive"
+          test -f "$source_dir/Leadership skills (1).z01"
+          mkdir -p "$output"
+          7z t "$archive"
+          7z x "$archive" "-o$output" -y
+          find "$output" -type f -print
+          test "$(find "$output" -type f | wc -l)" -gt 0
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "course-materials/leadership-skills/extracted"
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract Leadership Skills course archive"
+            git push
+          fi
