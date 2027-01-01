@@ -82,11 +82,14 @@ Insert a question after two or three content cards when a real app question is a
 The feed uses existing app content and existing state/learning logic only. Do not copy example copy, numbers or drawings from a prototype. Do not add a backend, database or API. Preserve all existing data and offline behavior. Update `DESIGN_GUIDE.md` whenever this system changes.
 
 ## Learning overview
-- Keep the Lernen landing view as a single-column, content-first feed with a maximum width of 640 px.
-- Surface upcoming exams and assignment deadlines from existing study records, followed by due study/Czech reviews and compact project progress.
-- Provide quick actions to create an exam project and add an assignment without introducing a second data store.
-- Studium remains an integrated workspace within Lernen; Czech remains a distinct language-course subpage.
-- Use neutral surfaces and restrained violet/crimson/blue accents. Preserve the shared Manrope/DM Sans typography, mobile-first spacing, accessible controls and reduced-motion behavior.
+- The Lernen landing page is the complete study overview. Studium is the dominant focus; Czech is a compact secondary language-course entry for occasional practice.
+- Keep a single-column, content-first feed with a maximum width of 640 px and natural card heights. Do not turn the page into a dashboard tile grid.
+- Order: prominent study area with the next exam/assignment, one focused due-study review action, compact learning-project previews, upcoming assignments, then a visually secondary Czech entry.
+- Do not repeat the study workspace as a second planning card. Study planning, exam preparation, projects and assignments belong to the same overview.
+- Each learning project opens its own dedicated project page. Overview previews use only existing project records and actual learning data.
+- Prioritize exam readiness and durable knowledge: active recall, due spaced repetitions, weak topics and upcoming exams guide the next learning action.
+- Never invent aggregate progress, XP, streaks or knowledge scores. Display aggregate measures only when they are meaningfully derived from existing records.
+- Preserve the existing learning engine, projects, Spaced Repetition, imports, assignments, learner state, offline behavior and navigation.
 
 ## Library visual pattern
 The Library is a personal visual knowledge archive, not a file manager or metrics dashboard. It shares the same global visual variant used by Start and Lernen: `#eef2ee` canvas, `#172b3a` ink, white neutral cards, semantic lavender/lime/sky/coral/butter accents, Young Serif editorial headings and Instrument Sans UI/body. Use a responsive two-column masonry layout on phones and controlled additional columns on wider screens. Cards use natural content height, 22 px radius, 18 px padding and 12 px gaps; avoid shadows and visible borders. Keep the title, concise description and search immediately accessible. Use compact filters for all items, genuinely timestamped recent items, collections and content types. Collections are many-to-many assignments to existing saved entries, never duplicated content. Feed cards, books, articles and knowledge impulses share one archive. Preserve existing save, edit, delete, notes, tags, source links and offline/local persistence. Do not invent dates for legacy entries; timestamp only future save actions.
