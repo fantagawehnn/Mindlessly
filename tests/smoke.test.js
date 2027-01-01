@@ -298,7 +298,7 @@ test("Start uses the semantic Today discovered feed without the old overview", (
   assert.ok(html.includes('lib/start-feed-redesign-v6.js'));
   assert.doesNotMatch(html, /lib\/start-book-placeholder\.js/);
   assert.ok(sw.includes('"lib/start-feed-redesign-v6.js"'));
-  assert.match(sw, /mindlessly-v52-czech-course-mastery/);
+  assert.match(sw, /mindlessly-v53-leadership-course/);
   assert.doesNotThrow(() => new vm.Script(startFeedV6, {filename:"lib/start-feed-redesign-v6.js"}));
   assert.doesNotMatch(experienceV3, /function startOverview/);
   assert.match(startFeedV6, /window\.renderUnifiedHomeFeed=renderUnifiedHomeFeed/);
@@ -320,7 +320,7 @@ test("Learning overview v6 keeps study planning integrated and Czech as its own 
   assert.doesNotThrow(() => new vm.Script(overview, {filename:"lib/learning-overview-v6.js"}));
   assert.ok(html.includes("lib/learning-overview-v6.js"));
   assert.ok(sw.includes('"lib/learning-overview-v6.js"'));
-  assert.ok(sw.includes("mindlessly-v52-czech-course-mastery"));
+  assert.ok(sw.includes("mindlessly-v53-leadership-course"));
   assert.ok(overview.includes("views.Lernstudio = renderLearningOverviewV7"));
   assert.ok(overview.includes('data-learning-action="create-project-open"'));
   assert.ok(overview.includes('data-learning-action="assignment-add"'));
@@ -401,7 +401,7 @@ test("Learning project experience v2 is loaded, offline cached and preserves the
   const experience = readFileSync(join(root, "lib/learning-project-experience-v2.js"), "utf8");
   assert.ok(html.includes('lib/learning-project-experience-v2.js'));
   assert.ok(sw.includes('"lib/learning-project-experience-v2.js"'));
-  assert.match(sw, /mindlessly-v52-czech-course-mastery/);
+  assert.match(sw, /mindlessly-v53-leadership-course/);
   assert.match(experience, /presentation only/i);
   assert.match(experience, /\.ls-process-mode/);
   assert.match(experience, /Erinnern/);
@@ -423,7 +423,7 @@ test("colorful editorial Start feed artwork is loaded and cached offline", () =>
   assert.match(visual,/start-editorial-image/);
   assert.match(visual,/start-card--knowledge-quiz/);
   assert.match(visual,/MutationObserver/);
-  assert.match(sw,/mindlessly-v52-czech-course-mastery/);
+  assert.match(sw,/mindlessly-v53-leadership-course/);
 });
 
 test("adaptive exam learning path validates v1/v2 imports, prerequisites, question types and media", () => {
@@ -498,6 +498,36 @@ test("exam-date study schedule derives a daily target only from supplied course 
   assert.equal(actions[0].examUrgency,"high");
 });
 
+
+
+test("Leadership Skills course includes complete topic summaries and every original Socrative quiz question", () => {
+  const engineSource = readFileSync(join(root, "lib/learning-path-engine-v1.js"), "utf8");
+  const course = JSON.parse(readFileSync(join(root, "learning-imports/leadership-skills-ws26-27-v2.json"), "utf8"));
+  const seed = readFileSync(join(root, "lib/leadership-course-seed.js"), "utf8");
+  const sandbox = {window:{}};
+  vm.runInNewContext(engineSource, sandbox);
+  const validated = sandbox.window.MindlesslyLearningPath.validatePackage(course);
+  assert.equal(course.topics.length, 13);
+  assert.equal(course.content.length, 13);
+  assert.equal(course.lessons.length, 13);
+  assert.ok(course.content.every(unit => unit.summary && unit.takeaways && unit.takeaways.length));
+  assert.equal(validated.questions.length, 200);
+  assert.deepEqual(
+    ["q1","q2","q3"].map(id => course.questions.filter(question => question.id.startsWith("original-"+id+"-")).length),
+    [34,21,14]
+  );
+  for (const id of ["q1","q2","q3"]) {
+    const exam = course.exams.find(item => item.id === "exam-original-"+id);
+    assert.ok(exam);
+    assert.equal(exam.questionIds.length, id === "q1" ? 34 : id === "q2" ? 21 : 14);
+    assert.ok(exam.questionIds.every(questionId => course.questions.some(question => question.id === questionId)));
+  }
+  assert.ok(course.questions.filter(question => question.id.startsWith("original-")).every(question => question.sourceId && question.sourceRef && question.sourceQuote));
+  assert.deepEqual(course.questions.find(question => question.id === "original-q1-12").sourceOptions, ["Task Behaviors","Process Behaviors","Skill Acquisition","Trait Awareness"]);
+  assert.doesNotThrow(() => new vm.Script(seed, {filename:"leadership-course-seed.js"}));
+  assert.ok(html.includes('lib/leadership-course-seed.js'));
+  assert.ok(sw.includes('"learning-imports/leadership-skills-ws26-27-v2.json"'));
+});
 
 test("imported multi-select questions retain their options and exact correct selections", () => {
   const studio = readFileSync(join(root,"lib/learning-studio.js"),"utf8");
