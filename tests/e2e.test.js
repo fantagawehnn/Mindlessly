@@ -119,6 +119,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await testBook.locator(".library-assign input").check();
       await page.locator(".library-collection-tile").filter({hasText:"Test Collection"}).click();
       await page.locator("#library-content .library-masonry-item").filter({hasText:"Test Book Cover"}).waitFor();
+      await page.evaluate(()=>{const state=JSON.parse(localStorage.getItem("mindlessly1")||"{}");state.czLearningV2=state.czLearningV2||{};state.czLearningV2.completedLessons=["A1-0"];state.czLearningV2.lessonReviews={"A1-0":{dueAt:Date.now()+86400000,intervalDays:1,reps:0,lapses:0}};localStorage.setItem("mindlessly1",JSON.stringify(state));});
       await page.locator('#nav button[data-route="Profil"]').click();
       await page.locator(".pr-head").waitFor();
       assert.equal((await page.locator(".pr-head h1").textContent()).trim(),"Dein Bereich");
