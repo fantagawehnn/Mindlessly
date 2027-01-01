@@ -30,6 +30,9 @@ test("Czech course mastery engine parses and is available offline", () => {
   assert.match(czechCourse, /Wortschatzprüfung/);
   assert.match(czechCourse, /Grammatikprüfung/);
   assert.match(czechCourse, /Satzbauprüfung/);
+  assert.match(czechCourse, /Hörverstehen/);
+  assert.match(czechCourse, /speechSynthesis/);
+  assert.match(czechCourse, /data-course-speak/);
   assert.match(czechCourse, /Abschlusstest/);
   assert.match(czechCourse, /finalPassed/);
 });
@@ -298,7 +301,7 @@ test("Start uses the semantic Today discovered feed without the old overview", (
   assert.ok(html.includes('lib/start-feed-redesign-v6.js'));
   assert.doesNotMatch(html, /lib\/start-book-placeholder\.js/);
   assert.ok(sw.includes('"lib/start-feed-redesign-v6.js"'));
-  assert.match(sw, /mindlessly-v52-czech-course-mastery/);
+  assert.match(sw, /mindlessly-v54-czech-listening-mastery/);
   assert.doesNotThrow(() => new vm.Script(startFeedV6, {filename:"lib/start-feed-redesign-v6.js"}));
   assert.doesNotMatch(experienceV3, /function startOverview/);
   assert.match(startFeedV6, /window\.renderUnifiedHomeFeed=renderUnifiedHomeFeed/);
@@ -320,7 +323,7 @@ test("Learning overview v6 keeps study planning integrated and Czech as its own 
   assert.doesNotThrow(() => new vm.Script(overview, {filename:"lib/learning-overview-v6.js"}));
   assert.ok(html.includes("lib/learning-overview-v6.js"));
   assert.ok(sw.includes('"lib/learning-overview-v6.js"'));
-  assert.ok(sw.includes("mindlessly-v52-czech-course-mastery"));
+  assert.ok(sw.includes("mindlessly-v54-czech-listening-mastery"));
   assert.ok(overview.includes("views.Lernstudio = renderLearningOverviewV7"));
   assert.ok(overview.includes('data-learning-action="create-project-open"'));
   assert.ok(overview.includes('data-learning-action="assignment-add"'));
@@ -401,7 +404,7 @@ test("Learning project experience v2 is loaded, offline cached and preserves the
   const experience = readFileSync(join(root, "lib/learning-project-experience-v2.js"), "utf8");
   assert.ok(html.includes('lib/learning-project-experience-v2.js'));
   assert.ok(sw.includes('"lib/learning-project-experience-v2.js"'));
-  assert.match(sw, /mindlessly-v52-czech-course-mastery/);
+  assert.match(sw, /mindlessly-v54-czech-listening-mastery/);
   assert.match(experience, /presentation only/i);
   assert.match(experience, /\.ls-process-mode/);
   assert.match(experience, /Erinnern/);
@@ -423,7 +426,7 @@ test("colorful editorial Start feed artwork is loaded and cached offline", () =>
   assert.match(visual,/start-editorial-image/);
   assert.match(visual,/start-card--knowledge-quiz/);
   assert.match(visual,/MutationObserver/);
-  assert.match(sw,/mindlessly-v52-czech-course-mastery/);
+  assert.match(sw,/mindlessly-v54-czech-listening-mastery/);
 });
 
 test("adaptive exam learning path validates v1/v2 imports, prerequisites, question types and media", () => {
