@@ -30,6 +30,9 @@ test("Czech course mastery engine parses and is available offline", () => {
   assert.match(czechCourse, /Wortschatzprüfung/);
   assert.match(czechCourse, /Grammatikprüfung/);
   assert.match(czechCourse, /Satzbauprüfung/);
+  assert.match(czechCourse, /Hörverstehen/);
+  assert.match(czechCourse, /speechSynthesis/);
+  assert.match(czechCourse, /data-course-speak/);
   assert.match(czechCourse, /Abschlusstest/);
   assert.match(czechCourse, /finalPassed/);
 });
