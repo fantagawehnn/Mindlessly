@@ -9,6 +9,7 @@ const html = readFileSync(join(root, "index.html"), "utf8");
 const sw = readFileSync(join(root, "sw.js"), "utf8");
 const library = readFileSync(join(root, "lib/library-visual-v1.js"), "utf8");
 const startFeedV6 = readFileSync(join(root, "lib/start-feed-redesign-v6.js"), "utf8");
+const startFeedVisualV7 = readFileSync(join(root, "lib/start-feed-visual-v7.js"), "utf8");
 const experienceV3 = readFileSync(join(root, "lib/experience-design-v3.js"), "utf8");
 const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
 
@@ -393,4 +394,17 @@ test("Learning project experience v2 is loaded, offline cached and preserves the
   assert.match(experience, /Lücken schließen/);
   assert.match(experience, /Prüfung simulieren/);
   assert.doesNotThrow(() => new vm.Script(experience, {filename:"learning-project-experience-v2.js"}));
+});
+
+test("colorful editorial Start feed artwork is loaded and cached offline", () => {
+  assert.ok(html.includes('lib/start-feed-visual-v7.js'));
+  assert.ok(sw.includes('"lib/start-feed-visual-v7.js"'));
+  for (const asset of ["feed-psychology.svg","feed-sport.svg","feed-books.svg","feed-nature.svg","feed-learning.svg"]) {
+    assert.ok(sw.includes('"assets/'+asset+'"'));
+    assert.ok(existsSync(join(root,"assets",asset)));
+  }
+  assert.match(startFeedVisualV7,/start-editorial-image/);
+  assert.match(startFeedVisualV7,/start-card--knowledge-quiz/);
+  assert.match(startFeedVisualV7,/MutationObserver/);
+  assert.match(sw,/mindlessly-v50-editorial-feed/);
 });
