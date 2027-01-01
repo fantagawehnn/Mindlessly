@@ -613,6 +613,8 @@ test("Adaptive successive relearning preserves card state and schedules retrieva
   assert.equal(building.label,"Im Aufbau");
   const training=engine.topicMastery([{id:"a"}],{a:{attempts:[{at:now,score:.75,recall:true}]}});
   assert.equal(training.label,"Im Training");
+  const difficultRecall=engine.topicMastery([{id:"a"}],{a:{attempts:[{at:now,score:.35,recall:true}]}});
+  assert.equal(difficultRecall.label,"Im Training","a difficult but correct active recall establishes the topic foundation");
   const secured=engine.topicMastery([{id:"a"}],{a:{attempts:[
     {at:now,score:.75,recall:true},
     {at:now+86400000,score:1,recall:true,mixed:true}
