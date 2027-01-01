@@ -551,15 +551,29 @@ test("Leadership Skills course includes complete topic summaries and every origi
   }
   assert.ok(course.questions.filter(question => question.id.startsWith("original-")).every(question => question.sourceId && question.sourceRef && question.sourceQuote));
   assert.deepEqual(course.questions.find(question => question.id === "original-q1-12").sourceOptions, ["Task Behaviors","Process Behaviors","Skill Acquisition","Trait Awareness"]);
-  assert.equal(course.metadata.courseRevision, 4);
+  assert.equal(course.metadata.courseRevision, 5);
+  assert.equal(course.metadata.language, "en");
+  assert.equal(course.metadata.title, "leadershipskills");
+  assert.equal(course.examPrep.cases.length, 11);
+  assert.equal(course.examPrep.comparisons.length, 6);
+  assert.equal(course.examPrep.openQuestions.length, 15);
+  assert.equal(course.examPrep.exams.length, 3);
+  assert.ok(course.examPrep.exams.every(exam => exam.durationMinutes === 90 && exam.totalPoints === 100 && exam.questions.length === 9));
   assert.match(seed, /const matchingProjects = store\.projects\.filter\(hasLegacyCourse\)/);
-  assert.match(seed, /store\.cards = store\.cards\.filter\(card => !replacedProjectIds\.has\(String\(card\.p\)\)\)/);
-  assert.match(seed, /delete store\.st\[card\.id\]/);
+  assert.match(seed, /Keep the original card ID and SRS state/);
+  assert.doesNotMatch(seed, /removedCards\.forEach/);
+  assert.match(seed, /examPrep: raw\.examPrep \|\| null/);
   assert.match(seed, /const learningPath = window\.MindlesslyLearningPath\.buildPlan\(set\)/);
   assert.doesNotMatch(seed, /mergeLearningPath/);
   assert.doesNotThrow(() => new vm.Script(seed, {filename:"leadership-course-seed.js"}));
   assert.ok(html.includes('lib/leadership-course-seed.js'));
   assert.ok(sw.includes('"learning-imports/leadership-skills-ws26-27-v2.json"'));
+  const studio = readFileSync(join(root, "lib/learning-studio.js"), "utf8");
+  assert.match(studio, /examPrep: parsed\.examPrep \|\| null/);
+  assert.match(studio, /Full mock exams/);
+  assert.match(studio, /Case studies/);
+  assert.match(studio, /Comparison sheets/);
+  assert.match(studio, /Open-answer practice/);
 });
 
 
