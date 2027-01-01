@@ -404,7 +404,7 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal((await page.locator('.cz2-level-result').textContent()).trim(),"A1");
       await page.locator('[data-cz2-action="course"]').click();
       await page.locator('[data-course-open="A1-0"]').click();
-      assert.equal(await page.locator('.czm-word').count(),8,"Each lesson must teach at least eight required words");
+      assert.equal(await page.locator('.czm-card').nth(1).locator('.czm-word').count(),8,"Each lesson must teach at least eight required words");
       await page.locator('[data-course-action="begin"][data-course-stage="vocab"]').click();
       assert.equal(await page.locator('[data-course-choice]').count(),4);
       for(let i=0;i<8;i++){
