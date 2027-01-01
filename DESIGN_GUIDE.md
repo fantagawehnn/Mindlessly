@@ -92,13 +92,14 @@ Mindlessly verbindet die Dynamik einer persönlichen Social-App mit der visuelle
 - Suche bleibt direkt erreichbar.
 
 ### Lernen
-- Die Lernübersicht nutzt denselben redaktionellen Feed-Aufbau und dieselben visuellen Regeln wie der freigegebene Startfeed.
-- Eine einzelne, vertikale Spalte mit maximal 640 px Breite; keine Dashboard-Kachelübersicht und keine festen oder Mindesthöhen.
-- Reihenfolge: nächste Klausuren und Abgaben, fällige Wiederholungen, Lernprojekte, Studienplanung und der Einstieg in den separaten Tschechisch-Sprachkurs.
-- Studium bleibt innerhalb von Lernen erreichbar. Lernprojekte, Klausurtermine, Vorbereitungsschritte und Abgaben verwenden ausschließlich bestehende Datensätze.
-- Tschechisch ist ein eigenständiger Sprachkurs mit eigener Unterseite.
-- Lernprojekte zeigen nur tatsächlich vorhandene Lernkarten, Vorbereitungsschritte und Fortschrittsdaten. Keine künstlichen Kennzahlen oder Beispieldaten.
-- Kartenhöhe richtet sich nach dem Inhalt. Nur zwei kurze Wiederholungskarten dürfen sich eine Zeile teilen.
+- Die Lernübersicht ist die zentrale Gesamtübersicht des Studiums. Studium ist der klare visuelle und funktionale Schwerpunkt; Tschechisch ist ein kleiner ergänzender Sprachkurs für zwischendurch.
+- Die Seite bleibt eine einzelne vertikale Spalte mit maximal 640 px Breite, natürlicher Inhaltshöhe und dem Feed-Rhythmus von Start. Keine Dashboard-Kachelmatrix.
+- Reihenfolge: prominenter Studienbereich mit nächster Klausur/Abgabe, kompakter nächster Lernschritt mit fälligen Studienwiederholungen, Lernprojekte, weitere Abgaben und ein dezenter Tschechisch-Einstieg.
+- Studienübersicht, Klausurplanung, Lernprojekte und Abgaben sind Bestandteile derselben Studienübersicht. Keine separate, doppelte Studienplanungskarte.
+- Lernprojekte öffnen jeweils ihre eigene Projektseite. Auf der Übersicht erscheinen nur kompakte Vorschauen und tatsächlich vorhandene Lern-/Fortschrittsdaten.
+- Tschechisch bleibt ein eigener Sprachkurs mit eigener Unterseite, wird auf der Lernübersicht aber bewusst nachgeordnet und kleiner dargestellt.
+- Prüfungsvorbereitung und nachhaltiger Wissensaufbau haben Vorrang: aktive Wiederholung, vorhandene Lernkarten, Wissenslücken und nächste Klausuren sollen die nächsten Lernschritte bestimmen.
+- Keine erfundenen Lernkennzahlen oder Fortschrittswerte. Aggregierte Fortschritte nur anzeigen, wenn sie fachlich aus vorhandenen Daten ableitbar sind.
 - Lernlogik, Projekte, Spaced Repetition, Importe, Abgaben, Lernstände und Navigation bleiben erhalten.
 
 ### Bibliothek
