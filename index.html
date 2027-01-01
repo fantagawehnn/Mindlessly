@@ -1236,7 +1236,7 @@ const STAT=['Neu','Gesehen','Unsicher','Im Lernen','Sicher','Beherrscht'],GAP=[0
 function status(c){const s=Y.st[c.id];if(!s)return 0;if(!s.right&&!s.wrong)return 1;if(s.box<=1)return 2;if(s.box===2)return 3;return s.box>=4&&s.days.length>=3?5:4}
 const cardsOf=p=>Y.cards.filter(c=>c.p===p&&c.ok&&inSel(c)),isDue=c=>Y.st[c.id]?.due<=Date.now(),daysTo=p=>p.date?Math.ceil((new Date(p.date+'T00:00')-Date.now())/DAY):null;
 // g: 0 nicht gewusst, 1 schwer, 2 gut, 3 leicht. recall=false (Auswahl) zählt höchstens bis "Im Lernen"
-function rate(c,g,recall){const now=Date.now(),s=Y.st[c.id]??={box:0,due:0,right:0,wrong:0,days:[]},project=Y.projects.find(p=>p.id===c.p)||{},retry=!!R?.requeued?.has(c.id),mixed=!!R?.list?.some(other=>other.ch!==c.ch);
+function rate(c,g,recall){const now=Date.now(),s=Y.st[c.id]??={box:0,due:0,right:0,wrong:0,days:[]},project=Y.projects.find(p=>p.id===c.p)||{},retry=!!R?.requeued?.has(c.id),mixed=!!(g>=2&&R?.log?.some(([topic,correct])=>topic!==c.ch&&!!correct));
 window.MindlesslyLearningMethodology.recordReview(c,s,{grade:g,recall:!!recall,retry,mode:R?.mode||'feed-review',mixed,now,examDate:project.date||project.learningSet?.metadata?.examDate||''});
 const day=today();if(g>0){S.pts+=recall?5:2;if(!S.days.includes(day))S.days.push(day)}save()}
 function studyTopicInsights(cards){
