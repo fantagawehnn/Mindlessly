@@ -503,7 +503,7 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(await page.locator("#ktitle").inputValue(),"Test Video: Training Load");
       assert.equal(await page.locator("#kauthor").inputValue(),"Test Channel");
       await page.locator("#kform button[type=submit]").click();
-      const videoCard=page.locator("#library-content .library-media-card").filter({hasText:"Test Video: Training Load"});
+      const videoCard=page.locator("#library-knowledge-list .library-media-card").filter({hasText:"Test Video: Training Load"});
       await videoCard.waitFor();
       const videoFrame=videoCard.locator(".library-video-preview iframe");
       await videoFrame.waitFor();
@@ -515,7 +515,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#kurl").fill("https://example.test/episode");
       await page.locator("#kaudio").fill("https://cdn.example.test/episode.mp3");
       await page.locator("#kform button[type=submit]").click();
-      const audioCard=page.locator("#library-content .library-media-card").filter({hasText:"Test Audio Resource"});
+      const audioCard=page.locator("#library-knowledge-list .library-media-card").filter({hasText:"Test Audio Resource"});
       await audioCard.waitFor();
       const audioPlayer=audioCard.locator("audio");
       await audioPlayer.waitFor();
