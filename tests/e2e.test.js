@@ -184,7 +184,7 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(cardStyle.border,"0px");
       assert.equal(cardStyle.shadow,"none");
       assert.equal(cardStyle.minHeight,"0px");
-      assert.ok(["rgb(184, 167, 245)","rgb(141, 201, 237)","rgb(255, 255, 255)","rgb(200, 232, 121)","rgb(255, 115, 95)","rgb(244, 215, 124)","rgb(23, 43, 58)"].includes(cardStyle.background),"Card color should follow its content type");
+      assert.ok(["rgb(184, 167, 245)","rgb(141, 201, 237)","rgb(255, 255, 255)","rgb(185, 154, 130)","rgb(255, 115, 95)","rgb(244, 215, 124)","rgb(23, 43, 58)"].includes(cardStyle.background),"Card color should follow its content type");
       const feedWidth=await page.locator(".start-feed-v6").evaluate(el=>el.getBoundingClientRect().width);
       assert.ok(feedWidth<=640,"Desktop Start feed should be centered and no wider than 640px");
       const originalTheme=await page.evaluate(()=>document.documentElement.dataset.theme||"light");
@@ -270,20 +270,6 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator(".ls-feed-area-study").click();
       await page.locator(".ls-study-hub").waitFor();
-    });
-    await t.test("Lernprojekte und Abgaben lassen sich direkt aus der Lernübersicht anlegen",async()=>{
-      await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator('[data-learning-action="create-project-open"]').first().click();
-      await page.locator("#ls-create-name").fill("Übersichts-Klausurprojekt");
-      await page.locator("#ls-create-form button[type=submit]").click();
-      await page.waitForFunction(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.projects?.some(project=>project.name==="Übersichts-Klausurprojekt"));
-      await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator('[data-learning-action="assignment-add"]').first().click();
-      await page.locator("#ls-assignment-name").fill("Übersichts-Abgabe");
-      await page.locator("#ls-assignment-subject").fill("Sportmanagement");
-      await page.locator("#ls-assignment-date").fill("2027-01-15");
-      await page.locator("#ls-assignment-form button[type=submit]").click();
-      await page.waitForFunction(()=>JSON.parse(localStorage.getItem("mindlessly1")||"{}").study?.assignments?.some(item=>item.name==="Übersichts-Abgabe"));
     });
     await t.test("Lernprojekte und Abgaben lassen sich direkt aus der Lernübersicht anlegen",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
