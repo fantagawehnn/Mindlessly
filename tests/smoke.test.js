@@ -525,7 +525,7 @@ test("Leadership Skills course includes complete topic summaries and every origi
   assert.equal(course.content.length, 13);
   assert.equal(course.lessons.length, 13);
   assert.ok(course.content.every(unit => unit.summary && unit.takeaways && unit.takeaways.length));
-  assert.equal(validated.questions.length, 200);
+  assert.equal(validated.questions.length, 243);
   assert.deepEqual(
     ["q1","q2","q3"].map(id => course.questions.filter(question => question.id.startsWith("original-"+id+"-")).length),
     [34,21,14]
