@@ -630,4 +630,15 @@ test("Adaptive successive relearning preserves card state and schedules retrieva
   assert.equal(afterFoundation[0].id,"advanced-card","the next topic follows after the first topic's foundation recall");
   const dueFirst=engine.sortCards(cards,{"advanced-card":{due:now-1000}},{project,now});
   assert.equal(dueFirst[0].id,"advanced-card","overdue reviews outrank new material");
+  assert.equal(new Set(initial.map(item=>item.id)).size,cards.length,"the queue must not duplicate cards");
+  const mixedCards=[
+    {id:"base-known",p:"p",ch:"Grundlagen"},{id:"base-new",p:"p",ch:"Grundlagen"},
+    {id:"advanced-known",p:"p",ch:"Vertiefung"},{id:"advanced-new",p:"p",ch:"Vertiefung"}
+  ];
+  const mixedStates={
+    "base-known":{attempts:[{at:now,score:.75,recall:true}]},
+    "advanced-known":{attempts:[{at:now,score:.75,recall:true}]}
+  };
+  const mixedQueue=engine.sortCards(mixedCards,mixedStates,{project,now});
+  assert.deepEqual(Array.from(mixedQueue.slice(0,2).map(item=>item.id)),["base-new","advanced-new"],"established topics should be interleaved");
 });
