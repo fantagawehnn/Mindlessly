@@ -518,8 +518,8 @@ test("imported cloze and calculation questions use dedicated answer interactions
   assert.ok(studio.includes("importedTolerance:Number.isFinite(Number(q.tolerance))"));
   assert.ok(app.includes("function importedClozeView(c)"));
   assert.ok(app.includes("function calculationQuestionView(c)"));
-  assert.ok(app.includes('data-u="imported-cloze-submit"'));
-  assert.ok(app.includes('data-u="calculation-submit"'));
+  assert.ok(app.includes("btn('imported-cloze-submit'"));
+  assert.ok(app.includes("btn('calculation-submit'"));
   assert.ok(app.includes("imported-cloze-grade"));
   assert.ok(app.includes("calculation-grade"));
 });
