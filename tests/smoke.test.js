@@ -312,7 +312,7 @@ test("Start uses the semantic Today discovered feed without the old overview", (
   assert.ok(html.includes('lib/start-feed-redesign-v6.js'));
   assert.doesNotMatch(html, /lib\/start-book-placeholder\.js/);
   assert.ok(sw.includes('"lib/start-feed-redesign-v6.js"'));
-  assert.match(sw, /mindlessly-v56-czech-dialog-trainer/);
+  assert.match(sw, /mindlessly-v57-adaptive-learning/);
   assert.doesNotThrow(() => new vm.Script(startFeedV6, {filename:"lib/start-feed-redesign-v6.js"}));
   assert.doesNotMatch(experienceV3, /function startOverview/);
   assert.match(startFeedV6, /window\.renderUnifiedHomeFeed=renderUnifiedHomeFeed/);
@@ -334,7 +334,7 @@ test("Learning overview v6 keeps study planning integrated and Czech as its own 
   assert.doesNotThrow(() => new vm.Script(overview, {filename:"lib/learning-overview-v6.js"}));
   assert.ok(html.includes("lib/learning-overview-v6.js"));
   assert.ok(sw.includes('"lib/learning-overview-v6.js"'));
-  assert.ok(sw.includes("mindlessly-v56-czech-dialog-trainer"));
+  assert.ok(sw.includes("mindlessly-v57-adaptive-learning"));
   assert.ok(overview.includes("views.Lernstudio = renderLearningOverviewV7"));
   assert.ok(overview.includes('data-learning-action="create-project-open"'));
   assert.ok(overview.includes('data-learning-action="assignment-add"'));
@@ -417,7 +417,7 @@ test("Learning project experience v2 is loaded, offline cached and preserves the
   const experience = readFileSync(join(root, "lib/learning-project-experience-v2.js"), "utf8");
   assert.ok(html.includes('lib/learning-project-experience-v2.js'));
   assert.ok(sw.includes('"lib/learning-project-experience-v2.js"'));
-  assert.match(sw, /mindlessly-v56-czech-dialog-trainer/);
+  assert.match(sw, /mindlessly-v57-adaptive-learning/);
   assert.match(experience, /presentation only/i);
   assert.match(experience, /\.ls-process-mode/);
   assert.match(experience, /Erinnern/);
@@ -439,7 +439,7 @@ test("colorful editorial Start feed artwork is loaded and cached offline", () =>
   assert.match(visual,/start-editorial-image/);
   assert.match(visual,/start-card--knowledge-quiz/);
   assert.match(visual,/MutationObserver/);
-  assert.match(sw,/mindlessly-v56-czech-dialog-trainer/);
+  assert.match(sw,/mindlessly-v57-adaptive-learning/);
 });
 
 test("adaptive exam learning path validates v1/v2 imports, prerequisites, question types and media", () => {
@@ -572,4 +572,75 @@ test("imported matching questions preserve pairs and use a dedicated pair-matchi
   assert.ok(app.includes("data-match="));
   assert.ok(app.includes("matching-submit"));
   assert.ok(app.includes("matching-grade"));
+});
+
+
+test("Adaptive successive relearning preserves card state and schedules retrieval by confidence", () => {
+  const source=readFileSync(join(root,"lib/learning-methodology-v1.js"),"utf8");
+  assert.doesNotThrow(()=>new vm.Script(source,{filename:"learning-methodology-v1.js"}));
+  assert.ok(html.includes("lib/learning-methodology-v1.js"),"the adaptive scheduler must load in the app");
+  assert.ok(sw.includes("\"lib/learning-methodology-v1.js\""),"the adaptive scheduler must be available offline");
+  assert.match(mainInlineScript(html),/MindlesslyLearningMethodology\.recordReview/);
+  assert.match(mainInlineScript(html),/requeued\.add\(current\.id\)/);
+  const sandbox={window:{}};
+  vm.runInNewContext(source,sandbox);
+  const engine=sandbox.window.MindlesslyLearningMethodology;
+  const now=Date.parse("2027-01-01T12:00:00Z");
+  const card={id:"card-a",p:"project",ch:"Grundlagen"};
+  const wrong={box:3,due:0,right:4,wrong:1,days:["2026-12-01"],attempts:[{at:now-86400000,score:.75,recall:true}]};
+  const first=engine.recordReview(card,wrong,{grade:0,recall:true,now});
+  assert.equal(first.due,now+600000,"first error returns after a short in-session delay");
+  assert.equal(wrong.box,1);
+  assert.equal(wrong.right,4,"existing review counters are retained");
+  const second=engine.recordReview(card,wrong,{grade:0,recall:true,retry:true,now:now+600000});
+  assert.equal(second.due,now+600000+86400000,"a repeated error moves to the next day");
+  assert.equal(wrong.wrong,3);
+  assert.equal(wrong.attempts.length,3);
+  const hard={};
+  assert.equal(engine.recordReview(card,hard,{grade:1,recall:true,now}).due,now+86400000);
+  const good={};
+  assert.equal(engine.recordReview(card,good,{grade:2,recall:true,now}).due,now+3*86400000);
+  const easy={};
+  const expected=[7,14,30,45];
+  expected.forEach((days,index)=>{
+    const result=engine.recordReview(card,easy,{grade:3,recall:true,now:now+index*86400000});
+    assert.equal(result.due,now+index*86400000+days*86400000);
+  });
+  const exam={};
+  const capped=engine.recordReview(card,exam,{grade:3,recall:true,now,examDate:"2027-01-04"});
+  assert.ok(capped.due<=Date.parse("2027-01-04T00:00:00Z"));
+  const building=engine.topicMastery([{id:"a"}],{});
+  assert.equal(building.label,"Im Aufbau");
+  const training=engine.topicMastery([{id:"a"}],{a:{attempts:[{at:now,score:.75,recall:true}]}});
+  assert.equal(training.label,"Im Training");
+  const difficultRecall=engine.topicMastery([{id:"a"}],{a:{attempts:[{at:now,score:.35,recall:true}]}});
+  assert.equal(difficultRecall.label,"Im Training","a difficult but correct active recall establishes the topic foundation");
+  const secured=engine.topicMastery([{id:"a"}],{a:{attempts:[
+    {at:now,score:.75,recall:true},
+    {at:now+86400000,score:1,recall:true,mixed:true}
+  ]}});
+  assert.equal(secured.label,"Gesichert");
+  const project={id:"p",learningSet:{topics:[
+    {id:"advanced",title:"Vertiefung",prerequisites:["base"]},
+    {id:"base",title:"Grundlagen",prerequisites:[]}
+  ]}};
+  assert.deepEqual(Array.from(engine.buildTopicOrder(project)),["base","advanced"]);
+  const cards=[{id:"advanced-card",p:"p",ch:"Vertiefung"},{id:"base-card",p:"p",ch:"Grundlagen"}];
+  const initial=engine.sortCards(cards,{}, {project,now});
+  assert.equal(initial[0].id,"base-card","new cards follow the supplied prerequisite order");
+  const afterFoundation=engine.sortCards(cards,{"base-card":{attempts:[{at:now,score:.75,recall:true}]}},{project,now});
+  assert.equal(afterFoundation[0].id,"advanced-card","the next topic follows after the first topic's foundation recall");
+  const dueFirst=engine.sortCards(cards,{"advanced-card":{due:now-1000}},{project,now});
+  assert.equal(dueFirst[0].id,"advanced-card","overdue reviews outrank new material");
+  assert.equal(new Set(initial.map(item=>item.id)).size,cards.length,"the queue must not duplicate cards");
+  const mixedCards=[
+    {id:"base-known",p:"p",ch:"Grundlagen"},{id:"base-new",p:"p",ch:"Grundlagen"},
+    {id:"advanced-known",p:"p",ch:"Vertiefung"},{id:"advanced-new",p:"p",ch:"Vertiefung"}
+  ];
+  const mixedStates={
+    "base-known":{attempts:[{at:now,score:.75,recall:true}]},
+    "advanced-known":{attempts:[{at:now,score:.75,recall:true}]}
+  };
+  const mixedQueue=engine.sortCards(mixedCards,mixedStates,{project,now});
+  assert.deepEqual(Array.from(mixedQueue.slice(0,2).map(item=>item.id)),["base-new","advanced-new"],"established topics should be interleaved");
 });
