@@ -349,8 +349,9 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.equal(await review.locator('[data-home-study-rate]:disabled').count(),2,"A completed review cannot be rated twice");
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator("[data-learning-action='open-studies']").first().click();
-      await page.locator(".ls-study-project-actions").waitFor();
-      await page.locator('.ls-study-project-actions [data-mode="exam"]').click();
+      const feedProject = page.locator(".ls-study-project").filter({hasText:"Feed-Klausur"}).first();
+      await feedProject.locator(".ls-study-project-actions").waitFor();
+      await feedProject.locator('.ls-study-project-actions [data-mode="exam"]').click();
       await page.getByRole("heading",{name:"Was bedeutet aktiver Abruf?"}).waitFor();
     });
     await t.test("Czech vocabulary create, persist and delete",async()=>{
