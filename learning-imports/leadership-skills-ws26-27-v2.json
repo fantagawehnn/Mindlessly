@@ -1611,7 +1611,7 @@
       ],
       "type": "multi_select",
       "difficulty": "easy",
-      "prompt": "Welche Elemente enthält die Arbeitsdefinition von Leadership?",
+      "prompt": "Which elements are included in the working definition of Leadership?",
       "options": [
         "Formal position",
         "Process",
@@ -1653,8 +1653,8 @@
       ],
       "type": "open",
       "difficulty": "medium",
-      "prompt": "Erkläre die vier Elemente der Arbeitsdefinition anhand eines selbst gewählten Beispiels.",
-      "modelAnswer": "Process: Austausch zwischen Leader und Followern; Influence: Wirkung des Leaders; Group: Gruppendynamik; Common Goal: gemeinsamer Zweck. Beispiel: Kapitänin stimmt im Austausch mit dem Team Training ab, um gemeinsam ein Saisonziel zu erreichen.",
+      "prompt": "Explain the four elements of the working definition using an example of your choice.",
+      "modelAnswer": "Process: interaction between leaders and followers; Influence: the leader's impact; Group: group dynamics; Common Goal: a shared purpose. Example: A captain discusses training with the team to work together towards a season goal.",
       "explanation": "Volle Punktzahl verlangt alle vier Elemente und ihren Bezug zum Beispiel.",
       "sourceRefs": [
         {
@@ -1662,7 +1662,7 @@
           "location": "Folie(n) 17"
         }
       ],
-      "answer": "Process: Austausch zwischen Leader und Followern; Influence: Wirkung des Leaders; Group: Gruppendynamik; Common Goal: gemeinsamer Zweck. Beispiel: Kapitänin stimmt im Austausch mit dem Team Training ab, um gemeinsam ein Saisonziel zu erreichen.",
+      "answer": "Process: interaction between leaders and followers; Influence: the leader's impact; Group: group dynamics; Common Goal: a shared purpose. Example: A captain discusses training with the team to work together towards a season goal.",
       "sourceId": "src-expl",
       "sourceRef": "02 - LS - Leadership Explained.pptx",
       "sourceQuote": "Grundlagen · Folien 2–34"
@@ -1675,7 +1675,7 @@
       ],
       "type": "ordering",
       "difficulty": "medium",
-      "prompt": "Ordne die Ansätze nach der Reihenfolge der Kursfolien (ältester zuerst).",
+      "prompt": "Put the approaches in the order shown in the lecture slides (oldest first).",
       "items": [
         "Situational Approach",
         "Relational Approach",
@@ -1723,15 +1723,15 @@
       ],
       "rightItems": [
         "Interaktion zwischen Leader und Followern",
-        "Umstände bestimmen den besten Ansatz",
-        "fixe Eigenschaften großer Leader",
+        "The situation determines the best approach",
+        "Fixed characteristics of great leaders",
         "was Leader beobachtbar tun",
         "Authentic, Spiritual, Servant"
       ],
       "correctPairs": [
         {
           "left": "Trait",
-          "right": "fixe Eigenschaften großer Leader"
+          "right": "Fixed characteristics of great leaders"
         },
         {
           "left": "Behavior",
@@ -1739,7 +1739,7 @@
         },
         {
           "left": "Situational",
-          "right": "Umstände bestimmen den besten Ansatz"
+          "right": "The situation determines the best approach"
         },
         {
           "left": "Relational",
@@ -1750,7 +1750,7 @@
           "right": "Authentic, Spiritual, Servant"
         }
       ],
-      "modelAnswer": "Trait → fixe Eigenschaften großer Leader; Behavior → was Leader beobachtbar tun; Situational → Umstände bestimmen den besten Ansatz; Relational → Interaktion zwischen Leader und Followern; Emerging → Authentic, Spiritual, Servant",
+      "modelAnswer": "Trait → fixed characteristics of great leaders; Behavior → what leaders observably do; Situational → the situation determines the best approach; Relational → interaction between leaders and followers; Emerging → Authentic, Spiritual and Servant Leadership",
       "explanation": "Die Entwicklung erweitert den Blick vom Leader auf Beziehung und Kontext.",
       "sourceRefs": [
         {
@@ -1758,7 +1758,7 @@
           "location": "Folie(n) 3-8"
         }
       ],
-      "answer": "Trait → fixe Eigenschaften großer Leader; Behavior → was Leader beobachtbar tun; Situational → Umstände bestimmen den besten Ansatz; Relational → Interaktion zwischen Leader und Followern; Emerging → Authentic, Spiritual, Servant",
+      "answer": "Trait → fixed characteristics of great leaders; Behavior → what leaders observably do; Situational → the situation determines the best approach; Relational → interaction between leaders and followers; Emerging → Authentic, Spiritual and Servant Leadership",
       "sourceId": "src-expl",
       "sourceRef": "02 - LS - Leadership Explained.pptx",
       "sourceQuote": "Grundlagen · Folien 2–34"
@@ -1816,22 +1816,22 @@
       "rightItems": [
         "beobachtbare Handlungen",
         "Kommunikation und Interaktion",
-        "entwickelte Kompetenz zur wirksamen Aufgabenerfüllung",
-        "unterscheidende, angeborene Qualität",
-        "Kapazität zu führen, durch Erfahrung entwickelbar"
+        "Developed competence to perform a task effectively",
+        "A distinguishing, innate quality",
+        "Capacity to lead, which can be developed through experience"
       ],
       "correctPairs": [
         {
           "left": "Trait",
-          "right": "unterscheidende, angeborene Qualität"
+          "right": "A distinguishing, innate quality"
         },
         {
           "left": "Ability",
-          "right": "Kapazität zu führen, durch Erfahrung entwickelbar"
+          "right": "Capacity to lead, which can be developed through experience"
         },
         {
           "left": "Skill",
-          "right": "entwickelte Kompetenz zur wirksamen Aufgabenerfüllung"
+          "right": "Developed competence to perform a task effectively"
         },
         {
           "left": "Behavior",
@@ -1863,12 +1863,12 @@
       ],
       "type": "cloze",
       "difficulty": "easy",
-      "prompt": "Leadership as a(n) ______ bezeichnet die Kapazität eines Leaders zu führen.",
+      "prompt": "Leadership as a(n) ______ refers to a leader's capacity to lead.",
       "acceptedAnswers": [
         "Ability"
       ],
       "modelAnswer": "Ability",
-      "explanation": "Ability ist die Kapazität; Skill ist die entwickelte Kompetenz.",
+      "explanation": "Ability is the capacity; Skill is the developed competence.",
       "sourceRefs": [
         {
           "sourceId": "src-expl",
@@ -1892,7 +1892,7 @@
       ],
       "type": "true_false",
       "difficulty": "medium",
-      "prompt": "Richtig oder falsch? Begründe: Traits lassen sich laut Kurs leicht durch Übung entwickeln, Skills dagegen nicht.",
+      "prompt": "True or false? Explain: According to the course, Traits can be easily developed through practice, whereas Skills cannot.",
       "options": [
         "Richtig",
         "Falsch"
@@ -1900,7 +1900,7 @@
       "correctIndices": [
         1
       ],
-      "modelAnswer": "Falsch. Umgekehrt: Traits gelten als angeboren bzw. schwer veränderbar, Skills sind erlernbar.",
+      "modelAnswer": "False. It is the other way around: Traits are considered innate or difficult to change, whereas Skills can be learned.",
       "explanation": "Umgekehrt: Traits gelten als angeboren bzw. schwer veränderbar, Skills sind erlernbar.",
       "sourceRefs": [
         {
@@ -1908,7 +1908,7 @@
           "location": "Frage(n) 9-10"
         }
       ],
-      "answer": "Falsch. Umgekehrt: Traits gelten als angeboren bzw. schwer veränderbar, Skills sind erlernbar.",
+      "answer": "False. It is the other way around: Traits are considered innate or difficult to change, whereas Skills can be learned.",
       "correctOptions": [
         "Falsch"
       ],
@@ -1935,7 +1935,7 @@
         3
       ],
       "modelAnswer": "Emergent Leadership",
-      "explanation": "Emergent Leadership entsteht durch Wahrnehmung der anderen, unabhängig vom Titel.",
+      "explanation": "Emergent Leadership develops through how others perceive a person, regardless of their title.",
       "sourceRefs": [
         {
           "sourceId": "src-expl",
@@ -1959,7 +1959,7 @@
       "type": "short_answer",
       "difficulty": "medium",
       "prompt": "Vergleiche Trait und Process Leadership in je einem Satz.",
-      "modelAnswer": "Trait: Führung liegt als angeborene Eigenschaft in wenigen Personen. Process: Führung entsteht in der Interaktion und kann gelernt werden.",
+      "modelAnswer": "Trait: Leadership is an innate characteristic possessed by a small number of people. Process: Leadership emerges through interaction and can be learned.",
       "explanation": "Kern ist born vs. made.",
       "sourceRefs": [
         {
@@ -1967,7 +1967,7 @@
           "location": "Folie(n) 18"
         }
       ],
-      "answer": "Trait: Führung liegt als angeborene Eigenschaft in wenigen Personen. Process: Führung entsteht in der Interaktion und kann gelernt werden.",
+      "answer": "Trait: Leadership is an innate characteristic possessed by a small number of people. Process: Leadership emerges through interaction and can be learned.",
       "sourceId": "src-expl",
       "sourceRef": "02 - LS - Leadership Explained.pptx",
       "sourceQuote": "Grundlagen · Folien 2–34"
@@ -1980,7 +1980,7 @@
       ],
       "type": "multi_select",
       "difficulty": "medium",
-      "prompt": "Welche Machtbasen gehören zur Position Power?",
+      "prompt": "Which bases of power belong to Position Power?",
       "options": [
         "Information",
         "Expert",
@@ -2032,25 +2032,25 @@
         "Information"
       ],
       "rightItems": [
-        "Coach setzt Spieler wegen Verspätung auf die Bank",
+        "A coach benches a player for being late",
         "Vorgesetzte belohnt gute Arbeit",
-        "Richter verhängt ein Urteil",
-        "Chef kennt neue Beförderungskriterien",
-        "Reiseführer kennt das Land hervorragend",
-        "Schüler verehren ihre Lehrerin"
+        "A judge issues a ruling",
+        "A manager knows the new promotion criteria",
+        "A tour guide knows the country very well",
+        "Students admire their teacher"
       ],
       "correctPairs": [
         {
           "left": "Referent",
-          "right": "Schüler verehren ihre Lehrerin"
+          "right": "Students admire their teacher"
         },
         {
           "left": "Expert",
-          "right": "Reiseführer kennt das Land hervorragend"
+          "right": "A tour guide knows the country very well"
         },
         {
           "left": "Legitimate",
-          "right": "Richter verhängt ein Urteil"
+          "right": "A judge issues a ruling"
         },
         {
           "left": "Reward",
@@ -2058,14 +2058,14 @@
         },
         {
           "left": "Coercive",
-          "right": "Coach setzt Spieler wegen Verspätung auf die Bank"
+          "right": "A coach benches a player for being late"
         },
         {
           "left": "Information",
-          "right": "Chef kennt neue Beförderungskriterien"
+          "right": "A manager knows the new promotion criteria"
         }
       ],
-      "modelAnswer": "Referent → Schüler verehren ihre Lehrerin; Expert → Reiseführer kennt das Land hervorragend; Legitimate → Richter verhängt ein Urteil; Reward → Vorgesetzte belohnt gute Arbeit; Coercive → Coach setzt Spieler wegen Verspätung auf die Bank; Information → Chef kennt neue Beförderungskriterien",
+      "modelAnswer": "Referent → students admire their teacher; Expert → a tour guide knows the country very well; Legitimate → a judge issues a ruling; Reward → a manager rewards good work; Coercive → a coach benches a player for being late; Information → a manager knows the new promotion criteria",
       "explanation": "Beispiele aus der Folientabelle.",
       "sourceRefs": [
         {
@@ -2073,7 +2073,7 @@
           "location": "Folie(n) 22"
         }
       ],
-      "answer": "Referent → Schüler verehren ihre Lehrerin; Expert → Reiseführer kennt das Land hervorragend; Legitimate → Richter verhängt ein Urteil; Reward → Vorgesetzte belohnt gute Arbeit; Coercive → Coach setzt Spieler wegen Verspätung auf die Bank; Information → Chef kennt neue Beförderungskriterien",
+      "answer": "Referent → students admire their teacher; Expert → a tour guide knows the country very well; Legitimate → a judge issues a ruling; Reward → a manager rewards good work; Coercive → a coach benches a player for being late; Information → a manager knows the new promotion criteria",
       "sourceId": "src-expl",
       "sourceRef": "02 - LS - Leadership Explained.pptx",
       "sourceQuote": "Grundlagen · Folien 2–34"
@@ -2088,7 +2088,7 @@
       "difficulty": "easy",
       "prompt": "Liste die sechs Machtbasen nach French & Raven auf.",
       "modelAnswer": "Referent, Expert, Legitimate, Reward, Coercive, Information.",
-      "explanation": "Listenfragen sind laut Study Guide ein mögliches Format.",
+      "explanation": "According to the Study Guide, listing items is one possible exam format.",
       "sourceRefs": [
         {
           "sourceId": "src-expl",
@@ -2168,8 +2168,8 @@
       ],
       "type": "open",
       "difficulty": "medium",
-      "prompt": "Vergleiche Leadership und Management (Funktion und Überschneidung).",
-      "modelAnswer": "Management erzeugt Ordnung und Konsistenz (Planung, Budget, Organisation, Kontrolle). Leadership erzeugt Veränderung und Bewegung (Richtung, Ausrichtung, Motivation). Formal verschieden, praktisch mehr ähnlich als verschieden; beide enthalten Aktivitäten des anderen.",
+      "prompt": "Compare Leadership and Management (their functions and areas of overlap).",
+      "modelAnswer": "Management creates order and consistency (planning, budgeting, organizing and controlling). Leadership creates change and movement (setting direction, aligning people and motivating them). They are formally different but more similar than different in practice; both include activities associated with the other.",
       "explanation": "Nach Kotter, auf den Kursfolien dargestellt.",
       "sourceRefs": [
         {
@@ -2177,7 +2177,7 @@
           "location": "Folie(n) 27-29"
         }
       ],
-      "answer": "Management erzeugt Ordnung und Konsistenz (Planung, Budget, Organisation, Kontrolle). Leadership erzeugt Veränderung und Bewegung (Richtung, Ausrichtung, Motivation). Formal verschieden, praktisch mehr ähnlich als verschieden; beide enthalten Aktivitäten des anderen.",
+      "answer": "Management creates order and consistency (planning, budgeting, organizing and controlling). Leadership creates change and movement (setting direction, aligning people and motivating them). They are formally different but more similar than different in practice; both include activities associated with the other.",
       "sourceId": "src-expl",
       "sourceRef": "02 - LS - Leadership Explained.pptx",
       "sourceQuote": "Grundlagen · Folien 2–34"
@@ -2194,14 +2194,14 @@
       "options": [
         "nur auf verschiedenen Hierarchieebenen vorhanden",
         "technisch identisch",
-        "vollständig getrennte Funktionen",
-        "praktisch mehr ähnlich als unterschiedlich"
+        "Completely separate functions",
+        "More similar than different in practice"
       ],
       "correctIndices": [
         3
       ],
-      "modelAnswer": "praktisch mehr ähnlich als unterschiedlich",
-      "explanation": "Formal verschieden, in der Praxis überlappend.",
+      "modelAnswer": "More similar than different in practice",
+      "explanation": "Formally different, but overlapping in practice.",
       "sourceRefs": [
         {
           "sourceId": "src-expl",
@@ -2212,9 +2212,9 @@
           "location": "Frage(n) 13"
         }
       ],
-      "answer": "praktisch mehr ähnlich als unterschiedlich",
+      "answer": "More similar than different in practice",
       "correctOptions": [
-        "praktisch mehr ähnlich als unterschiedlich"
+        "More similar than different in practice"
       ],
       "sourceId": "src-expl",
       "sourceRef": "02 - LS - Leadership Explained.pptx",
@@ -2228,7 +2228,7 @@
       ],
       "type": "short_answer",
       "difficulty": "medium",
-      "prompt": "Nenne fünf universell positive Führungsattribute.",
+      "prompt": "Name five universally positive leadership attributes.",
       "modelAnswer": "Zum Beispiel: trustworthy, just, honest, foresighted, decisive (auch: encouraging, dependable, intelligent, communicative, team builder).",
       "explanation": "Aus der GLOBE-Tabelle der Vorlesung.",
       "sourceRefs": [
@@ -2254,7 +2254,7 @@
       ],
       "type": "short_answer",
       "difficulty": "medium",
-      "prompt": "Nenne fünf universell negative Führungsattribute.",
+      "prompt": "Name five universally negative leadership attributes.",
       "modelAnswer": "Zum Beispiel: loner, irritable, ruthless, asocial, egocentric (auch: noncooperative, nonexplicit, dictatorial).",
       "explanation": "Aus der GLOBE-Tabelle der Vorlesung.",
       "sourceRefs": [
@@ -2285,7 +2285,7 @@
         "Douglas McGregor"
       ],
       "modelAnswer": "Douglas McGregor",
-      "explanation": "McGregor (MIT Sloan) veröffentlichte 1960 The Human Side of Enterprise.",
+      "explanation": "McGregor (MIT Sloan) published The Human Side of Enterprise in 1960.",
       "sourceRefs": [
         {
           "sourceId": "src-phil",
@@ -2305,20 +2305,20 @@
       ],
       "type": "multi_select",
       "difficulty": "easy",
-      "prompt": "Welche Annahmen gehören zu Theory X?",
+      "prompt": "Which assumptions are associated with Theory X?",
       "options": [
-        "Arbeit ist so natürlich wie Spiel",
-        "Menschen wollen Sicherheit statt Verantwortung",
-        "Menschen mögen Arbeit nicht und meiden sie",
-        "Menschen müssen gelenkt und kontrolliert werden",
-        "Menschen suchen im richtigen Umfeld Verantwortung"
+        "Work is as natural as play",
+        "People prefer security to responsibility",
+        "People dislike work and avoid it",
+        "People need to be directed and controlled",
+        "People seek responsibility in the right environment"
       ],
       "correctIndices": [
         1,
         2,
         3
       ],
-      "modelAnswer": "Menschen wollen Sicherheit statt Verantwortung; Menschen mögen Arbeit nicht und meiden sie; Menschen müssen gelenkt und kontrolliert werden",
+      "modelAnswer": "People prefer security to responsibility; people dislike work and avoid it; people need to be directed and controlled",
       "explanation": "Die beiden letzten sind Theory-Y-Annahmen.",
       "sourceRefs": [
         {
@@ -2326,11 +2326,11 @@
           "location": "Folie(n) 6-7"
         }
       ],
-      "answer": "Menschen wollen Sicherheit statt Verantwortung; Menschen mögen Arbeit nicht und meiden sie; Menschen müssen gelenkt und kontrolliert werden",
+      "answer": "People prefer security to responsibility; people dislike work and avoid it; people need to be directed and controlled",
       "correctOptions": [
-        "Menschen wollen Sicherheit statt Verantwortung",
-        "Menschen mögen Arbeit nicht und meiden sie",
-        "Menschen müssen gelenkt und kontrolliert werden"
+        "People prefer security to responsibility",
+        "People dislike work and avoid it",
+        "People need to be directed and controlled"
       ],
       "sourceId": "src-phil",
       "sourceRef": "03 - LS - Understanding Philosophies and Styles of Leadership.pptx",
@@ -2344,16 +2344,16 @@
       ],
       "type": "open",
       "difficulty": "medium",
-      "prompt": "Erkläre Theory Y und ihre Konsequenzen für das Führungsverhalten.",
-      "modelAnswer": "Annahmen: Arbeit ist natürlich; bei Commitment Selbstkontrolle; im richtigen Umfeld Übernahme von Verantwortung. Konsequenzen: Follower als fähig sehen, Anforderungen definieren, ermutigen und unterstützen, keine regelmäßige Abhängigkeit von Belohnung und Strafe.",
-      "explanation": "Annahmen und Konsequenzen müssen beide vorkommen.",
+      "prompt": "Explain Theory Y and its implications for leadership behavior.",
+      "modelAnswer": "Assumptions: Work is natural; with commitment, people exercise self-control; in the right environment, they accept responsibility. Implications: view followers as capable, define expectations, encourage and support them, and avoid relying regularly on rewards and punishment.",
+      "explanation": "Both the assumptions and their implications must be included.",
       "sourceRefs": [
         {
           "sourceId": "src-phil",
           "location": "Folie(n) 7"
         }
       ],
-      "answer": "Annahmen: Arbeit ist natürlich; bei Commitment Selbstkontrolle; im richtigen Umfeld Übernahme von Verantwortung. Konsequenzen: Follower als fähig sehen, Anforderungen definieren, ermutigen und unterstützen, keine regelmäßige Abhängigkeit von Belohnung und Strafe.",
+      "answer": "Assumptions: Work is natural; with commitment, people exercise self-control; in the right environment, they accept responsibility. Implications: view followers as capable, define expectations, encourage and support them, and avoid relying regularly on rewards and punishment.",
       "sourceId": "src-phil",
       "sourceRef": "03 - LS - Understanding Philosophies and Styles of Leadership.pptx",
       "sourceQuote": "Philosophie und Stile · Folien 2–22"
@@ -2366,7 +2366,7 @@
       ],
       "type": "case",
       "difficulty": "medium",
-      "prompt": "Eine Eventleiterin kontrolliert jeden Schritt, weil sie überzeugt ist, dass Volunteers sonst nichts tun. Ordne Philosophie und Stil ein.",
+      "prompt": "An event manager controls every step because she believes volunteers will otherwise do nothing. Identify the leadership philosophy and style.",
       "modelAnswer": "Theory X (Annahme: Menschen meiden Arbeit) und authoritarian (Kontrolle, Vorgabe).",
       "explanation": "Philosophie = Annahme, Stil = Verhalten.",
       "sourceRefs": [
@@ -2471,25 +2471,25 @@
         "Laissez-Faire"
       ],
       "rightItems": [
-        "Abhängigkeit und Verlust an Individualität",
+        "Dependence and loss of individuality",
         "Orientierungslosigkeit und Frustration",
-        "höhere Zufriedenheit und Teamgeist"
+        "Higher satisfaction and team spirit"
       ],
       "correctPairs": [
         {
           "left": "Authoritarian",
-          "right": "Abhängigkeit und Verlust an Individualität"
+          "right": "Dependence and loss of individuality"
         },
         {
           "left": "Democratic",
-          "right": "höhere Zufriedenheit und Teamgeist"
+          "right": "Higher satisfaction and team spirit"
         },
         {
           "left": "Laissez-Faire",
           "right": "Orientierungslosigkeit und Frustration"
         }
       ],
-      "modelAnswer": "Authoritarian → Abhängigkeit und Verlust an Individualität; Democratic → höhere Zufriedenheit und Teamgeist; Laissez-Faire → Orientierungslosigkeit und Frustration",
+      "modelAnswer": "Authoritarian → dependence and loss of individuality; Democratic → higher satisfaction and team spirit; Laissez-Faire → lack of direction and frustration",
       "explanation": "Typische Wirkungen laut Folien.",
       "sourceRefs": [
         {
@@ -2497,7 +2497,7 @@
           "location": "Folie(n) 11-13"
         }
       ],
-      "answer": "Authoritarian → Abhängigkeit und Verlust an Individualität; Democratic → höhere Zufriedenheit und Teamgeist; Laissez-Faire → Orientierungslosigkeit und Frustration",
+      "answer": "Authoritarian → dependence and loss of individuality; Democratic → higher satisfaction and team spirit; Laissez-Faire → lack of direction and frustration",
       "sourceId": "src-phil",
       "sourceRef": "03 - LS - Understanding Philosophies and Styles of Leadership.pptx",
       "sourceQuote": "Philosophie und Stile · Folien 2–22"
@@ -2510,7 +2510,7 @@
       ],
       "type": "true_false",
       "difficulty": "medium",
-      "prompt": "Richtig oder falsch? Begründe: Laissez-Faire ist in jeder Situation erfolglos.",
+      "prompt": "True or false? Explain: Laissez-Faire is unsuccessful in every situation.",
       "options": [
         "Richtig",
         "Falsch"
@@ -2518,7 +2518,7 @@
       "correctIndices": [
         1
       ],
-      "modelAnswer": "Falsch. Meist negativ, aber bei bewusstem Einsatz und passender Kombination aus Leader, Followern und Situation möglich (Skunk Works).",
+      "modelAnswer": "False. It is usually negative, but can work when used deliberately with a suitable combination of leader, followers and situation (Skunk Works).",
       "explanation": "Meist negativ, aber bei bewusstem Einsatz und passender Kombination aus Leader, Followern und Situation möglich (Skunk Works).",
       "sourceRefs": [
         {
@@ -2526,7 +2526,7 @@
           "location": "Folie(n) 13-19"
         }
       ],
-      "answer": "Falsch. Meist negativ, aber bei bewusstem Einsatz und passender Kombination aus Leader, Followern und Situation möglich (Skunk Works).",
+      "answer": "False. It is usually negative, but can work when used deliberately with a suitable combination of leader, followers and situation (Skunk Works).",
       "correctOptions": [
         "Falsch"
       ],
@@ -2542,16 +2542,16 @@
       ],
       "type": "open",
       "difficulty": "hard",
-      "prompt": "Unter welchen Bedingungen wäre Authoritarian bzw. Laissez-Faire vertretbar? Bewerte Risiken.",
-      "modelAnswer": "Authoritarian: Zeitdruck, klare Standards nötig; Risiko Abhängigkeit, Unzufriedenheit, weniger Kreativität. Laissez-Faire: sehr fähige, selbstständige Teams; Risiko Orientierungslosigkeit und Frust. Die konkreten Bedingungen sind eine begründete Anwendung.",
-      "explanation": "Gefordert ist eine Abwägung, keine pauschale Wertung.",
+      "prompt": "Under what conditions might Authoritarian or Laissez-Faire leadership be justified? Assess the risks.",
+      "modelAnswer": "Authoritarian: when time is limited and clear standards are required; risks include dependence, dissatisfaction and reduced creativity. Laissez-Faire: with highly capable, self-directed teams; risks include lack of direction and frustration. The specific conditions require a reasoned application.",
+      "explanation": "A balanced assessment is required, not a blanket judgment.",
       "sourceRefs": [
         {
           "sourceId": "src-phil",
           "location": "Folie(n) 11-21"
         }
       ],
-      "answer": "Authoritarian: Zeitdruck, klare Standards nötig; Risiko Abhängigkeit, Unzufriedenheit, weniger Kreativität. Laissez-Faire: sehr fähige, selbstständige Teams; Risiko Orientierungslosigkeit und Frust. Die konkreten Bedingungen sind eine begründete Anwendung.",
+      "answer": "Authoritarian: when time is limited and clear standards are required; risks include dependence, dissatisfaction and reduced creativity. Laissez-Faire: with highly capable, self-directed teams; risks include lack of direction and frustration. The specific conditions require a reasoned application.",
       "sourceId": "src-phil",
       "sourceRef": "03 - LS - Understanding Philosophies and Styles of Leadership.pptx",
       "sourceQuote": "Philosophie und Stile · Folien 2–22"
@@ -2564,7 +2564,7 @@
       ],
       "type": "single_choice",
       "difficulty": "medium",
-      "prompt": "Welcher Stil ist Theory Y am ähnlichsten?",
+      "prompt": "Which style is most similar to Theory Y?",
       "options": [
         "Democratic",
         "Keiner der drei",
@@ -2575,7 +2575,7 @@
         0
       ],
       "modelAnswer": "Democratic",
-      "explanation": "Beide sehen Follower als fähig und verantwortungsbereit.",
+      "explanation": "Both view followers as capable and willing to take responsibility.",
       "sourceRefs": [
         {
           "sourceId": "src-phil",
@@ -2598,8 +2598,8 @@
       ],
       "type": "short_answer",
       "difficulty": "medium",
-      "prompt": "Worin unterscheiden sich Leadership Philosophy und Leadership Style und wie hängen sie zusammen?",
-      "modelAnswer": "Philosophy: Einstellungen und Annahmen über Menschen, Arbeit, Kultur. Style: beobachtbares Verhalten. Die Philosophie prägt den bevorzugten Stil (X → authoritarian, Y → democratic).",
+      "prompt": "How do Leadership Philosophy and Leadership Style differ, and how are they related?",
+      "modelAnswer": "Philosophy: attitudes and assumptions about people, work and culture. Style: observable behavior. Philosophy shapes the preferred style (X → authoritarian, Y → democratic).",
       "explanation": "Der Zusammenhang ist explizit im Study Guide genannt.",
       "sourceRefs": [
         {
@@ -2611,7 +2611,7 @@
           "location": "Connection"
         }
       ],
-      "answer": "Philosophy: Einstellungen und Annahmen über Menschen, Arbeit, Kultur. Style: beobachtbares Verhalten. Die Philosophie prägt den bevorzugten Stil (X → authoritarian, Y → democratic).",
+      "answer": "Philosophy: attitudes and assumptions about people, work and culture. Style: observable behavior. Philosophy shapes the preferred style (X → authoritarian, Y → democratic).",
       "sourceId": "src-phil",
       "sourceRef": "03 - LS - Understanding Philosophies and Styles of Leadership.pptx",
       "sourceQuote": "Philosophie und Stile · Folien 2–22"
@@ -2624,7 +2624,7 @@
       ],
       "type": "cloze",
       "difficulty": "easy",
-      "prompt": "Der ______ Approach untersucht angeborene Eigenschaften von Führenden.",
+      "prompt": "The ______ Approach examines leaders' innate characteristics.",
       "acceptedAnswers": [
         "Trait"
       ],
@@ -2656,15 +2656,15 @@
       "prompt": "Worauf richtet sich der Trait Approach?",
       "options": [
         "auf die Entwicklungsstufe der Follower",
-        "ausschließlich auf den Leader",
+        "Exclusively on the leader",
         "auf Leader und Situation",
         "auf die Beziehung zu Followern"
       ],
       "correctIndices": [
         1
       ],
-      "modelAnswer": "ausschließlich auf den Leader",
-      "explanation": "Followers und Situation werden nicht berücksichtigt.",
+      "modelAnswer": "Exclusively on the leader",
+      "explanation": "Followers and the situation are not considered.",
       "sourceRefs": [
         {
           "sourceId": "src-trait",
@@ -2675,9 +2675,9 @@
           "location": "Frage(n) 2"
         }
       ],
-      "answer": "ausschließlich auf den Leader",
+      "answer": "Exclusively on the leader",
       "correctOptions": [
-        "ausschließlich auf den Leader"
+        "Exclusively on the leader"
       ],
       "sourceId": "src-trait",
       "sourceRef": "02 - LS - Trait Approach.pptx",
@@ -2691,7 +2691,7 @@
       ],
       "type": "short_answer",
       "difficulty": "easy",
-      "prompt": "Liste die fünf Haupteigenschaften des Trait Approach auf.",
+      "prompt": "List the five major traits in the Trait Approach.",
       "modelAnswer": "Intelligence, Self-Confidence, Determination, Integrity, Sociability.",
       "explanation": "Study Guide: major leadership traits.",
       "sourceRefs": [
@@ -2723,19 +2723,19 @@
       ],
       "rightItems": [
         "Initiative, Ausdauer und Drive",
-        "Ehrlichkeit und Vertrauenswürdigkeit",
-        "verbales, perzeptives und logisches Denkvermögen",
-        "Suche nach guten sozialen Beziehungen",
-        "Sicherheit über eigene Kompetenzen"
+        "Honesty and trustworthiness",
+        "Verbal, perceptual and reasoning abilities",
+        "Seeking positive social relationships",
+        "Confidence in one's own abilities"
       ],
       "correctPairs": [
         {
           "left": "Intelligence",
-          "right": "verbales, perzeptives und logisches Denkvermögen"
+          "right": "Verbal, perceptual and reasoning abilities"
         },
         {
           "left": "Self-Confidence",
-          "right": "Sicherheit über eigene Kompetenzen"
+          "right": "Confidence in one's own abilities"
         },
         {
           "left": "Determination",
@@ -2743,14 +2743,14 @@
         },
         {
           "left": "Integrity",
-          "right": "Ehrlichkeit und Vertrauenswürdigkeit"
+          "right": "Honesty and trustworthiness"
         },
         {
           "left": "Sociability",
-          "right": "Suche nach guten sozialen Beziehungen"
+          "right": "Seeking positive social relationships"
         }
       ],
-      "modelAnswer": "Intelligence → verbales, perzeptives und logisches Denkvermögen; Self-Confidence → Sicherheit über eigene Kompetenzen; Determination → Initiative, Ausdauer und Drive; Integrity → Ehrlichkeit und Vertrauenswürdigkeit; Sociability → Suche nach guten sozialen Beziehungen",
+      "modelAnswer": "Intelligence → verbal, perceptual and reasoning abilities; Self-Confidence → confidence in one's own abilities; Determination → initiative, persistence and drive; Integrity → honesty and trustworthiness; Sociability → seeking positive social relationships",
       "explanation": "Definitionen der Folien.",
       "sourceRefs": [
         {
@@ -2758,7 +2758,7 @@
           "location": "Folie(n) 9-13"
         }
       ],
-      "answer": "Intelligence → verbales, perzeptives und logisches Denkvermögen; Self-Confidence → Sicherheit über eigene Kompetenzen; Determination → Initiative, Ausdauer und Drive; Integrity → Ehrlichkeit und Vertrauenswürdigkeit; Sociability → Suche nach guten sozialen Beziehungen",
+      "answer": "Intelligence → verbal, perceptual and reasoning abilities; Self-Confidence → confidence in one's own abilities; Determination → initiative, persistence and drive; Integrity → honesty and trustworthiness; Sociability → seeking positive social relationships",
       "sourceId": "src-trait",
       "sourceRef": "02 - LS - Trait Approach.pptx",
       "sourceQuote": "Trait Approach · Folien 3–23"
@@ -2771,11 +2771,11 @@
       ],
       "type": "multi_select",
       "difficulty": "medium",
-      "prompt": "Welche Big-Five-Ausprägungen sind laut Folien positiv mit Führungswirksamkeit verbunden?",
+      "prompt": "According to the slides, which Big Five dimensions are positively associated with leadership effectiveness?",
       "options": [
         "Extraversion",
         "Conscientiousness",
-        "Agreeableness als stärkster Faktor",
+        "Agreeableness as the strongest factor",
         "Openness",
         "niedriger Neuroticism",
         "hoher Neuroticism"
@@ -2813,7 +2813,7 @@
       ],
       "type": "true_false",
       "difficulty": "easy",
-      "prompt": "Richtig oder falsch? Begründe: Alle Big-Five-Merkmale sind gleich stark mit Führungswirksamkeit verbunden.",
+      "prompt": "True or false? Explain: All Big Five traits are equally associated with leadership effectiveness.",
       "options": [
         "Richtig",
         "Falsch"
@@ -2821,8 +2821,8 @@
       "correctIndices": [
         1
       ],
-      "modelAnswer": "Falsch. Die Zusammenhänge unterscheiden sich; Agreeableness ist nur schwach.",
-      "explanation": "Die Zusammenhänge unterscheiden sich; Agreeableness ist nur schwach.",
+      "modelAnswer": "False. The associations differ; Agreeableness is only weakly associated.",
+      "explanation": "The associations differ; Agreeableness is only weak.",
       "sourceRefs": [
         {
           "sourceId": "src-trait",
@@ -2833,7 +2833,7 @@
           "location": "Frage(n) 9"
         }
       ],
-      "answer": "Falsch. Die Zusammenhänge unterscheiden sich; Agreeableness ist nur schwach.",
+      "answer": "False. The associations differ; Agreeableness is only weakly associated.",
       "correctOptions": [
         "Falsch"
       ],
@@ -2849,16 +2849,16 @@
       ],
       "type": "short_answer",
       "difficulty": "medium",
-      "prompt": "Nenne je zwei Stärken und Schwächen des Trait Approach.",
-      "modelAnswer": "Stärken (zwei aus): verständlich, große Forschungsbasis, Ausgangspunkt für Profile. Schwächen (zwei aus): kein Konsens, Situation fehlt, Ergebnisse ignoriert, schwach für Training.",
-      "explanation": "Zwei pro Seite genügen.",
+      "prompt": "Name two strengths and two weaknesses of the Trait Approach.",
+      "modelAnswer": "Strengths (any two): easy to understand, extensive research base, starting point for profiles. Weaknesses (any two): lack of consensus, neglects the situation, ignores outcomes, limited value for training.",
+      "explanation": "Two points for each side are sufficient.",
       "sourceRefs": [
         {
           "sourceId": "src-trait",
           "location": "Folie(n) 18-19"
         }
       ],
-      "answer": "Stärken (zwei aus): verständlich, große Forschungsbasis, Ausgangspunkt für Profile. Schwächen (zwei aus): kein Konsens, Situation fehlt, Ergebnisse ignoriert, schwach für Training.",
+      "answer": "Strengths (any two): easy to understand, extensive research base, starting point for profiles. Weaknesses (any two): lack of consensus, neglects the situation, ignores outcomes, limited value for training.",
       "sourceId": "src-trait",
       "sourceRef": "02 - LS - Trait Approach.pptx",
       "sourceQuote": "Trait Approach · Folien 3–23"
@@ -2871,7 +2871,7 @@
       ],
       "type": "true_false",
       "difficulty": "easy",
-      "prompt": "Richtig oder falsch? Begründe: Die Forschung hat eine endgültige, universell gültige Liste von Führungseigenschaften hervorgebracht.",
+      "prompt": "True or false? Explain: Research has produced a definitive, universally valid list of leadership traits.",
       "options": [
         "Richtig",
         "Falsch"
@@ -2879,8 +2879,8 @@
       "correctIndices": [
         1
       ],
-      "modelAnswer": "Falsch. Fehlender Konsens ist eine zentrale Schwäche.",
-      "explanation": "Fehlender Konsens ist eine zentrale Schwäche.",
+      "modelAnswer": "False. The lack of consensus is a major weakness.",
+      "explanation": "The lack of consensus is a major weakness.",
       "sourceRefs": [
         {
           "sourceId": "src-trait",
@@ -2891,7 +2891,7 @@
           "location": "Frage(n) 4"
         }
       ],
-      "answer": "Falsch. Fehlender Konsens ist eine zentrale Schwäche.",
+      "answer": "False. The lack of consensus is a major weakness.",
       "correctOptions": [
         "Falsch"
       ],
@@ -2907,16 +2907,16 @@
       ],
       "type": "case",
       "difficulty": "hard",
-      "prompt": "Ein Verein will Führungskräfte ausschließlich per Persönlichkeitstest auswählen. Nutze Trait Approach und Kritik für eine Bewertung.",
-      "modelAnswer": "Nutzen: Auswahlkriterien, Talentidentifikation, Selbstkenntnis. Grenzen: keine Einigkeit über Traits, Situation und Ergebnisse fehlen, Training schwer ableitbar. Empfehlung: Test nur als ein Baustein, ergänzt um Situationsanforderungen und Entwicklung.",
-      "explanation": "Anwendung plus Abwägung ist gefragt.",
+      "prompt": "A sports club wants to select leaders solely through a personality test. Use the Trait Approach and its criticisms to evaluate this decision.",
+      "modelAnswer": "Benefits: selection criteria, talent identification and self-awareness. Limitations: no agreement on traits, neglect of the situation and outcomes, and limited guidance for training. Recommendation: use the test as only one element, supplemented by situational requirements and development.",
+      "explanation": "Application and balanced evaluation are required.",
       "sourceRefs": [
         {
           "sourceId": "src-trait",
           "location": "Folie(n) 17-23"
         }
       ],
-      "answer": "Nutzen: Auswahlkriterien, Talentidentifikation, Selbstkenntnis. Grenzen: keine Einigkeit über Traits, Situation und Ergebnisse fehlen, Training schwer ableitbar. Empfehlung: Test nur als ein Baustein, ergänzt um Situationsanforderungen und Entwicklung.",
+      "answer": "Benefits: selection criteria, talent identification and self-awareness. Limitations: no agreement on traits, neglect of the situation and outcomes, and limited guidance for training. Recommendation: use the test as only one element, supplemented by situational requirements and development.",
       "sourceId": "src-trait",
       "sourceRef": "02 - LS - Trait Approach.pptx",
       "sourceQuote": "Trait Approach · Folien 3–23"
@@ -2930,7 +2930,7 @@
       "type": "short_answer",
       "difficulty": "easy",
       "prompt": "Definiere Leadership Skills.",
-      "modelAnswer": "Die Fähigkeit, Wissen und Kompetenzen zu nutzen, um Ziele zu erreichen.",
+      "modelAnswer": "The ability to use knowledge and competencies to achieve goals.",
       "explanation": "Kerndefinition des Skills Approach.",
       "sourceRefs": [
         {
@@ -2938,7 +2938,7 @@
           "location": "Folie(n) 3"
         }
       ],
-      "answer": "Die Fähigkeit, Wissen und Kompetenzen zu nutzen, um Ziele zu erreichen.",
+      "answer": "The ability to use knowledge and competencies to achieve goals.",
       "sourceId": "src-skill",
       "sourceRef": "03 - LS - Skills Approach.pptx",
       "sourceQuote": "Skills Approach · Folien 3–22"
@@ -2980,7 +2980,7 @@
         "Conceptual"
       ],
       "rightItems": [
-        "eine Vision und Strategie für den Verband entwickeln",
+        "Developing a vision and strategy for the organization",
         "ein Zeitmesssystem fachgerecht bedienen",
         "Vertrauen schaffen und einen Teamkonflikt moderieren"
       ],
@@ -2995,10 +2995,10 @@
         },
         {
           "left": "Conceptual",
-          "right": "eine Vision und Strategie für den Verband entwickeln"
+          "right": "Developing a vision and strategy for the organization"
         }
       ],
-      "modelAnswer": "Technical → ein Zeitmesssystem fachgerecht bedienen; Human → Vertrauen schaffen und einen Teamkonflikt moderieren; Conceptual → eine Vision und Strategie für den Verband entwickeln",
+      "modelAnswer": "Technical → operating a timing system correctly; Human → building trust and facilitating a team conflict; Conceptual → developing a vision and strategy for the organization",
       "explanation": "Werkzeuge, Menschen, Ideen.",
       "sourceRefs": [
         {
@@ -3006,7 +3006,7 @@
           "location": "Folie(n) 5-7"
         }
       ],
-      "answer": "Technical → ein Zeitmesssystem fachgerecht bedienen; Human → Vertrauen schaffen und einen Teamkonflikt moderieren; Conceptual → eine Vision und Strategie für den Verband entwickeln",
+      "answer": "Technical → operating a timing system correctly; Human → building trust and facilitating a team conflict; Conceptual → developing a vision and strategy for the organization",
       "sourceId": "src-skill",
       "sourceRef": "03 - LS - Skills Approach.pptx",
       "sourceQuote": "Skills Approach · Folien 3–22"
@@ -3019,7 +3019,7 @@
       ],
       "type": "true_false",
       "difficulty": "medium",
-      "prompt": "Richtig oder falsch? Begründe: Laut Katz brauchen Leader alle drei Skills in gleicher Ausprägung, und alle steigen mit der Hierarchie.",
+      "prompt": "True or false? Explain: According to Katz, leaders need all three skills to the same extent, and all three increase with hierarchical level.",
       "options": [
         "Richtig",
         "Falsch"
@@ -3027,8 +3027,8 @@
       "correctIndices": [
         1
       ],
-      "modelAnswer": "Falsch. Die relative Bedeutung verschiebt sich: Technical unten, Conceptual oben, Human überall.",
-      "explanation": "Die relative Bedeutung verschiebt sich: Technical unten, Conceptual oben, Human überall.",
+      "modelAnswer": "False. Their relative importance changes: Technical Skills are more important at lower levels, Conceptual Skills at higher levels, and Human Skills at all levels.",
+      "explanation": "Their relative importance changes: Technical Skills are more important at lower levels, Conceptual Skills at higher levels, and Human Skills at all levels.",
       "sourceRefs": [
         {
           "sourceId": "src-skill",
@@ -3039,7 +3039,7 @@
           "location": "Frage(n) 18"
         }
       ],
-      "answer": "Falsch. Die relative Bedeutung verschiebt sich: Technical unten, Conceptual oben, Human überall.",
+      "answer": "False. Their relative importance changes: Technical Skills are more important at lower levels, Conceptual Skills at higher levels, and Human Skills at all levels.",
       "correctOptions": [
         "Falsch"
       ],
@@ -3066,7 +3066,7 @@
         3
       ],
       "modelAnswer": "Human Skill",
-      "explanation": "Führung läuft immer über Menschen.",
+      "explanation": "Leadership always involves working with people.",
       "sourceRefs": [
         {
           "sourceId": "src-skill",
@@ -3151,16 +3151,16 @@
       ],
       "type": "open",
       "difficulty": "hard",
-      "prompt": "Beschreibe das Skills Model mit allen fünf Komponenten und ihrem Zusammenwirken.",
-      "modelAnswer": "Individual Attributes (Cognitive Ability, Crystallized Ability, Motivation, Personality) beeinflussen Competencies (Problem Solving, Social Judgment, Knowledge), diese führen zu Outcomes (Problemlösung, Performance). Career Experiences und Environmental Influences wirken als Einflussfaktoren.",
-      "explanation": "Komponenten und Wirkrichtung müssen erkennbar sein.",
+      "prompt": "Describe the Skills Model, including all five components and how they interact.",
+      "modelAnswer": "Individual Attributes (Cognitive Ability, Crystallized Cognitive Ability, Motivation, Personality) influence Competencies (Problem Solving, Social Judgment, Knowledge), which lead to Outcomes (problem-solving and performance). Career Experiences and Environmental Influences act as contributing factors.",
+      "explanation": "The components and direction of influence must be clear.",
       "sourceRefs": [
         {
           "sourceId": "src-skill",
           "location": "Folie(n) 10-18"
         }
       ],
-      "answer": "Individual Attributes (Cognitive Ability, Crystallized Ability, Motivation, Personality) beeinflussen Competencies (Problem Solving, Social Judgment, Knowledge), diese führen zu Outcomes (Problemlösung, Performance). Career Experiences und Environmental Influences wirken als Einflussfaktoren.",
+      "answer": "Individual Attributes (Cognitive Ability, Crystallized Cognitive Ability, Motivation, Personality) influence Competencies (Problem Solving, Social Judgment, Knowledge), which lead to Outcomes (problem-solving and performance). Career Experiences and Environmental Influences act as contributing factors.",
       "sourceId": "src-skill",
       "sourceRef": "03 - LS - Skills Approach.pptx",
       "sourceQuote": "Skills Approach · Folien 3–22"
@@ -3173,16 +3173,16 @@
       ],
       "type": "open",
       "difficulty": "medium",
-      "prompt": "Bewerte den Skills Approach: je zwei Stärken und Kritikpunkte.",
-      "modelAnswer": "Stärken: Struktur um erlernbare Skills, Führung für alle zugänglich, breit, passt zu Ausbildung. Kritik: sehr breit/unpräzise, schwache Vorhersagekraft, Wirkmechanismus unklar, trait-ähnliche Attribute.",
-      "explanation": "Je zwei Punkte genügen.",
+      "prompt": "Evaluate the Skills Approach: give two strengths and two criticisms.",
+      "modelAnswer": "Strengths: provides a structure for learnable skills, makes leadership accessible to everyone, has broad scope and fits training programs. Criticisms: very broad and imprecise, weak predictive power, unclear mechanisms, and inclusion of trait-like attributes.",
+      "explanation": "Two points for each are sufficient.",
       "sourceRefs": [
         {
           "sourceId": "src-skill",
           "location": "Folie(n) 20-21"
         }
       ],
-      "answer": "Stärken: Struktur um erlernbare Skills, Führung für alle zugänglich, breit, passt zu Ausbildung. Kritik: sehr breit/unpräzise, schwache Vorhersagekraft, Wirkmechanismus unklar, trait-ähnliche Attribute.",
+      "answer": "Strengths: provides a structure for learnable skills, makes leadership accessible to everyone, has broad scope and fits training programs. Criticisms: very broad and imprecise, weak predictive power, unclear mechanisms, and inclusion of trait-like attributes.",
       "sourceId": "src-skill",
       "sourceRef": "03 - LS - Skills Approach.pptx",
       "sourceQuote": "Skills Approach · Folien 3–22"
@@ -3195,8 +3195,8 @@
       ],
       "type": "case",
       "difficulty": "medium",
-      "prompt": "Eine Küchenchefin kocht und bestellt exzellent, gerät aber ständig mit Servicekräften und Lieferanten aneinander. Analysiere mit Katz.",
-      "modelAnswer": "Technical Skills stark, Human Skills schwach; Entwicklung: Perspektivübernahme, Zusammenarbeit, Vertrauen. Für Conceptual Skills reichen die Angaben nicht.",
+      "prompt": "A head chef cooks and orders supplies excellently but constantly clashes with service staff and suppliers. Analyze the situation using Katz.",
+      "modelAnswer": "Strong Technical Skills, weak Human Skills; development should focus on perspective-taking, collaboration and trust. There is not enough information to assess Conceptual Skills.",
       "explanation": "Fall Kelly aus Andy's Recipe. Fehlende Information soll benannt werden.",
       "sourceRefs": [
         {
@@ -3208,7 +3208,7 @@
           "location": "Folie(n) 5-7"
         }
       ],
-      "answer": "Technical Skills stark, Human Skills schwach; Entwicklung: Perspektivübernahme, Zusammenarbeit, Vertrauen. Für Conceptual Skills reichen die Angaben nicht.",
+      "answer": "Strong Technical Skills, weak Human Skills; development should focus on perspective-taking, collaboration and trust. There is not enough information to assess Conceptual Skills.",
       "sourceId": "src-skill",
       "sourceRef": "03 - LS - Skills Approach.pptx",
       "sourceQuote": "Skills Approach · Folien 3–22"
@@ -3221,8 +3221,8 @@
       ],
       "type": "short_answer",
       "difficulty": "easy",
-      "prompt": "Nenne und erkläre die zwei Verhaltenskategorien des Behavioral Approach.",
-      "modelAnswer": "Task Behaviors: erleichtern Zielerreichung. Relationship Behaviors: helfen Followern, sich mit sich, anderen und der Situation wohlzufühlen.",
+      "prompt": "Name and explain the two behavioral categories in the Behavioral Approach.",
+      "modelAnswer": "Task Behaviors: facilitate goal achievement. Relationship Behaviors: help followers feel comfortable with themselves, each other and the situation.",
       "explanation": "Study Guide: categories of behaviors.",
       "sourceRefs": [
         {
@@ -3234,7 +3234,7 @@
           "location": "Buchseite(n) 73"
         }
       ],
-      "answer": "Task Behaviors: erleichtern Zielerreichung. Relationship Behaviors: helfen Followern, sich mit sich, anderen und der Situation wohlzufühlen.",
+      "answer": "Task Behaviors: facilitate goal achievement. Relationship Behaviors: help followers feel comfortable with themselves, each other and the situation.",
       "sourceId": "src-behav",
       "sourceRef": "06 - LS - Behaviorial Approach.pptx",
       "sourceQuote": "Behavioral Approach · Folien 2–19"
@@ -3247,7 +3247,7 @@
       ],
       "type": "single_choice",
       "difficulty": "easy",
-      "prompt": "Ein Leader beginnt jedes Meeting mit einer Teambuilding-Übung. Worauf liegt der Fokus?",
+      "prompt": "A leader starts every meeting with a team-building exercise. What is the main focus?",
       "options": [
         "Task Behavior",
         "Initiating Structure",
@@ -3258,7 +3258,7 @@
         3
       ],
       "modelAnswer": "Relationship Behavior",
-      "explanation": "Teambuilding stärkt Beziehungen. Hinweis: Im Quiz fehlt „relationship“ unter den sichtbaren Optionen.",
+      "explanation": "Team-building strengthens relationships. Note: the visible answer options in the quiz do not include “relationship”.",
       "sourceRefs": [
         {
           "sourceId": "src-behav",
@@ -3281,7 +3281,7 @@
       ],
       "type": "true_false",
       "difficulty": "medium",
-      "prompt": "Richtig oder falsch? Begründe: Task- und Relationship-Verhalten sind zwei unabhängige Dimensionen.",
+      "prompt": "True or false? Explain: Task and Relationship Behaviors are two independent dimensions.",
       "options": [
         "Richtig",
         "Falsch"
@@ -3289,15 +3289,15 @@
       "correctIndices": [
         0
       ],
-      "modelAnswer": "Richtig. Beide können jeweils hoch oder niedrig ausgeprägt sein.",
-      "explanation": "Beide können jeweils hoch oder niedrig ausgeprägt sein.",
+      "modelAnswer": "True. Each can be expressed at either a high or low level.",
+      "explanation": "Each can be expressed at either a high or low level.",
       "sourceRefs": [
         {
           "sourceId": "src-behav",
           "location": "Folie(n) 3"
         }
       ],
-      "answer": "Richtig. Beide können jeweils hoch oder niedrig ausgeprägt sein.",
+      "answer": "True. Each can be expressed at either a high or low level.",
       "correctOptions": [
         "Richtig"
       ],
@@ -3371,7 +3371,7 @@
       ],
       "type": "short_answer",
       "difficulty": "medium",
-      "prompt": "Wofür stehen die beiden Achsen des Leadership Grid und wie werden sie skaliert?",
+      "prompt": "What do the two axes of the Leadership Grid represent, and how are they scaled?",
       "modelAnswer": "Concern for Production/Results (horizontal) und Concern for People (vertikal), jeweils 1 (minimal) bis 9 (maximal).",
       "explanation": "Grundlage jeder Einordnung.",
       "sourceRefs": [
@@ -3397,7 +3397,7 @@
       ],
       "type": "case",
       "difficulty": "medium",
-      "prompt": "Eine Leiterin plant straff, verteilt klare Aufgaben, macht nie Pause mit dem Team und gilt als schwer zugänglich. Ordne im Grid ein und begründe.",
+      "prompt": "A leader plans tightly, assigns clear tasks, never takes breaks with the team and is considered difficult to approach. Classify her on the Grid and justify your answer.",
       "modelAnswer": "Nahe 9,1 (Authority-Compliance): hoher Aufgabenfokus, klare Ziele, wenig Beziehungsverhalten.",
       "explanation": "Fall Susan Parks.",
       "sourceRefs": [
@@ -3434,7 +3434,7 @@
         0
       ],
       "modelAnswer": "5,5 Middle-of-the-Road",
-      "explanation": "9,9 trägt Konflikte offen aus und ist in beidem hoch.",
+      "explanation": "The 9,9 style addresses conflicts openly and scores high on both dimensions.",
       "sourceRefs": [
         {
           "sourceId": "src-behav",
@@ -3458,7 +3458,7 @@
       "type": "open",
       "difficulty": "hard",
       "prompt": "Unterscheide Paternalism/Maternalism von Opportunism und von Team Management.",
-      "modelAnswer": "Paternalism: 1,9 und 9,1 ohne Integration, Loyalität wird belohnt, Ungehorsam bestraft. Opportunism: beliebiger Stil zum eigenen Vorteil. Team (9,9): echte Integration von hoher Aufgaben- und Menschenorientierung.",
+      "modelAnswer": "Paternalism: 1,9 and 9,1 without integration; loyalty is rewarded and disobedience punished. Opportunism: using any style for personal advantage. Team (9,9): genuine integration of high task and people orientation.",
       "explanation": "Entscheidend sind Integration und Motiv.",
       "sourceRefs": [
         {
@@ -3470,7 +3470,7 @@
           "location": "Buchseite(n) 78-79"
         }
       ],
-      "answer": "Paternalism: 1,9 und 9,1 ohne Integration, Loyalität wird belohnt, Ungehorsam bestraft. Opportunism: beliebiger Stil zum eigenen Vorteil. Team (9,9): echte Integration von hoher Aufgaben- und Menschenorientierung.",
+      "answer": "Paternalism: 1,9 and 9,1 without integration; loyalty is rewarded and disobedience punished. Opportunism: using any style for personal advantage. Team (9,9): genuine integration of high task and people orientation.",
       "sourceId": "src-behav",
       "sourceRef": "06 - LS - Behaviorial Approach.pptx",
       "sourceQuote": "Behavioral Approach · Folien 2–19"
@@ -3529,7 +3529,7 @@
       ],
       "type": "true_false",
       "difficulty": "hard",
-      "prompt": "Richtig oder falsch? Begründe: Die Michigan-Forscher sahen Employee und Production Orientation anfangs als zwei Enden eines Kontinuums.",
+      "prompt": "True or false? Explain: The Michigan researchers initially viewed Employee and Production Orientation as opposite ends of a continuum.",
       "options": [
         "Richtig",
         "Falsch"
@@ -3537,15 +3537,15 @@
       "correctIndices": [
         0
       ],
-      "modelAnswer": "Richtig. Später wurden sie, wie bei Ohio State, als unabhängig konzipiert.",
-      "explanation": "Später wurden sie, wie bei Ohio State, als unabhängig konzipiert.",
+      "modelAnswer": "True. Later, as in the Ohio State research, they were treated as independent dimensions.",
+      "explanation": "Later, as in the Ohio State research, they were treated as independent dimensions.",
       "sourceRefs": [
         {
           "sourceId": "src-n4",
           "location": "Buchseite(n) 75"
         }
       ],
-      "answer": "Richtig. Später wurden sie, wie bei Ohio State, als unabhängig konzipiert.",
+      "answer": "True. Later, as in the Ohio State research, they were treated as independent dimensions.",
       "correctOptions": [
         "Richtig"
       ],
@@ -3561,9 +3561,9 @@
       ],
       "type": "short_answer",
       "difficulty": "medium",
-      "prompt": "Nenne zwei Stärken und zwei Kritikpunkte des Behavioral Approach.",
+      "prompt": "Name two strengths and two criticisms of the Behavioral Approach.",
       "modelAnswer": "Stärken: erweiterte die Forschung auf Verhalten; gut untersucht; heuristischer Wert. Kritik: Leistungszusammenhang inkonsistent; kein universeller Stil; US-zentriert.",
-      "explanation": "Je zwei Punkte genügen.",
+      "explanation": "Two points for each are sufficient.",
       "sourceRefs": [
         {
           "sourceId": "src-behav",
@@ -3862,7 +3862,7 @@
       "difficulty": "medium",
       "prompt": "Nenne zwei Stärken und zwei Kritikpunkte von SLII.",
       "modelAnswer": "Stärken: praxisnah, präskriptiv, flexibel, individuell. Kritik: wenig Empirie, unklare Stufen/Commitment, Replikationen schwach, Demografie und Gruppenführung unberücksichtigt.",
-      "explanation": "Je zwei Punkte genügen.",
+      "explanation": "Two points for each are sufficient.",
       "sourceRefs": [
         {
           "sourceId": "src-sit",
