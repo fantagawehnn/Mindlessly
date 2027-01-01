@@ -429,6 +429,7 @@ test("Mindlessly browser end-to-end",async t=>{
         state.czLearningV2.courseSession=null;
         state.czLearningV2.screen="course";
         localStorage.setItem("mindlessly1",JSON.stringify(state));
+        S.czLearningV2=state.czLearningV2;
         show("Čeština");
       });
       await page.locator('[data-course-open="A2-0"]').waitFor();
