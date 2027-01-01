@@ -501,14 +501,7 @@
         "lo-t01-3"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-expl",
-          "location": "Folie(n) 2-17"
-        },
-        {
-          "sourceId": "src-q1",
-          "location": "Frage(n) 1-11"
-        }
+        "src-expl"
       ]
     },
     {
@@ -556,14 +549,7 @@
         "lo-t02-4"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-expl",
-          "location": "Folie(n) 18-31"
-        },
-        {
-          "sourceId": "src-q1",
-          "location": "Frage(n) 13-25"
-        }
+        "src-expl"
       ]
     },
     {
@@ -606,14 +592,7 @@
         "lo-t03-3"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-phil",
-          "location": "Folie(n) 3-21"
-        },
-        {
-          "sourceId": "src-q1",
-          "location": "Frage(n) 26-34"
-        }
+        "src-phil"
       ]
     },
     {
@@ -655,18 +634,7 @@
         "lo-t04-3"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-trait",
-          "location": "Folie(n) 3-23"
-        },
-        {
-          "sourceId": "src-q2",
-          "location": "Frage(n) 1-11"
-        },
-        {
-          "sourceId": "src-cases",
-          "location": "Remarkable Turnaround"
-        }
+        "src-trait"
       ]
     },
     {
@@ -708,18 +676,7 @@
         "lo-t05-3"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-skill",
-          "location": "Folie(n) 3-22"
-        },
-        {
-          "sourceId": "src-q2",
-          "location": "Frage(n) 12-21"
-        },
-        {
-          "sourceId": "src-cases",
-          "location": "Andy's Recipe"
-        }
+        "src-skill"
       ]
     },
     {
@@ -762,22 +719,7 @@
         "lo-t06-3"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-behav",
-          "location": "Folie(n) 2-19"
-        },
-        {
-          "sourceId": "src-n4",
-          "location": "Buchseite(n) 73-83"
-        },
-        {
-          "sourceId": "src-cases",
-          "location": "Eating Lunch Standing Up"
-        },
-        {
-          "sourceId": "src-extra",
-          "location": "Grid"
-        }
+        "src-behav"
       ]
     },
     {
@@ -820,18 +762,7 @@
         "lo-t07-3"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-sit",
-          "location": "Folie(n) 2-18"
-        },
-        {
-          "sourceId": "src-n5",
-          "location": "Buchseite(n) 95-103"
-        },
-        {
-          "sourceId": "src-cases",
-          "location": "Why Aren't They Listening"
-        }
+        "src-sit"
       ]
     },
     {
@@ -878,18 +809,7 @@
         "lo-t08-3"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-carla",
-          "location": "Folie(n) 2,8-9"
-        },
-        {
-          "sourceId": "src-george",
-          "location": "Seite(n) 1-8"
-        },
-        {
-          "sourceId": "src-n9",
-          "location": "Buchseite(n) 197-211"
-        }
+        "src-george"
       ]
     },
     {
@@ -931,18 +851,7 @@
         "lo-t09-3"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-serv",
-          "location": "Folie(n) 2-9"
-        },
-        {
-          "sourceId": "src-cases",
-          "location": "Servant Leadership Takes Flight"
-        },
-        {
-          "sourceId": "src-assign",
-          "location": "Servant"
-        }
+        "src-serv"
       ]
     },
     {
@@ -983,18 +892,7 @@
         "lo-t10-2"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-ei",
-          "location": "Folie(n) 2-7"
-        },
-        {
-          "sourceId": "src-gole",
-          "location": "PDF-Seite(n) 2-11"
-        },
-        {
-          "sourceId": "src-q3",
-          "location": "Frage(n) 1-8"
-        }
+        "src-ei"
       ]
     },
     {
@@ -1026,14 +924,7 @@
         "lo-t11-2"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-q3",
-          "location": "Frage(n) 9-14"
-        },
-        {
-          "sourceId": "src-guide",
-          "location": "Adaptive Leadership"
-        }
+        "src-q3"
       ]
     },
     {
@@ -1069,10 +960,7 @@
         "lo-t12-2"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-work",
-          "location": "Folie(n) 2-43"
-        }
+        "src-work"
       ]
     },
     {
@@ -1108,14 +996,7 @@
         "lo-t13-2"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-guide",
-          "location": "For ALL Approaches"
-        },
-        {
-          "sourceId": "src-cases",
-          "location": "King of the Hill"
-        }
+        "src-guide"
       ]
     }
   ],
@@ -1434,7 +1315,10 @@
           "location": "Folie(n) 16"
         }
       ],
-      "answer": "Leadership is a process whereby an individual influences a group of individuals to achieve a common goal."
+      "answer": "Leadership is a process whereby an individual influences a group of individuals to achieve a common goal.",
+      "sourceId": "src-expl",
+      "sourceRef": "02 - LS - Leadership Explained.pptx",
+      "sourceQuote": "Grundlagen · Folien 2–34"
     },
     {
       "id": "q-t01-02",
@@ -1442,7 +1326,7 @@
       "objectiveIds": [
         "lo-t01-1"
       ],
-      "type": "multiple_choice",
+      "type": "multi_select",
       "difficulty": "easy",
       "prompt": "Welche Elemente enthält die Arbeitsdefinition von Leadership?",
       "options": [
@@ -1467,7 +1351,16 @@
           "location": "Folie(n) 17"
         }
       ],
-      "answer": "Process; Common goal; Influence; Group"
+      "answer": "Process; Common goal; Influence; Group",
+      "correctOptions": [
+        "Process",
+        "Common goal",
+        "Influence",
+        "Group"
+      ],
+      "sourceId": "src-expl",
+      "sourceRef": "02 - LS - Leadership Explained.pptx",
+      "sourceQuote": "Grundlagen · Folien 2–34"
     },
     {
       "id": "q-t01-03",
@@ -1486,7 +1379,10 @@
           "location": "Folie(n) 17"
         }
       ],
-      "answer": "Process: Austausch zwischen Leader und Followern; Influence: Wirkung des Leaders; Group: Gruppendynamik; Common Goal: gemeinsamer Zweck. Beispiel: Kapitänin stimmt im Austausch mit dem Team Training ab, um gemeinsam ein Saisonziel zu erreichen."
+      "answer": "Process: Austausch zwischen Leader und Followern; Influence: Wirkung des Leaders; Group: Gruppendynamik; Common Goal: gemeinsamer Zweck. Beispiel: Kapitänin stimmt im Austausch mit dem Team Training ab, um gemeinsam ein Saisonziel zu erreichen.",
+      "sourceId": "src-expl",
+      "sourceRef": "02 - LS - Leadership Explained.pptx",
+      "sourceQuote": "Grundlagen · Folien 2–34"
     },
     {
       "id": "q-t01-04",
@@ -1521,7 +1417,10 @@
           "location": "Folie(n) 2-8"
         }
       ],
-      "answer": "Trait Approach; Behavior Approach; Situational Approach; Relational Approach; “New” Leadership Approaches; Emerging Leadership Approaches"
+      "answer": "Trait Approach; Behavior Approach; Situational Approach; Relational Approach; “New” Leadership Approaches; Emerging Leadership Approaches",
+      "sourceId": "src-expl",
+      "sourceRef": "02 - LS - Leadership Explained.pptx",
+      "sourceQuote": "Grundlagen · Folien 2–34"
     },
     {
       "id": "q-t01-05",
@@ -1576,7 +1475,10 @@
           "location": "Folie(n) 3-8"
         }
       ],
-      "answer": "Trait → fixe Eigenschaften großer Leader; Behavior → was Leader beobachtbar tun; Situational → Umstände bestimmen den besten Ansatz; Relational → Interaktion zwischen Leader und Followern; Emerging → Authentic, Spiritual, Servant"
+      "answer": "Trait → fixe Eigenschaften großer Leader; Behavior → was Leader beobachtbar tun; Situational → Umstände bestimmen den besten Ansatz; Relational → Interaktion zwischen Leader und Followern; Emerging → Authentic, Spiritual, Servant",
+      "sourceId": "src-expl",
+      "sourceRef": "02 - LS - Leadership Explained.pptx",
+      "sourceQuote": "Grundlagen · Folien 2–34"
     },
     {
       "id": "q-t01-06",
@@ -1604,7 +1506,13 @@
           "location": "Frage(n) 1"
         }
       ],
-      "answer": "Relational Approach"
+      "answer": "Relational Approach",
+      "correctOptions": [
+        "Relational Approach"
+      ],
+      "sourceId": "src-expl",
+      "sourceRef": "02 - LS - Leadership Explained.pptx",
+      "sourceQuote": "Grundlagen · Folien 2–34"
     },
     {
       "id": "q-t01-07",
@@ -1659,7 +1567,10 @@
           "location": "Folie(n) 10-14"
         }
       ],
-      "answer": "Trait → unterscheidende, angeborene Qualität; Ability → Kapazität zu führen, durch Erfahrung entwickelbar; Skill → entwickelte Kompetenz zur wirksamen Aufgabenerfüllung; Behavior → beobachtbare Handlungen; Relationship → Kommunikation und Interaktion"
+      "answer": "Trait → unterscheidende, angeborene Qualität; Ability → Kapazität zu führen, durch Erfahrung entwickelbar; Skill → entwickelte Kompetenz zur wirksamen Aufgabenerfüllung; Behavior → beobachtbare Handlungen; Relationship → Kommunikation und Interaktion",
+      "sourceId": "src-expl",
+      "sourceRef": "02 - LS - Leadership Explained.pptx",
+      "sourceQuote": "Grundlagen · Folien 2–34"
     },
     {
       "id": "q-t01-08",
@@ -1685,7 +1596,10 @@
           "location": "Frage(n) 8"
         }
       ],
-      "answer": "Ability"
+      "answer": "Ability",
+      "sourceId": "src-expl",
+      "sourceRef": "02 - LS - Leadership Explained.pptx",
+      "sourceQuote": "Grundlagen · Folien 2–34"
     },
     {
       "id": "q-t01-09",
@@ -1711,7 +1625,13 @@
           "location": "Frage(n) 9-10"
         }
       ],
-      "answer": "Falsch. Umgekehrt: Traits gelten als angeboren bzw. schwer veränderbar, Skills sind erlernbar."
+      "answer": "Falsch. Umgekehrt: Traits gelten als angeboren bzw. schwer veränderbar, Skills sind erlernbar.",
+      "correctOptions": [
+        "Falsch"
+      ],
+      "sourceId": "src-expl",
+      "sourceRef": "02 - LS - Leadership Explained.pptx",
+      "sourceQuote": "Grundlagen · Folien 2–34"
     },
     {
       "id": "q-t02-01",
@@ -1739,7 +1659,13 @@
           "location": "Folie(n) 20"
         }
       ],
-      "answer": "Emergent Leadership"
+      "answer": "Emergent Leadership",
+      "correctOptions": [
+        "Emergent Leadership"
+      ],
+      "sourceId": "src-expl",
+      "sourceRef": "02 - LS - Leadership Explained.pptx",
+      "sourceQuote": "Grundlagen · Folien 2–34"
     },
     {
       "id": "q-t02-02",
@@ -1758,7 +1684,10 @@
           "location": "Folie(n) 18"
         }
       ],
-      "answer": "Trait: Führung liegt als angeborene Eigenschaft in wenigen Personen. Process: Führung entsteht in der Interaktion und kann gelernt werden."
+      "answer": "Trait: Führung liegt als angeborene Eigenschaft in wenigen Personen. Process: Führung entsteht in der Interaktion und kann gelernt werden.",
+      "sourceId": "src-expl",
+      "sourceRef": "02 - LS - Leadership Explained.pptx",
+      "sourceQuote": "Grundlagen · Folien 2–34"
     },
     {
       "id": "q-t02-03",
@@ -1766,7 +1695,7 @@
       "objectiveIds": [
         "lo-t02-2"
       ],
-      "type": "multiple_choice",
+      "type": "multi_select",
       "difficulty": "medium",
       "prompt": "Welche Machtbasen gehören zur Position Power?",
       "options": [
@@ -1791,7 +1720,16 @@
           "location": "Folie(n) 25"
         }
       ],
-      "answer": "Information; Coercive; Legitimate; Reward"
+      "answer": "Information; Coercive; Legitimate; Reward",
+      "correctOptions": [
+        "Information",
+        "Coercive",
+        "Legitimate",
+        "Reward"
+      ],
+      "sourceId": "src-expl",
+      "sourceRef": "02 - LS - Leadership Explained.pptx",
+      "sourceQuote": "Grundlagen · Folien 2–34"
     },
     {
       "id": "q-t02-04",
@@ -1852,7 +1790,10 @@
           "location": "Folie(n) 22"
         }
       ],
-      "answer": "Referent → Schüler verehren ihre Lehrerin; Expert → Reiseführer kennt das Land hervorragend; Legitimate → Richter verhängt ein Urteil; Reward → Vorgesetzte belohnt gute Arbeit; Coercive → Coach setzt Spieler wegen Verspätung auf die Bank; Information → Chef kennt neue Beförderungskriterien"
+      "answer": "Referent → Schüler verehren ihre Lehrerin; Expert → Reiseführer kennt das Land hervorragend; Legitimate → Richter verhängt ein Urteil; Reward → Vorgesetzte belohnt gute Arbeit; Coercive → Coach setzt Spieler wegen Verspätung auf die Bank; Information → Chef kennt neue Beförderungskriterien",
+      "sourceId": "src-expl",
+      "sourceRef": "02 - LS - Leadership Explained.pptx",
+      "sourceQuote": "Grundlagen · Folien 2–34"
     },
     {
       "id": "q-t02-05",
@@ -1871,7 +1812,10 @@
           "location": "Folie(n) 21"
         }
       ],
-      "answer": "Referent, Expert, Legitimate, Reward, Coercive, Information."
+      "answer": "Referent, Expert, Legitimate, Reward, Coercive, Information.",
+      "sourceId": "src-expl",
+      "sourceRef": "02 - LS - Leadership Explained.pptx",
+      "sourceQuote": "Grundlagen · Folien 2–34"
     },
     {
       "id": "q-t02-06",
@@ -1890,7 +1834,10 @@
           "location": "Folie(n) 21-26"
         }
       ],
-      "answer": "Legitimate (Amt), Referent (Beliebtheit), Coercive (Drohung). Legitimate und Coercive sind Position Power, Referent ist Personal Power. Coercion widerspricht der Idee, mit Followern auf ein gemeinsames Ziel hinzuarbeiten, und kann die Referent Power untergraben (eigene Bewertung)."
+      "answer": "Legitimate (Amt), Referent (Beliebtheit), Coercive (Drohung). Legitimate und Coercive sind Position Power, Referent ist Personal Power. Coercion widerspricht der Idee, mit Followern auf ein gemeinsames Ziel hinzuarbeiten, und kann die Referent Power untergraben (eigene Bewertung).",
+      "sourceId": "src-expl",
+      "sourceRef": "02 - LS - Leadership Explained.pptx",
+      "sourceQuote": "Grundlagen · Folien 2–34"
     },
     {
       "id": "q-t02-07",
@@ -1922,7 +1869,13 @@
           "location": "Frage(n) 23"
         }
       ],
-      "answer": "Coercive Power"
+      "answer": "Coercive Power",
+      "correctOptions": [
+        "Coercive Power"
+      ],
+      "sourceId": "src-expl",
+      "sourceRef": "02 - LS - Leadership Explained.pptx",
+      "sourceQuote": "Grundlagen · Folien 2–34"
     },
     {
       "id": "q-t02-08",
@@ -1941,7 +1894,10 @@
           "location": "Folie(n) 27-29"
         }
       ],
-      "answer": "Management erzeugt Ordnung und Konsistenz (Planung, Budget, Organisation, Kontrolle). Leadership erzeugt Veränderung und Bewegung (Richtung, Ausrichtung, Motivation). Formal verschieden, praktisch mehr ähnlich als verschieden; beide enthalten Aktivitäten des anderen."
+      "answer": "Management erzeugt Ordnung und Konsistenz (Planung, Budget, Organisation, Kontrolle). Leadership erzeugt Veränderung und Bewegung (Richtung, Ausrichtung, Motivation). Formal verschieden, praktisch mehr ähnlich als verschieden; beide enthalten Aktivitäten des anderen.",
+      "sourceId": "src-expl",
+      "sourceRef": "02 - LS - Leadership Explained.pptx",
+      "sourceQuote": "Grundlagen · Folien 2–34"
     },
     {
       "id": "q-t02-09",
@@ -1973,7 +1929,13 @@
           "location": "Frage(n) 13"
         }
       ],
-      "answer": "praktisch mehr ähnlich als unterschiedlich"
+      "answer": "praktisch mehr ähnlich als unterschiedlich",
+      "correctOptions": [
+        "praktisch mehr ähnlich als unterschiedlich"
+      ],
+      "sourceId": "src-expl",
+      "sourceRef": "02 - LS - Leadership Explained.pptx",
+      "sourceQuote": "Grundlagen · Folien 2–34"
     },
     {
       "id": "q-t02-10",
@@ -1996,7 +1958,10 @@
           "location": "Frage(n) 24"
         }
       ],
-      "answer": "Zum Beispiel: trustworthy, just, honest, foresighted, decisive (auch: encouraging, dependable, intelligent, communicative, team builder)."
+      "answer": "Zum Beispiel: trustworthy, just, honest, foresighted, decisive (auch: encouraging, dependable, intelligent, communicative, team builder).",
+      "sourceId": "src-expl",
+      "sourceRef": "02 - LS - Leadership Explained.pptx",
+      "sourceQuote": "Grundlagen · Folien 2–34"
     },
     {
       "id": "q-t02-11",
@@ -2019,7 +1984,10 @@
           "location": "Frage(n) 25"
         }
       ],
-      "answer": "Zum Beispiel: loner, irritable, ruthless, asocial, egocentric (auch: noncooperative, nonexplicit, dictatorial)."
+      "answer": "Zum Beispiel: loner, irritable, ruthless, asocial, egocentric (auch: noncooperative, nonexplicit, dictatorial).",
+      "sourceId": "src-expl",
+      "sourceRef": "02 - LS - Leadership Explained.pptx",
+      "sourceQuote": "Grundlagen · Folien 2–34"
     },
     {
       "id": "q-t03-01",
@@ -2041,7 +2009,10 @@
           "location": "Folie(n) 4"
         }
       ],
-      "answer": "Douglas McGregor"
+      "answer": "Douglas McGregor",
+      "sourceId": "src-phil",
+      "sourceRef": "03 - LS - Understanding Philosophies and Styles of Leadership.pptx",
+      "sourceQuote": "Philosophie und Stile · Folien 2–22"
     },
     {
       "id": "q-t03-02",
@@ -2049,7 +2020,7 @@
       "objectiveIds": [
         "lo-t03-1"
       ],
-      "type": "multiple_choice",
+      "type": "multi_select",
       "difficulty": "easy",
       "prompt": "Welche Annahmen gehören zu Theory X?",
       "options": [
@@ -2072,7 +2043,15 @@
           "location": "Folie(n) 6-7"
         }
       ],
-      "answer": "Menschen wollen Sicherheit statt Verantwortung; Menschen mögen Arbeit nicht und meiden sie; Menschen müssen gelenkt und kontrolliert werden"
+      "answer": "Menschen wollen Sicherheit statt Verantwortung; Menschen mögen Arbeit nicht und meiden sie; Menschen müssen gelenkt und kontrolliert werden",
+      "correctOptions": [
+        "Menschen wollen Sicherheit statt Verantwortung",
+        "Menschen mögen Arbeit nicht und meiden sie",
+        "Menschen müssen gelenkt und kontrolliert werden"
+      ],
+      "sourceId": "src-phil",
+      "sourceRef": "03 - LS - Understanding Philosophies and Styles of Leadership.pptx",
+      "sourceQuote": "Philosophie und Stile · Folien 2–22"
     },
     {
       "id": "q-t03-03",
@@ -2091,7 +2070,10 @@
           "location": "Folie(n) 7"
         }
       ],
-      "answer": "Annahmen: Arbeit ist natürlich; bei Commitment Selbstkontrolle; im richtigen Umfeld Übernahme von Verantwortung. Konsequenzen: Follower als fähig sehen, Anforderungen definieren, ermutigen und unterstützen, keine regelmäßige Abhängigkeit von Belohnung und Strafe."
+      "answer": "Annahmen: Arbeit ist natürlich; bei Commitment Selbstkontrolle; im richtigen Umfeld Übernahme von Verantwortung. Konsequenzen: Follower als fähig sehen, Anforderungen definieren, ermutigen und unterstützen, keine regelmäßige Abhängigkeit von Belohnung und Strafe.",
+      "sourceId": "src-phil",
+      "sourceRef": "03 - LS - Understanding Philosophies and Styles of Leadership.pptx",
+      "sourceQuote": "Philosophie und Stile · Folien 2–22"
     },
     {
       "id": "q-t03-04",
@@ -2110,7 +2092,10 @@
           "location": "Folie(n) 6,11"
         }
       ],
-      "answer": "Theory X (Annahme: Menschen meiden Arbeit) und authoritarian (Kontrolle, Vorgabe)."
+      "answer": "Theory X (Annahme: Menschen meiden Arbeit) und authoritarian (Kontrolle, Vorgabe).",
+      "sourceId": "src-phil",
+      "sourceRef": "03 - LS - Understanding Philosophies and Styles of Leadership.pptx",
+      "sourceQuote": "Philosophie und Stile · Folien 2–22"
     },
     {
       "id": "q-t03-05",
@@ -2142,7 +2127,13 @@
           "location": "Frage(n) 32"
         }
       ],
-      "answer": "Authoritarian"
+      "answer": "Authoritarian",
+      "correctOptions": [
+        "Authoritarian"
+      ],
+      "sourceId": "src-phil",
+      "sourceRef": "03 - LS - Understanding Philosophies and Styles of Leadership.pptx",
+      "sourceQuote": "Philosophie und Stile · Folien 2–22"
     },
     {
       "id": "q-t03-06",
@@ -2174,7 +2165,13 @@
           "location": "Frage(n) 33"
         }
       ],
-      "answer": "Democratic"
+      "answer": "Democratic",
+      "correctOptions": [
+        "Democratic"
+      ],
+      "sourceId": "src-phil",
+      "sourceRef": "03 - LS - Understanding Philosophies and Styles of Leadership.pptx",
+      "sourceQuote": "Philosophie und Stile · Folien 2–22"
     },
     {
       "id": "q-t03-07",
@@ -2217,7 +2214,10 @@
           "location": "Folie(n) 11-13"
         }
       ],
-      "answer": "Authoritarian → Abhängigkeit und Verlust an Individualität; Democratic → höhere Zufriedenheit und Teamgeist; Laissez-Faire → Orientierungslosigkeit und Frustration"
+      "answer": "Authoritarian → Abhängigkeit und Verlust an Individualität; Democratic → höhere Zufriedenheit und Teamgeist; Laissez-Faire → Orientierungslosigkeit und Frustration",
+      "sourceId": "src-phil",
+      "sourceRef": "03 - LS - Understanding Philosophies and Styles of Leadership.pptx",
+      "sourceQuote": "Philosophie und Stile · Folien 2–22"
     },
     {
       "id": "q-t03-08",
@@ -2243,7 +2243,13 @@
           "location": "Folie(n) 13-19"
         }
       ],
-      "answer": "Falsch. Meist negativ, aber bei bewusstem Einsatz und passender Kombination aus Leader, Followern und Situation möglich (Skunk Works)."
+      "answer": "Falsch. Meist negativ, aber bei bewusstem Einsatz und passender Kombination aus Leader, Followern und Situation möglich (Skunk Works).",
+      "correctOptions": [
+        "Falsch"
+      ],
+      "sourceId": "src-phil",
+      "sourceRef": "03 - LS - Understanding Philosophies and Styles of Leadership.pptx",
+      "sourceQuote": "Philosophie und Stile · Folien 2–22"
     },
     {
       "id": "q-t03-09",
@@ -2262,7 +2268,10 @@
           "location": "Folie(n) 11-21"
         }
       ],
-      "answer": "Authoritarian: Zeitdruck, klare Standards nötig; Risiko Abhängigkeit, Unzufriedenheit, weniger Kreativität. Laissez-Faire: sehr fähige, selbstständige Teams; Risiko Orientierungslosigkeit und Frust. Die konkreten Bedingungen sind eine begründete Anwendung."
+      "answer": "Authoritarian: Zeitdruck, klare Standards nötig; Risiko Abhängigkeit, Unzufriedenheit, weniger Kreativität. Laissez-Faire: sehr fähige, selbstständige Teams; Risiko Orientierungslosigkeit und Frust. Die konkreten Bedingungen sind eine begründete Anwendung.",
+      "sourceId": "src-phil",
+      "sourceRef": "03 - LS - Understanding Philosophies and Styles of Leadership.pptx",
+      "sourceQuote": "Philosophie und Stile · Folien 2–22"
     },
     {
       "id": "q-t03-10",
@@ -2290,7 +2299,13 @@
           "location": "Folie(n) 12"
         }
       ],
-      "answer": "Democratic"
+      "answer": "Democratic",
+      "correctOptions": [
+        "Democratic"
+      ],
+      "sourceId": "src-phil",
+      "sourceRef": "03 - LS - Understanding Philosophies and Styles of Leadership.pptx",
+      "sourceQuote": "Philosophie und Stile · Folien 2–22"
     },
     {
       "id": "q-t03-11",
@@ -2313,7 +2328,10 @@
           "location": "Connection"
         }
       ],
-      "answer": "Philosophy: Einstellungen und Annahmen über Menschen, Arbeit, Kultur. Style: beobachtbares Verhalten. Die Philosophie prägt den bevorzugten Stil (X → authoritarian, Y → democratic)."
+      "answer": "Philosophy: Einstellungen und Annahmen über Menschen, Arbeit, Kultur. Style: beobachtbares Verhalten. Die Philosophie prägt den bevorzugten Stil (X → authoritarian, Y → democratic).",
+      "sourceId": "src-phil",
+      "sourceRef": "03 - LS - Understanding Philosophies and Styles of Leadership.pptx",
+      "sourceQuote": "Philosophie und Stile · Folien 2–22"
     },
     {
       "id": "q-t04-01",
@@ -2339,7 +2357,10 @@
           "location": "Frage(n) 1"
         }
       ],
-      "answer": "Trait"
+      "answer": "Trait",
+      "sourceId": "src-trait",
+      "sourceRef": "02 - LS - Trait Approach.pptx",
+      "sourceQuote": "Trait Approach · Folien 3–23"
     },
     {
       "id": "q-t04-02",
@@ -2371,7 +2392,13 @@
           "location": "Frage(n) 2"
         }
       ],
-      "answer": "ausschließlich auf den Leader"
+      "answer": "ausschließlich auf den Leader",
+      "correctOptions": [
+        "ausschließlich auf den Leader"
+      ],
+      "sourceId": "src-trait",
+      "sourceRef": "02 - LS - Trait Approach.pptx",
+      "sourceQuote": "Trait Approach · Folien 3–23"
     },
     {
       "id": "q-t04-03",
@@ -2390,7 +2417,10 @@
           "location": "Folie(n) 9-13"
         }
       ],
-      "answer": "Intelligence, Self-Confidence, Determination, Integrity, Sociability."
+      "answer": "Intelligence, Self-Confidence, Determination, Integrity, Sociability.",
+      "sourceId": "src-trait",
+      "sourceRef": "02 - LS - Trait Approach.pptx",
+      "sourceQuote": "Trait Approach · Folien 3–23"
     },
     {
       "id": "q-t04-04",
@@ -2445,7 +2475,10 @@
           "location": "Folie(n) 9-13"
         }
       ],
-      "answer": "Intelligence → verbales, perzeptives und logisches Denkvermögen; Self-Confidence → Sicherheit über eigene Kompetenzen; Determination → Initiative, Ausdauer und Drive; Integrity → Ehrlichkeit und Vertrauenswürdigkeit; Sociability → Suche nach guten sozialen Beziehungen"
+      "answer": "Intelligence → verbales, perzeptives und logisches Denkvermögen; Self-Confidence → Sicherheit über eigene Kompetenzen; Determination → Initiative, Ausdauer und Drive; Integrity → Ehrlichkeit und Vertrauenswürdigkeit; Sociability → Suche nach guten sozialen Beziehungen",
+      "sourceId": "src-trait",
+      "sourceRef": "02 - LS - Trait Approach.pptx",
+      "sourceQuote": "Trait Approach · Folien 3–23"
     },
     {
       "id": "q-t04-05",
@@ -2453,7 +2486,7 @@
       "objectiveIds": [
         "lo-t04-2"
       ],
-      "type": "multiple_choice",
+      "type": "multi_select",
       "difficulty": "medium",
       "prompt": "Welche Big-Five-Ausprägungen sind laut Folien positiv mit Führungswirksamkeit verbunden?",
       "options": [
@@ -2478,7 +2511,16 @@
           "location": "Folie(n) 15"
         }
       ],
-      "answer": "Extraversion; Conscientiousness; Openness; niedriger Neuroticism"
+      "answer": "Extraversion; Conscientiousness; Openness; niedriger Neuroticism",
+      "correctOptions": [
+        "Extraversion",
+        "Conscientiousness",
+        "Openness",
+        "niedriger Neuroticism"
+      ],
+      "sourceId": "src-trait",
+      "sourceRef": "02 - LS - Trait Approach.pptx",
+      "sourceQuote": "Trait Approach · Folien 3–23"
     },
     {
       "id": "q-t04-06",
@@ -2508,7 +2550,13 @@
           "location": "Frage(n) 9"
         }
       ],
-      "answer": "Falsch. Die Zusammenhänge unterscheiden sich; Agreeableness ist nur schwach."
+      "answer": "Falsch. Die Zusammenhänge unterscheiden sich; Agreeableness ist nur schwach.",
+      "correctOptions": [
+        "Falsch"
+      ],
+      "sourceId": "src-trait",
+      "sourceRef": "02 - LS - Trait Approach.pptx",
+      "sourceQuote": "Trait Approach · Folien 3–23"
     },
     {
       "id": "q-t04-07",
@@ -2527,7 +2575,10 @@
           "location": "Folie(n) 18-19"
         }
       ],
-      "answer": "Stärken (zwei aus): verständlich, große Forschungsbasis, Ausgangspunkt für Profile. Schwächen (zwei aus): kein Konsens, Situation fehlt, Ergebnisse ignoriert, schwach für Training."
+      "answer": "Stärken (zwei aus): verständlich, große Forschungsbasis, Ausgangspunkt für Profile. Schwächen (zwei aus): kein Konsens, Situation fehlt, Ergebnisse ignoriert, schwach für Training.",
+      "sourceId": "src-trait",
+      "sourceRef": "02 - LS - Trait Approach.pptx",
+      "sourceQuote": "Trait Approach · Folien 3–23"
     },
     {
       "id": "q-t04-08",
@@ -2557,7 +2608,13 @@
           "location": "Frage(n) 4"
         }
       ],
-      "answer": "Falsch. Fehlender Konsens ist eine zentrale Schwäche."
+      "answer": "Falsch. Fehlender Konsens ist eine zentrale Schwäche.",
+      "correctOptions": [
+        "Falsch"
+      ],
+      "sourceId": "src-trait",
+      "sourceRef": "02 - LS - Trait Approach.pptx",
+      "sourceQuote": "Trait Approach · Folien 3–23"
     },
     {
       "id": "q-t04-09",
@@ -2576,7 +2633,10 @@
           "location": "Folie(n) 17-23"
         }
       ],
-      "answer": "Nutzen: Auswahlkriterien, Talentidentifikation, Selbstkenntnis. Grenzen: keine Einigkeit über Traits, Situation und Ergebnisse fehlen, Training schwer ableitbar. Empfehlung: Test nur als ein Baustein, ergänzt um Situationsanforderungen und Entwicklung."
+      "answer": "Nutzen: Auswahlkriterien, Talentidentifikation, Selbstkenntnis. Grenzen: keine Einigkeit über Traits, Situation und Ergebnisse fehlen, Training schwer ableitbar. Empfehlung: Test nur als ein Baustein, ergänzt um Situationsanforderungen und Entwicklung.",
+      "sourceId": "src-trait",
+      "sourceRef": "02 - LS - Trait Approach.pptx",
+      "sourceQuote": "Trait Approach · Folien 3–23"
     },
     {
       "id": "q-t05-01",
@@ -2595,7 +2655,10 @@
           "location": "Folie(n) 3"
         }
       ],
-      "answer": "Die Fähigkeit, Wissen und Kompetenzen zu nutzen, um Ziele zu erreichen."
+      "answer": "Die Fähigkeit, Wissen und Kompetenzen zu nutzen, um Ziele zu erreichen.",
+      "sourceId": "src-skill",
+      "sourceRef": "03 - LS - Skills Approach.pptx",
+      "sourceQuote": "Skills Approach · Folien 3–22"
     },
     {
       "id": "q-t05-02",
@@ -2614,7 +2677,10 @@
           "location": "Folie(n) 4"
         }
       ],
-      "answer": "Technical, Human und Conceptual Skills."
+      "answer": "Technical, Human und Conceptual Skills.",
+      "sourceId": "src-skill",
+      "sourceRef": "03 - LS - Skills Approach.pptx",
+      "sourceQuote": "Skills Approach · Folien 3–22"
     },
     {
       "id": "q-t05-03",
@@ -2657,7 +2723,10 @@
           "location": "Folie(n) 5-7"
         }
       ],
-      "answer": "Technical → ein Zeitmesssystem fachgerecht bedienen; Human → Vertrauen schaffen und einen Teamkonflikt moderieren; Conceptual → eine Vision und Strategie für den Verband entwickeln"
+      "answer": "Technical → ein Zeitmesssystem fachgerecht bedienen; Human → Vertrauen schaffen und einen Teamkonflikt moderieren; Conceptual → eine Vision und Strategie für den Verband entwickeln",
+      "sourceId": "src-skill",
+      "sourceRef": "03 - LS - Skills Approach.pptx",
+      "sourceQuote": "Skills Approach · Folien 3–22"
     },
     {
       "id": "q-t05-04",
@@ -2687,7 +2756,13 @@
           "location": "Frage(n) 18"
         }
       ],
-      "answer": "Falsch. Die relative Bedeutung verschiebt sich: Technical unten, Conceptual oben, Human überall."
+      "answer": "Falsch. Die relative Bedeutung verschiebt sich: Technical unten, Conceptual oben, Human überall.",
+      "correctOptions": [
+        "Falsch"
+      ],
+      "sourceId": "src-skill",
+      "sourceRef": "03 - LS - Skills Approach.pptx",
+      "sourceQuote": "Skills Approach · Folien 3–22"
     },
     {
       "id": "q-t05-05",
@@ -2715,7 +2790,13 @@
           "location": "Folie(n) 6"
         }
       ],
-      "answer": "Human Skill"
+      "answer": "Human Skill",
+      "correctOptions": [
+        "Human Skill"
+      ],
+      "sourceId": "src-skill",
+      "sourceRef": "03 - LS - Skills Approach.pptx",
+      "sourceQuote": "Skills Approach · Folien 3–22"
     },
     {
       "id": "q-t05-06",
@@ -2723,7 +2804,7 @@
       "objectiveIds": [
         "lo-t05-2"
       ],
-      "type": "multiple_choice",
+      "type": "multi_select",
       "difficulty": "medium",
       "prompt": "Welche sind die drei Kernkomponenten des Skills Model von Mumford et al.?",
       "options": [
@@ -2747,7 +2828,15 @@
           "location": "Folie(n) 10"
         }
       ],
-      "answer": "Individual Attributes; Leadership Outcomes; Competencies"
+      "answer": "Individual Attributes; Leadership Outcomes; Competencies",
+      "correctOptions": [
+        "Individual Attributes",
+        "Leadership Outcomes",
+        "Competencies"
+      ],
+      "sourceId": "src-skill",
+      "sourceRef": "03 - LS - Skills Approach.pptx",
+      "sourceQuote": "Skills Approach · Folien 3–22"
     },
     {
       "id": "q-t05-07",
@@ -2766,7 +2855,10 @@
           "location": "Folie(n) 12"
         }
       ],
-      "answer": "Problem Solving, Social Judgment, Knowledge."
+      "answer": "Problem Solving, Social Judgment, Knowledge.",
+      "sourceId": "src-skill",
+      "sourceRef": "03 - LS - Skills Approach.pptx",
+      "sourceQuote": "Skills Approach · Folien 3–22"
     },
     {
       "id": "q-t05-08",
@@ -2785,7 +2877,10 @@
           "location": "Folie(n) 10-18"
         }
       ],
-      "answer": "Individual Attributes (Cognitive Ability, Crystallized Ability, Motivation, Personality) beeinflussen Competencies (Problem Solving, Social Judgment, Knowledge), diese führen zu Outcomes (Problemlösung, Performance). Career Experiences und Environmental Influences wirken als Einflussfaktoren."
+      "answer": "Individual Attributes (Cognitive Ability, Crystallized Ability, Motivation, Personality) beeinflussen Competencies (Problem Solving, Social Judgment, Knowledge), diese führen zu Outcomes (Problemlösung, Performance). Career Experiences und Environmental Influences wirken als Einflussfaktoren.",
+      "sourceId": "src-skill",
+      "sourceRef": "03 - LS - Skills Approach.pptx",
+      "sourceQuote": "Skills Approach · Folien 3–22"
     },
     {
       "id": "q-t05-09",
@@ -2804,7 +2899,10 @@
           "location": "Folie(n) 20-21"
         }
       ],
-      "answer": "Stärken: Struktur um erlernbare Skills, Führung für alle zugänglich, breit, passt zu Ausbildung. Kritik: sehr breit/unpräzise, schwache Vorhersagekraft, Wirkmechanismus unklar, trait-ähnliche Attribute."
+      "answer": "Stärken: Struktur um erlernbare Skills, Führung für alle zugänglich, breit, passt zu Ausbildung. Kritik: sehr breit/unpräzise, schwache Vorhersagekraft, Wirkmechanismus unklar, trait-ähnliche Attribute.",
+      "sourceId": "src-skill",
+      "sourceRef": "03 - LS - Skills Approach.pptx",
+      "sourceQuote": "Skills Approach · Folien 3–22"
     },
     {
       "id": "q-t05-10",
@@ -2827,7 +2925,10 @@
           "location": "Folie(n) 5-7"
         }
       ],
-      "answer": "Technical Skills stark, Human Skills schwach; Entwicklung: Perspektivübernahme, Zusammenarbeit, Vertrauen. Für Conceptual Skills reichen die Angaben nicht."
+      "answer": "Technical Skills stark, Human Skills schwach; Entwicklung: Perspektivübernahme, Zusammenarbeit, Vertrauen. Für Conceptual Skills reichen die Angaben nicht.",
+      "sourceId": "src-skill",
+      "sourceRef": "03 - LS - Skills Approach.pptx",
+      "sourceQuote": "Skills Approach · Folien 3–22"
     },
     {
       "id": "q-t06-01",
@@ -2850,7 +2951,10 @@
           "location": "Buchseite(n) 73"
         }
       ],
-      "answer": "Task Behaviors: erleichtern Zielerreichung. Relationship Behaviors: helfen Followern, sich mit sich, anderen und der Situation wohlzufühlen."
+      "answer": "Task Behaviors: erleichtern Zielerreichung. Relationship Behaviors: helfen Followern, sich mit sich, anderen und der Situation wohlzufühlen.",
+      "sourceId": "src-behav",
+      "sourceRef": "06 - LS - Behaviorial Approach.pptx",
+      "sourceQuote": "Behavioral Approach · Folien 2–19"
     },
     {
       "id": "q-t06-02",
@@ -2878,7 +2982,13 @@
           "location": "Folie(n) 3"
         }
       ],
-      "answer": "Relationship Behavior"
+      "answer": "Relationship Behavior",
+      "correctOptions": [
+        "Relationship Behavior"
+      ],
+      "sourceId": "src-behav",
+      "sourceRef": "06 - LS - Behaviorial Approach.pptx",
+      "sourceQuote": "Behavioral Approach · Folien 2–19"
     },
     {
       "id": "q-t06-03",
@@ -2904,7 +3014,13 @@
           "location": "Folie(n) 3"
         }
       ],
-      "answer": "Richtig. Beide können jeweils hoch oder niedrig ausgeprägt sein."
+      "answer": "Richtig. Beide können jeweils hoch oder niedrig ausgeprägt sein.",
+      "correctOptions": [
+        "Richtig"
+      ],
+      "sourceId": "src-behav",
+      "sourceRef": "06 - LS - Behaviorial Approach.pptx",
+      "sourceQuote": "Behavioral Approach · Folien 2–19"
     },
     {
       "id": "q-t06-04",
@@ -2959,7 +3075,10 @@
           "location": "Folie(n) 5"
         }
       ],
-      "answer": "9,1 → Authority-Compliance; 1,9 → Country-Club Management; 1,1 → Impoverished Management; 5,5 → Middle-of-the-Road; 9,9 → Team Management"
+      "answer": "9,1 → Authority-Compliance; 1,9 → Country-Club Management; 1,1 → Impoverished Management; 5,5 → Middle-of-the-Road; 9,9 → Team Management",
+      "sourceId": "src-behav",
+      "sourceRef": "06 - LS - Behaviorial Approach.pptx",
+      "sourceQuote": "Behavioral Approach · Folien 2–19"
     },
     {
       "id": "q-t06-05",
@@ -2982,7 +3101,10 @@
           "location": "Buchseite(n) 76"
         }
       ],
-      "answer": "Concern for Production/Results (horizontal) und Concern for People (vertikal), jeweils 1 (minimal) bis 9 (maximal)."
+      "answer": "Concern for Production/Results (horizontal) und Concern for People (vertikal), jeweils 1 (minimal) bis 9 (maximal).",
+      "sourceId": "src-behav",
+      "sourceRef": "06 - LS - Behaviorial Approach.pptx",
+      "sourceQuote": "Behavioral Approach · Folien 2–19"
     },
     {
       "id": "q-t06-06",
@@ -3005,7 +3127,10 @@
           "location": "Folie(n) 7"
         }
       ],
-      "answer": "Nahe 9,1 (Authority-Compliance): hoher Aufgabenfokus, klare Ziele, wenig Beziehungsverhalten."
+      "answer": "Nahe 9,1 (Authority-Compliance): hoher Aufgabenfokus, klare Ziele, wenig Beziehungsverhalten.",
+      "sourceId": "src-behav",
+      "sourceRef": "06 - LS - Behaviorial Approach.pptx",
+      "sourceQuote": "Behavioral Approach · Folien 2–19"
     },
     {
       "id": "q-t06-07",
@@ -3033,7 +3158,13 @@
           "location": "Folie(n) 10-11"
         }
       ],
-      "answer": "5,5 Middle-of-the-Road"
+      "answer": "5,5 Middle-of-the-Road",
+      "correctOptions": [
+        "5,5 Middle-of-the-Road"
+      ],
+      "sourceId": "src-behav",
+      "sourceRef": "06 - LS - Behaviorial Approach.pptx",
+      "sourceQuote": "Behavioral Approach · Folien 2–19"
     },
     {
       "id": "q-t06-08",
@@ -3056,7 +3187,10 @@
           "location": "Buchseite(n) 78-79"
         }
       ],
-      "answer": "Paternalism: 1,9 und 9,1 ohne Integration, Loyalität wird belohnt, Ungehorsam bestraft. Opportunism: beliebiger Stil zum eigenen Vorteil. Team (9,9): echte Integration von hoher Aufgaben- und Menschenorientierung."
+      "answer": "Paternalism: 1,9 und 9,1 ohne Integration, Loyalität wird belohnt, Ungehorsam bestraft. Opportunism: beliebiger Stil zum eigenen Vorteil. Team (9,9): echte Integration von hoher Aufgaben- und Menschenorientierung.",
+      "sourceId": "src-behav",
+      "sourceRef": "06 - LS - Behaviorial Approach.pptx",
+      "sourceQuote": "Behavioral Approach · Folien 2–19"
     },
     {
       "id": "q-t06-09",
@@ -3099,7 +3233,10 @@
           "location": "Buchseite(n) 74-76"
         }
       ],
-      "answer": "Ohio State → Initiating Structure und Consideration; Michigan → Production und Employee Orientation; Blake & Mouton → Concern for Production und Concern for People"
+      "answer": "Ohio State → Initiating Structure und Consideration; Michigan → Production und Employee Orientation; Blake & Mouton → Concern for Production und Concern for People",
+      "sourceId": "src-behav",
+      "sourceRef": "06 - LS - Behaviorial Approach.pptx",
+      "sourceQuote": "Behavioral Approach · Folien 2–19"
     },
     {
       "id": "q-t06-10",
@@ -3125,7 +3262,13 @@
           "location": "Buchseite(n) 75"
         }
       ],
-      "answer": "Richtig. Später wurden sie, wie bei Ohio State, als unabhängig konzipiert."
+      "answer": "Richtig. Später wurden sie, wie bei Ohio State, als unabhängig konzipiert.",
+      "correctOptions": [
+        "Richtig"
+      ],
+      "sourceId": "src-behav",
+      "sourceRef": "06 - LS - Behaviorial Approach.pptx",
+      "sourceQuote": "Behavioral Approach · Folien 2–19"
     },
     {
       "id": "q-t06-11",
@@ -3148,7 +3291,10 @@
           "location": "Buchseite(n) 81-83"
         }
       ],
-      "answer": "Stärken: erweiterte die Forschung auf Verhalten; gut untersucht; heuristischer Wert. Kritik: Leistungszusammenhang inkonsistent; kein universeller Stil; US-zentriert."
+      "answer": "Stärken: erweiterte die Forschung auf Verhalten; gut untersucht; heuristischer Wert. Kritik: Leistungszusammenhang inkonsistent; kein universeller Stil; US-zentriert.",
+      "sourceId": "src-behav",
+      "sourceRef": "06 - LS - Behaviorial Approach.pptx",
+      "sourceQuote": "Behavioral Approach · Folien 2–19"
     },
     {
       "id": "q-t07-01",
@@ -3167,7 +3313,10 @@
           "location": "Folie(n) 2"
         }
       ],
-      "answer": "Verschiedene Situationen verlangen verschiedene Führung; der Leader passt den Stil an."
+      "answer": "Verschiedene Situationen verlangen verschiedene Führung; der Leader passt den Stil an.",
+      "sourceId": "src-sit",
+      "sourceRef": "07 - LS - Situational Approach.pptx",
+      "sourceQuote": "Situational Leadership · Folien 2–18"
     },
     {
       "id": "q-t07-02",
@@ -3204,7 +3353,10 @@
           "location": "Folie(n) 3"
         }
       ],
-      "answer": "Directive → Ziele, Zeitpläne und Rollen festlegen; Supportive → nach Input fragen, loben und zuhören"
+      "answer": "Directive → Ziele, Zeitpläne und Rollen festlegen; Supportive → nach Input fragen, loben und zuhören",
+      "sourceId": "src-sit",
+      "sourceRef": "07 - LS - Situational Approach.pptx",
+      "sourceQuote": "Situational Leadership · Folien 2–18"
     },
     {
       "id": "q-t07-03",
@@ -3253,7 +3405,10 @@
           "location": "Folie(n) 14"
         }
       ],
-      "answer": "D1 → S1 Directing; D2 → S2 Coaching; D3 → S3 Supporting; D4 → S4 Delegating"
+      "answer": "D1 → S1 Directing; D2 → S2 Coaching; D3 → S3 Supporting; D4 → S4 Delegating",
+      "sourceId": "src-sit",
+      "sourceRef": "07 - LS - Situational Approach.pptx",
+      "sourceQuote": "Situational Leadership · Folien 2–18"
     },
     {
       "id": "q-t07-04",
@@ -3272,7 +3427,10 @@
           "location": "Folie(n) 10-13"
         }
       ],
-      "answer": "D1: niedrig/hoch. D2: gering bis etwas/niedrig. D3: moderat bis hoch/variabel. D4: hoch/hoch."
+      "answer": "D1: niedrig/hoch. D2: gering bis etwas/niedrig. D3: moderat bis hoch/variabel. D4: hoch/hoch.",
+      "sourceId": "src-sit",
+      "sourceRef": "07 - LS - Situational Approach.pptx",
+      "sourceQuote": "Situational Leadership · Folien 2–18"
     },
     {
       "id": "q-t07-05",
@@ -3280,7 +3438,7 @@
       "objectiveIds": [
         "lo-t07-2"
       ],
-      "type": "multiple_choice",
+      "type": "multi_select",
       "difficulty": "medium",
       "prompt": "Welche Aussagen treffen auf S3 Supporting zu?",
       "options": [
@@ -3303,7 +3461,15 @@
           "location": "Folie(n) 7"
         }
       ],
-      "answer": "stark unterstützend; Follower steuern Alltagsentscheidungen; wenig direktiv"
+      "answer": "stark unterstützend; Follower steuern Alltagsentscheidungen; wenig direktiv",
+      "correctOptions": [
+        "stark unterstützend",
+        "Follower steuern Alltagsentscheidungen",
+        "wenig direktiv"
+      ],
+      "sourceId": "src-sit",
+      "sourceRef": "07 - LS - Situational Approach.pptx",
+      "sourceQuote": "Situational Leadership · Folien 2–18"
     },
     {
       "id": "q-t07-06",
@@ -3322,7 +3488,10 @@
           "location": "Folie(n) 5,10"
         }
       ],
-      "answer": "D1, S1 Directing: klare Schritte, Ziele, Zeitplan, Kontrolle; weniger Fokus auf Support."
+      "answer": "D1, S1 Directing: klare Schritte, Ziele, Zeitplan, Kontrolle; weniger Fokus auf Support.",
+      "sourceId": "src-sit",
+      "sourceRef": "07 - LS - Situational Approach.pptx",
+      "sourceQuote": "Situational Leadership · Folien 2–18"
     },
     {
       "id": "q-t07-07",
@@ -3341,7 +3510,10 @@
           "location": "Folie(n) 6,11"
         }
       ],
-      "answer": "D2, S2 Coaching: weiterhin klare Anleitung plus Ermutigung, Input einholen; der Leader entscheidet final."
+      "answer": "D2, S2 Coaching: weiterhin klare Anleitung plus Ermutigung, Input einholen; der Leader entscheidet final.",
+      "sourceId": "src-sit",
+      "sourceRef": "07 - LS - Situational Approach.pptx",
+      "sourceQuote": "Situational Leadership · Folien 2–18"
     },
     {
       "id": "q-t07-08",
@@ -3367,7 +3539,13 @@
           "location": "Buchseite(n) 98-99"
         }
       ],
-      "answer": "Falsch. Die Stufe ist zielbezogen und kann steigen oder sinken."
+      "answer": "Falsch. Die Stufe ist zielbezogen und kann steigen oder sinken.",
+      "correctOptions": [
+        "Falsch"
+      ],
+      "sourceId": "src-sit",
+      "sourceRef": "07 - LS - Situational Approach.pptx",
+      "sourceQuote": "Situational Leadership · Folien 2–18"
     },
     {
       "id": "q-t07-09",
@@ -3386,7 +3564,10 @@
           "location": "Why Aren't They Listening"
         }
       ],
-      "answer": "Neulinge sind bei den Sendevorschriften D1. Freiheit und Beziehungsfokus entsprechen nicht S1. Empfehlung: klare Regeln erklären, Abläufe und Kontrolle festlegen (z. B. Schulung mit Test, Sendecheckliste), später schrittweise zu S2 bis S4."
+      "answer": "Neulinge sind bei den Sendevorschriften D1. Freiheit und Beziehungsfokus entsprechen nicht S1. Empfehlung: klare Regeln erklären, Abläufe und Kontrolle festlegen (z. B. Schulung mit Test, Sendecheckliste), später schrittweise zu S2 bis S4.",
+      "sourceId": "src-sit",
+      "sourceRef": "07 - LS - Situational Approach.pptx",
+      "sourceQuote": "Situational Leadership · Folien 2–18"
     },
     {
       "id": "q-t07-10",
@@ -3409,7 +3590,10 @@
           "location": "Buchseite(n) 100-103"
         }
       ],
-      "answer": "Stärken: praxisnah, präskriptiv, flexibel, individuell. Kritik: wenig Empirie, unklare Stufen/Commitment, Replikationen schwach, Demografie und Gruppenführung unberücksichtigt."
+      "answer": "Stärken: praxisnah, präskriptiv, flexibel, individuell. Kritik: wenig Empirie, unklare Stufen/Commitment, Replikationen schwach, Demografie und Gruppenführung unberücksichtigt.",
+      "sourceId": "src-sit",
+      "sourceRef": "07 - LS - Situational Approach.pptx",
+      "sourceQuote": "Situational Leadership · Folien 2–18"
     },
     {
       "id": "q-t07-11",
@@ -3428,7 +3612,10 @@
           "location": "Buchseite(n) 102-103"
         }
       ],
-      "answer": "Unklar, wie Competence und Commitment zu vier Stufen kombiniert und gewichtet werden; Commitment verläuft hoch, niedrig, variabel, hoch ohne ausreichende Begründung; Definitionen änderten sich zwischen Versionen."
+      "answer": "Unklar, wie Competence und Commitment zu vier Stufen kombiniert und gewichtet werden; Commitment verläuft hoch, niedrig, variabel, hoch ohne ausreichende Begründung; Definitionen änderten sich zwischen Versionen.",
+      "sourceId": "src-sit",
+      "sourceRef": "07 - LS - Situational Approach.pptx",
+      "sourceQuote": "Situational Leadership · Folien 2–18"
     },
     {
       "id": "q-t08-01",
@@ -3451,7 +3638,10 @@
           "location": "Buchseite(n) 203"
         }
       ],
-      "answer": "Self-Awareness, Internalized Moral Perspective, Balanced Processing, Relational Transparency."
+      "answer": "Self-Awareness, Internalized Moral Perspective, Balanced Processing, Relational Transparency.",
+      "sourceId": "src-george",
+      "sourceRef": "Discovering Your Authentic Leadership.pdf",
+      "sourceQuote": "B. George, P. Sims, A. N. McLean, D. Mayer, HBR, Februar 2007 · S. 1–8"
     },
     {
       "id": "q-t08-02",
@@ -3500,7 +3690,10 @@
           "location": "Buchseite(n) 203-205"
         }
       ],
-      "answer": "Self-Awareness → eigene Schwächen und ihre Wirkung kennen; Internalized Moral Perspective → trotz Gruppendruck nach eigenen Werten handeln; Balanced Processing → vor der Entscheidung Gegenstimmen prüfen; Relational Transparency → offen einen eigenen Fehler und die eigene Haltung mitteilen"
+      "answer": "Self-Awareness → eigene Schwächen und ihre Wirkung kennen; Internalized Moral Perspective → trotz Gruppendruck nach eigenen Werten handeln; Balanced Processing → vor der Entscheidung Gegenstimmen prüfen; Relational Transparency → offen einen eigenen Fehler und die eigene Haltung mitteilen",
+      "sourceId": "src-george",
+      "sourceRef": "Discovering Your Authentic Leadership.pdf",
+      "sourceQuote": "B. George, P. Sims, A. N. McLean, D. Mayer, HBR, Februar 2007 · S. 1–8"
     },
     {
       "id": "q-t08-03",
@@ -3519,7 +3712,10 @@
           "location": "Buchseite(n) 204"
         }
       ],
-      "answer": "Balanced Processing: objektives Prüfen und aktives Einholen abweichender Sichtweisen."
+      "answer": "Balanced Processing: objektives Prüfen und aktives Einholen abweichender Sichtweisen.",
+      "sourceId": "src-george",
+      "sourceRef": "Discovering Your Authentic Leadership.pdf",
+      "sourceQuote": "B. George, P. Sims, A. N. McLean, D. Mayer, HBR, Februar 2007 · S. 1–8"
     },
     {
       "id": "q-t08-04",
@@ -3547,7 +3743,13 @@
           "location": "Seite(n) 1-2"
         }
       ],
-      "answer": "beim Verstehen der eigenen Lebensgeschichte"
+      "answer": "beim Verstehen der eigenen Lebensgeschichte",
+      "correctOptions": [
+        "beim Verstehen der eigenen Lebensgeschichte"
+      ],
+      "sourceId": "src-george",
+      "sourceRef": "Discovering Your Authentic Leadership.pdf",
+      "sourceQuote": "B. George, P. Sims, A. N. McLean, D. Mayer, HBR, Februar 2007 · S. 1–8"
     },
     {
       "id": "q-t08-05",
@@ -3570,7 +3772,10 @@
           "location": "Folie(n) 9"
         }
       ],
-      "answer": "Fünf aus: Lebensgeschichte, authentisches Selbst, Werte und Prinzipien, extrinsische/intrinsische Motivation, Support-Team, integriertes Leben, Empowerment."
+      "answer": "Fünf aus: Lebensgeschichte, authentisches Selbst, Werte und Prinzipien, extrinsische/intrinsische Motivation, Support-Team, integriertes Leben, Empowerment.",
+      "sourceId": "src-george",
+      "sourceRef": "Discovering Your Authentic Leadership.pdf",
+      "sourceQuote": "B. George, P. Sims, A. N. McLean, D. Mayer, HBR, Februar 2007 · S. 1–8"
     },
     {
       "id": "q-t08-06",
@@ -3596,7 +3801,13 @@
           "location": "Seite(n) 2"
         }
       ],
-      "answer": "Falsch. Die Befragten nannten keine universellen Merkmale; Führung entstand aus ihren Lebensgeschichten."
+      "answer": "Falsch. Die Befragten nannten keine universellen Merkmale; Führung entstand aus ihren Lebensgeschichten.",
+      "correctOptions": [
+        "Falsch"
+      ],
+      "sourceId": "src-george",
+      "sourceRef": "Discovering Your Authentic Leadership.pdf",
+      "sourceQuote": "B. George, P. Sims, A. N. McLean, D. Mayer, HBR, Februar 2007 · S. 1–8"
     },
     {
       "id": "q-t08-07",
@@ -3615,7 +3826,10 @@
           "location": "Seite(n) 5-6"
         }
       ],
-      "answer": "Extrinsisch: Anerkennung, Status, Geld. Intrinsisch: Sinn, Wachstum, anderen helfen. Authentische Leader halten beide in Balance, damit Werte nicht durch äußere Maßstäbe verdrängt werden."
+      "answer": "Extrinsisch: Anerkennung, Status, Geld. Intrinsisch: Sinn, Wachstum, anderen helfen. Authentische Leader halten beide in Balance, damit Werte nicht durch äußere Maßstäbe verdrängt werden.",
+      "sourceId": "src-george",
+      "sourceRef": "Discovering Your Authentic Leadership.pdf",
+      "sourceQuote": "B. George, P. Sims, A. N. McLean, D. Mayer, HBR, Februar 2007 · S. 1–8"
     },
     {
       "id": "q-t08-08",
@@ -3637,7 +3851,10 @@
           "location": "Seite(n) 4"
         }
       ],
-      "answer": "Werte"
+      "answer": "Werte",
+      "sourceId": "src-george",
+      "sourceRef": "Discovering Your Authentic Leadership.pdf",
+      "sourceQuote": "B. George, P. Sims, A. N. McLean, D. Mayer, HBR, Februar 2007 · S. 1–8"
     },
     {
       "id": "q-t08-09",
@@ -3692,7 +3909,10 @@
           "location": "Buchseite(n) 199-201"
         }
       ],
-      "answer": "Purpose → Passion; Values → Behavior; Relationships → Connectedness; Self-Discipline → Consistency; Heart → Compassion"
+      "answer": "Purpose → Passion; Values → Behavior; Relationships → Connectedness; Self-Discipline → Consistency; Heart → Compassion",
+      "sourceId": "src-george",
+      "sourceRef": "Discovering Your Authentic Leadership.pdf",
+      "sourceQuote": "B. George, P. Sims, A. N. McLean, D. Mayer, HBR, Februar 2007 · S. 1–8"
     },
     {
       "id": "q-t08-10",
@@ -3711,7 +3931,10 @@
           "location": "Buchseite(n) 205-206"
         }
       ],
-      "answer": "Positive psychologische Kapazitäten (Confidence, Hope, Optimism, Resilience), Moral Reasoning, Critical Life Events."
+      "answer": "Positive psychologische Kapazitäten (Confidence, Hope, Optimism, Resilience), Moral Reasoning, Critical Life Events.",
+      "sourceId": "src-george",
+      "sourceRef": "Discovering Your Authentic Leadership.pdf",
+      "sourceQuote": "B. George, P. Sims, A. N. McLean, D. Mayer, HBR, Februar 2007 · S. 1–8"
     },
     {
       "id": "q-t08-11",
@@ -3730,7 +3953,10 @@
           "location": "Buchseite(n) 207-210"
         }
       ],
-      "answer": "Praktisch (George): Handlungsanleitung, aber kaum empirisch geprüft. Theoretisch: vier messbare Komponenten (ALQ). Offen: moralische Komponente, psychologische Kapazitäten, Wirkung auf Ergebnisse. Stärken: Vertrauen, Leitlinien, moralische Dimension, entwickelbar."
+      "answer": "Praktisch (George): Handlungsanleitung, aber kaum empirisch geprüft. Theoretisch: vier messbare Komponenten (ALQ). Offen: moralische Komponente, psychologische Kapazitäten, Wirkung auf Ergebnisse. Stärken: Vertrauen, Leitlinien, moralische Dimension, entwickelbar.",
+      "sourceId": "src-george",
+      "sourceRef": "Discovering Your Authentic Leadership.pdf",
+      "sourceQuote": "B. George, P. Sims, A. N. McLean, D. Mayer, HBR, Februar 2007 · S. 1–8"
     },
     {
       "id": "q-t09-01",
@@ -3749,7 +3975,10 @@
           "location": "Folie(n) 2,5"
         }
       ],
-      "answer": "Der Leader stellt die Follower an erste Stelle, sieht ihre Bedürfnisse und hilft ihnen, zu wachsen und Ziele zu erreichen."
+      "answer": "Der Leader stellt die Follower an erste Stelle, sieht ihre Bedürfnisse und hilft ihnen, zu wachsen und Ziele zu erreichen.",
+      "sourceId": "src-serv",
+      "sourceRef": "01 - LS - Servant Leadership Revisited.pptx",
+      "sourceQuote": "Servant Leadership · Folien 2–9"
     },
     {
       "id": "q-t09-02",
@@ -3768,7 +3997,10 @@
           "location": "Folie(n) 7"
         }
       ],
-      "answer": "Listening, Empathy, Healing, Awareness, Persuasion, Conceptualization, Foresight, Stewardship, Commitment to the Growth of People, Building Community."
+      "answer": "Listening, Empathy, Healing, Awareness, Persuasion, Conceptualization, Foresight, Stewardship, Commitment to the Growth of People, Building Community.",
+      "sourceId": "src-serv",
+      "sourceRef": "01 - LS - Servant Leadership Revisited.pptx",
+      "sourceQuote": "Servant Leadership · Folien 2–9"
     },
     {
       "id": "q-t09-03",
@@ -3776,7 +4008,7 @@
       "objectiveIds": [
         "lo-t09-1"
       ],
-      "type": "multiple_choice",
+      "type": "multi_select",
       "difficulty": "medium",
       "prompt": "Welche gehören zu den zehn Charakteristika?",
       "options": [
@@ -3801,7 +4033,16 @@
           "location": "Folie(n) 7"
         }
       ],
-      "answer": "Foresight; Stewardship; Listening; Building Community"
+      "answer": "Foresight; Stewardship; Listening; Building Community",
+      "correctOptions": [
+        "Foresight",
+        "Stewardship",
+        "Listening",
+        "Building Community"
+      ],
+      "sourceId": "src-serv",
+      "sourceRef": "01 - LS - Servant Leadership Revisited.pptx",
+      "sourceQuote": "Servant Leadership · Folien 2–9"
     },
     {
       "id": "q-t09-04",
@@ -3809,7 +4050,7 @@
       "objectiveIds": [
         "lo-t09-2"
       ],
-      "type": "multiple_choice",
+      "type": "multi_select",
       "difficulty": "medium",
       "prompt": "Welche sind Antecedent Conditions im Modell?",
       "options": [
@@ -3833,7 +4074,15 @@
           "location": "Folie(n) 8"
         }
       ],
-      "answer": "Context and Culture; Follower Receptivity; Leader Attributes"
+      "answer": "Context and Culture; Follower Receptivity; Leader Attributes",
+      "correctOptions": [
+        "Context and Culture",
+        "Follower Receptivity",
+        "Leader Attributes"
+      ],
+      "sourceId": "src-serv",
+      "sourceRef": "01 - LS - Servant Leadership Revisited.pptx",
+      "sourceQuote": "Servant Leadership · Folien 2–9"
     },
     {
       "id": "q-t09-05",
@@ -3852,7 +4101,10 @@
           "location": "Folie(n) 8"
         }
       ],
-      "answer": "Conceptualizing, Emotional Healing, Putting Followers First, Helping Followers Grow and Succeed, Behaving Ethically, Empowering, Creating Value for the Community."
+      "answer": "Conceptualizing, Emotional Healing, Putting Followers First, Helping Followers Grow and Succeed, Behaving Ethically, Empowering, Creating Value for the Community.",
+      "sourceId": "src-serv",
+      "sourceRef": "01 - LS - Servant Leadership Revisited.pptx",
+      "sourceQuote": "Servant Leadership · Folien 2–9"
     },
     {
       "id": "q-t09-06",
@@ -3881,7 +4133,10 @@
           "location": "Folie(n) 8"
         }
       ],
-      "answer": "Antecedent Conditions; Servant Leader Behaviors; Outcomes"
+      "answer": "Antecedent Conditions; Servant Leader Behaviors; Outcomes",
+      "sourceId": "src-serv",
+      "sourceRef": "01 - LS - Servant Leadership Revisited.pptx",
+      "sourceQuote": "Servant Leadership · Folien 2–9"
     },
     {
       "id": "q-t09-07",
@@ -3900,7 +4155,10 @@
           "location": "Folie(n) 8"
         }
       ],
-      "answer": "Follower Performance and Growth, Organizational Performance, Societal Impact."
+      "answer": "Follower Performance and Growth, Organizational Performance, Societal Impact.",
+      "sourceId": "src-serv",
+      "sourceRef": "01 - LS - Servant Leadership Revisited.pptx",
+      "sourceQuote": "Servant Leadership · Folien 2–9"
     },
     {
       "id": "q-t09-08",
@@ -3919,7 +4177,10 @@
           "location": "Folie(n) 9"
         }
       ],
-      "answer": "Vorteile: Teamarbeit, weniger Fluktuation, positives Umfeld. Nachteile: langsamere Entscheidungen, Trainingsaufwand, unklare Richtung in Krisen."
+      "answer": "Vorteile: Teamarbeit, weniger Fluktuation, positives Umfeld. Nachteile: langsamere Entscheidungen, Trainingsaufwand, unklare Richtung in Krisen.",
+      "sourceId": "src-serv",
+      "sourceRef": "01 - LS - Servant Leadership Revisited.pptx",
+      "sourceQuote": "Servant Leadership · Folien 2–9"
     },
     {
       "id": "q-t09-09",
@@ -3942,7 +4203,10 @@
           "location": "Folie(n) 8"
         }
       ],
-      "answer": "Antecedents: egalitäre Kultur, Werte der Gründer. Behaviors: Putting Followers First, Empowering, Helping Grow, ethisches Handeln. Outcomes: Leistung und Wachstum, Organisationserfolg, ggf. gesellschaftliche Wirkung."
+      "answer": "Antecedents: egalitäre Kultur, Werte der Gründer. Behaviors: Putting Followers First, Empowering, Helping Grow, ethisches Handeln. Outcomes: Leistung und Wachstum, Organisationserfolg, ggf. gesellschaftliche Wirkung.",
+      "sourceId": "src-serv",
+      "sourceRef": "01 - LS - Servant Leadership Revisited.pptx",
+      "sourceQuote": "Servant Leadership · Folien 2–9"
     },
     {
       "id": "q-t10-01",
@@ -3961,7 +4225,10 @@
           "location": "Folie(n) 2"
         }
       ],
-      "answer": "Eigene und fremde Emotionen erkennen, unterscheiden und benennen, emotionale Information für Denken und Handeln nutzen und Emotionen steuern, um sich anzupassen oder Ziele zu erreichen."
+      "answer": "Eigene und fremde Emotionen erkennen, unterscheiden und benennen, emotionale Information für Denken und Handeln nutzen und Emotionen steuern, um sich anzupassen oder Ziele zu erreichen.",
+      "sourceId": "src-ei",
+      "sourceRef": "12 - LS - Emotional Intelligence.pptx",
+      "sourceQuote": "Emotional Intelligence · Folien 2–7"
     },
     {
       "id": "q-t10-02",
@@ -3980,7 +4247,10 @@
           "location": "PDF-Seite(n) 2"
         }
       ],
-      "answer": "Self-Awareness, Self-Regulation, Motivation, Empathy, Social Skill."
+      "answer": "Self-Awareness, Self-Regulation, Motivation, Empathy, Social Skill.",
+      "sourceId": "src-ei",
+      "sourceRef": "12 - LS - Emotional Intelligence.pptx",
+      "sourceQuote": "Emotional Intelligence · Folien 2–7"
     },
     {
       "id": "q-t10-03",
@@ -4013,7 +4283,13 @@
           "location": "Frage(n) 4"
         }
       ],
-      "answer": "Self-Awareness"
+      "answer": "Self-Awareness",
+      "correctOptions": [
+        "Self-Awareness"
+      ],
+      "sourceId": "src-ei",
+      "sourceRef": "12 - LS - Emotional Intelligence.pptx",
+      "sourceQuote": "Emotional Intelligence · Folien 2–7"
     },
     {
       "id": "q-t10-04",
@@ -4046,7 +4322,13 @@
           "location": "Frage(n) 8"
         }
       ],
-      "answer": "Self-Regulation"
+      "answer": "Self-Regulation",
+      "correctOptions": [
+        "Self-Regulation"
+      ],
+      "sourceId": "src-ei",
+      "sourceRef": "12 - LS - Emotional Intelligence.pptx",
+      "sourceQuote": "Emotional Intelligence · Folien 2–7"
     },
     {
       "id": "q-t10-05",
@@ -4079,7 +4361,13 @@
           "location": "Frage(n) 6"
         }
       ],
-      "answer": "Motivation"
+      "answer": "Motivation",
+      "correctOptions": [
+        "Motivation"
+      ],
+      "sourceId": "src-ei",
+      "sourceRef": "12 - LS - Emotional Intelligence.pptx",
+      "sourceQuote": "Emotional Intelligence · Folien 2–7"
     },
     {
       "id": "q-t10-06",
@@ -4112,7 +4400,13 @@
           "location": "Frage(n) 7"
         }
       ],
-      "answer": "Empathy"
+      "answer": "Empathy",
+      "correctOptions": [
+        "Empathy"
+      ],
+      "sourceId": "src-ei",
+      "sourceRef": "12 - LS - Emotional Intelligence.pptx",
+      "sourceQuote": "Emotional Intelligence · Folien 2–7"
     },
     {
       "id": "q-t10-07",
@@ -4145,7 +4439,13 @@
           "location": "Frage(n) 5"
         }
       ],
-      "answer": "Social Skill"
+      "answer": "Social Skill",
+      "correctOptions": [
+        "Social Skill"
+      ],
+      "sourceId": "src-ei",
+      "sourceRef": "12 - LS - Emotional Intelligence.pptx",
+      "sourceQuote": "Emotional Intelligence · Folien 2–7"
     },
     {
       "id": "q-t10-08",
@@ -4175,7 +4475,13 @@
           "location": "Folie(n) 7"
         }
       ],
-      "answer": "Falsch. Es gibt eine genetische Komponente, aber EI ist durch Übung und Feedback entwickelbar."
+      "answer": "Falsch. Es gibt eine genetische Komponente, aber EI ist durch Übung und Feedback entwickelbar.",
+      "correctOptions": [
+        "Falsch"
+      ],
+      "sourceId": "src-ei",
+      "sourceRef": "12 - LS - Emotional Intelligence.pptx",
+      "sourceQuote": "Emotional Intelligence · Folien 2–7"
     },
     {
       "id": "q-t10-09",
@@ -4194,7 +4500,10 @@
           "location": "PDF-Seite(n) 3-4"
         }
       ],
-      "answer": "Sie sind Schwellenfähigkeiten für Führungspositionen; herausragende Leistung wird stark durch EI unterschieden, besonders auf hohen Ebenen."
+      "answer": "Sie sind Schwellenfähigkeiten für Führungspositionen; herausragende Leistung wird stark durch EI unterschieden, besonders auf hohen Ebenen.",
+      "sourceId": "src-ei",
+      "sourceRef": "12 - LS - Emotional Intelligence.pptx",
+      "sourceQuote": "Emotional Intelligence · Folien 2–7"
     },
     {
       "id": "q-t11-01",
@@ -4213,7 +4522,10 @@
           "location": "Frage(n) 9"
         }
       ],
-      "answer": "Ein Ansatz, der eine Gruppe mobilisiert, sich in herausfordernden Umfeldern anzupassen und zu gedeihen."
+      "answer": "Ein Ansatz, der eine Gruppe mobilisiert, sich in herausfordernden Umfeldern anzupassen und zu gedeihen.",
+      "sourceId": "src-q3",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - EQ Adaptive.pdf",
+      "sourceQuote": "Socrative-Wiederholungsquiz 3 · Fragen 1–14"
     },
     {
       "id": "q-t11-02",
@@ -4232,7 +4544,10 @@
           "location": "Frage(n) 10"
         }
       ],
-      "answer": "Anticipation, Articulation, Adaptation, Accountability."
+      "answer": "Anticipation, Articulation, Adaptation, Accountability.",
+      "sourceId": "src-q3",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - EQ Adaptive.pdf",
+      "sourceQuote": "Socrative-Wiederholungsquiz 3 · Fragen 1–14"
     },
     {
       "id": "q-t11-03",
@@ -4281,7 +4596,10 @@
           "location": "Frage(n) 11-14"
         }
       ],
-      "answer": "Anticipation → künftige Trends und Bedürfnisse erkennen; Articulation → diese kommunizieren und Unterstützung aufbauen; Adaptation → laufend lernen und Reaktionen anpassen; Accountability → Entscheidungen transparent machen und für Kritik offen sein"
+      "answer": "Anticipation → künftige Trends und Bedürfnisse erkennen; Articulation → diese kommunizieren und Unterstützung aufbauen; Adaptation → laufend lernen und Reaktionen anpassen; Accountability → Entscheidungen transparent machen und für Kritik offen sein",
+      "sourceId": "src-q3",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - EQ Adaptive.pdf",
+      "sourceQuote": "Socrative-Wiederholungsquiz 3 · Fragen 1–14"
     },
     {
       "id": "q-t11-04",
@@ -4309,7 +4627,13 @@
           "location": "Frage(n) 12"
         }
       ],
-      "answer": "Articulation"
+      "answer": "Articulation",
+      "correctOptions": [
+        "Articulation"
+      ],
+      "sourceId": "src-q3",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - EQ Adaptive.pdf",
+      "sourceQuote": "Socrative-Wiederholungsquiz 3 · Fragen 1–14"
     },
     {
       "id": "q-t11-05",
@@ -4337,7 +4661,13 @@
           "location": "Frage(n) 13"
         }
       ],
-      "answer": "Adaptation"
+      "answer": "Adaptation",
+      "correctOptions": [
+        "Adaptation"
+      ],
+      "sourceId": "src-q3",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - EQ Adaptive.pdf",
+      "sourceQuote": "Socrative-Wiederholungsquiz 3 · Fragen 1–14"
     },
     {
       "id": "q-t11-06",
@@ -4368,7 +4698,10 @@
           "location": "Frage(n) 11-14"
         }
       ],
-      "answer": "Anticipation; Articulation; Adaptation; Accountability"
+      "answer": "Anticipation; Articulation; Adaptation; Accountability",
+      "sourceId": "src-q3",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - EQ Adaptive.pdf",
+      "sourceQuote": "Socrative-Wiederholungsquiz 3 · Fragen 1–14"
     },
     {
       "id": "q-t11-07",
@@ -4387,7 +4720,10 @@
           "location": "Frage(n) 9-14"
         }
       ],
-      "answer": "Anticipation: Pegeltrends und Alternativen prüfen. Articulation: Verband, Teams und Sponsoren informieren. Adaptation: Termine oder Strecken testen und nachsteuern. Accountability: Kriterien offenlegen und Feedback einholen."
+      "answer": "Anticipation: Pegeltrends und Alternativen prüfen. Articulation: Verband, Teams und Sponsoren informieren. Adaptation: Termine oder Strecken testen und nachsteuern. Accountability: Kriterien offenlegen und Feedback einholen.",
+      "sourceId": "src-q3",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - EQ Adaptive.pdf",
+      "sourceQuote": "Socrative-Wiederholungsquiz 3 · Fragen 1–14"
     },
     {
       "id": "q-t11-08",
@@ -4410,7 +4746,10 @@
           "location": "Folie(n) 2"
         }
       ],
-      "answer": "Beide reagieren auf wechselnde Bedingungen. SLII passt den Führungsstil an Kompetenz und Commitment der Follower für eine Aufgabe an; Adaptive mobilisiert eine Gruppe, sich an Herausforderungen anzupassen (4 A's)."
+      "answer": "Beide reagieren auf wechselnde Bedingungen. SLII passt den Führungsstil an Kompetenz und Commitment der Follower für eine Aufgabe an; Adaptive mobilisiert eine Gruppe, sich an Herausforderungen anzupassen (4 A's).",
+      "sourceId": "src-q3",
+      "sourceRef": "Quiz_Leadership Skills - 2026 - EQ Adaptive.pdf",
+      "sourceQuote": "Socrative-Wiederholungsquiz 3 · Fragen 1–14"
     },
     {
       "id": "q-t12-01",
@@ -4429,7 +4768,10 @@
           "location": "Folie(n) 13-34"
         }
       ],
-      "answer": "Rollen Leader, Follower, Observer; Follower blind an einer Schnur durch einen Hindernisparcours; Runde 1 fast ohne, Runde 2 mit freier Kommunikation; Zeit und Emotionen erfasst."
+      "answer": "Rollen Leader, Follower, Observer; Follower blind an einer Schnur durch einen Hindernisparcours; Runde 1 fast ohne, Runde 2 mit freier Kommunikation; Zeit und Emotionen erfasst.",
+      "sourceId": "src-work",
+      "sourceRef": "16 - Effective 2 Way communication in Leadership.pptx",
+      "sourceQuote": "Workshop 2-Wege-Kommunikation · Folien 2–43"
     },
     {
       "id": "q-t12-02",
@@ -4448,7 +4790,10 @@
           "location": "Folie(n) 43"
         }
       ],
-      "answer": "Leader-Handeln beeinflusst die Leistung; erfolgreiche Führung beinhaltet immer Zweiwegkommunikation; Führung ist nie one size fits all."
+      "answer": "Leader-Handeln beeinflusst die Leistung; erfolgreiche Führung beinhaltet immer Zweiwegkommunikation; Führung ist nie one size fits all.",
+      "sourceId": "src-work",
+      "sourceRef": "16 - Effective 2 Way communication in Leadership.pptx",
+      "sourceQuote": "Workshop 2-Wege-Kommunikation · Folien 2–43"
     },
     {
       "id": "q-t12-03",
@@ -4456,7 +4801,7 @@
       "objectiveIds": [
         "lo-t12-1"
       ],
-      "type": "multiple_choice",
+      "type": "multi_select",
       "difficulty": "medium",
       "prompt": "Was durften Leader in Runde 1 sagen?",
       "options": [
@@ -4479,7 +4824,15 @@
           "location": "Folie(n) 21"
         }
       ],
-      "answer": "Trust me; Hurry up; Just come with me"
+      "answer": "Trust me; Hurry up; Just come with me",
+      "correctOptions": [
+        "Trust me",
+        "Hurry up",
+        "Just come with me"
+      ],
+      "sourceId": "src-work",
+      "sourceRef": "16 - Effective 2 Way communication in Leadership.pptx",
+      "sourceQuote": "Workshop 2-Wege-Kommunikation · Folien 2–43"
     },
     {
       "id": "q-t12-04",
@@ -4505,7 +4858,13 @@
           "location": "Folie(n) 28"
         }
       ],
-      "answer": "Richtig. Observer wurden Leader, Follower Observer, Leader Follower."
+      "answer": "Richtig. Observer wurden Leader, Follower Observer, Leader Follower.",
+      "correctOptions": [
+        "Richtig"
+      ],
+      "sourceId": "src-work",
+      "sourceRef": "16 - Effective 2 Way communication in Leadership.pptx",
+      "sourceQuote": "Workshop 2-Wege-Kommunikation · Folien 2–43"
     },
     {
       "id": "q-t12-05",
@@ -4533,7 +4892,13 @@
           "location": "Folie(n) 43"
         }
       ],
-      "answer": "Führung ist immer eine individuelle Lösung"
+      "answer": "Führung ist immer eine individuelle Lösung",
+      "correctOptions": [
+        "Führung ist immer eine individuelle Lösung"
+      ],
+      "sourceId": "src-work",
+      "sourceRef": "16 - Effective 2 Way communication in Leadership.pptx",
+      "sourceQuote": "Workshop 2-Wege-Kommunikation · Folien 2–43"
     },
     {
       "id": "q-t12-06",
@@ -4556,7 +4921,10 @@
           "location": "Folie(n) 11-12"
         }
       ],
-      "answer": "Zum Beispiel Stile: Runde 1 Einwegkommunikation (autoritär-ähnlich), Runde 2 Zweiweg (democratic-ähnlich). SLII: blinde Follower brauchen klare Directive Behaviors und Support. Jede Verknüpfung begründen."
+      "answer": "Zum Beispiel Stile: Runde 1 Einwegkommunikation (autoritär-ähnlich), Runde 2 Zweiweg (democratic-ähnlich). SLII: blinde Follower brauchen klare Directive Behaviors und Support. Jede Verknüpfung begründen.",
+      "sourceId": "src-work",
+      "sourceRef": "16 - Effective 2 Way communication in Leadership.pptx",
+      "sourceQuote": "Workshop 2-Wege-Kommunikation · Folien 2–43"
     },
     {
       "id": "q-t12-07",
@@ -4575,7 +4943,10 @@
           "location": "Folie(n) 41"
         }
       ],
-      "answer": "Individuelle Antwort. Gute Antworten nennen konkretes Verhalten (z. B. Schritte erklären, Rückfragen einladen, zuhören) und begründen die erwartete Wirkung."
+      "answer": "Individuelle Antwort. Gute Antworten nennen konkretes Verhalten (z. B. Schritte erklären, Rückfragen einladen, zuhören) und begründen die erwartete Wirkung.",
+      "sourceId": "src-work",
+      "sourceRef": "16 - Effective 2 Way communication in Leadership.pptx",
+      "sourceQuote": "Workshop 2-Wege-Kommunikation · Folien 2–43"
     },
     {
       "id": "q-t12-08",
@@ -4601,7 +4972,13 @@
           "location": "Folie(n) 43"
         }
       ],
-      "answer": "Falsch. Sie gehört laut Takeaway immer zu erfolgreicher Führung."
+      "answer": "Falsch. Sie gehört laut Takeaway immer zu erfolgreicher Führung.",
+      "correctOptions": [
+        "Falsch"
+      ],
+      "sourceId": "src-work",
+      "sourceRef": "16 - Effective 2 Way communication in Leadership.pptx",
+      "sourceQuote": "Workshop 2-Wege-Kommunikation · Folien 2–43"
     },
     {
       "id": "q-t13-01",
@@ -4620,7 +4997,10 @@
           "location": "Folie(n) 17"
         }
       ],
-      "answer": "Trait Approach: Auswahl nach stabilen Eigenschaften, ohne Situation oder Training."
+      "answer": "Trait Approach: Auswahl nach stabilen Eigenschaften, ohne Situation oder Training.",
+      "sourceId": "src-guide",
+      "sourceRef": "Study Guide - WS 26-27.pdf",
+      "sourceQuote": "Prüfungsumfang und Format · S. 1–2"
     },
     {
       "id": "q-t13-02",
@@ -4639,7 +5019,10 @@
           "location": "Folie(n) 10-19"
         }
       ],
-      "answer": "Skills Approach (Competencies nach Mumford): Fähigkeiten sind lernbar."
+      "answer": "Skills Approach (Competencies nach Mumford): Fähigkeiten sind lernbar.",
+      "sourceId": "src-guide",
+      "sourceRef": "Study Guide - WS 26-27.pdf",
+      "sourceQuote": "Prüfungsumfang und Format · S. 1–2"
     },
     {
       "id": "q-t13-03",
@@ -4658,7 +5041,10 @@
           "location": "Folie(n) 2-3"
         }
       ],
-      "answer": "Behavioral Approach: beobachtbares Task- und Relationship-Verhalten."
+      "answer": "Behavioral Approach: beobachtbares Task- und Relationship-Verhalten.",
+      "sourceId": "src-guide",
+      "sourceRef": "Study Guide - WS 26-27.pdf",
+      "sourceQuote": "Prüfungsumfang und Format · S. 1–2"
     },
     {
       "id": "q-t13-04",
@@ -4677,7 +5063,10 @@
           "location": "Folie(n) 14"
         }
       ],
-      "answer": "Situational (SLII): Stil passt sich aufgabenbezogener Entwicklungsstufe an (S1 vs. S4). Behavioral würde nur das Verhalten beschreiben."
+      "answer": "Situational (SLII): Stil passt sich aufgabenbezogener Entwicklungsstufe an (S1 vs. S4). Behavioral würde nur das Verhalten beschreiben.",
+      "sourceId": "src-guide",
+      "sourceRef": "Study Guide - WS 26-27.pdf",
+      "sourceQuote": "Prüfungsumfang und Format · S. 1–2"
     },
     {
       "id": "q-t13-05",
@@ -4696,7 +5085,10 @@
           "location": "King of the Hill"
         }
       ],
-      "answer": "Zum Beispiel Behavioral: hohes Task- (Trainingsanforderungen) und Relationship-Verhalten (Support, Meetings), nahe 9,9. Servant/Empowerment: Verantwortung und Wachstum der Athleten. Auch Skills oder Trait sind mit Belegen möglich."
+      "answer": "Zum Beispiel Behavioral: hohes Task- (Trainingsanforderungen) und Relationship-Verhalten (Support, Meetings), nahe 9,9. Servant/Empowerment: Verantwortung und Wachstum der Athleten. Auch Skills oder Trait sind mit Belegen möglich.",
+      "sourceId": "src-guide",
+      "sourceRef": "Study Guide - WS 26-27.pdf",
+      "sourceQuote": "Prüfungsumfang und Format · S. 1–2"
     },
     {
       "id": "q-t13-06",
@@ -4723,7 +5115,10 @@
           "location": "Folie(n) 3"
         }
       ],
-      "answer": "Gemeinsam: leaderzentriert. Unterschied: Traits angeboren/stabil, Skills erlern- und entwickelbar. Folge: Auswahl vs. Entwicklung. Skills Model enthält auch trait-ähnliche Attribute."
+      "answer": "Gemeinsam: leaderzentriert. Unterschied: Traits angeboren/stabil, Skills erlern- und entwickelbar. Folge: Auswahl vs. Entwicklung. Skills Model enthält auch trait-ähnliche Attribute.",
+      "sourceId": "src-guide",
+      "sourceRef": "Study Guide - WS 26-27.pdf",
+      "sourceQuote": "Prüfungsumfang und Format · S. 1–2"
     },
     {
       "id": "q-t13-07",
@@ -4750,7 +5145,10 @@
           "location": "Folie(n) 2"
         }
       ],
-      "answer": "Gemeinsam: zwei Verhaltensarten (task/directive, relationship/supportive). Unterschied: Behavioral beschreibt Verhalten ohne gesicherte Stilvorgabe; SLII schreibt je D-Stufe einen Stil vor und bezieht Follower ein."
+      "answer": "Gemeinsam: zwei Verhaltensarten (task/directive, relationship/supportive). Unterschied: Behavioral beschreibt Verhalten ohne gesicherte Stilvorgabe; SLII schreibt je D-Stufe einen Stil vor und bezieht Follower ein.",
+      "sourceId": "src-guide",
+      "sourceRef": "Study Guide - WS 26-27.pdf",
+      "sourceQuote": "Prüfungsumfang und Format · S. 1–2"
     },
     {
       "id": "q-t13-08",
@@ -4773,7 +5171,10 @@
           "location": "Folie(n) 5"
         }
       ],
-      "answer": "Gemeinsam: moralische Dimension, Vertrauen, Beziehungen. Unterschied: Authentic fokussiert Echtheit und Selbstkenntnis des Leaders; Servant den Vorrang und das Wachstum der Follower."
+      "answer": "Gemeinsam: moralische Dimension, Vertrauen, Beziehungen. Unterschied: Authentic fokussiert Echtheit und Selbstkenntnis des Leaders; Servant den Vorrang und das Wachstum der Follower.",
+      "sourceId": "src-guide",
+      "sourceRef": "Study Guide - WS 26-27.pdf",
+      "sourceQuote": "Prüfungsumfang und Format · S. 1–2"
     },
     {
       "id": "q-t13-09",
@@ -4801,7 +5202,13 @@
           "location": "Buchseite(n) 101"
         }
       ],
-      "answer": "Situational Leadership (SLII)"
+      "answer": "Situational Leadership (SLII)",
+      "correctOptions": [
+        "Situational Leadership (SLII)"
+      ],
+      "sourceId": "src-guide",
+      "sourceRef": "Study Guide - WS 26-27.pdf",
+      "sourceQuote": "Prüfungsumfang und Format · S. 1–2"
     },
     {
       "id": "q-t13-10",
@@ -4856,7 +5263,10 @@
           "location": "For ALL Approaches"
         }
       ],
-      "answer": "Trait → Wer ist der Leader?; Skills → Was kann der Leader?; Behavioral → Was tut der Leader?; Situational → Was brauchen diese Follower bei dieser Aufgabe?; Servant → Wie wachsen die Follower?"
+      "answer": "Trait → Wer ist der Leader?; Skills → Was kann der Leader?; Behavioral → Was tut der Leader?; Situational → Was brauchen diese Follower bei dieser Aufgabe?; Servant → Wie wachsen die Follower?",
+      "sourceId": "src-guide",
+      "sourceRef": "Study Guide - WS 26-27.pdf",
+      "sourceQuote": "Prüfungsumfang und Format · S. 1–2"
     },
     {
       "id": "q-t02-12",
@@ -4875,7 +5285,10 @@
           "location": "Folie(n) 20-25"
         }
       ],
-      "answer": "Jonas: Assigned Leader mit Legitimate Power. Mira: Emergent Leader mit Expert Power (Personal Power); ggf. Information Power, falls sie benötigtes Wissen kontrolliert. Empfehlung: Miras Einfluss einbinden statt gegen ihn arbeiten."
+      "answer": "Jonas: Assigned Leader mit Legitimate Power. Mira: Emergent Leader mit Expert Power (Personal Power); ggf. Information Power, falls sie benötigtes Wissen kontrolliert. Empfehlung: Miras Einfluss einbinden statt gegen ihn arbeiten.",
+      "sourceId": "src-expl",
+      "sourceRef": "02 - LS - Leadership Explained.pptx",
+      "sourceQuote": "Grundlagen · Folien 2–34"
     },
     {
       "id": "q-t04-10",
@@ -4894,7 +5307,10 @@
           "location": "Folie(n) 15,22-23"
         }
       ],
-      "answer": "Klassisch: Haupteigenschaften und Big Five (A hat Vorteile bei Intelligence, Extraversion). Neuer: Curiosity, Insight, Engagement, Determination und langfristiges Potenzial (B hat Belege). Ohne Situation und Ergebnisse ist kein sicheres Urteil möglich."
+      "answer": "Klassisch: Haupteigenschaften und Big Five (A hat Vorteile bei Intelligence, Extraversion). Neuer: Curiosity, Insight, Engagement, Determination und langfristiges Potenzial (B hat Belege). Ohne Situation und Ergebnisse ist kein sicheres Urteil möglich.",
+      "sourceId": "src-trait",
+      "sourceRef": "02 - LS - Trait Approach.pptx",
+      "sourceQuote": "Trait Approach · Folien 3–23"
     },
     {
       "id": "q-t09-10",
@@ -4913,7 +5329,10 @@
           "location": "Folie(n) 9"
         }
       ],
-      "answer": "Stärke: Einbindung und Empowerment. Risiko: langsame Entscheidungen, unklare Richtung. Anpassung: Bedürfnisse der Follower weiter voranstellen, in der Krise aber klare Richtung geben und Gründe erklären."
+      "answer": "Stärke: Einbindung und Empowerment. Risiko: langsame Entscheidungen, unklare Richtung. Anpassung: Bedürfnisse der Follower weiter voranstellen, in der Krise aber klare Richtung geben und Gründe erklären.",
+      "sourceId": "src-serv",
+      "sourceRef": "01 - LS - Servant Leadership Revisited.pptx",
+      "sourceQuote": "Servant Leadership · Folien 2–9"
     },
     {
       "id": "q-t05-11",
@@ -4939,7 +5358,13 @@
           "location": "Folie(n) 21"
         }
       ],
-      "answer": "Falsch. Genau dieser Mechanismus bleibt unklar; die Vorhersagekraft ist schwach."
+      "answer": "Falsch. Genau dieser Mechanismus bleibt unklar; die Vorhersagekraft ist schwach.",
+      "correctOptions": [
+        "Falsch"
+      ],
+      "sourceId": "src-skill",
+      "sourceRef": "03 - LS - Skills Approach.pptx",
+      "sourceQuote": "Skills Approach · Folien 3–22"
     },
     {
       "id": "original-q1-01",
@@ -7427,14 +7852,7 @@
         "lo-t01-3"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-expl",
-          "location": "Folie(n) 2-17"
-        },
-        {
-          "sourceId": "src-q1",
-          "location": "Frage(n) 1-11"
-        }
+        "src-expl"
       ],
       "summary": "Leadership is a process whereby an individual influences a group of individuals to achieve a common goal. 1. Trait Approach (um 1900, „Great Man“, erneutes Interesse 1980er/2000er): angeborene Eigenschaften, leaderzentriert",
       "learningObjectives": [
@@ -7497,14 +7915,7 @@
         "lo-t02-4"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-expl",
-          "location": "Folie(n) 18-31"
-        },
-        {
-          "sourceId": "src-q1",
-          "location": "Frage(n) 13-25"
-        }
+        "src-expl"
       ],
       "summary": "Trait-Perspektive: Führung liegt IN wenigen Menschen (born leaders). Process-Perspektive: Führung entsteht in der Interaktion und ist lernbar (made leaders). Assigned: Führung durch eine Position (Teamleiter, Manager, Abteilungsleiter). Emergent: andere nehmen jemanden als einflussreichstes Mitglied wahr, unabhängig vom Titel. Entsteht mit der Zeit durch Kommunikation und Verhalten, z. B. verbale Beteiligung und Informiertsein.",
       "learningObjectives": [
@@ -7566,14 +7977,7 @@
         "lo-t03-3"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-phil",
-          "location": "Folie(n) 3-21"
-        },
-        {
-          "sourceId": "src-q1",
-          "location": "Frage(n) 26-34"
-        }
+        "src-phil"
       ],
       "summary": "Persönlicher Zugang zu Führung, gegründet auf Einstellungen zur Natur des Menschen, zur Arbeit und auf die eigene kulturelle Sicht. Sie prägt Interaktionen, Beziehungen, Macht und Aktivitäten. Douglas McGregor (MIT Sloan, The Human Side of Enterprise, 1960).",
       "learningObjectives": [
@@ -7630,18 +8034,7 @@
         "lo-t04-3"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-trait",
-          "location": "Folie(n) 3-23"
-        },
-        {
-          "sourceId": "src-q2",
-          "location": "Frage(n) 1-11"
-        },
-        {
-          "sourceId": "src-cases",
-          "location": "Remarkable Turnaround"
-        }
+        "src-trait"
       ],
       "summary": "Fokus ausschließlich auf dem Leader und seinen angeborenen Eigenschaften („Great Man“-Theorien). Traits sind fix (Intelligenz, Größe) oder schwer veränderbar (Extraversion, emotionale Stabilität). Leader werden geboren, nicht gemacht. • Intelligence: verbale, perzeptive und schlussfolgernde Fähigkeiten, Problemlösen",
       "learningObjectives": [
@@ -7698,18 +8091,7 @@
         "lo-t05-3"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-skill",
-          "location": "Folie(n) 3-22"
-        },
-        {
-          "sourceId": "src-q2",
-          "location": "Frage(n) 12-21"
-        },
-        {
-          "sourceId": "src-cases",
-          "location": "Andy's Recipe"
-        }
+        "src-skill"
       ],
       "summary": "Leadership Skills: Wissen und Kompetenzen nutzen, um Ziele zu erreichen. Leaderzentriert, Betonung auf erlernbaren Fähigkeiten. Technical: Wissen und Können in einer Tätigkeit, Werkzeuge und Techniken; am wichtigsten auf unteren Ebenen.",
       "learningObjectives": [
@@ -7767,22 +8149,7 @@
         "lo-t06-3"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-behav",
-          "location": "Folie(n) 2-19"
-        },
-        {
-          "sourceId": "src-n4",
-          "location": "Buchseite(n) 73-83"
-        },
-        {
-          "sourceId": "src-cases",
-          "location": "Eating Lunch Standing Up"
-        },
-        {
-          "sourceId": "src-extra",
-          "location": "Grid"
-        }
+        "src-behav"
       ],
       "summary": "Task Behaviors erleichtern die Zielerreichung (Arbeit organisieren, Rollen klären, planen). Relationship Behaviors helfen Followern, sich mit sich selbst, miteinander und mit der Situation wohlzufühlen. Beide sind unabhängig: jeweils hoch oder niedrig möglich. Ohio State (späte 1940er, LBDQ): Initiating Structure (Task) und Consideration (Relationship), zwei unabhängige Kontinua.",
       "learningObjectives": [
@@ -7840,18 +8207,7 @@
         "lo-t07-3"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-sit",
-          "location": "Folie(n) 2-18"
-        },
-        {
-          "sourceId": "src-n5",
-          "location": "Buchseite(n) 95-103"
-        },
-        {
-          "sourceId": "src-cases",
-          "location": "Why Aren't They Listening"
-        }
+        "src-sit"
       ],
       "summary": "Fokus auf Situation, Followern und Leader. Zwei Dimensionen: S1 Directing: hoch direktiv, wenig unterstützend",
       "learningObjectives": [
@@ -7913,18 +8269,7 @@
         "lo-t08-3"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-carla",
-          "location": "Folie(n) 2,8-9"
-        },
-        {
-          "sourceId": "src-george",
-          "location": "Seite(n) 1-8"
-        },
-        {
-          "sourceId": "src-n9",
-          "location": "Buchseite(n) 197-211"
-        }
+        "src-george"
       ],
       "summary": "Legitimität durch ehrliche Beziehungen auf ethischer Grundlage; im Einklang mit Überzeugungen, Emotionen und Präferenzen klar und konsistent handeln. Keine einheitliche Definition: intrapersonal, interpersonal, developmental. Self-Awareness: eigene Stärken, Schwächen, Werte und Wirkung kennen.",
       "learningObjectives": [
@@ -7981,18 +8326,7 @@
         "lo-t09-3"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-serv",
-          "location": "Folie(n) 2-9"
-        },
-        {
-          "sourceId": "src-cases",
-          "location": "Servant Leadership Takes Flight"
-        },
-        {
-          "sourceId": "src-assign",
-          "location": "Servant"
-        }
+        "src-serv"
       ],
       "summary": "Follower an erste Stelle, ihre Bedürfnisse sehen, Zielerreichung ermöglichen; nicht Dominanz oder Kontrolle. Follower sollen autonomer, wissender und selbst zu Servants werden. Konsens statt Zwang, soziale Verantwortung, Empowerment. Eine Mischung aus Eigenschaften und Verhalten; Fokus auf Followern, Leader, Beziehung (und Situation). Listening, Empathy, Healing, Awareness, Persuasion, Conceptualization, Foresight, Stewardship, Commitment to the Growth of People, Building Community.",
       "learningObjectives": [
@@ -8048,18 +8382,7 @@
         "lo-t10-2"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-ei",
-          "location": "Folie(n) 2-7"
-        },
-        {
-          "sourceId": "src-gole",
-          "location": "PDF-Seite(n) 2-11"
-        },
-        {
-          "sourceId": "src-q3",
-          "location": "Frage(n) 1-8"
-        }
+        "src-ei"
       ],
       "summary": "Fähigkeit, eigene und fremde Emotionen zu erkennen, zu unterscheiden und zu benennen, emotionale Information für Denken und Handeln zu nutzen und Emotionen zu steuern, um sich anzupassen oder Ziele zu erreichen. Goleman: IQ und Fachwissen sind Schwellenfähigkeiten, EI unterscheidet Spitzenführungskräfte. In seiner Analyse war EI auf allen Ebenen doppelt so wichtig wie die anderen Bestandteile; auf höchsten Ebenen wächst ihre Bedeutung.",
       "learningObjectives": [
@@ -8102,14 +8425,7 @@
         "lo-t11-2"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-q3",
-          "location": "Frage(n) 9-14"
-        },
-        {
-          "sourceId": "src-guide",
-          "location": "Adaptive Leadership"
-        }
+        "src-q3"
       ],
       "summary": "Ein Führungsansatz, bei dem eine Gruppe mobilisiert wird, sich in herausfordernden Umfeldern anzupassen und zu gedeihen (adapt and thrive). Anticipation: künftige Bedürfnisse, Trends und Optionen erkennen.",
       "learningObjectives": [
@@ -8156,10 +8472,7 @@
         "lo-t12-2"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-work",
-          "location": "Folie(n) 2-43"
-        }
+        "src-work"
       ],
       "summary": "Wir beeinflussen durch Kommunikation. Was, wie und warum kommuniziert wird, macht einen Unterschied. Drei Rollen (Leader, Follower, Observer), Follower mit verbundenen Augen an einer Schnur durch einen Hindernisparcours, Zeit und Emotionen werden erfasst. Runde 1: fast keine Kommunikation (nur „Trust me“, „Just come with me“, „Hurry up“, „Please be quiet, I need to think“). Rollentausch. Runde 2: Leader dürfen frei kommunizieren und Fragen beantworten.",
       "learningObjectives": [
@@ -8206,14 +8519,7 @@
         "lo-t13-2"
       ],
       "sourceRefs": [
-        {
-          "sourceId": "src-guide",
-          "location": "For ALL Approaches"
-        },
-        {
-          "sourceId": "src-cases",
-          "location": "King of the Hill"
-        }
+        "src-guide"
       ],
       "summary": "Geht es um angeborene Eigenschaften? Trait. Um erlernbare Kompetenzen? Skills. Um beobachtbares Verhalten? Behavioral. Um Anpassung an Follower und Aufgabe? Situational. Um Werte, Selbstkenntnis, Transparenz? Authentic. Um das Wachstum der Follower zuerst? Servant. 1. Ansatz nennen. 2. Kernidee in einem Satz. 3. Zwei Belege aus dem Fall mit dem Konzept verbinden. 4. Kurz gegen den nächstliegenden Ansatz abgrenzen.",
       "learningObjectives": [
