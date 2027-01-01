@@ -15,6 +15,10 @@ Lege hier JSON-Dateien ab, die in Mindlessly als Lernsets importiert werden soll
 - Nicht mehrere vollständige JSON-Objekte hintereinander in dieselbe Datei kopieren.
 - Lerninhalte und Quellenangaben möglichst unverändert lassen; Fehler werden zunächst nur in der Struktur korrigiert.
 
+## Inhalte extern erstellen
+
+Für NotebookLM oder ein anderes KI-Werkzeug liegt unter [ERSTELLUNGSPROMPT.md](./ERSTELLUNGSPROMPT.md) ein vollständiger Prompt. Er beschreibt die Quellenregeln, Lernformate, Qualitätsprüfung und das Mindlessly-JSON-Format Version 2. Anschließend die erzeugte JSON-Datei als Lernset importieren.
+
 ## Adaptives Lernpaket (Version 2)
 
 Mindlessly akzeptiert weiterhin Lernsets der Version 1 und zusätzlich Version 2. Version 2 erweitert das bestehende Format additiv um:
