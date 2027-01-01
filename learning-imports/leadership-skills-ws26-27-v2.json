@@ -1842,7 +1842,7 @@
           "right": "Kommunikation und Interaktion"
         }
       ],
-      "modelAnswer": "Trait → unterscheidende, angeborene Qualität; Ability → Kapazität zu führen, durch Erfahrung entwickelbar; Skill → entwickelte Kompetenz zur wirksamen Aufgabenerfüllung; Behavior → beobachtbare Handlungen; Relationship → Kommunikation und Interaktion",
+      "modelAnswer": "Trait → a distinguishing, innate quality; Ability → the capacity to lead, which can be developed through experience; Skill → developed competence to perform a task effectively; Behavior → observable actions; Relationship → communication and interaction",
       "explanation": "So unterscheiden die Folien die Aspekte.",
       "sourceRefs": [
         {
@@ -1850,7 +1850,7 @@
           "location": "Folie(n) 10-14"
         }
       ],
-      "answer": "Trait → unterscheidende, angeborene Qualität; Ability → Kapazität zu führen, durch Erfahrung entwickelbar; Skill → entwickelte Kompetenz zur wirksamen Aufgabenerfüllung; Behavior → beobachtbare Handlungen; Relationship → Kommunikation und Interaktion",
+      "answer": "Trait → a distinguishing, innate quality; Ability → the capacity to lead, which can be developed through experience; Skill → developed competence to perform a task effectively; Behavior → observable actions; Relationship → communication and interaction",
       "sourceId": "src-expl",
       "sourceRef": "02 - LS - Leadership Explained.pptx",
       "sourceQuote": "Grundlagen · Folien 2–34"
@@ -1901,7 +1901,7 @@
         1
       ],
       "modelAnswer": "False. It is the other way around: Traits are considered innate or difficult to change, whereas Skills can be learned.",
-      "explanation": "Umgekehrt: Traits gelten als angeboren bzw. schwer veränderbar, Skills sind erlernbar.",
+      "explanation": "It is the other way around: Traits are considered innate or difficult to change, whereas Skills can be learned.",
       "sourceRefs": [
         {
           "sourceId": "src-q1",
@@ -2519,7 +2519,7 @@
         1
       ],
       "modelAnswer": "False. It is usually negative, but can work when used deliberately with a suitable combination of leader, followers and situation (Skunk Works).",
-      "explanation": "Meist negativ, aber bei bewusstem Einsatz und passender Kombination aus Leader, Followern und Situation möglich (Skunk Works).",
+      "explanation": "Usually negative, but possible when deliberately used with a suitable combination of leader, followers and situation (Skunk Works).",
       "sourceRefs": [
         {
           "sourceId": "src-phil",
@@ -3562,7 +3562,7 @@
       "type": "short_answer",
       "difficulty": "medium",
       "prompt": "Name two strengths and two criticisms of the Behavioral Approach.",
-      "modelAnswer": "Stärken: erweiterte die Forschung auf Verhalten; gut untersucht; heuristischer Wert. Kritik: Leistungszusammenhang inkonsistent; kein universeller Stil; US-zentriert.",
+      "modelAnswer": "Strengths: expanded leadership research to observable behavior; extensively researched; useful as a heuristic. Criticisms: inconsistent relationship with performance; no universally best style; strongly US-centred.",
       "explanation": "Two points for each are sufficient.",
       "sourceRefs": [
         {
@@ -3574,7 +3574,7 @@
           "location": "Buchseite(n) 81-83"
         }
       ],
-      "answer": "Stärken: erweiterte die Forschung auf Verhalten; gut untersucht; heuristischer Wert. Kritik: Leistungszusammenhang inkonsistent; kein universeller Stil; US-zentriert.",
+      "answer": "Strengths: expanded leadership research to observable behavior; extensively researched; useful as a heuristic. Criticisms: inconsistent relationship with performance; no universally best style; strongly US-centred.",
       "sourceId": "src-behav",
       "sourceRef": "06 - LS - Behaviorial Approach.pptx",
       "sourceQuote": "Behavioral Approach · Folien 2–19"
@@ -3587,8 +3587,8 @@
       ],
       "type": "short_answer",
       "difficulty": "easy",
-      "prompt": "Was ist die Grundprämisse des Situational Approach?",
-      "modelAnswer": "Verschiedene Situationen verlangen verschiedene Führung; der Leader passt den Stil an.",
+      "prompt": "What is the basic premise of the Situational Approach?",
+      "modelAnswer": "Different situations require different leadership; the leader adapts their style.",
       "explanation": "Kein universeller Stil.",
       "sourceRefs": [
         {
@@ -3596,7 +3596,7 @@
           "location": "Folie(n) 2"
         }
       ],
-      "answer": "Verschiedene Situationen verlangen verschiedene Führung; der Leader passt den Stil an.",
+      "answer": "Different situations require different leadership; the leader adapts their style.",
       "sourceId": "src-sit",
       "sourceRef": "07 - LS - Situational Approach.pptx",
       "sourceQuote": "Situational Leadership · Folien 2–18"
@@ -3615,28 +3615,28 @@
         "Supportive"
       ],
       "rightItems": [
-        "Ziele, Zeitpläne und Rollen festlegen",
-        "nach Input fragen, loben und zuhören"
+        "Set goals, schedules and roles",
+        "Ask for input, praise and listen"
       ],
       "correctPairs": [
         {
           "left": "Directive",
-          "right": "Ziele, Zeitpläne und Rollen festlegen"
+          "right": "Set goals, schedules and roles"
         },
         {
           "left": "Supportive",
-          "right": "nach Input fragen, loben und zuhören"
+          "right": "Ask for input, praise and listen"
         }
       ],
-      "modelAnswer": "Directive → Ziele, Zeitpläne und Rollen festlegen; Supportive → nach Input fragen, loben und zuhören",
-      "explanation": "Directive lenkt die Zielerreichung, Supportive unterstützt per Zweiwegkommunikation.",
+      "modelAnswer": "Directive → set goals, schedules and roles; Supportive → ask for input, praise and listen",
+      "explanation": "Directive Behavior guides goal achievement; Supportive Behavior provides support through two-way communication.",
       "sourceRefs": [
         {
           "sourceId": "src-sit",
           "location": "Folie(n) 3"
         }
       ],
-      "answer": "Directive → Ziele, Zeitpläne und Rollen festlegen; Supportive → nach Input fragen, loben und zuhören",
+      "answer": "Directive → set goals, schedules and roles; Supportive → ask for input, praise and listen",
       "sourceId": "src-sit",
       "sourceRef": "07 - LS - Situational Approach.pptx",
       "sourceQuote": "Situational Leadership · Folien 2–18"
@@ -3701,7 +3701,7 @@
       ],
       "type": "short_answer",
       "difficulty": "medium",
-      "prompt": "Beschreibe D1 bis D4 über Competence und Commitment.",
+      "prompt": "Describe D1 to D4 in terms of Competence and Commitment.",
       "modelAnswer": "D1: niedrig/hoch. D2: gering bis etwas/niedrig. D3: moderat bis hoch/variabel. D4: hoch/hoch.",
       "explanation": "Erst Competence, dann Commitment.",
       "sourceRefs": [
@@ -3726,7 +3726,7 @@
       "prompt": "Welche Aussagen treffen auf S3 Supporting zu?",
       "options": [
         "Leader trifft allein alle Details",
-        "stark unterstützend",
+        "highly supportive",
         "stark direktiv",
         "Follower steuern Alltagsentscheidungen",
         "wenig direktiv"
@@ -3736,17 +3736,17 @@
         3,
         4
       ],
-      "modelAnswer": "stark unterstützend; Follower steuern Alltagsentscheidungen; wenig direktiv",
-      "explanation": "S3 gibt Kontrolle ab, bleibt aber für Problemlösung verfügbar.",
+      "modelAnswer": "highly supportive; followers make day-to-day decisions; low directive behavior",
+      "explanation": "S3 gives followers control but remains available to help solve problems.",
       "sourceRefs": [
         {
           "sourceId": "src-sit",
           "location": "Folie(n) 7"
         }
       ],
-      "answer": "stark unterstützend; Follower steuern Alltagsentscheidungen; wenig direktiv",
+      "answer": "highly supportive; followers make day-to-day decisions; low directive behavior",
       "correctOptions": [
-        "stark unterstützend",
+        "highly supportive",
         "Follower steuern Alltagsentscheidungen",
         "wenig direktiv"
       ],
@@ -3762,7 +3762,7 @@
       ],
       "type": "case",
       "difficulty": "medium",
-      "prompt": "Ein neuer Volunteer ist begeistert, hat aber noch nie eine Akkreditierung durchgeführt. Stufe, Stil und konkretes Verhalten?",
+      "prompt": "A new volunteer is enthusiastic but has never handled accreditation before. Identify the development level, style and specific leadership behaviors.",
       "modelAnswer": "D1, S1 Directing: klare Schritte, Ziele, Zeitplan, Kontrolle; weniger Fokus auf Support.",
       "explanation": "Niedrige Competence bei hohem Commitment.",
       "sourceRefs": [
@@ -3784,7 +3784,7 @@
       ],
       "type": "case",
       "difficulty": "hard",
-      "prompt": "Eine Mitarbeiterin hat erste Erfahrung mit Sponsorenberichten, ist nach Rückschlägen aber frustriert. Was tust du nach SLII?",
+      "prompt": "An employee has some experience with sponsor reports but feels frustrated after setbacks. What would you do according to SLII?",
       "modelAnswer": "D2, S2 Coaching: weiterhin klare Anleitung plus Ermutigung, Input einholen; der Leader entscheidet final.",
       "explanation": "Etwas Competence, niedriges Commitment.",
       "sourceRefs": [
@@ -3806,7 +3806,7 @@
       ],
       "type": "true_false",
       "difficulty": "medium",
-      "prompt": "Richtig oder falsch? Begründe: Eine Person hat eine feste Entwicklungsstufe für alle Aufgaben.",
+      "prompt": "True or false? Explain: A person has one fixed development level for all tasks.",
       "options": [
         "Richtig",
         "Falsch"
@@ -3838,16 +3838,16 @@
       ],
       "type": "case",
       "difficulty": "hard",
-      "prompt": "Eine Radio-Leiterin will alle glücklich machen und lässt hochmotivierte Neulinge ohne Rechtskenntnis weitgehend frei senden. Es kommt zu Verstößen. Analysiere und empfehle.",
-      "modelAnswer": "Neulinge sind bei den Sendevorschriften D1. Freiheit und Beziehungsfokus entsprechen nicht S1. Empfehlung: klare Regeln erklären, Abläufe und Kontrolle festlegen (z. B. Schulung mit Test, Sendecheckliste), später schrittweise zu S2 bis S4.",
-      "explanation": "Fall Why Aren't They Listening. Die konkreten Maßnahmen sind eine begründete Anwendung.",
+      "prompt": "A radio manager wants to keep everyone happy and gives highly motivated newcomers with no legal knowledge considerable freedom on air. Violations occur. Analyze the situation and make a recommendation.",
+      "modelAnswer": "For broadcasting regulations, the newcomers are at D1. Freedom and a relationship-focused approach do not match S1. Recommendation: explain clear rules, establish procedures and supervision (e.g. training with a test and an on-air checklist), then gradually move towards S2 to S4.",
+      "explanation": "Case: Why Aren't They Listening. The specific measures are a reasoned application.",
       "sourceRefs": [
         {
           "sourceId": "src-cases",
           "location": "Why Aren't They Listening"
         }
       ],
-      "answer": "Neulinge sind bei den Sendevorschriften D1. Freiheit und Beziehungsfokus entsprechen nicht S1. Empfehlung: klare Regeln erklären, Abläufe und Kontrolle festlegen (z. B. Schulung mit Test, Sendecheckliste), später schrittweise zu S2 bis S4.",
+      "answer": "For broadcasting regulations, the newcomers are at D1. Freedom and a relationship-focused approach do not match S1. Recommendation: explain clear rules, establish procedures and supervision (e.g. training with a test and an on-air checklist), then gradually move towards S2 to S4.",
       "sourceId": "src-sit",
       "sourceRef": "07 - LS - Situational Approach.pptx",
       "sourceQuote": "Situational Leadership · Folien 2–18"
@@ -3860,8 +3860,8 @@
       ],
       "type": "short_answer",
       "difficulty": "medium",
-      "prompt": "Nenne zwei Stärken und zwei Kritikpunkte von SLII.",
-      "modelAnswer": "Stärken: praxisnah, präskriptiv, flexibel, individuell. Kritik: wenig Empirie, unklare Stufen/Commitment, Replikationen schwach, Demografie und Gruppenführung unberücksichtigt.",
+      "prompt": "Name two strengths and two criticisms of SLII.",
+      "modelAnswer": "Strengths: practical, prescriptive, flexible and individualized. Criticisms: limited empirical support, unclear levels and commitment, weak replication results, and insufficient consideration of demographics and group leadership.",
       "explanation": "Two points for each are sufficient.",
       "sourceRefs": [
         {
@@ -3873,7 +3873,7 @@
           "location": "Buchseite(n) 100-103"
         }
       ],
-      "answer": "Stärken: praxisnah, präskriptiv, flexibel, individuell. Kritik: wenig Empirie, unklare Stufen/Commitment, Replikationen schwach, Demografie und Gruppenführung unberücksichtigt.",
+      "answer": "Strengths: practical, prescriptive, flexible and individualized. Criticisms: limited empirical support, unclear levels and commitment, weak replication results, and insufficient consideration of demographics and group leadership.",
       "sourceId": "src-sit",
       "sourceRef": "07 - LS - Situational Approach.pptx",
       "sourceQuote": "Situational Leadership · Folien 2–18"
@@ -3887,7 +3887,7 @@
       "type": "open",
       "difficulty": "hard",
       "prompt": "Warum ist die Konzeption der Entwicklungsstufen umstritten?",
-      "modelAnswer": "Unklar, wie Competence und Commitment zu vier Stufen kombiniert und gewichtet werden; Commitment verläuft hoch, niedrig, variabel, hoch ohne ausreichende Begründung; Definitionen änderten sich zwischen Versionen.",
+      "modelAnswer": "It is unclear how Competence and Commitment are combined and weighted to produce the four levels; the high–low–variable–high commitment pattern is insufficiently justified; definitions changed between versions.",
       "explanation": "Nach Northouse.",
       "sourceRefs": [
         {
@@ -3895,7 +3895,7 @@
           "location": "Buchseite(n) 102-103"
         }
       ],
-      "answer": "Unklar, wie Competence und Commitment zu vier Stufen kombiniert und gewichtet werden; Commitment verläuft hoch, niedrig, variabel, hoch ohne ausreichende Begründung; Definitionen änderten sich zwischen Versionen.",
+      "answer": "It is unclear how Competence and Commitment are combined and weighted to produce the four levels; the high–low–variable–high commitment pattern is insufficiently justified; definitions changed between versions.",
       "sourceId": "src-sit",
       "sourceRef": "07 - LS - Situational Approach.pptx",
       "sourceQuote": "Situational Leadership · Folien 2–18"
@@ -3942,15 +3942,15 @@
         "Relational Transparency"
       ],
       "rightItems": [
-        "eigene Schwächen und ihre Wirkung kennen",
+        "Know one's own weaknesses and their impact",
         "trotz Gruppendruck nach eigenen Werten handeln",
         "offen einen eigenen Fehler und die eigene Haltung mitteilen",
-        "vor der Entscheidung Gegenstimmen prüfen"
+        "Consider opposing views before making a decision"
       ],
       "correctPairs": [
         {
           "left": "Self-Awareness",
-          "right": "eigene Schwächen und ihre Wirkung kennen"
+          "right": "Know one's own weaknesses and their impact"
         },
         {
           "left": "Internalized Moral Perspective",
@@ -3958,14 +3958,14 @@
         },
         {
           "left": "Balanced Processing",
-          "right": "vor der Entscheidung Gegenstimmen prüfen"
+          "right": "Consider opposing views before making a decision"
         },
         {
           "left": "Relational Transparency",
           "right": "offen einen eigenen Fehler und die eigene Haltung mitteilen"
         }
       ],
-      "modelAnswer": "Self-Awareness → eigene Schwächen und ihre Wirkung kennen; Internalized Moral Perspective → trotz Gruppendruck nach eigenen Werten handeln; Balanced Processing → vor der Entscheidung Gegenstimmen prüfen; Relational Transparency → offen einen eigenen Fehler und die eigene Haltung mitteilen",
+      "modelAnswer": "Self-Awareness → know one's weaknesses and their impact; Internalized Moral Perspective → act according to one's values despite group pressure; Balanced Processing → consider opposing views before making a decision; Relational Transparency → openly acknowledge one's own mistake and explain one's position",
       "explanation": "Komponenten nach Walumbwa et al.",
       "sourceRefs": [
         {
@@ -3973,7 +3973,7 @@
           "location": "Buchseite(n) 203-205"
         }
       ],
-      "answer": "Self-Awareness → eigene Schwächen und ihre Wirkung kennen; Internalized Moral Perspective → trotz Gruppendruck nach eigenen Werten handeln; Balanced Processing → vor der Entscheidung Gegenstimmen prüfen; Relational Transparency → offen einen eigenen Fehler und die eigene Haltung mitteilen",
+      "answer": "Self-Awareness → know one's weaknesses and their impact; Internalized Moral Perspective → act according to one's values despite group pressure; Balanced Processing → consider opposing views before making a decision; Relational Transparency → openly acknowledge one's own mistake and explain one's position",
       "sourceId": "src-george",
       "sourceRef": "Discovering Your Authentic Leadership.pdf",
       "sourceQuote": "B. George, P. Sims, A. N. McLean, D. Mayer, HBR, Februar 2007 · S. 1–8"
@@ -3986,8 +3986,8 @@
       ],
       "type": "case",
       "difficulty": "medium",
-      "prompt": "Eine Managerin bittet ihren schärfsten Kritiker um Argumente, bevor sie entscheidet. Welche Komponente und warum?",
-      "modelAnswer": "Balanced Processing: objektives Prüfen und aktives Einholen abweichender Sichtweisen.",
+      "prompt": "A manager asks her strongest critic to present arguments before she makes a decision. Which component does this illustrate, and why?",
+      "modelAnswer": "Balanced Processing: objectively evaluating information and actively seeking different perspectives.",
       "explanation": "Nicht Transparency, denn es geht um die Informationsverarbeitung.",
       "sourceRefs": [
         {
@@ -3995,7 +3995,7 @@
           "location": "Buchseite(n) 204"
         }
       ],
-      "answer": "Balanced Processing: objektives Prüfen und aktives Einholen abweichender Sichtweisen.",
+      "answer": "Balanced Processing: objectively evaluating information and actively seeking different perspectives.",
       "sourceId": "src-george",
       "sourceRef": "Discovering Your Authentic Leadership.pdf",
       "sourceQuote": "B. George, P. Sims, A. N. McLean, D. Mayer, HBR, Februar 2007 · S. 1–8"
@@ -4008,9 +4008,9 @@
       ],
       "type": "single_choice",
       "difficulty": "easy",
-      "prompt": "Wo beginnt laut George et al. der Weg zur authentischen Führung?",
+      "prompt": "According to George et al., where does the journey towards authentic leadership begin?",
       "options": [
-        "bei einer Beförderung an die Spitze",
+        "With a promotion to the top",
         "beim Kopieren erfolgreicher CEOs",
         "beim Verstehen der eigenen Lebensgeschichte",
         "bei einem Test auf universelle Traits"
@@ -4042,9 +4042,9 @@
       ],
       "type": "short_answer",
       "difficulty": "medium",
-      "prompt": "Nenne fünf Konzepte aus „Discovering Your Authentic Leadership“.",
-      "modelAnswer": "Fünf aus: Lebensgeschichte, authentisches Selbst, Werte und Prinzipien, extrinsische/intrinsische Motivation, Support-Team, integriertes Leben, Empowerment.",
-      "explanation": "Explizit prüfungsrelevant.",
+      "prompt": "Name five concepts from “Discovering Your Authentic Leadership”.",
+      "modelAnswer": "Any five of: life story, authentic self, values and principles, extrinsic/intrinsic motivation, support team, integrated life and empowering others.",
+      "explanation": "Explicitly relevant to the exam.",
       "sourceRefs": [
         {
           "sourceId": "src-george",
@@ -4055,7 +4055,7 @@
           "location": "Folie(n) 9"
         }
       ],
-      "answer": "Fünf aus: Lebensgeschichte, authentisches Selbst, Werte und Prinzipien, extrinsische/intrinsische Motivation, Support-Team, integriertes Leben, Empowerment.",
+      "answer": "Any five of: life story, authentic self, values and principles, extrinsic/intrinsic motivation, support team, integrated life and empowering others.",
       "sourceId": "src-george",
       "sourceRef": "Discovering Your Authentic Leadership.pdf",
       "sourceQuote": "B. George, P. Sims, A. N. McLean, D. Mayer, HBR, Februar 2007 · S. 1–8"
@@ -4068,7 +4068,7 @@
       ],
       "type": "true_false",
       "difficulty": "easy",
-      "prompt": "Richtig oder falsch? Begründe: Die Studie mit 125 Leadern fand ein universelles Profil von Eigenschaften und Stilen.",
+      "prompt": "True or false? Explain: The study of 125 leaders identified a universal profile of traits and styles.",
       "options": [
         "Richtig",
         "Falsch"
@@ -4076,15 +4076,15 @@
       "correctIndices": [
         1
       ],
-      "modelAnswer": "Falsch. Die Befragten nannten keine universellen Merkmale; Führung entstand aus ihren Lebensgeschichten.",
-      "explanation": "Die Befragten nannten keine universellen Merkmale; Führung entstand aus ihren Lebensgeschichten.",
+      "modelAnswer": "False. The interviewees did not identify universal characteristics; leadership developed from their life stories.",
+      "explanation": "The interviewees did not identify universal characteristics; leadership developed from their life stories.",
       "sourceRefs": [
         {
           "sourceId": "src-george",
           "location": "Seite(n) 2"
         }
       ],
-      "answer": "Falsch. Die Befragten nannten keine universellen Merkmale; Führung entstand aus ihren Lebensgeschichten.",
+      "answer": "False. The interviewees did not identify universal characteristics; leadership developed from their life stories.",
       "correctOptions": [
         "Falsch"
       ],
@@ -4100,8 +4100,8 @@
       ],
       "type": "open",
       "difficulty": "medium",
-      "prompt": "Unterscheide extrinsische und intrinsische Motivation und erkläre, warum Balance nötig ist.",
-      "modelAnswer": "Extrinsisch: Anerkennung, Status, Geld. Intrinsisch: Sinn, Wachstum, anderen helfen. Authentische Leader halten beide in Balance, damit Werte nicht durch äußere Maßstäbe verdrängt werden.",
+      "prompt": "Distinguish extrinsic and intrinsic motivation and explain why balance is necessary.",
+      "modelAnswer": "Extrinsic: recognition, status and money. Intrinsic: meaning, growth and helping others. Authentic leaders balance both so that external measures do not displace their values.",
       "explanation": "Beispiele aus dem Artikel.",
       "sourceRefs": [
         {
@@ -4109,7 +4109,7 @@
           "location": "Seite(n) 5-6"
         }
       ],
-      "answer": "Extrinsisch: Anerkennung, Status, Geld. Intrinsisch: Sinn, Wachstum, anderen helfen. Authentische Leader halten beide in Balance, damit Werte nicht durch äußere Maßstäbe verdrängt werden.",
+      "answer": "Extrinsic: recognition, status and money. Intrinsic: meaning, growth and helping others. Authentic leaders balance both so that external measures do not displace their values.",
       "sourceId": "src-george",
       "sourceRef": "Discovering Your Authentic Leadership.pdf",
       "sourceQuote": "B. George, P. Sims, A. N. McLean, D. Mayer, HBR, Februar 2007 · S. 1–8"
@@ -4122,7 +4122,7 @@
       ],
       "type": "cloze",
       "difficulty": "medium",
-      "prompt": "Leadership principles sind in Handlung übersetzte ______.",
+      "prompt": "Leadership principles are ______ translated into action.",
       "acceptedAnswers": [
         "Werte"
       ],
@@ -4206,7 +4206,7 @@
       "type": "short_answer",
       "difficulty": "hard",
       "prompt": "Welche Faktoren beeinflussen Authentic Leadership neben den vier Komponenten?",
-      "modelAnswer": "Positive psychologische Kapazitäten (Confidence, Hope, Optimism, Resilience), Moral Reasoning, Critical Life Events.",
+      "modelAnswer": "Positive psychological capacities (Confidence, Hope, Optimism, Resilience), Moral Reasoning and Critical Life Events.",
       "explanation": "Theoretischer Ansatz.",
       "sourceRefs": [
         {
@@ -4214,7 +4214,7 @@
           "location": "Buchseite(n) 205-206"
         }
       ],
-      "answer": "Positive psychologische Kapazitäten (Confidence, Hope, Optimism, Resilience), Moral Reasoning, Critical Life Events.",
+      "answer": "Positive psychological capacities (Confidence, Hope, Optimism, Resilience), Moral Reasoning and Critical Life Events.",
       "sourceId": "src-george",
       "sourceRef": "Discovering Your Authentic Leadership.pdf",
       "sourceQuote": "B. George, P. Sims, A. N. McLean, D. Mayer, HBR, Februar 2007 · S. 1–8"
@@ -4228,7 +4228,7 @@
       "type": "open",
       "difficulty": "hard",
       "prompt": "Bewerte Authentic Leadership kritisch und vergleiche dabei praktischen und theoretischen Ansatz.",
-      "modelAnswer": "Praktisch (George): Handlungsanleitung, aber kaum empirisch geprüft. Theoretisch: vier messbare Komponenten (ALQ). Offen: moralische Komponente, psychologische Kapazitäten, Wirkung auf Ergebnisse. Stärken: Vertrauen, Leitlinien, moralische Dimension, entwickelbar.",
+      "modelAnswer": "Practical (George): provides guidance for action but has barely been tested empirically. Theoretical: four measurable components (ALQ). Open questions: the moral component, psychological capacities and effects on outcomes. Strengths: trust, guidelines, a moral dimension and potential for development.",
       "explanation": "Ausgewogenes Urteil verlangt.",
       "sourceRefs": [
         {
@@ -4236,7 +4236,7 @@
           "location": "Buchseite(n) 207-210"
         }
       ],
-      "answer": "Praktisch (George): Handlungsanleitung, aber kaum empirisch geprüft. Theoretisch: vier messbare Komponenten (ALQ). Offen: moralische Komponente, psychologische Kapazitäten, Wirkung auf Ergebnisse. Stärken: Vertrauen, Leitlinien, moralische Dimension, entwickelbar.",
+      "answer": "Practical (George): provides guidance for action but has barely been tested empirically. Theoretical: four measurable components (ALQ). Open questions: the moral component, psychological capacities and effects on outcomes. Strengths: trust, guidelines, a moral dimension and potential for development.",
       "sourceId": "src-george",
       "sourceRef": "Discovering Your Authentic Leadership.pdf",
       "sourceQuote": "B. George, P. Sims, A. N. McLean, D. Mayer, HBR, Februar 2007 · S. 1–8"
@@ -4250,7 +4250,7 @@
       "type": "short_answer",
       "difficulty": "easy",
       "prompt": "Was ist das Grundprinzip von Servant Leadership?",
-      "modelAnswer": "Der Leader stellt die Follower an erste Stelle, sieht ihre Bedürfnisse und hilft ihnen, zu wachsen und Ziele zu erreichen.",
+      "modelAnswer": "The leader puts followers first, recognizes their needs and helps them grow and achieve their goals.",
       "explanation": "Dominanz und Kontrolle stehen nicht im Zentrum.",
       "sourceRefs": [
         {
@@ -4258,7 +4258,7 @@
           "location": "Folie(n) 2,5"
         }
       ],
-      "answer": "Der Leader stellt die Follower an erste Stelle, sieht ihre Bedürfnisse und hilft ihnen, zu wachsen und Ziele zu erreichen.",
+      "answer": "The leader puts followers first, recognizes their needs and helps them grow and achieve their goals.",
       "sourceId": "src-serv",
       "sourceRef": "01 - LS - Servant Leadership Revisited.pptx",
       "sourceQuote": "Servant Leadership · Folien 2–9"
@@ -4293,7 +4293,7 @@
       ],
       "type": "multi_select",
       "difficulty": "medium",
-      "prompt": "Welche gehören zu den zehn Charakteristika?",
+      "prompt": "Which of the following belong to the ten characteristics?",
       "options": [
         "Foresight",
         "Coercion",
@@ -4397,7 +4397,7 @@
       ],
       "type": "ordering",
       "difficulty": "easy",
-      "prompt": "Ordne die Blöcke des Modells.",
+      "prompt": "Match the components of the model.",
       "items": [
         "Servant Leader Behaviors",
         "Outcomes",
@@ -4453,7 +4453,7 @@
       "difficulty": "medium",
       "prompt": "Nenne je zwei Vor- und Nachteile.",
       "modelAnswer": "Vorteile: Teamarbeit, weniger Fluktuation, positives Umfeld. Nachteile: langsamere Entscheidungen, Trainingsaufwand, unklare Richtung in Krisen.",
-      "explanation": "Je zwei genügen.",
+      "explanation": "Two examples of each are sufficient.",
       "sourceRefs": [
         {
           "sourceId": "src-serv",
@@ -4474,7 +4474,7 @@
       "type": "case",
       "difficulty": "hard",
       "prompt": "Ein Unternehmen priorisiert zuerst die Mitarbeitenden, gibt ihnen Entscheidungsspielraum und erwartet, dass sie diese Haltung an Kunden weitergeben. Analysiere mit dem Modell.",
-      "modelAnswer": "Antecedents: egalitäre Kultur, Werte der Gründer. Behaviors: Putting Followers First, Empowering, Helping Grow, ethisches Handeln. Outcomes: Leistung und Wachstum, Organisationserfolg, ggf. gesellschaftliche Wirkung.",
+      "modelAnswer": "Antecedents: egalitarian culture and founders' values. Behaviors: Putting Followers First, Empowering, Helping Followers Grow and Behaving Ethically. Outcomes: performance and growth, organizational success and potentially societal impact.",
       "explanation": "Fall Southwest Airlines.",
       "sourceRefs": [
         {
@@ -4486,7 +4486,7 @@
           "location": "Folie(n) 8"
         }
       ],
-      "answer": "Antecedents: egalitäre Kultur, Werte der Gründer. Behaviors: Putting Followers First, Empowering, Helping Grow, ethisches Handeln. Outcomes: Leistung und Wachstum, Organisationserfolg, ggf. gesellschaftliche Wirkung.",
+      "answer": "Antecedents: egalitarian culture and founders' values. Behaviors: Putting Followers First, Empowering, Helping Followers Grow and Behaving Ethically. Outcomes: performance and growth, organizational success and potentially societal impact.",
       "sourceId": "src-serv",
       "sourceRef": "01 - LS - Servant Leadership Revisited.pptx",
       "sourceQuote": "Servant Leadership · Folien 2–9"
@@ -4500,7 +4500,7 @@
       "type": "short_answer",
       "difficulty": "easy",
       "prompt": "Definiere Emotional Intelligence.",
-      "modelAnswer": "Eigene und fremde Emotionen erkennen, unterscheiden und benennen, emotionale Information für Denken und Handeln nutzen und Emotionen steuern, um sich anzupassen oder Ziele zu erreichen.",
+      "modelAnswer": "Recognize, distinguish and label one's own and others' emotions, use emotional information in thinking and action, and regulate emotions to adapt or achieve goals.",
       "explanation": "Definition der Folien.",
       "sourceRefs": [
         {
@@ -4508,7 +4508,7 @@
           "location": "Folie(n) 2"
         }
       ],
-      "answer": "Eigene und fremde Emotionen erkennen, unterscheiden und benennen, emotionale Information für Denken und Handeln nutzen und Emotionen steuern, um sich anzupassen oder Ziele zu erreichen.",
+      "answer": "Recognize, distinguish and label one's own and others' emotions, use emotional information in thinking and action, and regulate emotions to adapt or achieve goals.",
       "sourceId": "src-ei",
       "sourceRef": "12 - LS - Emotional Intelligence.pptx",
       "sourceQuote": "Emotional Intelligence · Folien 2–7"
@@ -4521,7 +4521,7 @@
       ],
       "type": "short_answer",
       "difficulty": "easy",
-      "prompt": "Liste die fünf Komponenten nach Goleman auf.",
+      "prompt": "List the five components according to Goleman.",
       "modelAnswer": "Self-Awareness, Self-Regulation, Motivation, Empathy, Social Skill.",
       "explanation": "Study Guide: components of EI.",
       "sourceRefs": [
@@ -4543,7 +4543,7 @@
       ],
       "type": "single_choice",
       "difficulty": "medium",
-      "prompt": "Ein Manager weiß, dass enge Deadlines ihn reizbar machen, und plant früh. Welche Komponente illustriert Goleman damit?",
+      "prompt": "A manager knows that tight deadlines make him irritable and plans ahead. Which component does this illustrate according to Goleman?",
       "options": [
         "Self-Awareness",
         "Self-Regulation",
@@ -4555,7 +4555,7 @@
         0
       ],
       "modelAnswer": "Self-Awareness",
-      "explanation": "Im Artikel ist dies das Beispiel für Self-Awareness, weil er die Wirkung seiner Gefühle kennt. Die Planung wirkt zwar regulierend, Kern ist das Erkennen.",
+      "explanation": "In the article, this is an example of Self-Awareness because he recognizes the impact of his emotions. Planning may also help regulate them, but the key is awareness.",
       "sourceRefs": [
         {
           "sourceId": "src-gole",
@@ -4582,7 +4582,7 @@
       ],
       "type": "single_choice",
       "difficulty": "medium",
-      "prompt": "Eine Leiterin unterdrückt nach einer verpatzten Präsentation den Wutausbruch und analysiert gemeinsam die Ursachen.",
+      "prompt": "After a failed presentation, a leader controls her anger and analyzes the causes together with the team.",
       "options": [
         "Self-Regulation",
         "Social Skill",
@@ -4660,7 +4660,7 @@
       ],
       "type": "single_choice",
       "difficulty": "medium",
-      "prompt": "Eine Beraterin liest aus der Körpersprache, dass das Schweigen der Kunden Interesse bedeutet.",
+      "prompt": "A consultant interprets the clients' silence and body language as a sign of interest.",
       "options": [
         "Motivation",
         "Self-Regulation",
@@ -4699,7 +4699,7 @@
       ],
       "type": "single_choice",
       "difficulty": "medium",
-      "prompt": "Ein Manager gewinnt Verbündete, baut ein Team auf und setzt so eine neue Internetstrategie durch.",
+      "prompt": "A manager builds alliances and a team to implement a new internet strategy.",
       "options": [
         "Motivation",
         "Social Skill",
@@ -4711,7 +4711,7 @@
         1
       ],
       "modelAnswer": "Social Skill",
-      "explanation": "Netzwerke und Überzeugung bewegen andere in eine Richtung.",
+      "explanation": "Networks and persuasion move others in a shared direction.",
       "sourceRefs": [
         {
           "sourceId": "src-gole",
@@ -4738,7 +4738,7 @@
       ],
       "type": "true_false",
       "difficulty": "easy",
-      "prompt": "Richtig oder falsch? Begründe: Emotional Intelligence ist ausschließlich angeboren.",
+      "prompt": "True or false? Explain: Emotional Intelligence is entirely innate.",
       "options": [
         "Richtig",
         "Falsch"
@@ -4746,8 +4746,8 @@
       "correctIndices": [
         1
       ],
-      "modelAnswer": "Falsch. Es gibt eine genetische Komponente, aber EI ist durch Übung und Feedback entwickelbar.",
-      "explanation": "Es gibt eine genetische Komponente, aber EI ist durch Übung und Feedback entwickelbar.",
+      "modelAnswer": "False. There is a genetic component, but EI can be developed through practice and feedback.",
+      "explanation": "There is a genetic component, but EI can be developed through practice and feedback.",
       "sourceRefs": [
         {
           "sourceId": "src-gole",
@@ -4758,7 +4758,7 @@
           "location": "Folie(n) 7"
         }
       ],
-      "answer": "Falsch. Es gibt eine genetische Komponente, aber EI ist durch Übung und Feedback entwickelbar.",
+      "answer": "False. There is a genetic component, but EI can be developed through practice and feedback.",
       "correctOptions": [
         "Falsch"
       ],
@@ -4775,7 +4775,7 @@
       "type": "open",
       "difficulty": "hard",
       "prompt": "Warum reichen laut Goleman IQ und Fachwissen nicht aus?",
-      "modelAnswer": "Sie sind Schwellenfähigkeiten für Führungspositionen; herausragende Leistung wird stark durch EI unterschieden, besonders auf hohen Ebenen.",
+      "modelAnswer": "They are threshold competencies for leadership positions; outstanding performance is strongly differentiated by EI, especially at higher levels.",
       "explanation": "Kernthese des HBR-Artikels.",
       "sourceRefs": [
         {
@@ -4783,7 +4783,7 @@
           "location": "PDF-Seite(n) 3-4"
         }
       ],
-      "answer": "Sie sind Schwellenfähigkeiten für Führungspositionen; herausragende Leistung wird stark durch EI unterschieden, besonders auf hohen Ebenen.",
+      "answer": "They are threshold competencies for leadership positions; outstanding performance is strongly differentiated by EI, especially at higher levels.",
       "sourceId": "src-ei",
       "sourceRef": "12 - LS - Emotional Intelligence.pptx",
       "sourceQuote": "Emotional Intelligence · Folien 2–7"
@@ -4849,18 +4849,18 @@
       ],
       "rightItems": [
         "laufend lernen und Reaktionen anpassen",
-        "Entscheidungen transparent machen und für Kritik offen sein",
-        "diese kommunizieren und Unterstützung aufbauen",
-        "künftige Trends und Bedürfnisse erkennen"
+        "Make decisions transparent and remain open to criticism",
+        "Communicate these developments and build support",
+        "Identify future trends and needs"
       ],
       "correctPairs": [
         {
           "left": "Anticipation",
-          "right": "künftige Trends und Bedürfnisse erkennen"
+          "right": "Identify future trends and needs"
         },
         {
           "left": "Articulation",
-          "right": "diese kommunizieren und Unterstützung aufbauen"
+          "right": "Communicate these developments and build support"
         },
         {
           "left": "Adaptation",
@@ -4868,10 +4868,10 @@
         },
         {
           "left": "Accountability",
-          "right": "Entscheidungen transparent machen und für Kritik offen sein"
+          "right": "Make decisions transparent and remain open to criticism"
         }
       ],
-      "modelAnswer": "Anticipation → künftige Trends und Bedürfnisse erkennen; Articulation → diese kommunizieren und Unterstützung aufbauen; Adaptation → laufend lernen und Reaktionen anpassen; Accountability → Entscheidungen transparent machen und für Kritik offen sein",
+      "modelAnswer": "Anticipation → identify future trends and needs; Articulation → communicate them and build support; Adaptation → learn continuously and adjust responses; Accountability → make decisions transparent and remain open to criticism",
       "explanation": "Definitionen aus dem Quiz.",
       "sourceRefs": [
         {
@@ -4879,7 +4879,7 @@
           "location": "Frage(n) 11-14"
         }
       ],
-      "answer": "Anticipation → künftige Trends und Bedürfnisse erkennen; Articulation → diese kommunizieren und Unterstützung aufbauen; Adaptation → laufend lernen und Reaktionen anpassen; Accountability → Entscheidungen transparent machen und für Kritik offen sein",
+      "answer": "Anticipation → identify future trends and needs; Articulation → communicate them and build support; Adaptation → learn continuously and adjust responses; Accountability → make decisions transparent and remain open to criticism",
       "sourceId": "src-q3",
       "sourceRef": "Quiz_Leadership Skills - 2026 - EQ Adaptive.pdf",
       "sourceQuote": "Socrative-Wiederholungsquiz 3 · Fragen 1–14"
@@ -4892,7 +4892,7 @@
       ],
       "type": "single_choice",
       "difficulty": "medium",
-      "prompt": "Ein Leader erklärt Stakeholdern früh, welche Veränderungen kommen und warum Handeln nötig ist. Welches A?",
+      "prompt": "A leader explains to stakeholders early on what changes are coming and why action is necessary. Which A is this?",
       "options": [
         "Accountability",
         "Articulation",
@@ -4926,7 +4926,7 @@
       ],
       "type": "single_choice",
       "difficulty": "medium",
-      "prompt": "Nach jeder Etappe wertet ein Team aus, was nicht funktionierte, und ändert den Plan. Welches A?",
+      "prompt": "After each stage, a team evaluates what did not work and changes the plan. Which A is this?",
       "options": [
         "Adaptation",
         "Articulation",
@@ -4960,7 +4960,7 @@
       ],
       "type": "ordering",
       "difficulty": "easy",
-      "prompt": "Bringe die 4 A's in ihre übliche Reihenfolge.",
+      "prompt": "Put the four A's in their usual order.",
       "items": [
         "Articulation",
         "Accountability",
@@ -4994,8 +4994,8 @@
       ],
       "type": "case",
       "difficulty": "hard",
-      "prompt": "Ein Veranstalter rechnet damit, dass Niedrigwasser künftig Wettkämpfe gefährdet. Skizziere die 4 A's.",
-      "modelAnswer": "Anticipation: Pegeltrends und Alternativen prüfen. Articulation: Verband, Teams und Sponsoren informieren. Adaptation: Termine oder Strecken testen und nachsteuern. Accountability: Kriterien offenlegen und Feedback einholen.",
+      "prompt": "An event organizer anticipates that low water levels may threaten competitions in the future. Outline the four A's.",
+      "modelAnswer": "Anticipation: assess water-level trends and alternatives. Articulation: inform the federation, teams and sponsors. Adaptation: test and adjust dates or courses. Accountability: disclose the criteria and seek feedback.",
       "explanation": "Transferbeispiel; das Szenario ist konstruiert.",
       "sourceRefs": [
         {
@@ -5003,7 +5003,7 @@
           "location": "Frage(n) 9-14"
         }
       ],
-      "answer": "Anticipation: Pegeltrends und Alternativen prüfen. Articulation: Verband, Teams und Sponsoren informieren. Adaptation: Termine oder Strecken testen und nachsteuern. Accountability: Kriterien offenlegen und Feedback einholen.",
+      "answer": "Anticipation: assess water-level trends and alternatives. Articulation: inform the federation, teams and sponsors. Adaptation: test and adjust dates or courses. Accountability: disclose the criteria and seek feedback.",
       "sourceId": "src-q3",
       "sourceRef": "Quiz_Leadership Skills - 2026 - EQ Adaptive.pdf",
       "sourceQuote": "Socrative-Wiederholungsquiz 3 · Fragen 1–14"
@@ -5017,7 +5017,7 @@
       "type": "open",
       "difficulty": "hard",
       "prompt": "Vergleiche Adaptive Leadership und Situational Leadership.",
-      "modelAnswer": "Beide reagieren auf wechselnde Bedingungen. SLII passt den Führungsstil an Kompetenz und Commitment der Follower für eine Aufgabe an; Adaptive mobilisiert eine Gruppe, sich an Herausforderungen anzupassen (4 A's).",
+      "modelAnswer": "Both respond to changing conditions. SLII adapts the leadership style to followers' Competence and Commitment for a specific task; Adaptive Leadership mobilizes a group to adapt to challenges (the four A's).",
       "explanation": "Vergleich als Transferleistung aus beiden Quellen.",
       "sourceRefs": [
         {
@@ -5029,7 +5029,7 @@
           "location": "Folie(n) 2"
         }
       ],
-      "answer": "Beide reagieren auf wechselnde Bedingungen. SLII passt den Führungsstil an Kompetenz und Commitment der Follower für eine Aufgabe an; Adaptive mobilisiert eine Gruppe, sich an Herausforderungen anzupassen (4 A's).",
+      "answer": "Both respond to changing conditions. SLII adapts the leadership style to followers' Competence and Commitment for a specific task; Adaptive Leadership mobilizes a group to adapt to challenges (the four A's).",
       "sourceId": "src-q3",
       "sourceRef": "Quiz_Leadership Skills - 2026 - EQ Adaptive.pdf",
       "sourceQuote": "Socrative-Wiederholungsquiz 3 · Fragen 1–14"
@@ -5042,7 +5042,7 @@
       ],
       "type": "short_answer",
       "difficulty": "easy",
-      "prompt": "Wie war die Workshop-Übung aufgebaut?",
+      "prompt": "How was the workshop exercise structured?",
       "modelAnswer": "Rollen Leader, Follower, Observer; Follower blind an einer Schnur durch einen Hindernisparcours; Runde 1 fast ohne, Runde 2 mit freier Kommunikation; Zeit und Emotionen erfasst.",
       "explanation": "Study Guide: exercises done.",
       "sourceRefs": [
@@ -5065,7 +5065,7 @@
       "type": "short_answer",
       "difficulty": "easy",
       "prompt": "Liste die drei Key Takeaways des Workshops auf.",
-      "modelAnswer": "Leader-Handeln beeinflusst die Leistung; erfolgreiche Führung beinhaltet immer Zweiwegkommunikation; Führung ist nie one size fits all.",
+      "modelAnswer": "A leader's actions affect performance; successful leadership always involves two-way communication; leadership is never one-size-fits-all.",
       "explanation": "Study Guide: take-away lessons.",
       "sourceRefs": [
         {
@@ -5073,7 +5073,7 @@
           "location": "Folie(n) 43"
         }
       ],
-      "answer": "Leader-Handeln beeinflusst die Leistung; erfolgreiche Führung beinhaltet immer Zweiwegkommunikation; Führung ist nie one size fits all.",
+      "answer": "A leader's actions affect performance; successful leadership always involves two-way communication; leadership is never one-size-fits-all.",
       "sourceId": "src-work",
       "sourceRef": "16 - Effective 2 Way communication in Leadership.pptx",
       "sourceQuote": "Workshop 2-Wege-Kommunikation · Folien 2–43"
