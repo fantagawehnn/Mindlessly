@@ -432,7 +432,7 @@ test("adaptive exam learning path validates v1/v2 imports, prerequisites, questi
       {id:"b",title:"Anwendung",prerequisites:["a"]}
     ],
     lessons:[{id:"l1",topicId:"a",title:"Grundlagen",summary:"Erklärung"}],
-    media:[{id:"m1",topicId:"a",type:"diagram",url:"media/diagram.svg"}],
+    media:[{id:"m1",topicId:"a",type:"diagram",url:"assets/diagram.svg"}],
     questions:[
       {id:"q1",topicId:"a",type:"multiple_choice",prompt:"Welche Antwort?",answer:"A",options:["A","B"],sourceId:"s1"},
       {id:"q2",topicId:"b",type:"case_study",prompt:"Wende das Modell an.",answer:"Begründete Anwendung."}
