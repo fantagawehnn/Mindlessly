@@ -1262,6 +1262,17 @@ function multiSelectView(c){
  ${options.map((option,index)=>`<label style="display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0"><input type="checkbox" data-ms="${index}" ${(R.multiSelected||[]).includes(index)?'checked':''} ${R.show?'disabled':''} style="width:18px;min-height:18px;margin:2px 0;flex:0 0 auto"><span>${esc(option)}</span></label>`).join('')}
  ${R.show?`<p class="lead">${esc(c.a)}</p>${c.why?`<p>${esc(c.why)}</p>`:''}<p>${esc(R.fb||'Vergleiche deine Auswahl mit der Musterlösung.')}</p>${['Nicht gewusst','Schwer','Gut','Sehr leicht'].map((label,grade)=>btn('multi-grade',grade,label)).join('')}`:btn('multi-submit','','Antwort prüfen')}`;
 }
+function importedClozeView(c){
+ const prompt=String(c.q||'');
+ const hasBlank=/\\{\\{blank\\}\\}/i.test(prompt);
+ const shown=hasBlank?prompt.replace(/\\{\\{blank\\}\\}/gi,'<span class="ls-answer-blank">_____</span>'):prompt+' <span class="ls-answer-blank">_____</span>';
+ return `${btn('end','','Beenden')}<small>${R.i+1} von ${R.list.length}, Lückentext</small><h2>${esc(shown)}</h2>
+ ${R.show?`<p class="lead">${esc(c.a)}</p>${c.why?`<p>${esc(c.why)}</p>`:''}<p>${esc(R.fb)}</p>${['Nicht gewusst','Schwer','Gut','Sehr leicht'].map((label,grade)=>btn('imported-cloze-grade',grade,label)).join('')}`:`<label for="imported-cloze-answer">Fehlender Begriff</label><input id="imported-cloze-answer" autocomplete="off" placeholder="Antwort eingeben">${btn('imported-cloze-submit','','Antwort prüfen')}`}`;
+}
+function calculationQuestionView(c){
+ return `${btn('end','','Beenden')}<small>${R.i+1} von ${R.list.length}, Rechenaufgabe</small><h2>${esc(c.q)}</h2>
+ ${R.show?`<p class="lead">Musterlösung: ${esc(c.a)}${c.importedUnit?' '+esc(c.importedUnit):''}</p>${c.why?`<p>${esc(c.why)}</p>`:''}<p>${esc(R.fb)}</p>${['Nicht gewusst','Schwer','Gut','Sehr leicht'].map((label,grade)=>btn('calculation-grade',grade,label)).join('')}`:`<label for="imported-calculation-answer">Dein Ergebnis${c.importedUnit?' ('+esc(c.importedUnit)+')':''}</label><input id="imported-calculation-answer" inputmode="decimal" autocomplete="off" placeholder="Zahl eingeben">${btn('calculation-submit','','Ergebnis prüfen')}`}`;
+}
 function matchingQuestionView(c){
  const pairs=c.importedPairs||[];
  R.matchOptions??=mix(pairs.map((pair,index)=>({text:pair.right,index})));
@@ -1270,7 +1281,7 @@ function matchingQuestionView(c){
  ${pairs.map((pair,index)=>`<label style="display:block;padding:12px 0;border-bottom:1px solid var(--line)"><b>${esc(pair.left)}</b><select data-match="${index}" style="width:100%;margin-top:8px" ${R.show?'disabled':''}><option value="">Begriff zuordnen</option>${R.matchOptions.map(option=>{const used=Object.entries(selected).some(([row,value])=>Number(row)!==index&&Number(value)===option.index);return`<option value="${option.index}" ${selected[index]===option.index?'selected':''} ${used?'disabled':''}>${esc(option.text)}</option>`}).join('')}</select>${R.show?`<small>${selected[index]===index?'✓ Richtig':'Richtig: '+esc(pair.right)}</small>`:''}</label>`).join('')}
  ${R.show?`<p class="lead">${esc(R.fb)}</p>${['Nicht gewusst','Schwer','Gut','Sehr leicht'].map((label,grade)=>btn('matching-grade',grade,label)).join('')}`:btn('matching-submit','','Zuordnungen prüfen')}`;
 }
-function session(){if(R.end&&Date.now()>R.end)R.i=R.list.length;const c=R.list[R.i];if(c&&c.importedType==='multi_select')return multiSelectView(c);if(c&&c.importedType==='matching'&&c.importedPairs?.length>1)return matchingQuestionView(c);if(c&&R.mode==='gap')return gapView(c);if(c&&R.mode==='match')return matchView();if(c&&R.mode==='tf'&&!R.o){const t=Math.random()<.5;R.st=c.opts[t?0:1];R.o=[['Richtig',t],['Falsch',!t]]}if(!c){const by={};R.log.forEach(([k,ok])=>{by[k]??=[0,0];by[k][0]+=ok;by[k][1]++});
+function session(){if(R.end&&Date.now()>R.end)R.i=R.list.length;const c=R.list[R.i];if(c&&c.importedType==='multi_select')return multiSelectView(c);if(c&&c.importedType==='cloze')return importedClozeView(c);if(c&&c.importedType==='calculation')return calculationQuestionView(c);if(c&&c.importedType==='matching'&&c.importedPairs?.length>1)return matchingQuestionView(c);if(c&&R.mode==='gap')return gapView(c);if(c&&R.mode==='match')return matchView();if(c&&R.mode==='tf'&&!R.o){const t=Math.random()<.5;R.st=c.opts[t?0:1];R.o=[['Richtig',t],['Falsch',!t]]}if(!c){const by={};R.log.forEach(([k,ok])=>{by[k]??=[0,0];by[k][0]+=ok;by[k][1]++});
 return`<h2>Auswertung</h2><p class="lead">${R.log.filter(x=>x[1]).length} von ${R.log.length} gewusst.</p>${Object.entries(by).map(([k,[a,b]])=>`<p>${esc(k)}: ${a} von ${b}${a/b<.7?'. Wiederholen':''}</p>`).join('')}${btn('end','','Zurück')}`}
 const mc=(R.mode==='tf'||R.mode==='quiz'||R.mode==='exam'&&R.i%2===0)&&c.opts?.length>1;
 return`${btn('end','','Beenden')}<small>${R.i+1} von ${R.list.length}, ${esc(c.kind)}${R.end?`, noch ${Math.ceil((R.end-Date.now())/6e4)} Min.`:''}</small><h2>${esc(c.q)}</h2>${R.show?pic(c.img):""}${R.mode==='tf'?`<p class="lead">Aussage: ${esc(R.st)}</p>`:''}
@@ -1279,7 +1290,7 @@ ${R.show?`<p class="lead">${esc(c.a)}</p>${c.why?`<p>${esc(c.why)}</p>`:''}<smal
 function start(mode){const a=cardsOf(P),due=mix(a.filter(isDue)),fresh=mix(a.filter(c=>status(c)<2)),rest=mix(a.filter(c=>!isDue(c)&&status(c)>=2));
 let l=[...due,...fresh,...rest];if(mode==='weak')l=a.filter(c=>status(c)===2||Y.st[c.id]?.wrong||isDue(c)).sort((x,y)=>status(x)-status(y));if(mode==='exam')l=mix(a);
 R={mode,list:l.filter(c=>(mode!=='tf'||c.opts?.length>1)&&(mode!=='gap'||keyword(c))).slice(0,/^m\d/.test(mode)?Math.round(mode.slice(1)*1.4):20),i:0,log:[],end:mode==='exam'?Date.now()+12e5:0};l=R.list;if(!l.length){R=null;busy='Keine Schwächen offen.'}}
-function step(){R.i++;R.show=false;R.o=null;R.fb='';R.multiSelected=[];R.multiCorrect=null;R.matchSelections={};R.matchOptions=null;R.matchScore=null}
+function step(){R.i++;R.show=false;R.o=null;R.fb='';R.multiSelected=[];R.multiCorrect=null;R.matchSelections={};R.matchOptions=null;R.matchScore=null;R.userAnswer=''}
 const lib2=(src,g)=>new Promise((ok,no)=>{if(window[g])return ok();const x=document.createElement('script');x.src=src;x.onload=ok;x.onerror=()=>no(Error('Lesemodul nicht geladen'));document.head.append(x)});
 async function pages(f){const n=f.name.toLowerCase(),xml=t=>new DOMParser().parseFromString(t,'application/xml'),txt=(e,tag)=>[...e.getElementsByTagName(tag)].map(x=>x.textContent);
 if(n.endsWith('.pdf')){await (window.pdfReady||Promise.reject(Error('PDF-Modul nicht initialisiert')));if(!window.pdfjsLib?.getDocument)throw Error('PDF-Modul ist nicht verfügbar. Bitte App-Verbindung prüfen und neu laden.');const d=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,out=[];for(let i=1;i<=d.numPages;i++){const t=await(await d.getPage(i)).getTextContent();out.push([i,t.items.map(x=>x.str).join(' ')])}return out}
@@ -1340,6 +1351,10 @@ else if(u==='multi-submit'){const k=R.list[R.i];const expected=(k.importedCorrec
 else if(u==='multi-grade'){const k=R.list[R.i];rate(k,+v,true);R.log.push([k.ch,+(v>=2)]);step()}
 else if(u==='matching-submit'){const k=R.list[R.i],pairs=k.importedPairs||[],selected=R.matchSelections||{},correct=pairs.filter((pair,index)=>selected[index]!=null&&Number(selected[index])===index).length;R.matchScore=correct;R.fb=correct===pairs.length?'Alle Zuordnungen richtig.':correct+' von '+pairs.length+' Zuordnungen richtig. Vergleiche die übrigen Paare mit der Lösung.';R.show=true}
 else if(u==='matching-grade'){const k=R.list[R.i];rate(k,+v,true);R.log.push([k.ch,+(v>=2)]);step()}
+else if(u==='imported-cloze-submit'){const k=R.list[R.i],answer=$('imported-cloze-answer')?.value||'',ok=norm(answer)===norm(k.a);R.fb=ok?'Richtig.':'Noch nicht richtig.';R.show=true}
+else if(u==='imported-cloze-grade'){const k=R.list[R.i];rate(k,+v,true);R.log.push([k.ch,+(v>=2)]);step()}
+else if(u==='calculation-submit'){const k=R.list[R.i],raw=String($('imported-calculation-answer')?.value||'').trim().replace(/\\s/g,'').replace(',','.');const expected=Number(String(k.a).trim().replace(/[^0-9+\\-.,]/g,'').replace(',','.'));const actual=Number(raw);const tolerance=Number.isFinite(Number(k.importedTolerance))?Math.max(0,Number(k.importedTolerance)):0.01;const ok=raw!==''&&Number.isFinite(actual)&&Number.isFinite(expected)&&Math.abs(actual-expected)<=tolerance;R.fb=ok?'Richtig gerechnet.':(Number.isFinite(expected)?'Das Ergebnis stimmt noch nicht.':'Keine auswertbare Zahl in der Musterlösung – bitte vergleiche deine Rechnung mit der Lösung.');R.show=true}
+else if(u==='calculation-grade'){const k=R.list[R.i];rate(k,+v,true);R.log.push([k.ch,+(v>=2)]);step()}
 else if(u==='pick'){const k=R.list[R.i],ok=R.o[v][1];R.selected=+v;rate(k,ok?2:0,false);R.log.push([k.ch,+ok]);R.show=true;R.fb=ok?'Richtig.':'Noch nicht.'}
 else if(u==='g'){const k=R.list[R.i];rate(k,+v,true);R.log.push([k.ch,+(v>0)]);step()}
 else if(u==='judge'){const k=R.list[R.i],ans=$('ans').value;R.show=true;R.fb='Claude liest …';draw();const r=R;try{r.fb=(await AI(`Beurteile kurz auf Deutsch, was an der Antwort stimmt und fehlt. Maßstab ist nur die Musterlösung.\nFrage: ${k.q}\nMusterlösung: ${k.a}\nAntwort der Studentin: ${ans}`)).text}catch(x){r.fb='Prüfung gerade nicht möglich.'}}
