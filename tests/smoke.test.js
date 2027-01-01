@@ -578,6 +578,28 @@ test("imported cloze and calculation questions use dedicated answer interactions
   assert.ok(app.includes("calculation-grade"));
 });
 
+
+test("image-label questions validate safe images and marker coordinates and use a dedicated learning interaction", () => {
+  const engineSource=readFileSync(join(root,"lib/learning-path-engine-v1.js"),"utf8");
+  const sandbox={window:{}};vm.runInNewContext(engineSource,sandbox);
+  const engine=sandbox.window.MindlesslyLearningPath;
+  const sample={schema:"mindlessly-learning-set",version:2,metadata:{title:"Bildtest"},topics:[{id:"t",title:"Grundlagen"}],questions:[{id:"q",topicId:"t",type:"image_label",prompt:"Beschrifte die Grafik.",answer:"Modell",image:{url:"https://example.org/model.png"},markers:[{id:"1",x:25,y:40,answer:"Struktur A"},{id:"2",x:70,y:60,answer:"Struktur B"}],options:["Struktur A","Struktur B","Distraktor"]}]};
+  assert.equal(engine.validatePackage(sample).questions[0].type,"image_label");
+  assert.throws(()=>engine.validatePackage({...sample,questions:[{...sample.questions[0],image:{url:"http://example.org/model.png"}}]}),/sichere Bild-URL/);
+  assert.throws(()=>engine.validatePackage({...sample,questions:[{...sample.questions[0],markers:[{id:"1",x:120,y:40,answer:"Struktur A"}]}]}),/Bildmarkierungen/);
+  const studio=readFileSync(join(root,"lib/learning-studio.js"),"utf8");
+  const app=readFileSync(join(root,"index.html"),"utf8");
+  const prompt=readFileSync(join(root,"learning-imports/ERSTELLUNGSPROMPT.md"),"utf8");
+  assert.ok(studio.includes("importedImageUrl:imageUrl"));
+  assert.ok(studio.includes("importedImageMarkers:imageMarkers"));
+  assert.ok(app.includes("function imageLabelView(c)"));
+  assert.ok(app.includes("data-image-label="));
+  assert.ok(app.includes("image-label-submit"));
+  assert.ok(app.includes("image-label-grade"));
+  assert.ok(prompt.includes('"type": "image_label"'));
+  assert.ok(prompt.includes('"markers"'));
+});
+
 test("imported matching questions preserve pairs and use a dedicated pair-matching interaction", () => {
   const studio = readFileSync(join(root,"lib/learning-studio.js"),"utf8");
   const app = readFileSync(join(root,"index.html"),"utf8");
