@@ -512,6 +512,8 @@ test("imported multi-select questions retain their options and exact correct sel
 
 
 test("imported cloze and calculation questions use dedicated answer interactions", () => {
+  const czech = readFileSync(join(root,"lib/czech-course-mastery-v2.js"),"utf8");
+  assert.ok(czech.includes("].filter(Array.isArray).map(a=>"));
   const studio = readFileSync(join(root,"lib/learning-studio.js"),"utf8");
   const app = readFileSync(join(root,"index.html"),"utf8");
   assert.ok(studio.includes("importedUnit:String(q.unit || '')"));
