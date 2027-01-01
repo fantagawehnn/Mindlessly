@@ -1159,7 +1159,7 @@ function cz(text,c){
  c.words??=new Set();
  const unique=[...new Set(matches.map(m=>m[1]).filter(w=>W[w]&&!c.words.has(w)))];
  const now=Date.now(),rank=w=>{const s=S.w[w],box=s?.box||0;if(!s)return 5;if(Number.isFinite(s.due)&&s.due<=now)return 9+Math.min(4,(now-s.due)/DAY);return Math.max(0,3-box)*1.5};
- const chosen=c.pool||new Set(unique.sort((a,b)=>rank(b)-rank(a)).slice(0,Math.max(0,limit-c.used)));
+ const chosen=c.pool?.size?c.pool:new Set(unique.sort((a,b)=>rank(b)-rank(a)).slice(0,Math.max(0,limit-c.used)));
  let out='',last=0;
  for(const m of matches){
   out+=esc(source.slice(last,m.index));const w=m[1],o=W[w],b=S.w[w]?.box||0;
