@@ -524,3 +524,14 @@ test("imported matching questions preserve pairs and use a dedicated pair-matchi
   assert.ok(app.includes("matching-submit"));
   assert.ok(app.includes("matching-grade"));
 });
+
+
+test("Profile layout stays within mobile viewport and neutralizes global section sizing", () => {
+  const profile = readFileSync(join(root, "lib/profile-redesign.js"), "utf8");
+  assert.doesNotThrow(() => new vm.Script(profile, {filename:"lib/profile-redesign.js"}));
+  assert.match(profile, /profile-redesign > section/);
+  assert.match(profile, /minmax\\(0,1fr\\)/);
+  assert.match(profile, /max-width:760px/);
+  assert.match(profile, /max-width:360px/);
+  assert.match(profile, /min-width:0/);
+});
