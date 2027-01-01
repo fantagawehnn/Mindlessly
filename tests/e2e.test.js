@@ -420,7 +420,7 @@ test("Mindlessly browser end-to-end",async t=>{
         state.czLearningV2.courseMastery??={};
         state.czLearningV2.completedLessons??=[];
         state.czLearningV2.lessonReviews??={};
-        for(const id of ["A1-0","A1-1","A1-2"]){
+        for(const id of ["A1-0","A1-1","A1-2","A1-3"]){
           state.czLearningV2.courseMastery[id]={vocabPassed:true,grammarPassed:true,buildPassed:true,finalPassed:true};
           if(!state.czLearningV2.completedLessons.includes(id))state.czLearningV2.completedLessons.push(id);
         }
