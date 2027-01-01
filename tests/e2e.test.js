@@ -559,7 +559,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await failedPage.getByText(/Wiederherstellung abgebrochen/).waitFor({timeout:5000});
       await failedPage.locator('#nav button[data-route="Lernen"]').click();
       await failedPage.locator('#nav button[data-route="Lernen"]').click();
-      await failedPage.locator("[data-learning-action='open-studies']").click();
+      await failedPage.locator("[data-learning-action='open-studies']").first().click();
       assert.equal(await failedPage.getByRole("button",{name:"Darf nicht übernommen werden"}).count(),0,"A failed file read must not merge any part of the backup");
       await failedContext.close();
       const other=await browser.newContext(),restorePage=await other.newPage();
