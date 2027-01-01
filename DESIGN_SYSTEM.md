@@ -40,6 +40,9 @@ Neutral surfaces dominate. Violet, crimson and blue are used for focused labels,
 - Lernen: adaptive learning feed plus clearly accessible study and language workspaces.
 - Bibliothek: searchable, visual saved-content archive.
 - Profil: calm progress and settings overview.
+- Profil uses a centered, single-column content area (maximum 900 px) with natural-height sections; generic full-height feed section styles must not affect its internal cards.
+- Profile grids use shrink-safe `minmax(0,1fr)` tracks and `min-width:0` on nested content. Long labels wrap instead of widening the viewport.
+- On narrow screens, activity summaries and settings stack vertically; no horizontal scrolling is introduced.
 
 ## Interaction
 - Preserve existing navigation, local-first data, offline behavior, imports, exports and learning workflows.
