@@ -459,6 +459,24 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#cz-words > summary').click();
       await page.getByText("Du hast noch keine eigenen Wörter hinzugefügt.").waitFor();
     });
+      await page.locator('[data-cz2-tab="audio"]').click();
+      await page.locator('[data-cza-action="dialogue"]').click();
+      const dialogueAudioUrl=await page.locator(".cza-dialogue-audio").getAttribute("src");
+      assert.match(dialogueAudioUrl,/ufal\.mff\.cuni\.cz\/pdtsc1\.0\/audio_data\/pdtsc_001\.ogg/,"Dialog listening should stream the licensed PDTSC recording");
+      assert.match(await page.locator(".cza-disclaimer").textContent(),/Internetverbindung/);
+      assert.equal(await page.locator(".cza-dialogue-transcript").count(),0,"The transcript must remain hidden before the comprehension test is complete");
+      for (const answer of [1,0,1,1,0]) {
+        await page.locator('[data-cza-dialog-choice="'+answer+'"]').click();
+        await page.locator(".cza-status").waitFor();
+        await page.locator('[data-cza-action="dialogue-next"]').click();
+      }
+      await page.locator(".cza-dialogue-transcript").waitFor();
+      assert.match(await page.locator(".cza-dialogue-transcript").textContent(),/Jmenuji se Petra/);
+      assert.match(await page.locator(".cza-card h2").textContent(),/4 \/ 5 richtig/,"The authentic dialogue should pass at four of five correct answers");
+      assert.match(await page.locator(".cza-status").textContent(),/Bestanden/);
+      assert.match(await page.locator(".cza-attribution").textContent(),/CC BY-NC-SA 4.0/);
+      await page.locator('[data-cza-action="phrases"]').click();
+      await page.locator(".cza-audio").waitFor();
     await t.test("Czech grammar answer is stored",async()=>{
       const isolated=await freshPage();
       const grammarPage=isolated.page;
