@@ -31,7 +31,7 @@
       "The Adaptive Leadership materials also include five implementation principles from the HBR article. The Study Guide explicitly lists the concept and the 4 A's as exam scope; the five principles are therefore marked as supplementary material."
     ],
     "courseKey": "leadership-skills-ws26-27",
-    "courseRevision": 20
+    "courseRevision": 21
   },
   "sources": [
     {
@@ -583,7 +583,10 @@
         },
         {
           "heading": "3. Power: the six bases",
-          "body": "Power is the capability or potential to influence other people's beliefs, attitudes or actions. French and Raven's six bases of power explain different sources of that influence. The course groups them into Position Power and Personal Power.\n\nREFERENT POWER — Influence based on identification, respect or admiration. Followers are willing to listen because they identify with or look up to the person. Example: team members follow a captain because they respect the captain's character and want to be associated with them. Referent Power is Personal Power.\n\nEXPERT POWER — Influence based on perceived knowledge, competence or expertise. Example: a team trusts a physiotherapist's advice about rehabilitation because the physiotherapist has relevant professional knowledge. Expert Power is Personal Power.\n\nLEGITIMATE POWER — Influence based on a recognised formal position or authority. Example: a department head allocates responsibilities because this authority belongs to the role. Legitimate Power is Position Power.\n\nREWARD POWER — Influence based on the ability to provide valued rewards or benefits. Example: a manager can award a bonus or assign a desirable development opportunity. Reward Power is Position Power.\n\nCOERCIVE POWER — Influence based on the ability to impose punishment or negative consequences. Example: a manager can issue a formal warning for misconduct. Coercive Power is Position Power. It may produce compliance, but it does not automatically create commitment or shared purpose.\n\nINFORMATION POWER — Influence based on access to information that others need. Example: a project coordinator has the latest event requirements and can explain what the team must do. In the lecture's classification, Information Power is Position Power.\n\nClassification to memorise: Personal Power = Referent + Expert. Position Power = Legitimate + Reward + Coercive + Information. Do not move Information Power into the Personal category when reproducing the course table."
+          "body": "Power is the capability or potential to influence other people's beliefs, attitudes or actions. French and Raven's six bases of power explain different sources of that influence. The course groups them into Position Power and Personal Power.\n\nREFERENT POWER — Influence based on identification, respect or admiration. Followers are willing to listen because they identify with or look up to the person. Example: team members follow a captain because they respect the captain's character and want to be associated with them. Referent Power is Personal Power.\n\nEXPERT POWER — Influence based on perceived knowledge, competence or expertise. Example: a team trusts a physiotherapist's advice about rehabilitation because the physiotherapist has relevant professional knowledge. Expert Power is Personal Power.\n\nLEGITIMATE POWER — Influence based on a recognised formal position or authority. Example: a department head allocates responsibilities because this authority belongs to the role. Legitimate Power is Position Power.\n\nREWARD POWER — Influence based on the ability to provide valued rewards or benefits. Example: a manager can award a bonus or assign a desirable development opportunity. Reward Power is Position Power.\n\nCOERCIVE POWER — Influence based on the ability to impose punishment or negative consequences. Example: a manager can issue a formal warning for misconduct. Coercive Power is Position Power. It may produce compliance, but it does not automatically create commitment or shared purpose.\n\nINFORMATION POWER — Influence based on access to information that others need. Example: a project coordinator has the latest event requirements and can explain what the team must do. In the lecture's classification, Information Power is Position Power.\n\nClassification to memorise: Personal Power = Referent + Expert. Position Power = Legitimate + Reward + Coercive + Information. Do not move Information Power into the Personal category when reproducing the course table.",
+          "mediaIds": [
+            "six-power-bases"
+          ]
         },
         {
           "heading": "4. Leadership, coercion and management",
@@ -664,7 +667,10 @@
         },
         {
           "heading": "2. McGregor's Theory X and Theory Y",
-          "body": "Douglas McGregor presented Theory X and Theory Y in The Human Side of Enterprise (1960). They describe contrasting assumptions that managers may hold about people at work. They are not two fixed personality types into which all employees can be sorted; they are management assumptions that influence how leaders organise and direct work.\n\nTHEORY X assumes that the average person dislikes work and will avoid it if possible; people therefore need to be directed and controlled; and people generally prefer security to responsibility. A leader operating from Theory X may view followers as lazy or unwilling to take initiative. The resulting leadership approach tends to be controlling and directive, with reliance on threats, persuasion or close supervision to ensure that tasks are completed.\n\nTHEORY Y assumes that work can be as natural as play; people can exercise self-direction and self-control when committed to goals; and, under appropriate conditions, people can learn to accept and seek responsibility. A Theory Y leader therefore views followers as capable of motivation and responsibility. The leader clarifies requirements and goals, provides support and allows people room to work towards achievement. The approach is encouraging and supportive and does not rely routinely on rewards and punishments.\n\nThe central contrast is not “strict leader versus nice leader”. It concerns the leader's assumptions about human motivation and responsibility. Theory X expects control to be necessary; Theory Y expects that suitable conditions can enable self-direction and responsibility.\n\nTheory Z is mentioned in the lecture as additional material associated with William Ouchi and the 1980s. The slides explicitly mark it as extra material / not on the exam, so it should not be treated as a core examinable concept for this unit."
+          "body": "Douglas McGregor presented Theory X and Theory Y in The Human Side of Enterprise (1960). They describe contrasting assumptions that managers may hold about people at work. They are not two fixed personality types into which all employees can be sorted; they are management assumptions that influence how leaders organise and direct work.\n\nTHEORY X assumes that the average person dislikes work and will avoid it if possible; people therefore need to be directed and controlled; and people generally prefer security to responsibility. A leader operating from Theory X may view followers as lazy or unwilling to take initiative. The resulting leadership approach tends to be controlling and directive, with reliance on threats, persuasion or close supervision to ensure that tasks are completed.\n\nTHEORY Y assumes that work can be as natural as play; people can exercise self-direction and self-control when committed to goals; and, under appropriate conditions, people can learn to accept and seek responsibility. A Theory Y leader therefore views followers as capable of motivation and responsibility. The leader clarifies requirements and goals, provides support and allows people room to work towards achievement. The approach is encouraging and supportive and does not rely routinely on rewards and punishments.\n\nThe central contrast is not “strict leader versus nice leader”. It concerns the leader's assumptions about human motivation and responsibility. Theory X expects control to be necessary; Theory Y expects that suitable conditions can enable self-direction and responsibility.\n\nTheory Z is mentioned in the lecture as additional material associated with William Ouchi and the 1980s. The slides explicitly mark it as extra material / not on the exam, so it should not be treated as a core examinable concept for this unit.",
+          "mediaIds": [
+            "theory-x-y-and-styles"
+          ]
         },
         {
           "heading": "3. Authoritarian leadership style",
@@ -750,7 +756,10 @@
         },
         {
           "heading": "3. The Big Five personality dimensions",
-          "body": "The Big Five is a broad model of personality dimensions. The lecture highlights relationships between these dimensions and leadership effectiveness. Know the five dimensions and the direction of association described in the course.\n\nEXTRAVERSION — The tendency to be sociable, assertive and energetic. The lecture identifies extraversion as positively related to leadership. It can support visibility, communication and willingness to take initiative.\n\nCONSCIENTIOUSNESS — The tendency to be organised, dependable, disciplined and responsible. It supports planning, persistence and reliable follow-through.\n\nOPENNESS TO EXPERIENCE — The tendency to be curious, imaginative and receptive to new ideas. It can support learning, flexibility and consideration of different perspectives.\n\nLOW NEUROTICISM — Greater emotional stability and less tendency towards anxiety or emotional volatility. Emotional stability can help leaders remain composed under pressure.\n\nAGREEABLENESS — The tendency to be cooperative, considerate and accommodating. The lecture notes that agreeableness was found to be only weakly associated with leadership in the studies it references.\n\nThe Big Five are personality dimensions, not five leadership styles. They describe tendencies that may be relevant to leadership; they do not guarantee that a person will be an effective leader. Context, behaviour, skills and relationships also matter."
+          "body": "The Big Five is a broad model of personality dimensions. The lecture highlights relationships between these dimensions and leadership effectiveness. Know the five dimensions and the direction of association described in the course.\n\nEXTRAVERSION — The tendency to be sociable, assertive and energetic. The lecture identifies extraversion as positively related to leadership. It can support visibility, communication and willingness to take initiative.\n\nCONSCIENTIOUSNESS — The tendency to be organised, dependable, disciplined and responsible. It supports planning, persistence and reliable follow-through.\n\nOPENNESS TO EXPERIENCE — The tendency to be curious, imaginative and receptive to new ideas. It can support learning, flexibility and consideration of different perspectives.\n\nLOW NEUROTICISM — Greater emotional stability and less tendency towards anxiety or emotional volatility. Emotional stability can help leaders remain composed under pressure.\n\nAGREEABLENESS — The tendency to be cooperative, considerate and accommodating. The lecture notes that agreeableness was found to be only weakly associated with leadership in the studies it references.\n\nThe Big Five are personality dimensions, not five leadership styles. They describe tendencies that may be relevant to leadership; they do not guarantee that a person will be an effective leader. Context, behaviour, skills and relationships also matter.",
+          "mediaIds": [
+            "trait-approach-and-big-five"
+          ]
         },
         {
           "heading": "4. How the Trait Approach is used",
@@ -1265,7 +1274,10 @@
         },
         {
           "heading": "2. The ten characteristics of Servant Leadership",
-          "body": "The lecture lists TEN CHARACTERISTICS associated with Servant Leadership. These describe qualities and orientations that help a leader serve followers and the wider community.\n\n1. LISTENING — Giving genuine attention to what followers say and to what they may be communicating indirectly. A servant leader listens before deciding what help is needed, rather than assuming they already know.\n\n2. EMPATHY — Making an effort to understand other people's perspectives and feelings. Empathy does not require agreeing with every view; it means taking followers' experiences seriously.\n\n3. HEALING — Supporting people as they recover from difficulties, conflict or personal setbacks. The leader recognises that people are not only workers completing tasks but individuals with emotional and social needs.\n\n4. AWARENESS — Being attentive to oneself, other people and the wider context. Awareness helps a leader recognise ethical issues, group dynamics and the consequences of their actions.\n\n5. PERSUASION — Influencing through explanation, dialogue and convincing arguments rather than relying mainly on positional authority or coercion. Followers are encouraged to understand and support a decision.\n\n6. CONCEPTUALIZATION — Being able to think beyond immediate tasks and see the larger picture. The leader can connect day-to-day work to long-term purpose and organisational direction.\n\n7. FORESIGHT — Anticipating likely consequences and learning from past experience to make thoughtful decisions about what may happen next.\n\n8. STEWARDSHIP — Treating leadership as a responsibility to care for and manage resources, people and the organisation for the benefit of others and the wider community. The leader acts as a trustee rather than an owner who serves only personal interests.\n\n9. COMMITMENT TO THE GROWTH OF PEOPLE — Taking followers' personal and professional development seriously. This includes creating opportunities to learn, develop skills, gain responsibility and reach their potential.\n\n10. BUILDING COMMUNITY — Creating a sense of belonging and shared responsibility. The leader helps people work together and strengthens relationships within the organisation and the wider community.\n\nThese characteristics are a list of qualities associated with the approach. They are not the same as the seven behaviour dimensions in the formal model discussed next."
+          "body": "The lecture lists TEN CHARACTERISTICS associated with Servant Leadership. These describe qualities and orientations that help a leader serve followers and the wider community.\n\n1. LISTENING — Giving genuine attention to what followers say and to what they may be communicating indirectly. A servant leader listens before deciding what help is needed, rather than assuming they already know.\n\n2. EMPATHY — Making an effort to understand other people's perspectives and feelings. Empathy does not require agreeing with every view; it means taking followers' experiences seriously.\n\n3. HEALING — Supporting people as they recover from difficulties, conflict or personal setbacks. The leader recognises that people are not only workers completing tasks but individuals with emotional and social needs.\n\n4. AWARENESS — Being attentive to oneself, other people and the wider context. Awareness helps a leader recognise ethical issues, group dynamics and the consequences of their actions.\n\n5. PERSUASION — Influencing through explanation, dialogue and convincing arguments rather than relying mainly on positional authority or coercion. Followers are encouraged to understand and support a decision.\n\n6. CONCEPTUALIZATION — Being able to think beyond immediate tasks and see the larger picture. The leader can connect day-to-day work to long-term purpose and organisational direction.\n\n7. FORESIGHT — Anticipating likely consequences and learning from past experience to make thoughtful decisions about what may happen next.\n\n8. STEWARDSHIP — Treating leadership as a responsibility to care for and manage resources, people and the organisation for the benefit of others and the wider community. The leader acts as a trustee rather than an owner who serves only personal interests.\n\n9. COMMITMENT TO THE GROWTH OF PEOPLE — Taking followers' personal and professional development seriously. This includes creating opportunities to learn, develop skills, gain responsibility and reach their potential.\n\n10. BUILDING COMMUNITY — Creating a sense of belonging and shared responsibility. The leader helps people work together and strengthens relationships within the organisation and the wider community.\n\nThese characteristics are a list of qualities associated with the approach. They are not the same as the seven behaviour dimensions in the formal model discussed next.",
+          "mediaIds": [
+            "servant-ten-characteristics"
+          ]
         },
         {
           "heading": "3. The Servant Leadership model: antecedent conditions",
@@ -1389,7 +1401,10 @@
         },
         {
           "heading": "6. The four-quadrant EI assessment used in the course",
-          "body": "The course also includes a 40-question Emotional Intelligence self-assessment based on the Global EI Capability Assessment. It uses a FOUR-QUADRANT model derived from Goleman's broader competency framework. This assessment structure is related to EI but is not the same list as Goleman's five components used in the lecture.\n\nSELF-AWARENESS — Recognising and understanding one's emotions and their impact, accurately assessing strengths and limitations, and having a realistic sense of self-worth.\n\nSELF-MANAGEMENT — Managing impulses and disruptive emotions, maintaining honesty and integrity, adapting to changing situations, pursuing achievement and taking initiative.\n\nSOCIAL AWARENESS — Understanding others through empathy, reading organisational dynamics and recognising the needs of customers or people being served.\n\nRELATIONSHIP MANAGEMENT — Developing others, providing inspirational leadership, influencing with integrity, supporting change, managing conflict, building relationships and promoting teamwork and collaboration.\n\nThe four quadrants organise a larger set of competencies. They should not be substituted for the five components when a question specifically asks for Goleman's five-component framework. A useful way to distinguish them is that the five-component model names broad capabilities, while the four-quadrant assessment groups a more detailed set of competencies into self-awareness, self-management, social awareness and relationship management."
+          "body": "The course also includes a 40-question Emotional Intelligence self-assessment based on the Global EI Capability Assessment. It uses a FOUR-QUADRANT model derived from Goleman's broader competency framework. This assessment structure is related to EI but is not the same list as Goleman's five components used in the lecture.\n\nSELF-AWARENESS — Recognising and understanding one's emotions and their impact, accurately assessing strengths and limitations, and having a realistic sense of self-worth.\n\nSELF-MANAGEMENT — Managing impulses and disruptive emotions, maintaining honesty and integrity, adapting to changing situations, pursuing achievement and taking initiative.\n\nSOCIAL AWARENESS — Understanding others through empathy, reading organisational dynamics and recognising the needs of customers or people being served.\n\nRELATIONSHIP MANAGEMENT — Developing others, providing inspirational leadership, influencing with integrity, supporting change, managing conflict, building relationships and promoting teamwork and collaboration.\n\nThe four quadrants organise a larger set of competencies. They should not be substituted for the five components when a question specifically asks for Goleman's five-component framework. A useful way to distinguish them is that the five-component model names broad capabilities, while the four-quadrant assessment groups a more detailed set of competencies into self-awareness, self-management, social awareness and relationship management.",
+          "mediaIds": [
+            "ei-four-quadrant-assessment"
+          ]
         },
         {
           "heading": "7. Applying EI to leadership situations",
@@ -1555,7 +1570,10 @@
         },
         {
           "heading": "4. Round 2: open communication",
-          "body": "For Round 2, the roles rotate: Observers become Leaders, Followers become Observers and Leaders become Followers. The obstacle-course exercise is repeated with a changed route and the same basic objective: guide the blindfolded follower through the course quickly but safely while maintaining the connection through the line.\n\nThe key difference is the communication rule. Leaders may now do what is necessary to support the follower: communicate freely, answer questions, explain where to go and what to do, and choose how best to guide the person. The leader can use spoken instructions and interaction rather than relying on a few restricted phrases.\n\nObservers follow the same procedure as in the first round: record performance time, watch what happens between leader and follower, and notice the emotions and behaviours of both. Followers should again communicate discomfort or unsafe conditions and stop immediately if needed.\n\nThe comparison is between two communication conditions: restricted communication in Round 1 and more open two-way communication in Round 2. The exercise encourages participants to consider whether clearer information, the opportunity to ask questions and feedback improve coordination, confidence and safety. The slides do not provide measured results from the rounds, so participants' own times and observations should be recorded rather than assumed."
+          "body": "For Round 2, the roles rotate: Observers become Leaders, Followers become Observers and Leaders become Followers. The obstacle-course exercise is repeated with a changed route and the same basic objective: guide the blindfolded follower through the course quickly but safely while maintaining the connection through the line.\n\nThe key difference is the communication rule. Leaders may now do what is necessary to support the follower: communicate freely, answer questions, explain where to go and what to do, and choose how best to guide the person. The leader can use spoken instructions and interaction rather than relying on a few restricted phrases.\n\nObservers follow the same procedure as in the first round: record performance time, watch what happens between leader and follower, and notice the emotions and behaviours of both. Followers should again communicate discomfort or unsafe conditions and stop immediately if needed.\n\nThe comparison is between two communication conditions: restricted communication in Round 1 and more open two-way communication in Round 2. The exercise encourages participants to consider whether clearer information, the opportunity to ask questions and feedback improve coordination, confidence and safety. The slides do not provide measured results from the rounds, so participants' own times and observations should be recorded rather than assumed.",
+          "mediaIds": [
+            "communication-workshop-rounds"
+          ]
         },
         {
           "heading": "5. Debrief: performance, emotions and leadership behaviour",
@@ -11445,6 +11463,54 @@
       "path": "./assets/leadership/adaptive-leadership-four-as.svg",
       "description": "Anticipation, Articulation, Adaptation and Accountability form a repeating cycle.",
       "source": "Adaptive Leadership lecture"
+    },
+    {
+      "id": "six-power-bases",
+      "title": "French and Raven's six bases of power",
+      "type": "diagram",
+      "path": "./assets/leadership/six-power-bases.svg",
+      "description": "Position Power: Legitimate, Reward, Coercive and Information. Personal Power: Referent and Expert.",
+      "source": "Leadership Explained lecture · French and Raven"
+    },
+    {
+      "id": "theory-x-y-and-styles",
+      "title": "Theory X and Theory Y with leadership styles",
+      "type": "diagram",
+      "path": "./assets/leadership/theory-x-y-and-styles.svg",
+      "description": "Contrasting assumptions about human motivation and responsibility, with the closest style associations from the lecture.",
+      "source": "Understanding Philosophies and Styles of Leadership lecture · McGregor (1960)"
+    },
+    {
+      "id": "trait-approach-and-big-five",
+      "title": "Five leadership traits and the Big Five",
+      "type": "diagram",
+      "path": "./assets/leadership/trait-approach-and-big-five.svg",
+      "description": "A side-by-side reminder that the course's five major leadership traits are not the same as the Big Five personality dimensions.",
+      "source": "Trait Approach lecture"
+    },
+    {
+      "id": "servant-ten-characteristics",
+      "title": "Ten characteristics of Servant Leadership",
+      "type": "diagram",
+      "path": "./assets/leadership/servant-ten-characteristics.svg",
+      "description": "The ten characteristics listed in the lecture, separate from the seven behaviours in the formal Servant Leadership model.",
+      "source": "Servant Leadership Revisited lecture"
+    },
+    {
+      "id": "ei-four-quadrant-assessment",
+      "title": "Four-quadrant EI assessment",
+      "type": "diagram",
+      "path": "./assets/leadership/ei-four-quadrant-assessment.svg",
+      "description": "The course questionnaire groups competencies into Self-Awareness, Self-Management, Social Awareness and Relationship Management.",
+      "source": "Emotional Intelligence Test Results · Global Leadership Foundation"
+    },
+    {
+      "id": "communication-workshop-rounds",
+      "title": "Two-way communication workshop: two rounds",
+      "type": "diagram",
+      "path": "./assets/leadership/communication-workshop-rounds.svg",
+      "description": "Round 1 restricts communication; Round 2 rotates roles and allows open two-way communication. No performance outcome is assumed.",
+      "source": "Effective 2 Way Communication in Leadership workshop slides"
     }
   ]
 }
