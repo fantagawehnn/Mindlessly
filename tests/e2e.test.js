@@ -93,6 +93,23 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#cz-practice").waitFor();
       await page.locator("#cz-practice > summary").click();
       assert.match(await page.locator("#cz-practice summary").textContent(),/\d+\s*\/\s*\d+/);
+      await page.locator('[data-cz2-tab="grammar"]').click();
+      await page.locator('[data-czexp-open="reading"]').click();
+      await page.locator(".czr-list").waitFor();
+      assert.equal(await page.locator(".czr-list > button").count(),12,"Reading practice should include seven texts and five graded dialogues");
+      await page.locator('[data-czr-open="a1-cafe-dialog"]').click();
+      await page.locator(".czr-text").waitFor();
+      assert.match(await page.locator(".czr-text").textContent(),/Číšník:/,"Dialogue speakers should be shown in context");
+      await page.locator("[data-czr-start]").click();
+      for (const answer of [1,1,0,2,0]) {
+        await page.locator('[data-czr-answer="'+answer+'"]').click();
+        await page.locator(".czr-feedback").waitFor();
+        await page.locator("[data-czr-next]").click();
+      }
+      await page.locator(".czr-result").waitFor();
+      assert.match(await page.locator(".czr-result").textContent(),/5\s*\/\s*5/,"A1 dialogue comprehension should record all five correct answers");
+      await page.locator("[data-czr-home]").click();
+      await page.locator("[data-czr-back-to-hub]").click();
       await page.locator('[data-cz2-tab="audio"]').click();
       await page.locator(".cza-panel").waitFor();
       const firstAudioUrl=await page.locator(".cza-audio").getAttribute("src");

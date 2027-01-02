@@ -14,6 +14,7 @@ const experienceV3 = readFileSync(join(root, "lib/experience-design-v3.js"), "ut
 const czechCourse = readFileSync(join(root, "lib/czech-course-mastery-v2.js"), "utf8");
 const czechDialog = readFileSync(join(root, "lib/czech-dialog-trainer-v1.js"), "utf8");
 const czechAdaptive = readFileSync(join(root, "lib/czech-adaptive-practice-v1.js"), "utf8");
+const czechReading = readFileSync(join(root, "lib/czech-reading-trainer-v1.js"), "utf8");
 const czechSubpages = readFileSync(join(root, "lib/czech-learning-subpages-v1.js"), "utf8");
 const mockExamRunner = readFileSync(join(root, "lib/mock-exam-runner-v1.js"), "utf8");
 const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
@@ -162,6 +163,16 @@ test("Czech course mastery engine parses and is available offline", () => {
   assert.match(czechCourse, /data-course-speak/);
   assert.match(czechCourse, /Abschlusstest/);
   assert.match(czechCourse, /finalPassed/);
+});
+
+test("Czech reading comprehension includes graded multi-turn dialogues and detail questions", () => {
+  assert.doesNotThrow(() => new vm.Script(czechReading, {filename:"lib/czech-reading-trainer-v1.js"}));
+  assert.ok(html.includes("lib/czech-reading-trainer-v1.js"));
+  assert.ok(sw.includes('"lib/czech-reading-trainer-v1.js"'));
+  for (const id of ["a1-cafe-dialog","a2-train-dialog","b1-flat-dialog","b2-project-dialog","c1-city-dialog"]) assert.ok(czechReading.includes(id));
+  assert.match(czechReading, /Math\.ceil\(p\.questions\.length\*\.8\)/);
+  assert.match(czechReading, /readingStats/);
+  assert.match(czechReading, /data-czr-answer/);
 });
 
 test("main application JavaScript parses", () => {
