@@ -69,6 +69,12 @@ test("all editorial knowledge cards and quiz questions work independently",()=>{
   vm.runInNewContext(source,sandbox);
   const kb=sandbox.window.MindlesslyKnowledgeBase;
   assert.equal(rows.length,137,"the full editorial dataset must be checked");
+  assert.match(rows[73].s,/Thomas, Erdman & Burke \(2016\)/,"card 74 citation must match its linked Nutrition and Athletic Performance record");
+  assert.doesNotMatch(rows[73].s,/IOC Consensus Statement/,"card 74 must not imply a second unlinked source");
+  assert.match(rows[80].s,/Fullagar et al\. \(2014\)/,"card 81 must use the indexed publication year");
+  assert.match(rows[116].s,/Kirschen, Jones & Hale \(2018\)/,"card 117 citation must match PMID 29944513");
+  assert.equal(rows[116].sourceUrl,"https://pubmed.ncbi.nlm.nih.gov/29944513/");
+
   for(const row of rows){
     assert.ok(row.h.trim().length>0,`card ${row.i} needs a standalone title`);
     assert.ok(row.x.trim().length>0,`card ${row.i} needs a complete explanation`);
