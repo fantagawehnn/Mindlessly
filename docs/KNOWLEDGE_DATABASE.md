@@ -12,7 +12,7 @@ Die Einordnung folgt dem Inhalt. Medien- und Feed-Familien sind keine primären 
 
 ## Datensatz
 
-Jeder vorhandene Feed-Datensatz behält seine bisherigen Felder und erhält zusätzlich. Ein optionales zwölftes, pipe-getrenntes Feld speichert die direkte Quellen-URL und wird als `sourceUrl` in den strukturierten Datensatz übernommen:
+Jeder vorhandene Feed-Datensatz behält seine bisherigen Felder und erhält zusätzlich. Ein optionales zwölftes, pipe-getrenntes Feld speichert die direkte Quellen-URL und wird als `sourceUrl` in den strukturierten Datensatz übernommen. Neue Einträge werden vor dem Hinzufügen auf fachliche Abdeckung geprüft; ihre Themenzuordnung wird durch Tests gegen die tatsächliche Taxonomie abgesichert:
 
 | Feld | Bedeutung |
 |---|---|
@@ -87,3 +87,8 @@ Jede Frage wird unabhängig von Feed-Reihenfolge und vorher gelesenen Karten bea
 - Bei Modellen oder Studien wird deren Name oder Untersuchungsgegenstand in der Frage genannt.
 
 Die automatisierte Prüfung kontrolliert Mindestlänge und Fragezeichen, bekannte kontextabhängige Frageanfänge, mindestens drei Antwortoptionen, doppelte Optionen, vorhandene Kontextnotizen und ausreichend eigenständige Praxisnotizen. Diese Prüfungen erkennen formale Mängel; die inhaltliche Eindeutigkeit, fachliche Richtigkeit und Qualität plausibler Distraktoren bleiben zusätzlich redaktionell zu prüfen.
+
+
+## Ergänzung: breitere Themenabdeckung
+
+Die vier ergänzten Karten behandeln Datenschutzrecht und Datenminimierung, geografische Kartenprojektionen, städtische Wärmeinseln sowie immaterielles Kulturerbe. Sie nutzen direkte Primärquellen von EUR-Lex, U.S. Geological Survey, U.S. Environmental Protection Agency und UNESCO. Die Links sind als `unverified-link` gekennzeichnet, bis die redaktionelle Einzelprüfung im Produkt abgeschlossen ist. Jede Karte enthält eine eigenständige Erklärung, einen Praxisbezug, eine Einschränkung und eine ohne andere Karten beantwortbare Verständnisfrage.
