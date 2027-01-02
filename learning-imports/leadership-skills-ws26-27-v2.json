@@ -5086,32 +5086,35 @@
       ],
       "type": "multi_select",
       "difficulty": "medium",
-      "prompt": "Was durften Leader in Runde 1 sagen?",
+      "prompt": "What were Leaders allowed to say in Round 1?",
       "options": [
         "Trust me",
         "Hurry up",
         "Just come with me",
         "How do you feel?",
-        "Duck now, the table is ahead"
+        "Duck now, the table is ahead",
+        "Please be quiet, I need to think"
       ],
       "correctIndices": [
         0,
         1,
-        2
+        2,
+        5
       ],
-      "modelAnswer": "Trust me; Hurry up; Just come with me",
-      "explanation": "The phrase “Please be quiet, I need to think” was also allowed. Explanatory guidance and questions were not allowed.",
+      "modelAnswer": "Trust me; Hurry up; Just come with me; Please be quiet, I need to think",
+      "explanation": "The allowed phrases were: “Trust me”, “Just come with me”, “Hurry up”, and “Please be quiet, I need to think”. Explanatory guidance and questions were not allowed.",
       "sourceRefs": [
         {
           "sourceId": "src-work",
           "location": "Folie(n) 21"
         }
       ],
-      "answer": "Trust me; Hurry up; Just come with me",
+      "answer": "Trust me; Hurry up; Just come with me; Please be quiet, I need to think",
       "correctOptions": [
         "Trust me",
         "Hurry up",
-        "Just come with me"
+        "Just come with me",
+        "Please be quiet, I need to think"
       ],
       "sourceId": "src-work",
       "sourceRef": "16 - Effective 2 Way communication in Leadership.pptx",
@@ -5207,7 +5210,13 @@
       "answer": "For example, leadership styles: Round 1 involved one-way communication (similar to Authoritarian); Round 2 involved two-way communication (similar to Democratic). SLII: blindfolded followers need clear Directive Behaviors and Support. Justify each connection.",
       "sourceId": "src-work",
       "sourceRef": "16 - Effective 2 Way communication in Leadership.pptx",
-      "sourceQuote": "Two-Way Communication Workshop · Slides 2–43"
+      "sourceQuote": "Two-Way Communication Workshop · Slides 2–43",
+      "criteria": [
+        "Explains the communication constraints and their effect in Round 1.",
+        "Explains how open, responsive communication changed the leader–follower interaction in Round 2.",
+        "Connects the observations to two relevant course concepts (for example, leadership styles or SLII).",
+        "Justifies each connection with specific evidence from the exercise."
+      ]
     },
     {
       "id": "q-t12-07",
@@ -5229,7 +5238,12 @@
       "answer": "Individual answer. Good answers identify specific behaviors (e.g. explaining steps, inviting questions and listening) and explain their expected impact.",
       "sourceId": "src-work",
       "sourceRef": "16 - Effective 2 Way communication in Leadership.pptx",
-      "sourceQuote": "Two-Way Communication Workshop · Slides 2–43"
+      "sourceQuote": "Two-Way Communication Workshop · Slides 2–43",
+      "criteria": [
+        "Identifies three specific behaviours the learner intends to use.",
+        "Explains how each behaviour could affect follower understanding, confidence, emotions or performance.",
+        "Shows reflection on what the learner would adapt to different followers or situations."
+      ]
     },
     {
       "id": "q-t12-08",
