@@ -127,7 +127,7 @@ test("Czech listening uses verified Tatoeba audio with visible non-commercial at
   assert.ok(worker.includes("lib/czech-reading-trainer-v1.js"));
   assert.ok(worker.includes('mindlessly-v68-tatoeba-native-audio'));
   assert.ok(moduleSource.includes("CC BY-NC 4.0"));
-  assert.ok(moduleSource.includes("api.tatoeba.org/v1/audio/"));
+  assert.ok(moduleSource.includes("api.tatoeba.org/v1/audios/"));
   assert.ok(moduleSource.includes('<audio class="cza-audio" controls'));
   assert.ok(moduleSource.includes("tatoeba.org/user/profile/slampisko"));
   const attribution = readFileSync(join(root,"docs/CZECH_AUDIO_ATTRIBUTIONS.md"),"utf8");
