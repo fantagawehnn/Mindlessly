@@ -8,7 +8,7 @@
     "level": "Master",
     "examDate": "2027-01-20",
     "examType": "Written exam (90 minutes; long-answer, short-answer and listing questions)",
-    "estimatedStudyMinutes": 900,
+    "estimatedStudyMinutes": 915,
     "learningObjectives": [
       "Explain and discuss leadership in general, including classical and contemporary leadership approaches.",
       "Reflect on one's own leadership approach.",
@@ -29,10 +29,11 @@
       "Additional uploads were checked: the extra Trait-Skills quiz is identical to original quiz 2, and the extra EQ-Adaptive quiz is identical to original quiz 3. Neither was counted twice.",
       "Two additional original quiz blocks were added: Behavioral & Situational Leadership (20 questions) and Authentic, Servant Leadership & Emotional Intelligence (23 questions). Original wording was edited only where OCR errors affected readability.",
       "The Adaptive Leadership materials also include five implementation principles from the HBR article. The Study Guide explicitly lists the concept and the 4 A's as exam scope; the five principles are therefore marked as supplementary material.",
-      "Revision 25 maps every original quiz question to a specific topic learning objective, corrects the topic placement of original questions on traits, behavior and management, and removes repeated factual prompts from Mock Exam 3."
+      "Revision 25 maps every original quiz question to a specific topic learning objective, corrects the topic placement of original questions on traits, behavior and management, and removes repeated factual prompts from Mock Exam 3.",
+      "Revision 26 explicitly operationalises the module learning objective 'Reflect on one's own leadership approach' through a structured Authentic Leadership reflection task with a model response, criteria and objective-level coverage mapping."
     ],
     "courseKey": "leadership-skills-ws26-27",
-    "courseRevision": 25
+    "courseRevision": 26
   },
   "sources": [
     {
@@ -378,12 +379,16 @@
         {
           "id": "lo-t08-3",
           "text": "Distinguish the practical and theoretical approaches and evaluate criticism"
+        },
+        {
+          "id": "lo-t08-4",
+          "text": "Reflect on one's own leadership approach using self-awareness, values and feedback"
         }
       ],
       "prerequisites": [
         "t01"
       ],
-      "estimatedMinutes": 90
+      "estimatedMinutes": 105
     },
     {
       "id": "t09",
@@ -1288,10 +1293,12 @@
       "objectiveIds": [
         "lo-t08-1",
         "lo-t08-2",
-        "lo-t08-3"
+        "lo-t08-3",
+        "lo-t08-4"
       ],
       "sourceRefs": [
-        "src-george"
+        "src-george",
+        "src-assign"
       ],
       "summary": "Authentic Leadership is genuine, values-based leadership that builds trust through ethical foundations and honest relationships. Its four components are Self-Awareness, Internalized Moral Perspective, Balanced Processing and Relational Transparency. George describes five related dimensions—Purpose, Values, Relationships, Self-Discipline and Heart—linked to Passion, Behavior, Connectedness, Consistency and Compassion. The HBR article “Discovering Your Authentic Leadership” explains how authenticity develops from one's life story through seven practices. The approach supports trust and ethical reflection, but definitions and empirical evidence remain contested.",
       "takeaways": [
@@ -1314,6 +1321,10 @@
         {
           "id": "lo-t08-3",
           "text": "Distinguish the practical and theoretical approaches and evaluate criticism"
+        },
+        {
+          "id": "lo-t08-4",
+          "text": "Reflect on one's own leadership approach using self-awareness, values and feedback"
         }
       ],
       "memoryAid": {
@@ -4781,6 +4792,38 @@
       "sourceId": "src-george",
       "sourceRef": "Discovering Your Authentic Leadership.pdf",
       "sourceQuote": "B. George, P. Sims, A. N. McLean, D. Mayer, HBR, Februar 2007 · S. 1–8"
+    },
+    {
+      "id": "q-t08-12",
+      "topicId": "t08",
+      "objectiveIds": [
+        "lo-t08-4"
+      ],
+      "type": "open",
+      "difficulty": "medium",
+      "prompt": "Reflect on your own leadership approach. Which of the four components of Authentic Leadership is currently a strength for you, which requires development, and what concrete action could help you improve?",
+      "modelAnswer": "There is no single correct personal answer. A strong reflection identifies one specific strength and one development area using Self-Awareness, Internalized Moral Perspective, Balanced Processing or Relational Transparency; supports both with a concrete example or feedback; and names a realistic action that could improve the weaker area.",
+      "explanation": "The module explicitly expects reflection on one's own leadership approach. Use the four components as a structured framework, but base the reflection on your own evidence rather than choosing an answer that sounds ideal.",
+      "sourceRefs": [
+        {
+          "sourceId": "src-assign",
+          "location": "Authentic Leadership Self-Assessment Questionnaire"
+        },
+        {
+          "sourceId": "src-george",
+          "location": "pp. 1–8"
+        }
+      ],
+      "answer": "There is no single correct personal answer. A strong reflection identifies one specific strength and one development area using Self-Awareness, Internalized Moral Perspective, Balanced Processing or Relational Transparency; supports both with a concrete example or feedback; and names a realistic action that could improve the weaker area.",
+      "sourceId": "src-assign",
+      "sourceRef": "Self-Assessment-Fragebögen und Assignments",
+      "sourceQuote": "Authentic Leadership Self-Assessment Questionnaire",
+      "criteria": [
+        "Identifies a specific strength and links it accurately to one of the four components.",
+        "Identifies a genuine development area and explains its relevance to one's leadership behaviour.",
+        "Uses a concrete example, experience or feedback as evidence.",
+        "Proposes a realistic action and explains how it could support development."
+      ]
     },
     {
       "id": "q-t09-01",
@@ -9816,6 +9859,17 @@
       ]
     },
     {
+      "objectiveId": "lo-t08-4",
+      "objective": "Reflect on one's own leadership approach using self-awareness, values and feedback",
+      "contentIds": [
+        "c-t08"
+      ],
+      "questionIds": [
+        "q-t08-12"
+      ],
+      "examIds": []
+    },
+    {
       "objectiveId": "lo-t09-1",
       "objective": "Explain the core concept and ten characteristics",
       "contentIds": [
@@ -11364,6 +11418,18 @@
           "Evaluates tensions, limitations or the importance of context rather than only describing the theories."
         ],
         "dimension": "analysis_transfer"
+      },
+      {
+        "id": "leadership-open-16",
+        "dimension": "analysis_transfer",
+        "prompt": "Reflect on your own leadership approach using the four components of Authentic Leadership. Identify one strength, one development area and one concrete action.",
+        "answer": "There is no single correct personal answer. A complete reflection links a specific strength and development area to one or more of the four components, supports the reflection with an example or feedback, and proposes a realistic action.",
+        "criteria": [
+          "Identifies a specific strength and links it accurately to one of the four components.",
+          "Identifies a genuine development area and explains its relevance to one's leadership behaviour.",
+          "Uses a concrete example, experience or feedback as evidence.",
+          "Proposes a realistic action and explains how it could support development."
+        ]
       }
     ],
     "exams": [
