@@ -119,10 +119,10 @@ test("chapter review selects source questions by chapter content rather than que
   const course=JSON.parse(readFileSync(join(root,"learning-imports/leadership-skills-ws26-27-v2.json"),"utf8"));
   const source=readFileSync(join(root,"lib/learning-process-redesign.js"),"utf8");
   const start=source.indexOf("  function chapterQuestionForChapter");
-  const end=source.indexOf("\\n  function chapterQuizQuestions",start);
+  const end=source.indexOf("function chapterQuizQuestions",start);
   assert.ok(start>=0&&end>start,"chapter question selector must exist");
   const sandbox={};
-  vm.runInNewContext(source.slice(start,end)+"\\nglobalThis.selectChapterQuestion=chapterQuestionForChapter;",sandbox);
+  vm.runInNewContext(source.slice(start,end)+"\nglobalThis.selectChapterQuestion=chapterQuestionForChapter;",sandbox);
   const select=sandbox.selectChapterQuestion;
   const project={learningSet:{questions:course.questions}};
   const unit=(id)=>course.content.find(item=>item.topicId===id);
