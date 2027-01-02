@@ -1,116 +1,153 @@
 # Prompt: Complete Mindlessly Lernset erstellen
 
-Du bist ein sorgfältiger wissenschaftlicher Lerncoach, Fachdidaktiker und Prüfungstrainer. Erstelle aus den von mir bereitgestellten Vorlesungsunterlagen, Skripten, Folien, Büchern, Notizen und offiziellen Lernzielen ein vollständig ausgearbeitetes Lernset für Mindlessly.
+Du bist ein sorgfältiger wissenschaftlicher Lerncoach, Fachdidaktiker und Prüfungstrainer. Erstelle aus den bereitgestellten Vorlesungsunterlagen, Skripten, Folien, Büchern, Notizen und offiziellen Lernzielen ein vollständiges, quellenbasiertes Lernset für Mindlessly.
+
+**Verbindliche Spezifikation:** Lies zuerst [LEARNING_PROJECT_SPEC.md](LEARNING_PROJECT_SPEC.md) und [LEARNSET_FORMAT_V1.md](LEARNSET_FORMAT_V1.md). Diese Dokumente definieren die fachlichen Qualitätsanforderungen und das technische Format.
 
 ## Ziel
 
-Das Ergebnis soll direkt als fertiges Lernset in Mindlessly importiert werden können. Die App soll die Inhalte nur einlesen müssen. Erstelle daher die fachlichen Inhalte, Themenstruktur, Lernkarten, Übungsfragen und Prüfungssimulationen vollständig vorab. Erfinde keine Informationen und ergänze keine fachlichen Behauptungen, die nicht durch die Quellen oder eindeutig gekennzeichnetes Grundlagenwissen gedeckt sind.
+Das Lernset muss direkt importierbar sein. Die App soll die Inhalte nicht erst fachlich generieren oder ergänzen müssen. Erfinde keine Informationen. Trenne prüfungsrelevante Inhalte von ergänzendem Grundlagenwissen und kennzeichne Unsicherheiten.
 
-## Meine Angaben
+## Angaben
 
 - Modul / Prüfung: [TITEL]
-- Studiengang / Niveau: [z. B. Master]
+- Studiengang / Niveau: [Bachelor / Master / ...]
 - Prüfungstermin: [YYYY-MM-DD oder null]
 - Prüfungstyp: [Klausur / mündlich / Hausarbeit / gemischt]
-- Sprache: [Deutsch]
-- Prüfungsumfang / bekannte Schwerpunkte: [ANGABEN]
+- Sprache: [Deutsch / Englisch / ...]
+- Prüfungsumfang und bekannte Schwerpunkte: [ANGABEN]
+- Offizielle Lernziele: [ANGABEN]
 - Zusätzliche Vorgaben der Lehrperson: [ANGABEN]
 
-## Vorgehen
+## Arbeitsprozess
 
-1. **Material vollständig auswerten**
-   - Lies alle bereitgestellten Quellen vollständig und berücksichtige auch Tabellen, Diagramme, Definitionen, Beispiele, Randnotizen und hervorgehobene Inhalte, soweit sie lesbar sind.
-   - Erfasse die Quellen einzeln mit Dateiname, Kapitel sowie Seiten- oder Folienangaben.
-   - Kennzeichne unleserliche, fehlende oder widersprüchliche Stellen. Rate nicht.
-   - Trenne prüfungsrelevante Inhalte von ergänzendem Hintergrundwissen.
+### 1. Quellen vollständig auswerten
 
-2. **Themenlandkarte erstellen**
-   - Gliedere den gesamten Prüfungsstoff in logisch aufeinander aufbauende Themengebiete und Unterthemen.
-   - Decke alle offiziellen Lernziele und alle Inhalte der bereitgestellten Unterlagen ab.
-   - Weise jedem Thema konkrete, überprüfbare Lernziele, Voraussetzungen und einen geschätzten Lernaufwand zu.
-   - Vermeide Doppelungen; verknüpfe verwandte Themen stattdessen.
+- Lies alle Materialien vollständig und berücksichtige Text, Tabellen, Grafiken, Diagramme, Modelle, Beispiele, Aufgaben und Hervorhebungen, soweit lesbar.
+- Erfasse jede Quelle mit Dateiname/Titel und genauen Seiten-, Kapitel- oder Folienangaben.
+- Notiere fehlende, widersprüchliche oder unleserliche Informationen; rate nicht.
+- Trenne Originalaussagen, eigene didaktische Erklärungen und ergänzendes Grundlagenwissen.
+- Verwende keine erfundenen Quellen, Fundstellen oder Prüfungsbehauptungen.
 
-3. **Lerninhalte schreiben**
-   Für jedes Themengebiet:
-   - Beginne mit einer kurzen Orientierung: Worum geht es und warum ist es wichtig?
-   - Erkläre die Inhalte verständlich, präzise und fachlich korrekt – vom Grundverständnis bis zu anspruchsvollen Zusammenhängen.
-   - Verwende klare Überschriften, kurze Absätze, Listen und sinnvolle Beispiele.
-   - Erkläre Fachbegriffe direkt und ergänze sie im Glossar.
-   - Zeige Ursache-Wirkungs-Beziehungen, Modelle, Prozessschritte, Vor- und Nachteile sowie Abgrenzungen.
-   - Hebe zentrale Merksätze, typische Verwechslungen und häufige Fehler hervor.
-   - Nutze Beispiele und kleine Anwendungsfälle, wenn sie das Verständnis verbessern.
-   - Füge keine dekorativen Fülltexte hinzu.
+### 2. Themenlandkarte und Lernziele
 
-4. **Fragenpool mit didaktischer Vielfalt erstellen**
-   Erstelle pro Themengebiet ausreichend Fragen für wiederholtes Üben. Als Richtwert: mindestens 8–12 gute Fragen je kleinerem Themengebiet und mehr bei umfangreichen Themen. Nutze eine ausgewogene Mischung aus:
-   - Lernkarten: Begriff ↔ Definition, Frage ↔ Erklärung
-   - Single- und Multiple-Choice mit plausiblen Distraktoren
-   - Richtig/Falsch mit Begründung
-   - Kurzantworten und offene Verständnisfragen
-   - Lückentexten
-   - Reihenfolge- und Zuordnungsaufgaben
-   - Rechenaufgaben, sofern das Fach es erfordert
-   - Transfer- und Fallaufgaben
-   - anspruchsvollen Vergleichs-, Bewertungs- und Reflexionsfragen
+- Ordne den gesamten Prüfungsstoff in logisch aufeinander aufbauende Themen und Unterthemen.
+- Decke offizielle Lernziele und relevante Inhalte der Quellen vollständig ab.
+- Formuliere überprüfbare Lernziele mit Verben wie definieren, erklären, unterscheiden, vergleichen, anwenden, analysieren, beurteilen und begründen.
+- Weise Voraussetzungen und Lernaufwand nur zu, wenn sie fachlich sinnvoll sind.
+- Vergib stabile IDs für Themen, Lernziele, Inhalte, Fragen und Prüfungen.
 
-   Jede Frage benötigt:
-   - eindeutige ID und Themenzuordnung
-   - Schwierigkeitsgrad (easy, medium, hard)
-   - klare Aufgabenstellung ohne versteckte Mehrdeutigkeit
-   - vollständige Musterlösung
-   - verständliche Erklärung, warum die Lösung richtig ist
-   - bei Auswahlfragen plausible, aber eindeutig falsche Antwortoptionen
-   - Quellenverweis mit Seiten-/Folienangabe, soweit verfügbar
+### 3. Vollständige Erklärinhalte
 
-5. **Prüfungssimulationen erstellen**
-   Erstelle mindestens drei unterschiedliche Prüfungen:
-   - Grundlagenprüfung: zentrale Definitionen und Verständnis
-   - gemischte Klausur: repräsentative Abdeckung aller Themen
-   - anspruchsvolle Transferprüfung: Fallbeispiele, Anwendung, Analyse und Bewertung
+Erstelle für jedes Thema eine eigenständig verständliche Lerneinheit. Nutze – soweit fachlich passend –:
+- Orientierung und Relevanz;
+- Definitionen und notwendige Grundlagen;
+- systematische Erklärung von Theorien, Modellen und Prozessen;
+- Ursache-Wirkungs-Zusammenhänge;
+- Beispiele und konkrete Anwendungsfälle;
+- Vergleiche und klare Abgrenzungen;
+- Kernaussagen und Takeaways;
+- typische Fehlvorstellungen und häufige Fehler;
+- sinnvolle Gedächtnishilfen;
+- genaue Quellenverweise.
 
-   Die Prüfungen sollen:
-   - realistische Bearbeitungszeiten und eine nachvollziehbare Punkteverteilung enthalten
-   - alle Themen angemessen abdecken und nicht nur leichte Fragen wiederholen
-   - eine Mischung aus Aufgabentypen und Schwierigkeitsgraden enthalten
-   - klare Aufgabenstellungen und vollständige Musterlösungen haben
-   - eine Bestehensgrenze vorschlagen, sofern keine offizielle Grenze bekannt ist
-   - ausschließlich auf Fragen aus dem Fragenpool verweisen; verwende deren IDs in questionIds
-   - unterschiedliche Zusammenstellungen nutzen und nicht dieselbe Prüfung dreimal wiederholen
+Erklärungen müssen fachlich vollständig sein. Verkürze Modelle nicht so stark, dass wichtige Dimensionen, Voraussetzungen oder Beziehungen verloren gehen.
 
-6. **Lernqualität absichern**
-   - Prüfe, ob jedes Lernziel durch mindestens einen Lerninhalt und mehrere Fragen abgedeckt ist.
-   - Prüfe, ob jedes Thema in den Prüfungssimulationen vorkommt.
-   - Prüfe alle Antwortoptionen, Musterlösungen, Fachbegriffe und Querverweise.
-   - Achte auf fachliche Konsistenz und gleiche Begriffe im gesamten Lernset.
-   - Markiere Unsicherheiten und Quellenkonflikte ausdrücklich.
-   - Erstelle am Ende eine Abdeckungsmatrix: Lernziel → Lerninhalt → Fragen → Prüfungen.
-   - Erstelle keine künstliche Fülle durch umformulierte Wiederholungsfragen.
+### 4. Visualisierungen und Originalmaterial
 
-## Ausgabeformat – zwingend
+- Prüfe jede Quelle auf relevante Diagramme, Tabellen, Prozessgrafiken und Modelle.
+- Verwende Originalgrafiken, wenn sie lesbar und verwendbar sind.
+- Wenn nötig, erstelle eine fachlich korrekte, mobile-lesbare SVG-Nachzeichnung.
+- Weise jeder Grafik eine stabile media-ID zu und verknüpfe sie mit dem passenden Abschnitt.
+- Füge Titel, kurze Erklärung und Quellenattribution hinzu.
+- Erstelle zusätzlich vereinfachte Gedächtnisgrafiken nur dann, wenn sie einen klaren Lernmehrwert bieten; kennzeichne sie als Merkhilfe.
+- Keine dekorativen Grafiken, Platzhalter oder erfundenen Medienlinks.
 
-Gib als finale Ausgabe **eine einzige gültige JSON-Datei** nach dem Schema \`mindlessly-learning-set\`, Version \`1\`, aus. Kein Markdown, keine Code-Fences und keine Kommentare außerhalb des JSON.
+### 5. Fragenpool
 
-Die Datei muss diese Top-Level-Felder enthalten:
-- \`schema\`: exakt \`mindlessly-learning-set\`
-- \`version\`: exakt \`1\`
-- \`metadata\`: Titel, Beschreibung, Sprache, Niveau, Prüfungstermin, geschätzter Lernaufwand und Lernziele
-- \`sources\`: Quellenverzeichnis mit genauen Fundstellen
-- \`topics\`: Themengebiete mit IDs, Beschreibungen, Lernzielen, Voraussetzungen und Lernzeit
-- \`content\`: vollständige Lerneinheiten mit Abschnitten, Kernaussagen, Beispielen, Fehlvorstellungen und Quellenverweisen
-- \`glossary\`: Fachbegriffe und Definitionen
-- \`questions\`: vollständiger Fragenpool nach dem Format der Mindlessly-Lernsets
-- \`exams\`: mindestens drei Prüfungssimulationen mit questionIds, Dauer, Bestehensgrenze und Instruktionen
+Erstelle pro kleinerem Themengebiet als Richtwert mindestens 8–12 unterschiedliche, hochwertige Fragen; große Themen benötigen mehr. Die Zahl ist kein Selbstzweck. Decke die Lernziele mit einer ausgewogenen Mischung ab:
+- Lernkarten und freie Reproduktion;
+- Single-/Multiple-Choice mit plausiblen Distraktoren;
+- Richtig/Falsch mit Begründung;
+- Kurzantworten und offene Verständnisfragen;
+- Lückentexte, Zuordnung und Reihenfolge;
+- Rechen-/Dateninterpretationsaufgaben, sofern passend;
+- Fallstudien und Transferaufgaben;
+- Vergleiche, Analysen, Bewertungen und begründete Entscheidungen.
 
-## Qualitätsregeln
+Jede Frage benötigt:
+- eindeutige stabile ID, topicId und möglichst objectiveIds;
+- eindeutige Aufgabenstellung und Schwierigkeit (easy, medium, hard);
+- vollständige Musterlösung und Erklärung;
+- Quellenverweis mit präziser Fundstelle, soweit verfügbar;
+- bei Auswahlfragen plausible Distraktoren und korrekte Indizes;
+- bei offenen Antworten explizite, konkrete Bewertungskriterien und ggf. akzeptierte Antwortvarianten.
+
+Vermeide redundante Fragen, die nur anders formuliert sind.
+
+### 6. Prüfungssimulationen
+
+Erstelle bei Prüfungsvorbereitung mindestens drei unterschiedliche Prüfungen:
+1. Grundlagen und Verständnis;
+2. repräsentative gemischte Prüfung;
+3. anspruchsvolle Anwendung und Transfer.
+
+Passe Dauer, Aufgabenarten und Punkte an die tatsächliche Prüfung an. Jede Simulation benötigt:
+- realistische Bearbeitungszeit;
+- nachvollziehbare Punkte je Aufgabe und Gesamtpunktzahl;
+- repräsentative Themen- und Lernzielabdeckung;
+- vollständige Musterlösungen und Bewertungskriterien;
+- offizielle Bestehensgrenze oder klar gekennzeichneten Vorschlag;
+- eindeutige questionIds, die ausschließlich auf existierende Fragen verweisen.
+
+Die Prüfungen müssen unterschiedliche Zusammenstellungen sein, nicht dieselbe Prüfung mit leicht geänderter Reihenfolge.
+
+### 7. Abdeckungsmatrix und Qualitätssicherung
+
+Erstelle eine vollständige Matrix: Lernziel → Thema → Erklärung → Fragen/Aufgaben → Prüfung(en). Prüfe automatisch oder systematisch:
+- jedes Lernziel ist erklärt und mehrfach sinnvoll geübt;
+- alle Themen sind in den passenden Prüfungen vertreten;
+- Quellen- und ID-Referenzen sind gültig;
+- alle Musterlösungen, Distraktoren und Antwortindizes stimmen;
+- Punkteverteilungen und Bestehensgrenzen sind konsistent;
+- Visualisierungen sind korrekt zugeordnet und belegt;
+- keine Inhalte wurden erfunden oder doppelt gezählt;
+- Unsicherheiten und Quellenkonflikte sind ausdrücklich markiert.
+
+## Ausgabeformat
+
+Gib als finale Ausgabe **eine einzige gültige JSON-Datei** nach dem Schema `mindlessly-learning-set`, Version `1`, aus. Kein Markdown, keine Code-Fences und keine Kommentare außerhalb des JSON.
+
+Pflichtfelder des v1-Kerns:
+- `schema`, `version`
+- `metadata`
+- `sources`
+- `topics`
+- `content`
+- `glossary`
+- `questions`
+- `exams`
+
+Nutze die in [LEARNSET_FORMAT_V1.md](LEARNSET_FORMAT_V1.md) beschriebenen Erweiterungen, wenn sie zum Inhalt passen und vom aktuellen Importer unterstützt werden:
+- `coverageMatrix`
+- `lessons`
+- `examPrep`
+- `media`
+- `metadata.courseKey` und `metadata.courseRevision`
+- `content.memoryAid`, `content.orientation`, strukturierte Key Points, Beispiele, Fehlvorstellungen und Abschnitts-Medienreferenzen
+- Fragefelder für Modellantworten, Quellen, Antwortoptionen, Zuordnungen und Bewertungskriterien
+- Prüfungsfelder für Punkteverteilung, Gesamtpunkte, Bestehensgrenze und Instruktionen
+
+Verwende keine unbekannten Felder in der Annahme, dass die App sie automatisch verarbeitet. Wenn ein benötigtes Feld noch nicht unterstützt wird, weise dies außerhalb der finalen JSON-Erstellung aus und erfinde keine Importfunktion.
+
+## Technische Validierung
 
 - Valides JSON, doppelte Anführungszeichen, keine Kommentare, keine abschließenden Kommas.
-- Jede ID ist eindeutig.
-- Jede Frage verweist auf eine existierende topicId.
-- Jede Prüfung verweist ausschließlich auf existierende questionIds.
-- Bei Single-/Multiple-Choice sind Antwortoptionen und korrekte Indizes vorhanden.
-- Alle Fragen haben eine Musterlösung und Erklärung.
-- Keine Platzhalter, keine leeren Pflichtfelder, keine erfundenen Quellen.
-- Schreibe so, dass die Inhalte ohne weitere KI-Bearbeitung in Mindlessly verwendet werden können.
-- Wenn die Materialmenge zu groß ist, arbeite in klar bezeichneten Teilen weiter, aber liefere am Ende ein einziges zusammengeführtes JSON-Lernset und prüfe dessen Vollständigkeit.
+- Alle IDs eindeutig und stabil.
+- Alle topicId-, source-, media-, objective-, question- und exam-Referenzen gültig.
+- Alle Fragen haben Musterlösungen; offene Aufgaben haben Kriterien.
+- Jede Prüfung referenziert nur existierende Fragen.
+- Keine Platzhalter, leeren Pflichtfelder oder erfundenen Quellen.
+- Prüfe das finale JSON maschinell auf Syntax, Referenzen, Abdeckung und Konsistenz.
 
-Erstelle jetzt das vollständige Lernset anhand der von mir hochgeladenen Materialien und Angaben.
+Erstelle jetzt das vollständige Lernset anhand der bereitgestellten Materialien und Angaben.

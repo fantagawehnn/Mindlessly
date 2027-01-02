@@ -252,6 +252,8 @@ Fällige Wiederholungen erhalten hohe Priorität, werden aber — außer der ers
 
 ## 14. Einzelne Lernprojektansicht — kompakt und lernorientiert
 
+Die fachlichen und didaktischen Anforderungen an Lernprojekte sind verbindlich in [docs/LEARNING_PROJECT_SPEC.md](docs/LEARNING_PROJECT_SPEC.md) festgelegt. Dieser Abschnitt regelt ausschließlich die visuelle und strukturelle Darstellung.
+
 - Die Projektseite zeigt zuerst nur Orientierung und den nächsten sinnvollen Lernschritt: Projekttitel, optionalen Klausurtermin, einen fachlich ableitbaren Lernfortschritt und die Zahl fälliger Wiederholungen.
 - Direkt darunter steht eine einzelne primäre Aktion zum Weiterlernen. Die drei zentralen Lernwege Quiz, Schwächen und Prüfungssimulation erscheinen als kompakte Aktionsleiste.
 - Weitere Lernmethoden bleiben verfügbar, werden aber eingeklappt dargestellt.

@@ -66,6 +66,12 @@ Automated tests cover JavaScript syntax, key app flows, navigation, responsive o
 - A strict Content Security Policy is not yet configured. The app currently relies on inline scripts and styles, so CSP adoption requires a planned refactor.
 - See [SECURITY.md](SECURITY.md) for the current review, risk priorities and responsible disclosure guidance.
 
+## Learning project standards
+
+- [Learning Project Specification](docs/LEARNING_PROJECT_SPEC.md): binding requirements for project structure, learning content, methodology, assessment and quality assurance.
+- [Learnset Format](docs/LEARNSET_FORMAT_V1.md): import format and documented extensions.
+- [Learnset Creation Prompt](docs/LEARNSET_CREATION_PROMPT.md): current prompt for creating complete learning projects.
+
 ## Documentation
 
 - [German user guide](ANLEITUNG.md)
