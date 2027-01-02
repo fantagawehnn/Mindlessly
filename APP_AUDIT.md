@@ -2,7 +2,7 @@
 
 **Stand:** 02.01.2027  
 **Geprüfter Branch:** `main`  
-**Geprüfter Commit:** `96d20c33d7543e8e3c9d3713d44e9aa174cd9bb7` (Merge von PR #186)
+**Geprüfter Commit:** `ea5879ba3a7f74e51817f674b8b8f5fbcde50b7c` (Merge von PR #189)
 
 ## 1. Umfang der Prüfung
 
@@ -23,39 +23,39 @@ Die Prüfung ist ein statischer Code- und Architekturreview. Es wurde kein exter
 ## 3. Positiv aufgefallene Schutzmaßnahmen
 
 - Der Python-Entwicklungsserver bindet an `127.0.0.1`, nicht an alle Netzwerkschnittstellen.
-- Der OCR-POST-Endpunkt prüft einen erwarteten Origin und ruft Tesseract über eine Argumentliste statt über eine Shell auf.
+- Der OCR-POST-Endpunkt prüft Host, Origin, Content-Type und Request-Größe (max. 20 MiB) und ruft Tesseract über eine Argumentliste statt über eine Shell auf.
+- OCR ist auf zwei gleichzeitige Tesseract-Prozesse begrenzt; die Prozesslaufzeit ist auf 90 Sekunden begrenzt.
 - Die OCR-Parameter für den Page-Segmentation-Modus sind auf ausgewählte Werte begrenzt.
 - In mehreren dynamischen HTML-Renderern werden nutzerdefinierte Texte mit Escape-Funktionen maskiert.
 - Quellen- und Medien-URLs werden an zentralen Stellen auf HTTP/HTTPS beschränkt; Video-Iframes werden auf YouTube/Vimeo begrenzt.
 - Externe Links in der Bibliothek verwenden `rel="noopener noreferrer"`.
-- Der Backup-Import validiert Grundstruktur, Dateiliste, Dateinamenlänge, doppelte Dateinamen und Base64-Daten-URL-Format. Bei Fehlern ist ein Rollback-Pfad vorgesehen.
+- Der Backup-Import validiert Grundstruktur, Dateiliste, Dateinamenlänge, doppelte Dateinamen und Base64-Daten-URL-Format. Harte Grenzen: 140 MiB Backup-JSON, 1.000 Originaldateien, 40 MiB je Original und 100 MiB dekodierte Gesamtgröße. Eingebettete Dateien werden sequenziell vorbereitet. Bei Fehlern ist ein Rollback-Pfad vorgesehen.
+- Der Studienimport behält die Mehrfachauswahl vieler Dokumente; die vorhandene Upload-Warteschlange verarbeitet die Dateien nacheinander.
 - Die E2E-Tests enthalten Szenarien für fehlerhafte Backup-Dateien und Offline-Laden.
 
 Diese Maßnahmen reduzieren Risiken, ersetzen aber keine vollständige Sicherheitsprüfung sämtlicher HTML-Sinks, Browserkontexte und Importvarianten.
 
 ## 4. Festgestellte Risiken und Schwachstellen
 
-### S1 – OCR-Endpunkt akzeptiert unbegrenzt große Request-Bodies
+### S1 – OCR-Endpunkt: Request-Body- und Prozessschutz
 
 **Schweregrad: Mittel (lokale Verfügbarkeit)**  
-**Status: Offen**
+**Status: Teilweise mitigiert – Schutzgrenzen umgesetzt, Slow-Client-Restpunkt offen**
 
-In `start.py` wird der Request-Body anhand des übermittelten `Content-Length` vollständig eingelesen und an Tesseract übergeben. Eine maximale Größe, ein Limit für gleichzeitige OCR-Prozesse und eine explizite Behandlung fehlender/ungültiger Längen sind nicht implementiert. Tesseract darf bis zu 90 Sekunden laufen; der Server nutzt `ThreadingHTTPServer`.
+`start.py` begrenzt den OCR-Request-Body auf 20 MiB, verlangt eine positive `Content-Length`, prüft den exakten `/ocr`-Pfad, Loopback-Host, erlaubten Origin und unterstützte Bildformate. Höchstens zwei Tesseract-Prozesse laufen gleichzeitig; die Prozesslaufzeit ist auf 90 Sekunden begrenzt. Überlast wird mit 503 und `Retry-After` beantwortet, ein OCR-Timeout mit 504. Tesseract wird ohne Shell über eine Argumentliste gestartet.
 
-**Auswirkung:** Ein lokaler Prozess kann über sehr große oder viele OCR-Anfragen Speicher, CPU und Threads binden. Der Server lauscht nur auf Loopback. Die Origin-Prüfung blockiert normale Cross-Origin-Browseranfragen, ist aber keine Authentifizierung gegen lokale HTTP-Clients, die Header selbst setzen können.
+**Verbleibendes Risiko:** Das Einlesen des Request-Bodys hat noch keinen separaten Socket-Timeout. Ein lokaler Client, der den Body sehr langsam sendet, könnte einen Server-Thread länger als vorgesehen belegen. Der Server bindet weiterhin ausschließlich an Loopback; die Origin-Prüfung ist keine Authentifizierung gegen lokale HTTP-Clients.
 
-**Empfohlene Abhilfe:** Request-Body auf eine begründete Maximalgröße begrenzen (z. B. 15–20 MiB), fehlende/ungültige `Content-Length` ablehnen, Content-Type prüfen, Timeout gezielt beantworten und gleichzeitige OCR-Prozesse begrenzen. Zusätzlich Host-Header strikt auf die beiden erlaubten Loopback-Hosts prüfen.
+**Nächster Schritt:** Einen begrenzten Socket-Timeout für das Lesen des Request-Bodys ergänzen und mit einem gezielten Regressionstest absichern.
 
-### S2 – Backup-Import hat keine strikten Größen- und Mengenlimits
+### S2 – Backup-Import ohne Größen- und Mengenlimits
 
 **Schweregrad: Mittel (lokale Verfügbarkeit)**  
-**Status: Offen**
+**Status: Mitigiert – Grenzwerte und sequenzielle Vorbereitung umgesetzt**
 
-Der Import liest die ausgewählte JSON-Datei vollständig ein, dekodiert eingebettete Dateien und lädt diese vor der Übernahme parallel. Die Struktur und einzelne Einträge werden geprüft, aber es gibt keine erkennbare harte Obergrenze für Gesamtdateigröße, Anzahl der eingebetteten Dateien, Größe einer einzelnen Datei oder aggregierte dekodierte Datenmenge.
+Vor dem JSON-Parsing wird die Backup-Datei auf 140 MiB begrenzt. Eingebettete Originaldateien sind auf 1.000 Einträge, 40 MiB je Datei und 100 MiB aggregierte dekodierte Datenmenge begrenzt. Die Größen werden vor dem Dekodieren geprüft; die Dateien werden anschließend sequenziell vorbereitet statt mit `Promise.all` parallel geladen. Die vorhandene Fehler-/Rollback-Behandlung bleibt erhalten.
 
-**Auswirkung:** Sehr große oder absichtlich aufgeblähte Sicherungen können den Speicherbedarf und die CPU-/RAM-Last des Browsers stark erhöhen. Das kann zu einem Tab-Absturz oder einer unvollständigen Wiederherstellung führen.
-
-**Empfohlene Abhilfe:** Vor dem JSON-Parsing die Backup-Größe begrenzen; Dateianzahl, einzelne Datei- und Gesamtgröße vor dem Dekodieren prüfen; Dateien sequenziell oder in kleinen Batches verarbeiten; bei Überschreitung vor jeder Zustandsänderung abbrechen. Die bisherige Rollback-Logik beibehalten und mit Grenzwerttests absichern.
+**Verbleibender Prüfbedarf:** Reale Wiederherstellungen mit umfangreichen Backups und knappen Gerätespeichern sollten zusätzlich manuell auf repräsentativen Geräten validiert werden.
 
 ### S3 – Keine explizite Content Security Policy und keine zentralen Security-Header
 
@@ -110,12 +110,11 @@ Der GitHub-Actions-Lauf #992 für PR #186 war auf dem PR-Head erfolgreich. Er um
 
 ## 6. Priorisierte nächste Schritte
 
-1. **S1 beheben:** OCR-Body-Limit, Host-Prüfung und Begrenzung paralleler OCR-Prozesse ergänzen.
-2. **S2 beheben:** Größen- und Mengenlimits für Backup-Import vor jeder Dekodierung/Änderung implementieren.
-3. **S6 absichern:** dynamische HTML-Sinks systematisch inventarisieren und Tests mit XSS-Testdaten ergänzen.
-4. **S5 härten:** Actions pinnen, Workflow-Rechte minimieren und Python-Abhängigkeiten festlegen.
-5. **S3 vorbereiten:** CSP Report-Only und Security-Header schrittweise einführen.
-6. **S4 verbessern:** Drittanbieter-Medien standardmäßig erst nach Nutzeraktion laden.
+1. **S1 abschließen:** Socket-Timeout für das Lesen des OCR-Request-Bodys ergänzen.
+2. **S6 absichern:** dynamische HTML-Sinks systematisch inventarisieren und Tests mit XSS-Testdaten ergänzen.
+3. **S5 härten:** Actions pinnen, Workflow-Rechte minimieren und Python-Abhängigkeiten festlegen.
+4. **S3 vorbereiten:** CSP Report-Only und Security-Header schrittweise einführen.
+5. **S4 verbessern:** Drittanbieter-Medien standardmäßig erst nach Nutzeraktion laden.
 
 ## 7. Grenzen
 
