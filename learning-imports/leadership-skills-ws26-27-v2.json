@@ -31,7 +31,7 @@
       "The Adaptive Leadership materials also include five implementation principles from the HBR article. The Study Guide explicitly lists the concept and the 4 A's as exam scope; the five principles are therefore marked as supplementary material."
     ],
     "courseKey": "leadership-skills-ws26-27",
-    "courseRevision": 15
+    "courseRevision": 16
   },
   "sources": [
     {
@@ -1341,34 +1341,65 @@
       "id": "c-t10",
       "title": "Emotional Intelligence",
       "topicId": "t10",
-      "orientation": "Cognitive and technical skills alone are not enough.",
+      "orientation": "Emotional Intelligence (EI) is the ability to recognise and understand emotions, use emotional information to guide thinking and behaviour, and regulate emotions to adapt and achieve goals. Goleman's leadership framework identifies five components. Learn how the first three relate to self-management and the last two to relationships with others. Do not confuse this five-component model with the four-quadrant EI assessment used in the course.",
       "sections": [
         {
-          "heading": "Definition",
-          "body": "The ability to recognize, distinguish and label one's own and other people's emotions; use emotional information in thinking and action; and regulate emotions to adapt or achieve goals."
+          "heading": "1. What Emotional Intelligence means",
+          "body": "Emotional Intelligence (EI) is the capability to recognise one's own emotions and those of other people, distinguish between different feelings and label them appropriately, use emotional information to guide thinking and behaviour, and manage or adjust emotions to adapt to the environment or achieve goals.\n\nThe underlying premise in the lecture is that people who are sensitive to their own emotions and understand their impact on others can be more effective leaders. Emotions influence behaviour, and behaviour is a central part of leadership. A leader who does not recognise their own emotional reactions may respond impulsively, damage relationships or make poor decisions under pressure. Self-regulation therefore begins with awareness: a person must first notice what they are feeling before they can decide how to respond.\n\nEI does not mean suppressing emotions or being cheerful all the time. It means recognising emotional information, understanding what it may signal and choosing a constructive response. Emotions can provide useful information, but they should not automatically determine behaviour."
         },
         {
-          "heading": "Importance",
-          "body": "Goleman: IQ and technical expertise are threshold competencies; EI distinguishes outstanding leaders. In his analysis, EI was twice as important as the other components at every level; its importance increases at the highest levels."
+          "heading": "2. Why EI matters for leadership",
+          "body": "Leadership involves more than technical expertise and cognitive ability. A leader may understand a task very well but still struggle to motivate people, manage conflict, build trust or respond appropriately to pressure. EI supports the human side of leadership because it helps people understand themselves and work effectively with others.\n\nThe lecture summarises research associating higher EI with better social relationships in childhood and adulthood, stronger family and intimate relationships, better academic achievement, improved social relationships at work and in negotiations, higher perceived interpersonal effectiveness and better psychological well-being. These are broad associations presented in the course; they should not be interpreted as guarantees that a high EI score automatically produces every positive outcome.\n\nIn Goleman's article “What Makes a Leader?”, emotional intelligence is presented as a key differentiator of high-performance leadership. IQ and technical skills are important, particularly as threshold capabilities needed to perform a role. EI becomes especially important when distinguishing outstanding leaders, and the lecture emphasises that its relative importance increases at higher leadership levels where relationship management, influence and organisational awareness are central.\n\nThe practical implication is that leaders need both task-related competence and the ability to understand and manage emotions. EI is a human skill that matters at all levels of leadership, not only in senior management."
         },
         {
-          "heading": "Five Components",
-          "body": "Self-Awareness: understanding one's own emotions, strengths, weaknesses, values and impact.\nSelf-Regulation: controlling disruptive impulses; thinking before acting.\nMotivation: striving for achievement for its own sake, beyond money and status.\nEmpathy: understanding and considering other people's emotional states.\nSocial Skill: managing relationships and networks, finding common ground and moving people in a shared direction.\nThe first three relate to self-management; the last two relate to dealing with others."
+          "heading": "3. Goleman's five components of EI",
+          "body": "Goleman's framework identifies FIVE COMPONENTS: Self-Awareness, Self-Regulation, Motivation, Empathy and Social Skills. The first three are primarily concerned with SELF-MANAGEMENT; the last two concern how a person DEALS WITH OTHERS.\n\n1. SELF-AWARENESS — Recognising and understanding one's own emotions, strengths, weaknesses, values and motives, as well as the impact one's behaviour has on others. A self-aware leader notices emotional triggers and understands how their mood can influence decisions and team climate. Example: a manager recognises that tight deadlines make them impatient and plans how to respond calmly when problems arise.\n\n2. SELF-REGULATION — Managing disruptive emotions and impulses rather than reacting automatically. It includes thinking before acting, maintaining standards of honesty and integrity, adapting to change and staying composed under pressure. Example: when a project fails, a leader avoids blaming an employee in anger, takes time to understand what happened and responds constructively.\n\n3. MOTIVATION — Having an internal drive to achieve goals and improve performance for reasons beyond external rewards such as money, status or recognition. It includes commitment, initiative, optimism and persistence. Example: a leader continues improving a project because the goal is meaningful and they value doing excellent work, not only because a bonus is available.\n\n4. EMPATHY — Understanding other people's emotional states and considering their feelings and perspectives when making decisions. Empathy helps leaders recognise what followers need and how organisational decisions may affect them. It does not mean agreeing with everyone or trying to please every person. Example: a manager notices that an employee is unusually quiet after a difficult meeting and checks in before assuming that the person is disengaged.\n\n5. SOCIAL SKILLS — Managing relationships and networks effectively, finding common ground, communicating clearly and moving people in a shared direction. Social skills include influence, collaboration, conflict management and the ability to build and maintain relationships. Example: a leader brings two colleagues with opposing views into a constructive discussion and helps them agree on a workable solution.\n\nThe distinction between the five components matters. Self-Awareness is noticing and understanding one's emotions; Self-Regulation is managing one's response; Motivation is the internal drive to pursue goals; Empathy is understanding others' emotions; Social Skills are the behaviours used to manage relationships and achieve cooperation."
         },
         {
-          "heading": "Can It Be Learned?",
-          "body": "Partly innate, but developable through persistence, practice and feedback; it increases with age. Effective training requires motivation, long-term practice and feedback."
+          "heading": "4. Self-management and managing relationships",
+          "body": "The five components can be grouped into two broader areas.\n\nSELF-MANAGEMENT includes Self-Awareness, Self-Regulation and Motivation. A leader first needs to recognise their emotional state and understand what drives their behaviour. They can then manage impulses and choose a response that aligns with their values and goals. Motivation supports sustained effort and commitment.\n\nMANAGING RELATIONSHIPS includes Empathy and Social Skills. Empathy helps the leader understand the feelings, needs and perspectives of others. Social Skills translate that understanding into constructive interaction: communicating, influencing, resolving conflict, building networks and encouraging collaboration.\n\nThese areas work together. For example, a leader who receives critical feedback may use Self-Awareness to notice embarrassment or defensiveness, Self-Regulation to avoid reacting impulsively, Motivation to learn from the feedback, Empathy to understand the colleague's perspective and Social Skills to discuss a constructive next step."
+        },
+        {
+          "heading": "5. Can Emotional Intelligence be developed?",
+          "body": "The lecture presents EI as both partly rooted in individual characteristics and DEVELOPABLE. It is not simply a fixed trait that cannot change. People can strengthen their emotional capabilities through persistence, deliberate practice and feedback from colleagues, coaches or mentors.\n\nDevelopment begins with awareness. A person can reflect on emotional triggers, notice patterns in their reactions and ask how those reactions affect other people. Feedback helps reveal blind spots. Practice then turns awareness into new behaviour—for example, pausing before responding, listening actively, asking clarifying questions, giving constructive feedback or approaching conflict more calmly.\n\nEI development is not achieved through a single short workshop or by memorising definitions. It requires motivation, repeated practice in real situations and feedback over time. The lecture's emphasis is that EI can be strengthened, and that development is most effective when people actively apply what they learn.\n\nA practical development cycle is: NOTICE the emotion → UNDERSTAND its trigger and impact → CHOOSE a constructive response → SEEK feedback → PRACTISE again in future situations."
+        },
+        {
+          "heading": "6. The four-quadrant EI assessment used in the course",
+          "body": "The course also includes a 40-question Emotional Intelligence self-assessment based on the Global EI Capability Assessment. It uses a FOUR-QUADRANT model derived from Goleman's broader competency framework. This assessment structure is related to EI but is not the same list as Goleman's five components used in the lecture.\n\nSELF-AWARENESS — Recognising and understanding one's emotions and their impact, accurately assessing strengths and limitations, and having a realistic sense of self-worth.\n\nSELF-MANAGEMENT — Managing impulses and disruptive emotions, maintaining honesty and integrity, adapting to changing situations, pursuing achievement and taking initiative.\n\nSOCIAL AWARENESS — Understanding others through empathy, reading organisational dynamics and recognising the needs of customers or people being served.\n\nRELATIONSHIP MANAGEMENT — Developing others, providing inspirational leadership, influencing with integrity, supporting change, managing conflict, building relationships and promoting teamwork and collaboration.\n\nThe four quadrants organise a larger set of competencies. They should not be substituted for the five components when a question specifically asks for Goleman's five-component framework. A useful way to distinguish them is that the five-component model names broad capabilities, while the four-quadrant assessment groups a more detailed set of competencies into self-awareness, self-management, social awareness and relationship management."
+        },
+        {
+          "heading": "7. Applying EI to leadership situations",
+          "body": "When analysing a case, identify the emotional challenge and then connect the leader's response to a specific EI component.\n\nIf a leader recognises that frustration is affecting their tone and behaviour, this demonstrates Self-Awareness. If they pause and respond calmly rather than shouting, this demonstrates Self-Regulation. If they persist with a meaningful improvement goal despite setbacks, this demonstrates Motivation. If they notice that an employee is worried and consider the employee's perspective, this demonstrates Empathy. If they facilitate a disagreement and help the team reach agreement, this demonstrates Social Skills.\n\nDo not label every positive interaction as Empathy. A leader who understands how another person feels is demonstrating empathy; a leader who uses communication and influence to resolve a conflict is demonstrating social skills. Both may be present in the same situation, but explain the distinction.\n\nEI can also complement other leadership approaches. Authentic Leadership involves self-awareness and values; Servant Leadership involves empathy and concern for followers; Situational Leadership requires the leader to understand followers and adapt behaviour. EI helps explain the emotional capabilities that support these practices, but it is not identical to any of these approaches."
+        },
+        {
+          "heading": "8. How to answer an exam question on EI",
+          "body": "For a DEFINITION question, explain that EI is the ability to recognise and understand one's own and others' emotions, use emotional information to guide thinking and behaviour, and regulate emotions to adapt or achieve goals.\n\nFor a COMPONENTS question, list Goleman's five components in order: Self-Awareness, Self-Regulation, Motivation, Empathy and Social Skills. Explain the first three as self-management and the last two as dealing with others. Give a clear example of each.\n\nFor an IMPORTANCE question, explain why technical and cognitive ability alone are not sufficient for leadership. EI supports self-control, motivation, empathy, communication, conflict management and effective relationships. The lecture presents EI as particularly important for distinguishing outstanding leaders and increasingly important at senior levels.\n\nFor a DEVELOPMENT question, explain that EI is partly innate but can be strengthened through persistence, practice and feedback. Describe a realistic development cycle rather than simply stating that people can improve.\n\nFor an ASSESSMENT question, distinguish the five-component model from the four-quadrant questionnaire: Self-Awareness, Self-Management, Social Awareness and Relationship Management."
         }
       ],
       "keyPoints": [
-        "SA – SR – M – E – SS",
-        "EI is both innate AND developable."
+        "EI is the ability to recognise and understand emotions, use emotional information to guide thinking and behaviour, and regulate emotions to adapt or achieve goals.",
+        "Goleman's five components: Self-Awareness, Self-Regulation, Motivation, Empathy and Social Skills.",
+        "Self-Awareness, Self-Regulation and Motivation primarily support self-management; Empathy and Social Skills support relationships with others.",
+        "EI complements technical and cognitive skills and is presented as a key differentiator of outstanding leadership.",
+        "EI is partly innate but developable through persistence, practice and feedback.",
+        "The course's 40-question assessment uses four quadrants: Self-Awareness, Self-Management, Social Awareness and Relationship Management.",
+        "Do not confuse Goleman's five components with the four-quadrant assessment framework."
       ],
       "examples": [
-        "A manager who knows that time pressure makes them irritable plans ahead."
+        "A manager notices that time pressure makes them irritable and plans a calmer response: Self-Awareness.",
+        "A leader receives criticism without reacting defensively and considers it before responding: Self-Regulation.",
+        "A project lead keeps working towards a meaningful quality goal despite setbacks: Motivation.",
+        "A coach notices an athlete is discouraged and considers their perspective before giving feedback: Empathy.",
+        "A manager helps colleagues resolve a disagreement and agree on a shared plan: Social Skills."
       ],
       "misconceptions": [
-        "Empathy does not mean trying to please everyone."
+        "EI does not mean being cheerful all the time or suppressing all emotions; it means recognising emotional information and choosing constructive responses.",
+        "Empathy does not mean agreeing with everyone or trying to please everyone.",
+        "Self-Awareness is recognising one's emotions; Self-Regulation is managing the response to them.",
+        "Social Skills are not manipulation; they involve managing relationships and influencing people with integrity.",
+        "EI does not replace IQ, technical expertise or professional knowledge; it complements them.",
+        "The five components in Goleman's framework are not the same as the four quadrants in the course's 40-question assessment.",
+        "EI can be developed, but meaningful improvement requires repeated practice and feedback rather than a single test or workshop."
       ],
       "objectiveIds": [
         "lo-t10-1",
@@ -1377,11 +1408,14 @@
       "sourceRefs": [
         "src-ei"
       ],
-      "summary": "Emotional Intelligence describes the ability to recognize one's own and others' emotions and use them in thinking, behavior and adaptation. Goleman distinguishes five components that can be strengthened through practice and feedback.",
+      "summary": "Emotional Intelligence is the ability to recognise and understand one's own and others' emotions, use emotional information in thinking and behaviour, and regulate emotions to adapt and achieve goals. Goleman's five components are Self-Awareness, Self-Regulation, Motivation, Empathy and Social Skills. The first three support self-management; the last two support relationships with others. EI complements cognitive and technical competence and can be strengthened through persistence, practice and feedback. The course's 40-question assessment uses a related but distinct four-quadrant framework.",
       "takeaways": [
-        "The five EI components are Self-Awareness, Self-Regulation, Motivation, Empathy and Social Skills.",
-        "Self-Awareness, Self-Regulation and Motivation concern self-management; Empathy and Social Skills concern interactions with others.",
-        "EI can be developed, but it requires practice, persistence and feedback."
+        "Define EI precisely and explain why it matters for leadership.",
+        "Memorise Goleman's five components and give one practical example for each.",
+        "Explain the grouping into self-management and dealing with others.",
+        "Describe how EI can be developed through awareness, practice and feedback.",
+        "Distinguish the five-component model from the four-quadrant assessment framework.",
+        "Apply EI components to observable behaviour in a leadership case."
       ],
       "learningObjectives": [
         {
