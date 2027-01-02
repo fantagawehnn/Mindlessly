@@ -109,6 +109,12 @@ test("Leadership course supports a read-first topic learning flow with targeted 
   assert.ok(process.includes("topicLearningProgress"));
   assert.ok(process.includes("data-topic-flow-rating"));
   assert.ok(process.includes("record.phase = 'complete'"));
+  assert.ok(process.includes("function chapterQuizQuestions(project, item, chapterIndex)"));
+  assert.ok(process.includes("chapterLearningProgress"));
+  assert.ok(process.includes("data-chapter-answer"));
+  assert.ok(process.includes("data-chapter-action"));
+  assert.ok(process.includes("ls-reader-chapter-nav"));
+  assert.ok(process.includes("KURZER WISSENSCHECK"));
 });
 
 test("Leadership mock exams support timed free-text attempts and transparent rubric scoring", () => {
