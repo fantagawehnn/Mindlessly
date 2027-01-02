@@ -42,7 +42,7 @@ test("Leadership open-answer practice supports saved free-text responses and cri
   assert.match(seed, /importedCorrectIndices, importedCriteria/);
   assert.equal(course.metadata.courseRevision, 24);
   assert.ok(practice.every(item => ['knowledge','understanding','application','analysis_transfer'].includes(item.dimension)));
-  assert.deepEqual(Object.fromEntries(['knowledge','understanding','application','analysis_transfer'].map(dimension => [dimension, practice.filter(item => item.dimension === dimension).length])), {knowledge:5,understanding:6,application:2,analysis_transfer:2});
+  assert.deepEqual(Object.fromEntries(['knowledge','understanding','application','analysis_transfer'].map(dimension => [dimension, practice.filter(item => item.dimension === dimension).length])), {knowledge:6,understanding:5,application:2,analysis_transfer:2});
   assert.ok(studio.includes('dimensionLabels'));
   assert.ok(studio.includes("Saved automatically"));
   assert.ok(studio.includes("Show model answer and assessment criteria"));
@@ -674,7 +674,7 @@ test("Leadership Skills course includes complete topic summaries and every origi
   }
   assert.ok(course.questions.filter(question => question.id.startsWith("original-")).every(question => question.sourceId && question.sourceRef && question.sourceQuote));
   assert.deepEqual(course.questions.find(question => question.id === "original-q1-12").sourceOptions, ["Task Behaviors","Process Behaviors","Skill Acquisition","Trait Awareness"]);
-  assert.equal(course.metadata.courseRevision, 23);
+  assert.equal(course.metadata.courseRevision, 24);
   assert.equal(course.metadata.language, "en");
   assert.equal(course.metadata.title, "leadershipskills");
   assert.equal(course.examPrep.cases.length, 11);
@@ -852,7 +852,7 @@ test("Profile layout stays within mobile viewport and neutralizes global section
 test("Leadership course diagrams render inline and remain available offline", () => {
   const course = JSON.parse(readFileSync(join(root, "learning-imports/leadership-skills-ws26-27-v2.json"), "utf8"));
   const reader = readFileSync(join(root, "lib/learning-process-redesign.js"), "utf8");
-  assert.equal(course.metadata.courseRevision, 23);
+  assert.equal(course.metadata.courseRevision, 24);
   assert.equal(course.media.filter(item => item.type === "diagram").length, 20);
   assert.ok(course.content.filter(unit => unit.sections.some(section => Array.isArray(section.mediaIds) && section.mediaIds.length)).length >= 12);
   assert.ok(reader.includes("renderSectionMedia(section)"));
@@ -894,7 +894,7 @@ test("Leadership course audit: memory aids, visual coverage and original quiz bl
   const course = JSON.parse(readFileSync(join(root, "learning-imports/leadership-skills-ws26-27-v2.json"), "utf8"));
   const reader = readFileSync(join(root, "lib/learning-process-redesign.js"), "utf8");
   const sw = readFileSync(join(root, "sw.js"), "utf8");
-  assert.equal(course.metadata.courseRevision, 23);
+  assert.equal(course.metadata.courseRevision, 24);
   assert.equal(course.content.length, 13);
   assert.ok(course.content.every(unit => unit.memoryAid && unit.memoryAid.mnemonic && unit.memoryAid.examTip), "every topic has a mnemonic and exam tip");
   assert.ok(reader.includes("ls-reader-memory-aid"));
