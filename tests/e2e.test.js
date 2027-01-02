@@ -768,7 +768,12 @@ await t.test("media link import and library playback previews",async()=>{
       });
       assert.equal(savedDraft,"Die Kernaussage ist, dass Führung Orientierung und Zusammenarbeit ermöglicht.","Open chapter-review answers must autosave while typing");
       await page.locator('[data-chapter-review-action="reveal"]').click();
-      await page.getByText("Musterantwort / Kernpunkte").waitFor();
+      await page.waitForFunction(()=>{
+        const state=JSON.parse(localStorage.getItem("mindlessly1")||"{}");
+        const project=state.study?.projects?.find(project=>project.name==="Import-Testmodul");
+        return project?.chapterLearningProgress?.["content-1"]?.chapterReviews?.["0"]?.revealed===true;
+      });
+      await page.getByText("Musterantwort / Kernpunkte").waitFor(); 
       await page.locator('[data-chapter-review-rating="2"]').click();
       const savedReview=await page.evaluate(()=>{
         const state=JSON.parse(localStorage.getItem("mindlessly1")||"{}");
