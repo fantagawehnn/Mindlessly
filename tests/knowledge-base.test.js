@@ -126,8 +126,8 @@ test("chapter review selects source questions by chapter content rather than que
   const select=sandbox.selectChapterQuestion;
   const project={learningSet:{questions:course.questions}};
   const unit=(id)=>course.content.find(item=>item.topicId===id);
-  assert.equal(select(project,unit("t02"),0).id,"q-t02-02","Trait/process chapter should use its direct comparison question");
-  assert.equal(select(project,unit("t02"),2).id,"q-t02-05","Power chapter should use a question about the six power bases");
-  assert.equal(select(project,unit("t02"),4).id,"original-q1-24","Culture chapter should use a question about universal attributes");
-  assert.equal(select(project,unit("t05"),3).id,"q-t05-06","Mumford chapter should use a question about the Skills Model");
+  assert.equal(select(project,unit("t02"),1).id,"q-t02-02","Trait/process chapter should use its direct comparison question");
+  assert.equal(select(project,unit("t02"),3).id,"q-t02-05","Power chapter should use a question about the six power bases");
+  assert.equal(select(project,unit("t02"),5).id,"original-q1-24","Culture chapter should use a question about universal attributes");
+  assert.equal(select(project,unit("t05"),4).id,"q-t05-06","Mumford chapter should use a question about the Skills Model");
 });
