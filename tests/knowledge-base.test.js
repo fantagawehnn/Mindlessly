@@ -62,13 +62,13 @@ test("all editorial knowledge cards and quiz questions work independently",()=>{
   const rows=dataset.split("\n").filter(line=>line.trim()).map((line,index)=>{
     const fields=line.split("|");
     assert.ok(fields.length>=11,`card ${index+1} must contain all legacy fields`);
-    return {i:index+1,t:fields[0],k:fields[1],n:Number(fields[2]),h:fields[3],q:fields[4],x:fields[5],e:fields[6],m:fields[7],s:fields[8],f:fields[9],a:fields[10].split(";")};
+    return {i:index+1,t:fields[0],k:fields[1],n:Number(fields[2]),h:fields[3],q:fields[4],x:fields[5],e:fields[6],m:fields[7],s:fields[8],f:fields[9],a:fields[10].split(";"),sourceUrl:fields[11]||""};
   });
   const source=readFileSync(join(root,"lib/knowledge-base-v1.js"),"utf8");
   const sandbox={window:{MindlesslyKnowledgeRows:rows}};
   vm.runInNewContext(source,sandbox);
   const kb=sandbox.window.MindlesslyKnowledgeBase;
-  assert.equal(rows.length,133,"the full editorial dataset must be checked");
+  assert.equal(rows.length,137,"the full editorial dataset including the topic expansion must be checked");
   for(const row of rows){
     assert.ok(row.h.trim().length>0,`card ${row.i} needs a standalone title`);
     assert.ok(row.x.trim().length>0,`card ${row.i} needs a complete explanation`);
@@ -79,6 +79,7 @@ test("all editorial knowledge cards and quiz questions work independently",()=>{
     assert.ok(row.a.length>=3,`question on card ${row.i} needs at least three answer options`);
     assert.equal(new Set(row.a.map(value=>value.trim().toLocaleLowerCase("de"))).size,row.a.length,`question on card ${row.i} must not repeat answer options`);
   }
+  for(const row of rows.slice(133)) assert.match(row.sourceUrl,/^https:\/\//,`new card ${row.i} must have a direct HTTPS source link`);
   const questionIssues=kb.validate().issues.filter(issue=>issue.code.startsWith("question-"));
   assert.equal(questionIssues.length,0,"all editorial quiz questions must pass validation");
 });
