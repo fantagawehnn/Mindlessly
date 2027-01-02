@@ -556,9 +556,9 @@ await t.test("media link import and library playback previews",async()=>{
       assert.equal(await page.locator("#ktitle").inputValue(),"Test Video: Training Load");
       assert.equal(await page.locator("#kauthor").inputValue(),"Test Channel");
       await page.locator("#kform button[type=submit]").click();
-      const videoCard=page.locator("#library-knowledge-list .library-media-card").filter({hasText:"Test Video: Training Load"});
+      const videoCard=page.locator("#library-content .library-masonry-item").filter({hasText:"Test Video: Training Load"});
       await videoCard.waitFor();
-      const videoFrame=videoCard.locator(".library-video-preview iframe");
+      const videoFrame=videoCard.locator(".library-media-preview iframe");
       await videoFrame.waitFor();
       assert.match(await videoFrame.getAttribute("src"),/youtube-nocookie\.com\/embed\/abcdefghijk/,"YouTube links should render privacy-enhanced embedded previews");
 
@@ -568,9 +568,9 @@ await t.test("media link import and library playback previews",async()=>{
       await page.locator("#kurl").fill("https://example.test/episode");
       await page.locator("#kaudio").fill("https://cdn.example.test/episode.mp3");
       await page.locator("#kform button[type=submit]").click();
-      const audioCard=page.locator("#library-knowledge-list .library-media-card").filter({hasText:"Test Audio Resource"});
+      const audioCard=page.locator("#library-content .library-masonry-item").filter({hasText:"Test Audio Resource"});
       await audioCard.waitFor();
-      const audioPlayer=audioCard.locator("audio");
+      const audioPlayer=audioCard.locator(".library-media-preview audio");
       await audioPlayer.waitFor();
       assert.equal(await audioPlayer.getAttribute("src"),"https://cdn.example.test/episode.mp3");
       assert.equal(await audioPlayer.getAttribute("controls"),"");
