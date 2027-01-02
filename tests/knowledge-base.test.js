@@ -62,7 +62,7 @@ test("all editorial knowledge cards and quiz questions work independently",()=>{
   const rows=dataset.split("\n").filter(line=>line.trim()).map((line,index)=>{
     const fields=line.split("|");
     assert.ok(fields.length>=11,`card ${index+1} must contain all legacy fields`);
-    return {i:index+1,t:fields[0],k:fields[1],n:Number(fields[2]),h:fields[3],q:fields[4],x:fields[5],e:fields[6],m:fields[7],s:fields[8],f:fields[9],a:fields[10].split(";"),sourceUrl:fields[11]||""};
+    return {i:index+1,t:fields[0],k:fields[1],n:Number(fields[2]),h:fields[3],q:fields[4],x:fields[5],e:fields[6],m:fields[7],s:fields[8],f:fields[9],a:fields[10].split(";"),sourceUrl:fields[11]||"",topicAreaId:fields[12]||""};
   });
   const source=readFileSync(join(root,"lib/knowledge-base-v1.js"),"utf8");
   const sandbox={window:{MindlesslyKnowledgeRows:rows}};
