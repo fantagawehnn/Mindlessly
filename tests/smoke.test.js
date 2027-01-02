@@ -6,6 +6,7 @@ import { join } from "node:path";
 
 const root = process.cwd();
 const html = readFileSync(join(root, "index.html"), "utf8");
+const pythonServer = readFileSync(join(root, "start.py"), "utf8");
 const sw = readFileSync(join(root, "sw.js"), "utf8");
 const library = readFileSync(join(root, "lib/library-visual-v1.js"), "utf8");
 const startFeedV6 = readFileSync(join(root, "lib/start-feed-redesign-v6.js"), "utf8");
@@ -896,4 +897,28 @@ test("Leadership course audit: memory aids, visual coverage and original quiz bl
     assert.ok(sw.includes(media.path.replace(/^\.\//, "")), media.path + " is cached offline");
   }
   assert.ok(course.questions.filter(q => /^q-t11-0[4-8]$/.test(q.id)).every(q => q.sourceId === "src-guide"), "supplementary Adaptive transfer questions are not mislabelled as original quiz items");
+});
+
+
+test("local OCR endpoint limits payload size, origin, content type and concurrency", () => {
+  assert.match(pythonServer, /OCR_MAX_BYTES = 20 \* 1024 \* 1024/);
+  assert.match(pythonServer, /OCR_CONCURRENCY = threading\.BoundedSemaphore\(2\)/);
+  assert.match(pythonServer, /ALLOWED_HOSTS/);
+  assert.match(pythonServer, /ALLOWED_ORIGINS/);
+  assert.match(pythonServer, /Content-Length required/);
+  assert.match(pythonServer, /Unsupported image content type/);
+  assert.match(pythonServer, /OCR processing timed out/);
+  assert.match(pythonServer, /parsed\.path != "\/ocr"/);
+});
+
+test("backup import protects resources without restricting multi-file study uploads", () => {
+  assert.match(html, /BACKUP_LIMITS=\{json:140\*1024\*1024,file:40\*1024\*1024,total:100\*1024\*1024,count:1000\}/);
+  assert.match(html, /files\.length>BACKUP_LIMITS\.count/);
+  assert.match(html, /totalFileBytes>BACKUP_LIMITS\.total/);
+  assert.match(html, /decodedBytes>BACKUP_LIMITS\.file/);
+  assert.match(html, /for\(const\[n,u\]of\(B\._files\|\|\[\]\)\)/);
+  assert.match(html, /id="up" multiple/);
+  assert.match(html, /if\(t\.id==='up'\)upload\(\[\.\.\.t\.files\]\)/);
+  assert.match(html, /upload=files=>\{const p=proj\(\);for\(const f of\[\.\.\.files\]\)/);
+  assert.match(html, /queue=queue\.then\(\(\)=>handle\(p,f\)\)/);
 });
