@@ -36,6 +36,10 @@ test("structured knowledge database enriches legacy cards with taxonomy, search 
   assert.equal(kb.validate().valid,true);
   assert.equal(kb.primaryCategories.length,7);
   assert.equal(kb.topicAreas.length,21);
+  const personal=kb.classify({type:"video",title:"Trainingssteuerung im Kanu",summary:"Laktat und Belastungssteuerung im Training",url:"https://example.org/video"});
+  assert.equal(personal.primaryCategoryId,"sportwissen");
+  assert.equal(personal.topicAreaId,"sport-bewegung-leistung");
+  assert.equal(personal.sourceStatus,"unverified-link");
 });
 
 test("knowledge database is loaded before feed classification and included in offline cache",()=>{
