@@ -838,7 +838,7 @@ test("Leadership course diagrams render inline and remain available offline", ()
   const course = JSON.parse(readFileSync(join(root, "learning-imports/leadership-skills-ws26-27-v2.json"), "utf8"));
   const reader = readFileSync(join(root, "lib/learning-process-redesign.js"), "utf8");
   assert.equal(course.metadata.courseRevision, 23);
-  assert.equal(course.media.filter(item => item.type === "diagram").length, 16);
+  assert.equal(course.media.filter(item => item.type === "diagram").length, 20);
   assert.ok(course.content.filter(unit => unit.sections.some(section => Array.isArray(section.mediaIds) && section.mediaIds.length)).length >= 12);
   assert.ok(reader.includes("renderSectionMedia(section)"));
   assert.ok(reader.includes("ls-reader-figure"));
