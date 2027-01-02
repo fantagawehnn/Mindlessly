@@ -103,7 +103,7 @@ test("Leadership course supports a read-first topic learning flow with targeted 
   assert.ok(course.questions.filter(question => question.topicId === firstTopic.id).length >= 6);
   assert.ok(process.includes("function topicQuestions(project, topicId)"));
   assert.ok(process.includes("function topicLearningView(project)"));
-  assert.ok(process.includes("Verständnisfragen starten"));
+  assert.ok(process.includes("KURZER WISSENSCHECK"));
   assert.ok(process.includes("const nextContentIndex = content.findIndex"));
   assert.ok(process.includes("Musterlösung / Kerngedanke"));
   assert.ok(process.includes("topicLearningProgress"));
@@ -899,7 +899,7 @@ test("Leadership course diagrams render inline and remain available offline", ()
   assert.equal(course.metadata.courseRevision, 26);
   assert.equal(course.media.filter(item => item.type === "diagram").length, 20);
   assert.ok(course.content.filter(unit => unit.sections.some(section => Array.isArray(section.mediaIds) && section.mediaIds.length)).length >= 12);
-  assert.ok(reader.includes("renderSectionMedia(section)"));
+  assert.ok(reader.includes("renderMedia(chapter)"));
   assert.ok(reader.includes("ls-reader-figure"));
   for (const media of course.media.filter(item => item.type === "diagram")) {
     assert.ok(existsSync(join(root, media.path.replace(/^\.\//, ""))), media.path + " must exist");
