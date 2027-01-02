@@ -919,6 +919,6 @@ test("backup import protects resources without restricting multi-file study uplo
   assert.match(html, /for\(const\[n,u\]of\(B\._files\|\|\[\]\)\)/);
   assert.match(html, /id="up" multiple/);
   assert.match(html, /if\(t\.id==='up'\)upload\(\[\.\.\.t\.files\]\)/);
-  assert.match(html, /upload=files=>\{const p=proj\(\);for\(const f of\[\.\.\.files\]\)/);
+  assert.match(html, /upload=files=>\{const p=proj\(\);for\(const f of\[\.\.\.files\]\.sort/);
   assert.match(html, /queue=queue\.then\(\(\)=>handle\(p,f\)\)/);
 });
