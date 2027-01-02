@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/extract-leadership-archive.yml"
+      - "requirements/archive-extraction.txt"
       - "course-materials/leadership-skills/Leadership skills (1).zip"
       - "course-materials/leadership-skills/Leadership skills (1).z*"
   workflow_dispatch:
@@ -20,6 +21,11 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
 
       - name: Install 7-Zip
         run: |
@@ -41,9 +47,11 @@ jobs:
           find "$output" -type f -print
           test "$(find "$output" -type f | wc -l)" -gt 0
 
+      - name: Install hash-locked document extraction dependencies
+        run: python -m pip install --require-hashes --only-binary=:all: -r requirements/archive-extraction.txt
+
       - name: Extract searchable text from course documents
         run: |
-          python -m pip install --quiet pypdf==6.4.1 python-docx==1.2.0 python-pptx==1.0.2
           python - <<'PY'
           from pathlib import Path
           from pypdf import PdfReader
