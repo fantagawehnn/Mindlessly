@@ -31,7 +31,7 @@
       "The Adaptive Leadership materials also include five implementation principles from the HBR article. The Study Guide explicitly lists the concept and the 4 A's as exam scope; the five principles are therefore marked as supplementary material."
     ],
     "courseKey": "leadership-skills-ws26-27",
-    "courseRevision": 10
+    "courseRevision": 11
   },
   "sources": [
     {
@@ -816,34 +816,77 @@
       "id": "c-t05",
       "title": "Skills Approach",
       "topicId": "t05",
-      "orientation": "Unlike Traits, Skills can be learned.",
+      "orientation": "The Skills Approach shifts attention from relatively stable personal traits to capabilities that can be learned and developed. The lecture presents two models: Katz's Three Skills Approach and Mumford et al.'s Skills Model. Learn what each model contains, how the components differ, and how the approach can guide leadership development. These models are related but they are not interchangeable.",
       "sections": [
         {
-          "heading": "Concept",
-          "body": "Leadership Skills: using knowledge and competencies to achieve goals. Leader-centred, with an emphasis on learnable abilities."
+          "heading": "1. What the Skills Approach explains",
+          "body": "The Skills Approach defines leadership skills as the ability to use knowledge and competencies to accomplish goals and objectives. It is leader-centred because it examines the capabilities of the leader, but unlike the traditional Trait Approach it emphasises skills and abilities that can be learned and developed.\n\nThe central idea is that leadership is not reserved for people who are born with a special set of characteristics. People can increase their leadership potential through education, practice, feedback and experience. Organisations can also identify which skills are required for particular leadership roles and provide training to develop them.\n\nThe approach is mainly DESCRIPTIVE: it provides a structure for understanding the skills and capabilities associated with leadership. It is not a guaranteed formula or PRESCRIPTIVE rule that predicts leadership success. Having a particular skill does not automatically ensure effective performance; the task, role, experience and environment also matter."
         },
         {
-          "heading": "Katz (1955): Three Skills",
-          "body": "Technical: knowledge and ability in a specific activity, including tools and techniques; most important at lower levels.\nHuman: working with people, understanding perspectives, cooperation and trust; important at ALL levels.\nConceptual: working with ideas and abstractions, shaping vision and strategy; most important in top management.\nTheir relative importance changes with the organizational level."
+          "heading": "2. Katz's Three Skills Approach (1955)",
+          "body": "Robert Katz identified three categories of skill that affect leadership: TECHNICAL SKILLS, HUMAN SKILLS and CONCEPTUAL SKILLS. All three are important, but their relative importance changes according to the level of management. Do not interpret the model as saying that a manager at one level needs only one skill. The point is that the emphasis shifts.\n\nTECHNICAL SKILLS mean having knowledge about and being proficient in a specific type of work or activity. They include specialised competencies, analytical ability and the appropriate use of tools and techniques. Technical skill is practical knowledge of how a product, process or task works. Example: a training coordinator understands how to plan a training session, use performance data and operate the relevant equipment. Katz's model places particular emphasis on technical skills at LOWER levels of management, where leaders work closely with operational tasks and need to understand how the work is done.\n\nHUMAN SKILLS mean having the knowledge and ability to work with people. They include understanding one's own perspective and the perspectives of others, helping group members cooperate towards common goals, and creating an atmosphere of trust and empowerment. Example: a team leader listens to different views, resolves a disagreement constructively and helps colleagues coordinate their work. Human skills are important at ALL organisational levels because leaders at every level must work with people.\n\nCONCEPTUAL SKILLS mean the ability to do the mental work of shaping the meaning of organisational policies and issues. They involve working with abstract and hypothetical ideas, understanding the organisation as a whole, articulating a vision and developing strategic plans. Example: a senior manager considers how changes in the market, organisational values and long-term priorities should shape the organisation's future. Conceptual skills are particularly important at TOP management levels, where leaders must think strategically and make sense of complex, organisation-wide issues.\n\nThe management-level pattern to remember is: Technical Skills are especially important at lower levels; Human Skills matter at all levels; Conceptual Skills become especially important at higher levels. In an exam, explain why the emphasis changes rather than simply listing the three terms."
         },
         {
-          "heading": "Skills Model (Mumford et al., 2000)",
-          "body": "A capability model: the relationship between knowledge/skills and performance; many people have leadership potential.\nCore components: (1) Individual Attributes (General Cognitive Ability, Crystallized Cognitive Ability, Motivation, Personality), (2) Competencies (Problem Solving, Social Judgment, Knowledge), (3) Leadership Outcomes (Problem Solving, Performance).\nInfluences: Career Experiences and Environmental Influences (internal: e.g. technology, employee skill level; external: e.g. economy, society, natural events).\nSocial Judgment: perspective-taking, social perceptiveness, behavioral flexibility and social performance.\nGood problem solutions are logical, effective, unique and go beyond the information provided.\nMotivation: Willingness, Dominance, Social Good."
+          "heading": "3. Mumford et al.'s Skills Model (2000)",
+          "body": "Mumford and colleagues developed a broader capability model to explain the relationship between a leader's knowledge and skills and their performance in an organisation. The model asks which capabilities make effective leadership possible. It suggests that many people have the potential for leadership and that capabilities can develop through experience.\n\nThe lecture identifies FIVE COMPONENTS. Three are the CORE COMPONENTS: Individual Attributes, Competencies and Leadership Outcomes. Two are INFLUENTIAL COMPONENTS: Career Experiences and Environmental Influences. The distinction matters: the core components describe important parts of the capability-to-performance process, while career and environmental influences help shape how the process develops and operates."
         },
         {
-          "heading": "How It Works and Evaluation",
-          "body": "Descriptive, not prescriptive; a “road map” for development.\nStrengths: provides an initial structure for skills, makes leadership accessible to everyone, broad scope and fits training programs.\nCriticism: very broad and therefore imprecise, weak predictive power, does not explain how skills lead to performance and includes trait-like attributes."
+          "heading": "4. Core component 1 – Individual Attributes",
+          "body": "Individual Attributes are personal capabilities and characteristics that influence the development and use of leadership competencies. The lecture lists four areas.\n\nGENERAL COGNITIVE ABILITY refers to a person's intelligence and general mental processing capabilities. The slides include perceptual processing, information processing, general reasoning, creative and divergent thinking, and memory. These capabilities help a leader understand information, analyse a problem and consider possible solutions.\n\nCRYSTALLIZED COGNITIVE ABILITY refers to intellectual ability that has been learned or acquired over time. It reflects accumulated knowledge and developed mental capability, rather than only general raw reasoning potential. Education and experience can contribute to it.\n\nMOTIVATION is presented through three aspects: WILLINGNESS, DOMINANCE and SOCIAL GOOD. Willingness concerns the readiness to take on leadership responsibility and work towards a solution. Dominance concerns the motivation to influence or direct others. Social Good concerns motivation to use leadership in a way that benefits others or the wider group, rather than only serving personal interests.\n\nPERSONALITY includes characteristics that help people cope with complex organisational situations. The lecture notes that many such characteristics may be related to leader performance. Individual attributes are not the same as the three competencies: they are factors that influence the leader's ability to develop and apply those competencies."
+        },
+        {
+          "heading": "5. Core component 2 – Competencies",
+          "body": "Competencies are the capabilities through which a leader deals with organisational problems and people. The lecture identifies three: Problem-Solving Skills, Social Judgment Skills and Knowledge.\n\nPROBLEM-SOLVING SKILLS involve the creative ability to solve new, unusual or ill-defined organisational problems. Such problems may not have an obvious solution or a clear set of instructions. Effective problem solving requires a leader to understand the situation, identify relevant information, generate possible responses and select a workable solution.\n\nThe lecture describes good problem solutions through four criteria: they should be LOGICAL, EFFECTIVE, UNIQUE and go BEYOND THE GIVEN INFORMATION. “Beyond the given information” means that the leader does not merely repeat what is already known; they combine information, identify implications and develop a response to the actual problem.\n\nSOCIAL JUDGMENT SKILLS are the capacity to understand people and social systems. The lecture identifies four elements. PERSPECTIVE TAKING means understanding a situation from another person's point of view. SOCIAL PERCEPTIVENESS means recognising and interpreting social cues and group dynamics. BEHAVIORAL FLEXIBILITY means adjusting one's behaviour appropriately to different people or circumstances. SOCIAL PERFORMANCE means communicating and interacting effectively so that a social task can be accomplished.\n\nKNOWLEDGE is the accumulation of information and the mental structures used to organise that information. Knowledge helps a leader understand the task, recognise patterns, interpret problems and use relevant expertise. It is not simply the amount of information someone can recall; it also includes how that information is structured and applied."
+        },
+        {
+          "heading": "6. Core component 3 – Leadership Outcomes",
+          "body": "The model distinguishes PROBLEM-SOLVING from PERFORMANCE as leadership outcomes. They are connected but not identical.\n\nPROBLEM-SOLVING refers to the quality of the solutions a leader develops for organisational problems. The lecture evaluates solutions through originality and quality, including whether they are logical, effective, unique and go beyond the information initially available.\n\nPERFORMANCE refers to the degree to which a leader has successfully carried out their assigned duties. A leader may generate a creative solution, but performance also concerns whether responsibilities are fulfilled successfully in practice. Outcomes therefore provide evidence of how effectively the leader's competencies have been translated into work.\n\nA useful chain for understanding the model is: individual attributes influence the development and use of competencies; competencies support problem solving; and the quality of problem solving contributes to leadership performance. The relationship is influenced by career experiences and environmental conditions."
+        },
+        {
+          "heading": "7. Influential component 1 – Career Experiences",
+          "body": "Career Experiences are work and learning experiences that help develop a leader's capabilities. Different roles and responsibilities expose people to new problems, people, tasks and organisational contexts. Through these experiences, leaders can expand their knowledge, practise problem solving, improve social judgment and learn to handle greater complexity.\n\nFor example, someone who first coordinates a small project and later leads a larger cross-functional team may develop stronger planning, communication and problem-solving capabilities. Experience does not automatically make someone an effective leader; learning, reflection and feedback influence what is gained from it. In Mumford's model, career experiences are an important influence on the competencies leaders develop."
+        },
+        {
+          "heading": "8. Influential component 2 – Environmental Influences",
+          "body": "Environmental Influences are factors in the leader's situation that lie outside the leader's own competencies, characteristics and experiences. The lecture distinguishes INTERNAL and EXTERNAL environmental influences.\n\nINTERNAL influences arise within the organisation. Examples in the slides include employee skill levels, efficient technology and the quality of equipment. These factors can enable or restrict what a leader and team are able to achieve. A leader may have strong planning skills, for example, but face difficulties if the team lacks essential expertise or the equipment is unreliable.\n\nEXTERNAL influences arise outside the organisation. The slides include economic issues, social issues and natural occurrences. These conditions can change available resources, priorities, risks and the demands placed on a leader. A sudden economic downturn or a natural event may require a leader to reassess plans even when their personal skills have not changed.\n\nEnvironmental influences are not leadership skills. They are contextual factors that shape the conditions in which skills are used and performance occurs."
+        },
+        {
+          "heading": "9. How the Skills Approach works in practice",
+          "body": "The Skills Approach provides a map for leadership development. Individuals can identify the skills required for a particular role, assess their current competencies, recognise development needs and improve through training and experience. Organisations can use the same structure to design leadership education and prepare people for different levels of responsibility.\n\nKatz's model is especially useful when considering which type of skill needs emphasis at a particular management level. Mumford's model offers a broader view: it helps identify the individual attributes, competencies, outcomes and contextual influences involved in leadership performance.\n\nThe lecture's Andy's Recipe case study asks students to consider the case content, the lecture material, Katz's Three Skills Approach and their own reasoned opinion. When applying the model, identify the demands of the role and use evidence from the case to determine which skills are strong or need development. Do not assume that a person who is technically competent automatically has strong human or conceptual skills."
+        },
+        {
+          "heading": "10. Strengths and limitations",
+          "body": "STRENGTHS — First, the Skills Approach was an early attempt to conceptualise leadership through a structured set of skills. Second, describing leadership in terms of skills makes leadership development more accessible: people can learn and improve rather than assuming that only those born with particular traits can lead. Third, the approach offers an expansive view that includes problem solving and social judgment as well as task-related knowledge. Finally, its structure is compatible with leadership education and training programmes.\n\nLIMITATIONS — The breadth of the Skills Approach can extend beyond the boundaries of leadership, making it broad and less precise. The model has weak predictive value: it does not fully explain how particular skills lead to effective leadership performance. The Skills Model also includes individual attributes that are more trait-like, which complicates the claim that it focuses only on learnable skills. Finally, the model is complex and includes many components, so it may be difficult to apply as a simple checklist.\n\nA balanced evaluation recognises that the approach is valuable for understanding and developing capabilities, but it does not guarantee or precisely predict successful leadership."
+        },
+        {
+          "heading": "11. Applying the models to an exam case",
+          "body": "Use a structured process. First, identify the leadership task and organisational level. Second, apply Katz: does the situation mainly require technical expertise, human interaction or conceptual thinking? Explain why, and remember that all three skills may still be relevant. Third, if the case requires deeper analysis, apply Mumford: identify relevant individual attributes, competencies and contextual influences, then explain how they affect problem solving and performance.\n\nFor example, imagine a sports club manager introducing a new membership system. Technical Skills help the manager understand the system and its processes. Human Skills help them listen to staff and members, explain changes and build cooperation. Conceptual Skills help them connect the system to the club's long-term strategy. In Mumford's model, the manager also needs knowledge of the organisation, problem-solving ability to address implementation issues, social judgment to manage concerns and motivation to carry the change through. Staff expertise, available equipment and budget conditions influence the result.\n\nA strong exam answer names the relevant model, defines its components accurately, applies them to evidence in the case and evaluates at least one limitation or contextual factor."
         }
       ],
       "keyPoints": [
-        "Human Skills are important at every level.",
-        "Katz = three skills; Mumford = a model with five components (three core components and two influences)."
+        "The Skills Approach views leadership as the ability to use knowledge and competencies to achieve goals; skills can be learned and developed.",
+        "Katz (1955): Technical Skills are especially important at lower management levels; Human Skills at all levels; Conceptual Skills at higher levels.",
+        "Mumford et al. (2000) has five components: Individual Attributes, Competencies and Leadership Outcomes (core), plus Career Experiences and Environmental Influences (influential).",
+        "Competencies are Problem-Solving Skills, Social Judgment Skills and Knowledge.",
+        "Social Judgment includes perspective taking, social perceptiveness, behavioral flexibility and social performance.",
+        "Good problem solutions are logical, effective, unique and go beyond the given information.",
+        "Internal environmental influences include employee skill levels, technology and equipment; external influences include economic and social issues and natural occurrences.",
+        "Strength: supports leadership development and training. Limitations: broad scope, weak predictive value and some trait-like attributes."
       ],
       "examples": [
-        "Andy's Recipe: kitchen manager Kelly has strong Technical Skills but needs to develop her Human Skills."
+        "A first-line supervisor needs technical understanding of the daily process, human skills to coordinate staff and some conceptual understanding of how the work contributes to wider goals.",
+        "A senior manager setting organisational strategy relies particularly on conceptual skills, while still needing human skills to work with people and enough technical understanding to make informed decisions.",
+        "In a sports club introducing a new membership system, technical skills help understand the system, human skills support staff cooperation and conceptual skills connect the change to long-term organisational goals.",
+        "A leader facing an unfamiliar organisational problem uses problem-solving skills to generate a logical, effective and original solution; social judgment to understand the people affected; and knowledge to interpret the situation."
       ],
       "misconceptions": [
-        "You do not need all three skills to the same extent."
+        "Katz's Three Skills Approach and Mumford's Skills Model are two different models; do not combine their components into one list.",
+        "All three Katz skills matter at every level; only their relative importance changes.",
+        "Human Skills are not only important for middle management. Katz considers them important at all levels.",
+        "Mumford's model has five components, but only three are the core components; Career Experiences and Environmental Influences are influential components.",
+        "Individual Attributes are not the same as Competencies. Attributes influence the development and use of competencies.",
+        "Environmental Influences are contextual factors, not skills possessed by the leader.",
+        "The Skills Approach is descriptive rather than a guaranteed formula for success; possessing skills does not ensure high performance."
       ],
       "objectiveIds": [
         "lo-t05-1",
@@ -853,11 +896,14 @@
       "sourceRefs": [
         "src-skill"
       ],
-      "summary": "The Skills Approach views leadership as a competence that can be developed. Katz distinguishes Technical, Human and Conceptual Skills; Mumford explains leadership outcomes through individual attributes, competencies and outcomes, as well as career and environmental influences.",
+      "summary": "The Skills Approach views leadership as the ability to use knowledge and competencies to achieve goals, with an emphasis on capabilities that can be developed. Katz (1955) distinguishes Technical, Human and Conceptual Skills, whose relative importance changes across management levels. Mumford et al. (2000) presents a broader model with three core components—Individual Attributes, Competencies and Leadership Outcomes—and two influential components—Career Experiences and Environmental Influences. The approach supports leadership education and development, but its broad scope and weak predictive power limit its ability to explain or guarantee effective performance.",
       "takeaways": [
-        "Katz: Technical Skills are especially important at lower levels, Conceptual Skills at higher levels, and Human Skills at all levels.",
-        "Mumford's three core components are Individual Attributes, Competencies and Leadership Outcomes.",
-        "Career Experiences and Environmental Influences also affect competence development and performance."
+        "Define the Skills Approach and distinguish it from the Trait Approach.",
+        "Explain Katz's three skills and why their relative importance changes by management level.",
+        "Name Mumford's five components and identify which three are core and which two are influential.",
+        "Explain the three competencies and the four elements of Social Judgment Skills.",
+        "Describe the criteria for good problem solving and distinguish problem-solving outcome from overall performance.",
+        "Evaluate the model with strengths and limitations, and apply it to a case using evidence."
       ],
       "learningObjectives": [
         {
