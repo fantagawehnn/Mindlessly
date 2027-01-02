@@ -60,10 +60,17 @@ Automated tests cover JavaScript syntax, key app flows, navigation, responsive o
 
 - Browser data belongs to the browser profile and device. Clearing site data can remove learning progress and original files; export a backup first.
 - Imported files, notes and backups may contain sensitive personal or study information. Do not commit them to the repository.
-- The local OCR endpoint currently has no request-body size limit. Keep the local server private and process only trusted files.
-- Backup import validates the basic structure but does not yet enforce strict limits on total file size, embedded file count or aggregate payload size.
+- Local OCR accepts images up to 20 MiB per request, allows at most two concurrent Tesseract processes and applies a 90-second OCR timeout. The endpoint validates the loopback host/origin and supported image content types. Keep the local server private; request-body reads do not yet have a dedicated slow-client timeout.
+- Backup restore limits the JSON file to 140 MiB, embedded originals to 1,000 files, each original to 40 MiB and decoded originals to 100 MiB total. Embedded files are staged sequentially.
+- Study document import still supports selecting many files at once. The existing queue processes the selected files sequentially; there is no low per-upload file-count cap.
 - A strict Content Security Policy is not yet configured. The app currently relies on inline scripts and styles, so CSP adoption requires a planned refactor.
 - See [SECURITY.md](SECURITY.md) for the current review, risk priorities and responsible disclosure guidance.
+
+## Learning project standards
+
+- [Learning Project Specification](docs/LEARNING_PROJECT_SPEC.md): binding requirements for project structure, learning content, methodology, assessment and quality assurance.
+- [Learnset Format](docs/LEARNSET_FORMAT_V1.md): import format and documented extensions.
+- [Learnset Creation Prompt](docs/LEARNSET_CREATION_PROMPT.md): current prompt for creating complete learning projects.
 
 ## Documentation
 

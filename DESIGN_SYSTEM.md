@@ -1,4 +1,6 @@
-# Mindlessly — Social Knowledge Design System v2
+# Mindlessly — Social Knowledge Design System
+
+**Status:** Gemeinsame UI-Grundlagen und Design-Tokens. Für die verbindliche aktuelle visuelle Gestaltung gilt `DESIGN_GUIDE.md` Version 3. Bei Abweichungen zwischen diesem Dokument und dem Design Guide hat der Design Guide Vorrang. Lernprojekt-Inhalte und Lernabläufe sind zusätzlich in `docs/LEARNING_PROJECT_SPEC.md` geregelt.
 
 ## Design direction
 A social-first knowledge experience: the effortless rhythm of a personal content feed combined with the visual explanation quality of Imprint. It should feel like a modern social app for curiosity and learning, not like a magazine website or a conventional flashcard app.
@@ -22,10 +24,10 @@ Neutral surfaces dominate. Violet, crimson and blue are used for focused labels,
 - Adapted violet, crimson and blue accents with accessible contrast.
 
 ## Typography
-- Manrope for headings, navigation and interface.
-- DM Sans for body copy and longer reading.
+- Manrope for headings, navigation and interface in the general app UI; DM Sans for body copy and longer reading, unless a section-specific rule in `DESIGN_GUIDE.md` defines otherwise.
+- The Start feed's Young Serif and Instrument Sans typography is a documented section-specific exception in `DESIGN_GUIDE.md`.
 - System and locally available fallbacks for offline use.
-- No app-wide display serif. Use scale, weight and spacing to create hierarchy.
+- Use scale, weight and spacing to create hierarchy.
 
 ## Content patterns
 - Social feed rhythm with variable post formats and natural vertical flow.
