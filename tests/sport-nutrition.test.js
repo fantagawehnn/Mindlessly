@@ -1,0 +1,42 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const root=path.resolve(__dirname,'..');
+test('Sporternährung course is a valid German topic package with a prerequisite learning path',()=>{
+ const course=JSON.parse(fs.readFileSync(path.join(root,'learning-imports/sporternaehrung-v1.json'),'utf8'));
+ const engineSource=fs.readFileSync(path.join(root,'lib/learning-path-engine-v1.js'),'utf8');
+ const sandbox={window:{}};vm.runInNewContext(engineSource,sandbox);
+ const engine=sandbox.window.MindlesslyLearningPath;
+ const set=engine.validatePackage(course);
+ assert.equal(set.meta.title,'Sporternährung');
+ assert.equal(set.meta.language,'de');
+ assert.equal(set.meta.projectType,'topic');
+ assert.equal(set.topics.length,6);
+ assert.equal(set.questions.length,24);
+ const plan=engine.buildPlan(set,Date.parse('2027-01-02T12:00:00Z'));
+ assert.equal(plan.examDate,null);
+ assert.deepEqual(Array.from(plan.topicOrder),['grundlagen','kohlenhydrate','protein','fette-mikros','training-wettkampf','praxis']);
+});
+test('Sporternährung seed preserves progress and installs below exam projects',()=>{
+ const seed=fs.readFileSync(path.join(root,'lib/sport-nutrition-seed.js'),'utf8');
+ const app=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+ assert.match(seed,/courseKey|COURSE_KEY/);
+ assert.match(seed,/projectType:'topic'/);
+ assert.match(seed,/priority:'secondary'/);
+ assert.match(seed,/existingByQuestion/);
+ assert.match(app,/lib\/sport-nutrition-seed\.js/);
+ assert.match(sw,/learning-imports\/sporternaehrung-v1\.json/);
+});
+test('A complete learning feed is available separately and sport topic cards are included in the Start feed',()=>{
+ const feed=fs.readFileSync(path.join(root,'lib/learning-feed-v1.js'),'utf8');
+ const app=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const overview=fs.readFileSync(path.join(root,'lib/learning-overview-v6.js'),'utf8');
+ assert.match(feed,/views\.Lernfeed=renderLearningFeed/);
+ assert.match(feed,/data-lf-rate/);
+ assert.match(overview,/open-learning-feed/);
+ assert.match(app,/const topicCards=approvedStudyCards\.filter/);
+ assert.match(app,/selectedTopic/);
+});
