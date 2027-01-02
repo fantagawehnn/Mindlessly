@@ -12,6 +12,8 @@ const startFeedV6 = readFileSync(join(root, "lib/start-feed-redesign-v6.js"), "u
 const experienceV3 = readFileSync(join(root, "lib/experience-design-v3.js"), "utf8");
 const czechCourse = readFileSync(join(root, "lib/czech-course-mastery-v2.js"), "utf8");
 const czechDialog = readFileSync(join(root, "lib/czech-dialog-trainer-v1.js"), "utf8");
+const czechAdaptive = readFileSync(join(root, "lib/czech-adaptive-practice-v1.js"), "utf8");
+const czechSubpages = readFileSync(join(root, "lib/czech-learning-subpages-v1.js"), "utf8");
 const mockExamRunner = readFileSync(join(root, "lib/mock-exam-runner-v1.js"), "utf8");
 const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
 
@@ -106,6 +108,16 @@ test("Czech dialogue trainer parses, is reachable from the learning hub and work
   assert.match(czechDialog, /data-czd-answer/);
   assert.match(czechDialog, /data-czd-continue/);
   assert.match(czechDialog, /dialogStats/);
+});
+ 
+test("Czech adaptive practice shares vocabulary and grammar review state", () => {
+  assert.doesNotThrow(() => new vm.Script(czechAdaptive, {filename:"lib/czech-adaptive-practice-v1.js"}));
+  assert.ok(html.includes("lib/czech-adaptive-practice-v1.js"));
+  assert.ok(sw.includes('"lib/czech-adaptive-practice-v1.js"'));
+  assert.ok(czechSubpages.includes("data-cza-start"));
+  assert.match(czechAdaptive, /S\\.w/);
+  assert.match(czechAdaptive, /grammarReview/);
+  assert.match(czechAdaptive, /INTERVALS=\\[0,1,3,7,21\\]/);
 });
 
 test("Czech course mastery engine parses and is available offline", () => {
