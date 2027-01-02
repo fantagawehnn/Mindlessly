@@ -33,6 +33,9 @@ test("Leadership open-answer practice supports saved free-text responses and cri
   assert.ok(studio.includes("data-open-practice-answer"));
   assert.ok(studio.includes("data-open-practice-rating"));
   assert.ok(studio.includes("openAnswerPractice"));
+  const seed = readFileSync(join(root, "lib/leadership-course-seed.js"), "utf8");
+  assert.match(seed, /openAnswerPractice: project && project\.learningSet && project\.learningSet\.openAnswerPractice/);
+  assert.equal(course.metadata.courseRevision, 6);
   assert.ok(studio.includes("Saved automatically"));
   assert.ok(studio.includes("Show model answer and assessment criteria"));
 });
