@@ -31,7 +31,7 @@
       "The Adaptive Leadership materials also include five implementation principles from the HBR article. The Study Guide explicitly lists the concept and the 4 A's as exam scope; the five principles are therefore marked as supplementary material."
     ],
     "courseKey": "leadership-skills-ws26-27",
-    "courseRevision": 6
+    "courseRevision": 7
   },
   "sources": [
     {
@@ -492,30 +492,46 @@
       "id": "c-t01",
       "title": "Foundations & Development of Leadership Research",
       "topicId": "t01",
-      "orientation": "This unit establishes the vocabulary used throughout the module. The working definition is highly likely to be relevant to the exam.",
+      "orientation": "Start with the basic idea of leadership before learning the individual theories. This unit explains what leadership means, how leadership research developed, and six different ways of understanding what leadership is. These distinctions provide the vocabulary used in every later topic and are directly relevant to the written exam.",
       "sections": [
         {
-          "heading": "Working Definition",
-          "body": "Leadership is a process whereby an individual influences a group of individuals to achieve a common goal.\n• Process: interaction between leaders and followers\n• Influence: how leaders affect followers\n• Group: leadership takes place in groups of different sizes\n• Common Goal: leaders and followers pursue a shared goal"
+          "heading": "1. What leadership means",
+          "body": "The working definition used throughout this course is: Leadership is a process whereby an individual influences a group of individuals to achieve a common goal.\n\nThis definition is deliberately broader than the idea that a leader is simply the person with the highest position. It describes something that happens between people: one person or several people influence a group, and that influence is directed towards a shared purpose. Leadership therefore involves leaders and followers, communication, interaction and a goal that gives their joint activity direction.\n\nThe definition is a working definition for this course. In an exam answer, reproduce its central wording accurately and then explain the four elements rather than replacing it with a vague statement such as “leadership means telling people what to do.”"
         },
         {
-          "heading": "Development of Leadership Research",
-          "body": "1. Trait Approach (around 1900, “Great Man”; renewed interest in the 1980s/2000s): innate characteristics, leader-centred\n2. Behavior Approach (1930s): what leaders do\n3. Situational Approach (1960s): there is no universal best way; the situation determines the approach\n4. Relational Approach (1990s): relationships between leaders, followers and the situation\n5. “New” Leadership (mid-1980s): vision, charisma and transformational leadership\n6. Emerging Approaches (2000–present): Authentic, Spiritual and Servant Leadership\nThe sequence follows the lecture slides. The dates overlap (New Leadership in the mid-1980s, Relational Approach in the 1990s)."
+          "heading": "2. The four elements of the definition",
+          "body": "PROCESS — Leadership is an interaction or transactional event between leaders and followers. It is not only a quality that a person possesses. It develops through communication and ongoing interaction. For example, a coach gives direction, listens to athletes, receives feedback and adjusts the plan. The leadership process is visible in this exchange.\n\nINFLUENCE — Leadership involves affecting how other people think, feel or act. Influence can happen through explanation, expertise, trust, example, encouragement or authority. It is not limited to commands. The important question is how the leader's actions affect the followers and their behaviour.\n\nGROUP — Leadership takes place in a group context. The group may be small, such as a project team, or large, such as an organisation. A person acting entirely alone is not demonstrating the group dimension of this definition. There must be people who are influenced as part of a collective.\n\nCOMMON GOAL — Leaders and followers are oriented towards a shared purpose. The goal gives the group a direction and provides a basis for coordinating effort. A leader pursuing only a private objective at the expense of the group does not fully reflect this element.\n\nHow the elements fit together: a process of interaction enables influence; influence occurs in a group; and that influence is directed towards a common goal. In an exam, explain all four and show how they connect."
         },
         {
-          "heading": "Six Aspects",
-          "body": "Trait: a distinguishing, innate characteristic. Ability: the capacity to lead, which can develop through experience. Skill: a developed competence to perform a task effectively. Behavior: what leaders observably do. Relationship: communication and interaction with followers. Influence Process: the process of influencing followers."
+          "heading": "3. How leadership research developed",
+          "body": "The lecture materials present six broad stages. The dates are approximate and the approaches overlap; they are not six completely separate periods.\n\n1. TRAIT APPROACH — Around 1900, early “Great Man” theories asked which qualities distinguish leaders from followers. The focus was on characteristics believed to be inborn or relatively stable, so attention was centred on the leader. Interest in traits returned in later research, including during the 1980s and 2000s.\n\n2. BEHAVIOR APPROACH — From the 1930s, researchers increasingly examined what leaders actually do. Instead of asking only who leaders are, they studied observable actions and patterns of behaviour. This remains a leader-centred perspective, but it focuses on actions rather than personal characteristics.\n\n3. SITUATIONAL APPROACH — From the 1960s, research emphasised that no single leadership approach is best in every circumstance. Effective leadership depends on the situation; leaders may need to change their behaviour according to the task and the people involved.\n\n4. “NEW” LEADERSHIP — From the mid-1980s, approaches highlighted vision, charisma and the ability to transform people and organisations. Transformational leadership is an important example. This development began before the relational approach became prominent.\n\n5. RELATIONAL APPROACH — In the 1990s, research increasingly examined the dynamics between leaders and followers and the role of the situation. Leadership was understood through the relationship and interaction among these elements, rather than through the leader alone.\n\n6. EMERGING APPROACHES — From around 2000 onwards, approaches such as Authentic, Spiritual and Servant Leadership became more prominent. These perspectives examine, among other things, values, ethics, service and the development of followers.\n\nChronology matters: the lecture places “New” Leadership in the mid-1980s and the Relational Approach in the 1990s. Although the slide sequence groups the relational stage before the “New” Leadership slide, the dates show that the mid-1980s development came first. In a chronological exam answer, use the dates rather than simply copying the slide order."
+        },
+        {
+          "heading": "4. Six aspects of leadership",
+          "body": "The course also describes leadership through six aspects. These are different lenses for understanding the same broad phenomenon; they are not six unrelated types of leader.\n\nTRAIT — A distinguishing quality or characteristic of a person. The lecture describes traits as inborn or relatively stable, such as certain physical, behavioural or personal characteristics. The trait perspective asks what characteristics are associated with leaders.\n\nABILITY — The capacity to lead. The slides distinguish ability from an inborn trait: leadership ability can develop through experience. It describes whether a person is capable of taking on leadership.\n\nSKILL — A competence developed to perform a task effectively. Skills are learned and practised, such as planning an event, communicating clearly or solving a problem. A person may have the potential or capacity to lead but still need to develop the skills required for a particular task.\n\nBEHAVIOR — What leaders observably do: their actions towards followers in different situations. Examples include giving instructions, asking questions, providing feedback and involving people in decisions.\n\nRELATIONSHIP — The communication and interaction between leaders and followers. This perspective considers followers' interests, needs, attitudes and motivations. Leadership depends partly on the quality of this relationship, not only on the leader's personal characteristics.\n\nINFLUENCE PROCESS — The process through which leaders affect followers. This aspect connects directly to the course definition: leadership is an ongoing process of influence within a group pursuing a common goal.\n\nA useful distinction: trait describes a characteristic; ability describes capacity; skill describes developed competence; behaviour describes observable action; relationship describes interaction; and influence process describes how influence takes place."
+        },
+        {
+          "heading": "5. Trait leadership and process leadership",
+          "body": "The lecture contrasts two broad ways of locating leadership.\n\nLEADERSHIP AS A TRAIT — This perspective suggests that some individuals possess special, relatively stable characteristics that make them leaders. Leadership is seen as residing within selected people: the familiar idea of “born leaders”.\n\nLEADERSHIP AS A PROCESS — This perspective sees leadership as a phenomenon that occurs in the interaction between leaders and followers. It is not restricted to a small group of people with special inborn qualities; leadership processes can be learned and developed.\n\nThe distinction is important because it changes the question being asked. A trait perspective asks which characteristics a leader has. A process perspective asks what happens between people when leadership is exercised. The course's working definition is process-oriented because it explicitly describes influence between an individual and a group.\n\nApplication example: a student who is not formally appointed as team captain may still help a project group agree on priorities, listen to disagreements and coordinate the work. A trait-only explanation might focus on that student's personal qualities. A process explanation examines the influence and interaction through which the group is led."
         }
       ],
       "keyPoints": [
-        "Leadership = process + influence + group + common goal",
-        "Research has shifted from focusing on the leader alone to considering leaders, followers and the situation."
+        "Course definition: Leadership is a process whereby an individual influences a group of individuals to achieve a common goal.",
+        "The four elements are Process, Influence, Group and Common Goal; an exam answer should explain how they connect.",
+        "Research developed from traits (around 1900) to behaviour (1930s), situational approaches (1960s), New Leadership (mid-1980s), relational approaches (1990s) and emerging approaches (2000 onwards).",
+        "The six aspects are Trait, Ability, Skill, Behavior, Relationship and Influence Process.",
+        "Trait leadership locates leadership in relatively stable characteristics; process leadership locates it in interaction between leaders and followers."
       ],
       "examples": [
-        "A project manager aligns the team around a shared event date: process, influence, group and goal are all present."
+        "A student project team has a shared deadline. One member helps the group agree on priorities, explains the plan, listens to concerns and coordinates tasks. The shared deadline is the common goal; the interaction is the process; the member's effect on the others is influence; and the project team is the group.",
+        "In a sports club, a formally appointed team captain demonstrates assigned leadership through the role. Another athlete may become the person others naturally follow because of communication and helpful behaviour; this illustrates emergent leadership, which is covered in the next topic."
       ],
       "misconceptions": [
-        "Ability and Skill are often confused: Ability is the capacity to lead; Skill is a developed competence."
+        "Leadership is not identical to holding a formal management position. The course definition describes influence and interaction, not a job title.",
+        "Influence does not mean coercion or simply giving orders. It can also occur through expertise, trust, communication and example.",
+        "Trait, Ability and Skill are not synonyms: a trait is a characteristic, ability is capacity, and skill is developed competence.",
+        "The lecture's slide order is not strictly chronological at the point where it presents New Leadership and the Relational Approach. The mid-1980s New Leadership stage precedes the 1990s Relational Approach by date.",
+        "Leadership as a process does not mean that traits are irrelevant; it means leadership is understood through interaction rather than being explained only by the leader's characteristics."
       ],
       "objectiveIds": [
         "lo-t01-1",
@@ -525,11 +541,13 @@
       "sourceRefs": [
         "src-expl"
       ],
-      "summary": "The course defines leadership as a process in which one person influences a group to achieve a common goal. Research has developed from innate traits to behavior and situations, and then to relationships and newer leadership approaches.",
+      "summary": "Leadership is a process of influence between an individual and a group working towards a common goal. The definition has four connected elements: Process, Influence, Group and Common Goal. Leadership research moved from the characteristics of leaders to their behaviour, the situation, vision and transformation, relationships, and newer value- and follower-centred approaches. The course further distinguishes six aspects—Trait, Ability, Skill, Behavior, Relationship and Influence Process—and contrasts leadership as a relatively stable personal trait with leadership as an interaction that can be learned.",
       "takeaways": [
-        "The course definition contains four elements: Process, Influence, Group and Common Goal.",
-        "Trait describes a relatively stable characteristic; Ability and Skill can be developed.",
-        "The six research perspectives differ mainly in what they focus on."
+        "Memorise the course definition accurately and be able to explain each of its four elements.",
+        "For the research timeline, remember the approximate sequence: Trait → Behavior → Situational → New Leadership → Relational → Emerging approaches.",
+        "Use the dates to place New Leadership (mid-1980s) before the Relational Approach (1990s), despite the lecture slide order.",
+        "Be able to distinguish all six aspects using a short definition and a practical example.",
+        "When comparing trait and process leadership, explain where each perspective locates leadership: in the person or in the interaction."
       ],
       "learningObjectives": [
         {
