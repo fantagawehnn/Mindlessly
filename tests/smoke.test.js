@@ -32,6 +32,7 @@ test("Leadership course maps every question to a valid learning objective and ke
   const course = JSON.parse(readFileSync(join(root, "learning-imports/leadership-skills-ws26-27-v2.json"), "utf8"));
   const objectives = new Set(course.topics.flatMap(topic => topic.learningObjectives.map(objective => objective.id)));
   assert.equal(course.metadata.courseRevision, 26);
+  assert.equal(course.metadata.estimatedStudyMinutes, 915);
   assert.equal(course.questions.length, 244);
   assert.equal(course.questions.filter(question => question.id.startsWith("original-")).length, 112);
   assert.ok(course.questions.every(question => Array.isArray(question.objectiveIds) && question.objectiveIds.length > 0 && question.objectiveIds.every(id => objectives.has(id))));
@@ -698,7 +699,7 @@ test("Leadership Skills course includes complete topic summaries and every origi
   assert.equal(course.content.length, 13);
   assert.equal(course.lessons.length, 13);
   assert.ok(course.content.every(unit => unit.summary && unit.takeaways && unit.takeaways.length));
-  assert.equal(validated.questions.length, 243);
+  assert.equal(validated.questions.length, 244);
   assert.deepEqual(
     ["q1","q2","q3"].map(id => course.questions.filter(question => question.id.startsWith("original-"+id+"-")).length),
     [34,21,14]
@@ -716,7 +717,7 @@ test("Leadership Skills course includes complete topic summaries and every origi
   assert.equal(course.metadata.title, "leadershipskills");
   assert.equal(course.examPrep.cases.length, 11);
   assert.equal(course.examPrep.comparisons.length, 6);
-  assert.equal(course.examPrep.openQuestions.length, 15);
+  assert.equal(course.examPrep.openQuestions.length, 16);
   assert.equal(course.examPrep.exams.length, 3);
   assert.ok(course.examPrep.exams.every(exam => exam.durationMinutes === 90 && exam.totalPoints === 100 && exam.questions.length === 9));
   assert.match(seed, /const matchingProjects = store\.projects\.filter\(hasLegacyCourse\)/);
