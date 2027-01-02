@@ -12,7 +12,7 @@ Die Einordnung folgt dem Inhalt. Medien- und Feed-Familien sind keine primären 
 
 ## Datensatz
 
-Jeder vorhandene Feed-Datensatz behält seine bisherigen Felder und erhält zusätzlich. Ein optionales zwölftes, pipe-getrenntes Feld speichert die direkte Quellen-URL und wird als `sourceUrl` in den strukturierten Datensatz übernommen:
+Jeder vorhandene Feed-Datensatz behält seine bisherigen Felder und erhält zusätzlich. Ein optionales zwölftes, pipe-getrenntes Feld speichert die direkte Quellen-URL (`sourceUrl`). Ein optionales dreizehntes Feld kann eine redaktionell festgelegte `topicAreaId` enthalten und hat Vorrang vor der automatischen Themeninferenz:
 
 | Feld | Bedeutung |
 |---|---|
@@ -52,7 +52,7 @@ Mögliche Filter: `primaryCategoryId`, `topicAreaId`, `difficulty`, `format`, `s
 
 Die sieben primären Kategorien bleiben unverändert: Wissensfakten, Bücher, Magazine und Artikel, Sportwissen, Tschechisch, Quizfragen und Lernimpulse.
 
-Die 21 Themengebiete entsprechen der redaktionellen Taxonomie in `docs/FEED_CARD_TYPES.md`. Automatische Zuordnungen sind Startwerte und können durch explizite Metadaten im Datensatz überschrieben werden.
+Die 21 Themengebiete entsprechen der redaktionellen Taxonomie in `docs/FEED_CARD_TYPES.md`. Automatische Zuordnungen sind Startwerte und können durch explizite Metadaten im Datensatz überschrieben werden. Für geografische, naturwissenschaftliche oder andere mehrdeutige Einträge ist die explizite `topicAreaId` vorzuziehen, sobald eine redaktionell eindeutige Zuordnung vorliegt.
 
 ## Redaktionsregeln für neue Einträge
 
