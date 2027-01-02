@@ -118,6 +118,7 @@ test("Czech audio practice parses, is reachable from the hub and is cached offli
   assert.ok(hub.includes("window.MindlesslyCzechAudio.render()"));
   const baseHub = readFileSync(join(root,"lib/czech-learning.js"),"utf8");
   assert.ok(baseHub.includes("['audio','Hören']"));
+  assert.ok(baseHub.includes("x.screen==='audio'&&window.MindlesslyCzechAudio"));
   assert.ok(app.includes("lib/czech-audio-practice-v2.js"));
   assert.ok(worker.includes("lib/czech-audio-practice-v2.js"));
   assert.ok(worker.includes("lib/czech-reading-trainer-v1.js"));
