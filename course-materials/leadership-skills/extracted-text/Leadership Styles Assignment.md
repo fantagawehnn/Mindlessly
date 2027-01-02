@@ -89,7 +89,7 @@ If your score is 21–25, you are in the high range.
 If your score is 16–20, you are in the moderate range.
 If your score is 11–15, you are in the low range.
 If your score is 6–10, you are in the very low range.
-Building Your Leadership Profile
+Building Y our Leadership Profile
 If you have the interactive eBook version of this text, log in to access the Leadership Profile Tool. After completing 
 this chapter’s questionnaire, you will receive individualized feedback and practical suggestions for further strength-
 ening your leadership based on your responses in this questionnaire.\n

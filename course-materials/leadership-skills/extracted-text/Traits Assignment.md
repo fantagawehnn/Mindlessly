@@ -1,10 +1,10 @@
-# Traits Assignment.pdf\n\n## Page 1\n\n38  LEADERSHIP  THEORY AND PRACTICE
+# Traits Assignment.pdf\n\n## Page 1\n\n38  LEADERSHIP   THEORY AND PRACTICE
 Leadership Trait Questionnaire (LTQ)
 Instructions: The purpose of this questionnaire is to measure personal charac-
 teristics of leadership. The questionnaire should be completed by the leader 
 and five people who are familiar with the leader. 
-Make five copies of this questionnaire. This questionnaire should be com-
-pleted by you and five people you know (e.g., roommates, coworkers, rela-
+Make five copies of this questionnaire. This questionnaire should be com -
+pleted by you and five people you know (e.g., roommates, coworkers, rela -
 tives, friends). Using the following scale, have each individual indicate the 
 degree to which he or she agrees or disagrees with each of the 14 statements 
 below. Do not forget to complete one for yourself.

@@ -25,9 +25,9 @@ This bothers her, but she does not know what to do about it. In addition to her 
 store, Susan struggles hard to be a good spouse and mother of three children. 
 Questions 
  
- According to the behavioral approach, how would you describe Susan’s leadership? 
+ According to the behavioral approach, how would you describe Susan’s leadership ? 
  
- Why does her leadership behavior create such a pronounced reaction from her subordinates? 
+ Why does her leadership behavior create such a pronounced reaction from her subordinates?  
  
  Do you think she should change her behavior? 
  

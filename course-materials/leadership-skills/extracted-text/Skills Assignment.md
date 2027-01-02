@@ -33,7 +33,7 @@ of others. 1 2 3 4 5
 appeals to me. 1 2 3 4 5
 Scoring
 The skills inventory is designed to measure three broad types of leadership 
-skills: technical, human, and conceptual. Score the questionnaire by doing\n\n## Page 2\n\n68  LEADERSHIP  THEORY AND PRACTICE
+skills: technical, human, and conceptual. Score the questionnaire by doing\n\n## Page 2\n\n68  LEADERSHIP   THEORY AND PRACTICE
 the following. First, sum the responses on items 1, 4, 7, 10, 13, and 16. This 
 is your technical skill score. Second, sum the responses on items 2, 5, 8, 11, 
 14, and 17. This is your human skill score. Third, sum the responses on items 

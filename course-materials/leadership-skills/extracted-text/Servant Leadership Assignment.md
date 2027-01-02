@@ -1,4 +1,4 @@
-# Servant Leadership Assignment.pdf\n\n## Page 1\n\n250  LEADERSHIP  THEORY AND PRACTICE
+# Servant Leadership Assignment.pdf\n\n## Page 1\n\n250   LEADERSHIP   THEORY AND PRACTICE
 Servant Leadership Questionnaire
 Instructions: Select two people who know you in a leadership capacity such as 
 a coworker, fellow group member, or follower. Make two copies of this ques-
@@ -6,7 +6,7 @@ tionnaire and give a copy to each individual you have chosen. Using the fol-
 lowing 7-point scale, ask them to indicate the extent to which they agree or 
 disagree with the following statements as they pertain to your leadership. In 
 these statements, “He/She” is referring to you in a leadership capacity.
-Key:  1 = Strongly disagree 2 = Disagree 3 = Disagree somewhat   
+Key:  1 = Strongly disagree 2 = Disagree 3 = Disagree somewhat    
     4 = Undecided 5 = Agree Somewhat 6 = Agree  7 = Strongly agree
  1. Others would seek help from him/her if they had a 1 2 3 4 5 6 7
   personal problem.
@@ -68,8 +68,8 @@ healing.
 for the community.
 3. Add up the scores for 3, 10, 17, and 24. This is your score for conceptual 
 skills.
-4. Add up the scores for 4, 11, 18, and 25. This is your score for empowering.\n\n## Page 3\n\n252  LEADERSHIP  THEORY AND PRACTICE
-5. Add up the scores for 5, 12, 19, and 26. This is your score for helping fol-
+4. Add up the scores for 4, 11, 18, and 25. This is your score for empowering.\n\n## Page 3\n\n252   LEADERSHIP   THEORY AND PRACTICE
+5. Add up the scores for 5, 12, 19, and 26. This is your score for helping fol -
 lowers grow and succeed.
 6. Add up the scores for 6, 13, 20, and 27. This is your score for putting followers 
 first.
@@ -82,7 +82,7 @@ servant leadership behavior.
 this behavior in an average way.
 • Low range: A score between 8 and 13 means you exhibit this leadership 
 below the average or expected degree.
-• Extremely low range: A score between 0 and 7 means you are not 
+• Extremely low range:  A score between 0 and 7 means you are not 
 inclined to exhibit this leadership behavior at all.
 The scores you received on the Servant Leadership Questionnaire indicate the 
 degree to which you exhibit the seven behaviors characteristic of a servant 

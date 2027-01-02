@@ -98,7 +98,7 @@ emphasis, it indicates that you think leadership is centered on the communicatio
 rather than on the unique qualities of the leader. By comparing your scores, you can gain an understanding of the 
 aspects of leadership that you find most important and least important. The way you think about leadership will influ-
 ence how you practice leadership.
-Building Your Leadership Profile
+Building Y our Leadership Profile
 If you have the interactive eBook version of this text, log in to access the Leadership Profile Tool. After completing 
 this chapter’s questionnaire, you will receive individualized feedback and practical suggestions for further strength-
 ening your leadership based on your responses in this questionnaire.

@@ -1,4 +1,4 @@
-# Leadership Behavior Questionnaire.pdf\n\n## Page 1\n\n88  LEADERSHIP  THEORY AND PRACTICE
+# Leadership Behavior Questionnaire.pdf\n\n## Page 1\n\n88  LEADERSHIP   THEORY AND PRACTICE
 Leadership Behavior Questionnaire
 Instructions: Read each item carefully and think about how often you (or the 
 person you are evaluating) engage in the described behavior. Indicate your 
@@ -54,6 +54,6 @@ task or with an emphasis on relationship? As you interpret your responses to
 the Leadership Behavior Questionnaire, ask yourself if there are ways you 
 could change your behavior to shift the emphasis you give to tasks and rela-
 tionships. To gain more information about your style, you may want to have 
-four or five of your coworkers fill out the questionnaire based on their per-
+four or five of your coworkers fill out the questionnaire based on their per -
 ceptions of you as a leader. This will give you additional data to compare and 
 contrast to your own scores about yourself.\n

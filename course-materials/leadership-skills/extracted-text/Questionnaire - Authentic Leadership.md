@@ -1,11 +1,11 @@
-# Questionnaire - Authentic Leadership.pdf\n\n## Page 1\n\n218  LEADERSHIP  THEORY AND PRACTICE
+# Questionnaire - Authentic Leadership.pdf\n\n## Page 1\n\n218   LEADERSHIP   THEORY AND PRACTICE
 Authentic Leadership Self-Assessment Questionnaire
 Instructions: This questionnaire contains items about different dimensions of 
 authentic leadership. There are no right or wrong responses, so please answer 
 honestly. Use the following scale when responding to each statement by writ-
 ing the number from the scale below that you feel most accurately character-
 izes your response to the statement.
-Key: 1 = Strongly  2 = Disagree 3 = Neutral 4 = Agree 5 = Strongly 
+Key: 1  = Strongly  2 = Disagree 3 = Neutral 4 = Agree 5 = Strongly 
  disagree agree
  1. I can list my three greatest weaknesses. 1 2 3 4 5
  2. My actions reflect my core values. 1 2 3 4 5

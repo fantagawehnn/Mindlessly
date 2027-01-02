@@ -10,7 +10,7 @@ people your priority and try to accommodate employee
 needs, then you are more people-oriented.
 Neither preference is right or wrong, just as no one 
 type of leadership style is best for all situations. How-
-ever, it is useful to understand what your natural lead-
+ever, it is useful to understand what your natural lead -
 ership tendencies are, so that you can then work on 
 developing skills that you might be missing.
 A popular framework for thinking about a leader’s ‘task 
@@ -22,7 +22,7 @@ useful framework that helps you think about your lead-
 ership style. It plots the degree of task-centeredness 
 versus person-centeredness and identifies five combi-
 nations as distinct leadership styles.
-By plotting ‘concern for production’ against ‘concern 
+By plotting ‘concern for production’  against ‘concern 
 for people’, the grid highlights how placing too much 
 emphasis in one area at the expense of the other leads 
 to low overall productivity. 
@@ -52,7 +52,7 @@ alone the extra tasks you have assigned?
 Your answers to these types of questions can reveal a great deal about your per-
 sonal leadership style. 
 Prepared by: Hania Zeidan, LACPA
-39  العدد���� 2009 صل الثالث�الف 84THE CERTIFIED ACCOUNTANT85 3rd Quarter 2009 ����  Issuse #39 39  العدد���� 2009 صل الثالث�الف 84THE CERTIFIED ACCOUNTANT85 3rd Quarter 2009 ����  Issuse #39\n\n## Page 2\n\nIlluminations
+الف84THE CERTIFIED ACCOUNTANT85 3rd Quarter 2009 ����  Issuse #39الف84THE CERTIFIED ACCOUNTANT85 3rd Quarter 2009 ����  Issuse #39\n\n## Page 2\n\nIlluminations
 ton identified two fundamental drivers of managerial 
 behavior: the concern for getting the job done, and the 
 concern for people doing the work. 
@@ -84,7 +84,7 @@ for both people and production. He (or she) avoids get-
 ting into trouble. His main concern is not to be held re-
 sponsible for any mistakes. Managers use this style to 
 preserve job and job seniority, protecting themselves 
-by avoiding getting into trouble. As a result, disorgani-
+by avoiding getting into trouble. As a result, disorgani -
 zation, dissatisfaction and disharmony due to lack of 
 effective leadership are present. 
 2. Country Club Style (Low Production / High Peo-
@@ -120,7 +120,7 @@ failure, such as in Crisis Management.
 In this case, whilst high output is achievable in the 
 short term, much will be lost through an inevitable high 
 labor turnover.
-39  العدد���� 2009 صل الثالث�الف 84THE CERTIFIED ACCOUNTANT85 3rd Quarter 2009 ����  Issuse #39 39  العدد���� 2009 صل الثالث�الف 84THE CERTIFIED ACCOUNTANT85 3rd Quarter 2009 ����  Issuse #39\n\n## Page 3\n\nIlluminations
+الف84THE CERTIFIED ACCOUNTANT85 3rd Quarter 2009 ����  Issuse #39الف84THE CERTIFIED ACCOUNTANT85 3rd Quarter 2009 ����  Issuse #39\n\n## Page 3\n\nIlluminations
 4. The Middle-of-the-road or The Status-quo Style 
 )5,5( (Medium Production / Medium People). 
 Balance and compromise. The manager tries to bal-
@@ -175,7 +175,7 @@ situations when you slip back into bad old habits.
 Step Three: Put the Grid in Context
 It is important to recognize that the Team Leadership 
 style isn’t always the most effective approach in every 
-situation. While the benefits of democratic and par-
+situation. While the benefits of democratic and par -
 ticipative management are universally accepted, there 
 are times that call for more attention in one area than 
 another. If your company is in the midst of a merger 
@@ -185,7 +185,7 @@ tion. Likewise, when faced with an economic hardship
 or physical risk, people concerns may be placed on the 
 back burner, for the short-term at least, to achieve high 
 productivity and efficiency.
-39  العدد���� 2009 صل الثالث�الف 82THE CERTIFIED ACCOUNTANT83 3rd Quarter 2009 ����  Issuse #39 39  العدد���� 2009 صل الثالث�الف 82THE CERTIFIED ACCOUNTANT83 3rd Quarter 2009 ����  Issuse #39\n\n## Page 4\n\nIlluminations
+الف82THE CERTIFIED ACCOUNTANT83 3rd Quarter 2009 ����  Issuse #39الف82THE CERTIFIED ACCOUNTANT83 3rd Quarter 2009 ����  Issuse #39\n\n## Page 4\n\nIlluminations
 trust and respect, which leads to high satisfaction and 
 motivation and, as a result, high production. 
 As a further refinement to Grid theory, additional mana-
@@ -196,7 +196,7 @@ theory before 1999. It was redefined as 9,1-1,9 man-
 agement where the manager swings between two ex-
 tremes. There is a need to control and dominate and 
 resistance is met with punishment. At the other extreme 
-compliance is reinforced by recognition and apprecia-
+compliance is reinforced by recognition and apprecia -
 tion. Managers using this style praise and support, but 
 discourage challenges to their thinking.   
 And the opportunistic style, exploit and manipu-
@@ -254,7 +254,7 @@ Do what’s most important first
 If you tackle the crucial projects first, you won’t find 
 yourself as pressed for time at the end of the day.
 I recommend: Prioritize your workload.
-Take charge
+T ake charge
 A 24/7 open-door policy is the straightest road to 
 time mismanagement. Close your door when you 
 really need to concentrate, and tell your employees 
@@ -265,4 +265,4 @@ I recommend: Don’t be afraid to use something
 as simple as a kitchen timer to keep you on track, 
 whether with tasks, phone calls or meetings. 
 www.business.com
-39  العدد���� 2009 صل الثالث�الف 82THE CERTIFIED ACCOUNTANT83 3rd Quarter 2009 ����  Issuse #39 39  العدد���� 2009 صل الثالث�الف 82THE CERTIFIED ACCOUNTANT83 3rd Quarter 2009 ����  Issuse #39\n
+الف82THE CERTIFIED ACCOUNTANT83 3rd Quarter 2009 ����  Issuse #39الف82THE CERTIFIED ACCOUNTANT83 3rd Quarter 2009 ����  Issuse #39\n

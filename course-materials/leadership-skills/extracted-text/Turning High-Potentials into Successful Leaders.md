@@ -1,46 +1,46 @@
-# Turning High-Potentials into Successful Leaders.pdf\n\n## Page 1\n\nMANAGING ORGANIZATIONS
+# Turning High-Potentials into Successful Leaders.pdf\n\n## Page 1\n\nMANAGING ORGANIZATIONS 
 Turning Potential into 
 Success: The Missing Link in 
-Leadership Development
-by Claudio Fernández-Aráoz, Andrew Roscoe, and Kentaro Aramaki
+Leadership Development 
+by Claudio Fernández-Aráoz, Andrew Roscoe, and Kentaro Aramaki 
 FROM THE NOVEMBER–DECEMBER 2017 ISSUE 
-O\n\n## Page 3\n\nGetting a Read on Needs and Skills\n\n## Page 5\n\nLevels of Competence
+O\n\n## Page 3\n\nGetting a Read on Needs and Skills\n\n## Page 5\n\nLevels of Competence 
 We evaluate executives on their mastery of eight leadership competencies (listed 
 in the far left column), assessing where they fall on a spectrum from 1 (baseline) 
 to 7 (extraordinary). We have found that four traits—curiosity, insight, 
 engagement, and determination—predict how far managers will progress. Below 
 each competency are the traits linked to strength in it.\n\n## Page 7\n\nResist the temptation to demand high 
-levels in all competencies.\n\n## Page 9\n\nComparing Two Candidates
+levels in all competencies.\n\n## Page 9\n\nComparing Two Candidates 
 When X and Y are evaluated on their current levels of the competencies needed 
 for the CEO position at a global manufacturer, X looks like the better candidate. 
 He is closer to the company’s targets for the role.
 But when potential is measured, Y begins to shine. His assessment indicates that 
-he could develop his skills beyond X’s.\n\n## Page 11\n\nSOURCE EGON ZEHNDER
-Matching the Hi-Po to the Job
+he could develop his skills beyond X’s.\n\n## Page 11\n\nSOURCE EGON ZEHNDER 
+Matching the Hi-Po to the Job 
 Specific kinds of stretch assignments help executives build individual leadership 
 competencies. To strengthen their results orientation, for instance, you can put 
 them in jobs where they’ll manage a P&L, run a start-up, or oversee a 
-restructuring.
+restructuring. 
 Leading a 
 large 
-organization
+organization 
 Managing 
-a P&L
+a P&L 
 Leading 
 multiple 
 regions or 
-businesses
+businesses 
 Managing 
 a 
-corporate-
+corporate- 
 wide 
-function
+function 
 Running 
-a start-
+a start- 
 up 
-operation
+operation 
 Overseeing a 
-restructuring
+restructuring 
 Results 
 orientation • • •
 Strategic 
@@ -51,14 +51,14 @@ Team
 leadership • • •
 Developing 
 organizational 
-capabilities
+capabilities 
 • •
 Change 
 leadership • •
 Market 
 understanding • • •
 Inclusiveness • •\n\n## Page 13\n\nCapturing the Female 
-Advantage
+Advantage 
 Women are still underrepresented 
 in the top echelons of 
 corporations today. In an effort to 
@@ -67,14 +67,14 @@ database of ratings of executives’
 potential and competence, to see 
 how the women compared with 
 their male counterparts. The 
-results were telling:
+results were telling: 
 On average, women’s scores trail 
 men’s on five of the seven key 
 competencies of leaders. While all 
 the differences are statistically 
 significant, they’re large in only 
 two areas: strategic orientation 
-and market understanding.
+and market understanding. 
 However, women score higher 
 than men on three of the four 
 hallmarks of potential—curiosity, 
@@ -100,8 +100,8 @@ you’re not given the chance to
 manage a team, or strengthen 
 your strategic orientation if you 
 never participate in any planning 
-discussions or strategic projects?
-Real Results in Practice
+discussions or strategic projects? 
+Real Results in Practice 
 Organizations must 
 make trade-offs 
 between current 
@@ -111,19 +111,20 @@ Business Review .
 Claudio Fernández-Aráoz is a senior adviser at the global executive search firm 
 Egon Zehnder, an executive fellow at Harvard Business School, and the author 
 of It’s Not the How or the What but the Who (Harvard Business Review Press, 
-2014).
+2014). 
 Andrew Roscoe is the global leader of Egon Zehnder’s Executive Assessment and 
-Development Practice.
+Development Practice. 
 Kentaro Aramaki is the leader of Egon Zehnder’s Executive Assessment and Development 
-Practice in Japan.
-Related Topics: CHANGE MANAGEMENT | LEADERSHIP DEVELOPMENT
-This article is about MANAGING ORGANIZATIONS
- FOLLOW THIS TOPIC
-Comments
-Leave a Comment
+Practice in Japan. 
+Related Topics: CHANGE MANAGEMENT 
+| LEADERSHIP DEVELOPMENT 
+This article is about MANAGING ORGANIZATIONS 
+ FOLLOW THIS TOPIC 
+Comments 
+Leave a Comment 
 P O S T\n\n## Page 17\n\nREPLY 0 0 
-6 COMMENTS
-ALEXIS BRANDOLINI 11 days ago
+6 COMMENTS 
+ALEXIS BRANDOLINI 11 days ago 
 People development is on the verge of exploding in companies. It will take a long evolution, like 
 most good shifts, but it's great that we are seeing the value in making an investment in our 
 people because they will give back to us when we work thoughtfully on developing them. It's not 
@@ -133,8 +134,8 @@ lines, as my military veteran partners bring the methodology they used in an eli
 corporations. We provide a platform for companies to take time for their teams to see one 
 another working and we mold them into welcoming change because of the adaptive mindset we 
 develop with our experiences. It's a very exciting time to help our leaders be better for their 
-people.
-POSTING GUIDELINES
+people. 
+POSTING GUIDELINES 
 We hope the conversations that take place on HBR.org will be energetic, constructive, and thought-provoking. To comment, 
 readers must sign in or register. And to ensure the quality of the discussion, our moderating team will review all comments and 
 may edit them for clarity, length, and relevance. Comments that are overly promotional, mean-spirited, or off-topic may be 
