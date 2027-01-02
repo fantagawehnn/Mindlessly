@@ -3,7 +3,7 @@
   "version": 2,
   "metadata": {
     "title": "Sporternährung",
-    "description": "Deutschsprachiger Grundlagenkurs zu Energie, Makronährstoffen, Hydration, Training und Wettkampf.",
+    "description": "Deutschsprachiger, quellenbasierter Grundlagenkurs zu Energieverfügbarkeit, Makronährstoffen, Hydration, Wettkampfversorgung und Supplementen. Enthält sechs Lernübersichten, sechs Diagramme und wissenschaftliche Referenzen.",
     "language": "de",
     "level": "Grundlagen bis Leistungssport",
     "projectType": "topic",
@@ -15,7 +15,7 @@
       "Ernährung vor, während und nach Training und Wettkampf planen.",
       "Sporternährung kritisch und individuell anpassen."
     ],
-    "courseRevision": 2
+    "courseRevision": 3
   },
   "topics": [
     {
@@ -169,6 +169,10 @@
         "Energieverfügbarkeit",
         "RED-S und Warnzeichen",
         "Alltagsprinzipien"
+      ],
+      "sourceIds": [
+        "thomas-2016",
+        "ioc-reds-2023"
       ]
     },
     {
@@ -206,6 +210,10 @@
         "Vor dem Training",
         "Während der Belastung",
         "Regeneration"
+      ],
+      "sourceIds": [
+        "thomas-2016",
+        "kerksick-timing-2017"
       ]
     },
     {
@@ -243,6 +251,10 @@
         "Bedarf und Verteilung",
         "Proteinqualität",
         "Nach dem Training"
+      ],
+      "sourceIds": [
+        "thomas-2016",
+        "jager-protein-2017"
       ]
     },
     {
@@ -280,6 +292,10 @@
         "Vitamine und Mineralstoffe",
         "Flüssigkeit und Schweiß",
         "Natrium und Elektrolyte"
+      ],
+      "sourceIds": [
+        "thomas-2016",
+        "ly-rehydration-2023"
       ]
     },
     {
@@ -320,6 +336,12 @@
       ],
       "examples": [
         "Bei einem Wettkampftag mit mehreren Kanu-Läufen sollte die Hauptmahlzeit vorher erprobt sein. Zwischen den Starts eignen sich kleine, gut verträgliche Kohlenhydrat-Snacks und Flüssigkeit; neue Produkte werden nicht erstmals am Wettkampftag getestet."
+      ],
+      "sourceIds": [
+        "thomas-2016",
+        "kerksick-timing-2017",
+        "convertino-fluid-1996",
+        "ly-rehydration-2023"
       ]
     },
     {
@@ -357,6 +379,12 @@
         "Verträglichkeit und Unterschiede",
         "Supplemente kritisch bewerten",
         "Persönliche Strategie"
+      ],
+      "sourceIds": [
+        "thomas-2016",
+        "kreider-creatine-2017",
+        "ais-supplements",
+        "sport-integrity-supplements"
       ]
     }
   ],
@@ -396,6 +424,10 @@
         "Energieverfügbarkeit",
         "RED-S und Warnzeichen",
         "Alltagsprinzipien"
+      ],
+      "sourceIds": [
+        "thomas-2016",
+        "ioc-reds-2023"
       ]
     },
     {
@@ -433,6 +465,10 @@
         "Vor dem Training",
         "Während der Belastung",
         "Regeneration"
+      ],
+      "sourceIds": [
+        "thomas-2016",
+        "kerksick-timing-2017"
       ]
     },
     {
@@ -470,6 +506,10 @@
         "Bedarf und Verteilung",
         "Proteinqualität",
         "Nach dem Training"
+      ],
+      "sourceIds": [
+        "thomas-2016",
+        "jager-protein-2017"
       ]
     },
     {
@@ -507,6 +547,10 @@
         "Vitamine und Mineralstoffe",
         "Flüssigkeit und Schweiß",
         "Natrium und Elektrolyte"
+      ],
+      "sourceIds": [
+        "thomas-2016",
+        "ly-rehydration-2023"
       ]
     },
     {
@@ -547,6 +591,12 @@
       ],
       "examples": [
         "Bei einem Wettkampftag mit mehreren Kanu-Läufen sollte die Hauptmahlzeit vorher erprobt sein. Zwischen den Starts eignen sich kleine, gut verträgliche Kohlenhydrat-Snacks und Flüssigkeit; neue Produkte werden nicht erstmals am Wettkampftag getestet."
+      ],
+      "sourceIds": [
+        "thomas-2016",
+        "kerksick-timing-2017",
+        "convertino-fluid-1996",
+        "ly-rehydration-2023"
       ]
     },
     {
@@ -584,11 +634,245 @@
         "Verträglichkeit und Unterschiede",
         "Supplemente kritisch bewerten",
         "Persönliche Strategie"
+      ],
+      "sourceIds": [
+        "thomas-2016",
+        "kreider-creatine-2017",
+        "ais-supplements",
+        "sport-integrity-supplements"
       ]
     }
   ],
-  "media": [],
-  "sources": [],
+  "media": [
+    {
+      "id": "visual-energie",
+      "type": "diagram",
+      "topicId": "grundlagen",
+      "title": "Energieverfügbarkeit verstehen",
+      "description": "Zeigt Energiezufuhr, Trainingsenergieverbrauch und die danach für Körperfunktionen verfügbare Energie. Betont, dass RED-S komplex ist und nicht allein am Gewicht erkannt wird.",
+      "url": "assets/learning/sportnutrition/energieverfuegbarkeit.svg",
+      "alt": "Energieverfügbarkeit",
+      "sourceIds": [
+        "thomas-2016",
+        "ioc-reds-2023"
+      ]
+    },
+    {
+      "id": "visual-carbs",
+      "type": "diagram",
+      "topicId": "kohlenhydrate",
+      "title": "Kohlenhydrate entlang der Belastung",
+      "description": "Zeitstrahl für Versorgung vor, während und nach Belastung mit kontextabhängigen Orientierungswerten.",
+      "url": "assets/learning/sportnutrition/kohlenhydrate.svg",
+      "alt": "Kohlenhydrate und Belastung",
+      "sourceIds": [
+        "thomas-2016",
+        "kerksick-timing-2017"
+      ]
+    },
+    {
+      "id": "visual-protein",
+      "type": "diagram",
+      "topicId": "protein",
+      "title": "Protein über den Tag verteilen",
+      "description": "Veranschaulicht die wiederholte Integration von Protein in Mahlzeiten und die Bedeutung der Tagesmenge.",
+      "url": "assets/learning/sportnutrition/protein.svg",
+      "alt": "Protein und Regeneration",
+      "sourceIds": [
+        "jager-protein-2017"
+      ]
+    },
+    {
+      "id": "visual-hydration",
+      "type": "diagram",
+      "topicId": "fette-mikros",
+      "title": "Flüssigkeit und Elektrolyte",
+      "description": "Zeigt individuelle Einflussfaktoren auf Schweißverlust und die bedarfsgerechte Planung von Flüssigkeit und Natrium.",
+      "url": "assets/learning/sportnutrition/hydration.svg",
+      "alt": "Flüssigkeit und Elektrolyte",
+      "sourceIds": [
+        "convertino-fluid-1996",
+        "ly-rehydration-2023"
+      ]
+    },
+    {
+      "id": "visual-timing",
+      "type": "diagram",
+      "topicId": "training-wettkampf",
+      "title": "Vorher – während – danach",
+      "description": "Übersicht über die drei Phasen der Trainings- und Wettkampfversorgung inklusive Mehrfachstarts im Kanusport.",
+      "url": "assets/learning/sportnutrition/training-wettkampf.svg",
+      "alt": "Ernährung rund um Training und Wettkampf",
+      "sourceIds": [
+        "thomas-2016",
+        "kerksick-timing-2017"
+      ]
+    },
+    {
+      "id": "visual-supplement",
+      "type": "diagram",
+      "topicId": "praxis",
+      "title": "Supplement-Entscheidung",
+      "description": "Prüfschritte zu Bedarf, wissenschaftlicher Evidenz, Wirksamkeit, Risiken und Anti-Doping.",
+      "url": "assets/learning/sportnutrition/supplemente.svg",
+      "alt": "Supplemente kritisch prüfen",
+      "sourceIds": [
+        "kreider-creatine-2017",
+        "ais-supplements",
+        "sport-integrity-supplements"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "thomas-2016",
+      "type": "position_stand",
+      "title": "Nutrition and Athletic Performance",
+      "authors": [
+        "David Travis Thomas",
+        "Kelly Anne Erdman",
+        "Louise M. Burke"
+      ],
+      "year": 2016,
+      "publisher": "Journal of the Academy of Nutrition and Dietetics",
+      "volume": "116",
+      "issue": "3",
+      "pages": "501–528",
+      "doi": "10.1016/j.jand.2015.12.006",
+      "url": "https://doi.org/10.1016/j.jand.2015.12.006",
+      "note": "Gemeinsames Positionspapier der Academy of Nutrition and Dietetics, Dietitians of Canada und ACSM."
+    },
+    {
+      "id": "ioc-reds-2023",
+      "type": "consensus_statement",
+      "title": "2023 International Olympic Committee’s consensus statement on Relative Energy Deficiency in Sport (REDs)",
+      "authors": [
+        "Margo Mountjoy",
+        "Kathryn E. Ackerman",
+        "David M. Bailey",
+        "Louise M. Burke et al."
+      ],
+      "year": 2023,
+      "publisher": "British Journal of Sports Medicine",
+      "volume": "57",
+      "issue": "17",
+      "pages": "1073–1098",
+      "doi": "10.1136/bjsports-2023-106994",
+      "url": "https://doi.org/10.1136/bjsports-2023-106994",
+      "note": "Aktualisierter IOC-Konsens zu niedriger Energieverfügbarkeit, Gesundheits- und Leistungsfolgen sowie klinischer Einordnung."
+    },
+    {
+      "id": "jager-protein-2017",
+      "type": "position_stand",
+      "title": "International Society of Sports Nutrition Position Stand: protein and exercise",
+      "authors": [
+        "Ralf Jäger",
+        "Chad M. Kerksick",
+        "Bill I. Campbell",
+        "Paul J. Cribb et al."
+      ],
+      "year": 2017,
+      "publisher": "Journal of the International Society of Sports Nutrition",
+      "volume": "14",
+      "doi": "10.1186/s12970-017-0177-8",
+      "url": "https://doi.org/10.1186/s12970-017-0177-8",
+      "note": "Positionspapier zu Proteinbedarf, Portionierung und Muskelproteinsynthese."
+    },
+    {
+      "id": "kerksick-timing-2017",
+      "type": "position_stand",
+      "title": "International Society of Sports Nutrition position stand: nutrient timing",
+      "authors": [
+        "Chad M. Kerksick",
+        "Shawn Arent",
+        "Brad J. Schoenfeld",
+        "Jeffrey R. Stout et al."
+      ],
+      "year": 2017,
+      "publisher": "Journal of the International Society of Sports Nutrition",
+      "volume": "14",
+      "doi": "10.1186/s12970-017-0189-4",
+      "url": "https://doi.org/10.1186/s12970-017-0189-4",
+      "note": "Positionspapier zu Kohlenhydraten, Glykogenauffüllung und Nährstofftiming."
+    },
+    {
+      "id": "convertino-fluid-1996",
+      "type": "position_stand",
+      "title": "ACSM Position Stand: Exercise and Fluid Replacement",
+      "authors": [
+        "Victor A. Convertino",
+        "Lawrence E. Armstrong",
+        "Edward F. Coyle",
+        "Gary W. Mack et al."
+      ],
+      "year": 1996,
+      "publisher": "Medicine & Science in Sports & Exercise",
+      "volume": "28",
+      "issue": "10",
+      "doi": "10.1097/00005768-199610000-00045",
+      "url": "https://doi.org/10.1097/00005768-199610000-00045",
+      "note": "Grundlegendes ACSM-Positionspapier zur Flüssigkeitszufuhr; ältere Quelle, deshalb mit aktuellen individualisierten Empfehlungen kombinieren."
+    },
+    {
+      "id": "ly-rehydration-2023",
+      "type": "review",
+      "title": "Post-Exercise Rehydration in Athletes: Effects of Sodium and Carbohydrate in Commercial Hydration Beverages",
+      "authors": [
+        "Nhu Q. Ly",
+        "Karrie L. Hamstra-Wright",
+        "Craig A. Horswill"
+      ],
+      "year": 2023,
+      "publisher": "Nutrients",
+      "volume": "15",
+      "issue": "22",
+      "pages": "4759",
+      "doi": "10.3390/nu15224759",
+      "url": "https://doi.org/10.3390/nu15224759",
+      "note": "Review zu Natrium, Kohlenhydraten und Rehydrierung nach Belastung."
+    },
+    {
+      "id": "kreider-creatine-2017",
+      "type": "position_stand",
+      "title": "International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and medicine",
+      "authors": [
+        "Richard B. Kreider",
+        "Douglas S. Kalman",
+        "Jose Antonio",
+        "Tim N. Ziegenfuss et al."
+      ],
+      "year": 2017,
+      "publisher": "Journal of the International Society of Sports Nutrition",
+      "volume": "14",
+      "doi": "10.1186/s12970-017-0173-z",
+      "url": "https://doi.org/10.1186/s12970-017-0173-z",
+      "note": "Evidenzübersicht speziell zu Kreatin; nicht auf alle Supplemente übertragbar."
+    },
+    {
+      "id": "ais-supplements",
+      "type": "official_guideline",
+      "title": "AIS Sports Supplement Framework",
+      "authors": [
+        "Australian Institute of Sport"
+      ],
+      "year": 2024,
+      "publisher": "Australian Institute of Sport",
+      "url": "https://www.ausport.gov.au/ais/nutrition/supplements",
+      "note": "ABCD-Einstufung und evidenzbasierte Entscheidungsgrundlagen für Sport-Supplemente."
+    },
+    {
+      "id": "sport-integrity-supplements",
+      "type": "official_guideline",
+      "title": "Supplements in sport",
+      "authors": [
+        "Sport Integrity Australia"
+      ],
+      "year": 2026,
+      "publisher": "Sport Integrity Australia",
+      "url": "https://www.sportintegrity.gov.au/what-we-do/anti-doping/substances/supplements-sport",
+      "note": "Athleteninformation zu Kontaminationsrisiko, Chargenprüfung und strikter Haftung."
+    }
+  ],
   "questions": [
     {
       "id": "sport-g1",
@@ -597,7 +881,8 @@
       "difficulty": "medium",
       "prompt": "Was umfasst der tägliche Energiebedarf?",
       "answer": "Grundumsatz, Verdauung, Alltagsbewegung und Training.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "Der Gesamtenergiebedarf umfasst Ruheenergieverbrauch, thermischen Effekt der Nahrung, Alltagsbewegung und Training. Der Trainingsanteil schwankt stark mit Umfang und Intensität. (Thomas et al., 2016)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-g2",
@@ -606,7 +891,8 @@
       "difficulty": "medium",
       "prompt": "Was beschreibt die Energiebilanz?",
       "answer": "Das Verhältnis von Energieaufnahme zu Energieverbrauch über einen Zeitraum.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "Eine Energiebilanz betrachtet die Differenz zwischen Aufnahme und Verbrauch über einen Zeitraum. Sie ist nicht identisch mit der Energieverfügbarkeit, die den Trainingsverbrauch gesondert berücksichtigt. (Mountjoy et al., 2023)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-g3",
@@ -615,7 +901,8 @@
       "difficulty": "medium",
       "prompt": "Was ist Energieverfügbarkeit?",
       "answer": "Energie, die nach Abzug des Trainingsverbrauchs für Körperfunktionen bleibt.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "Vereinfacht: Energieverfügbarkeit = Energieaufnahme minus Trainingsenergieverbrauch, bezogen auf die fettfreie Masse. Die Kennzahl ist kontextabhängig und allein kein Diagnoseinstrument. (Mountjoy et al., 2023)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-g4",
@@ -624,7 +911,8 @@
       "difficulty": "medium",
       "prompt": "Warum ist Körpergewicht kein sicherer RED-S-Indikator?",
       "answer": "Gewicht allein zeigt nicht, ob Körperfunktionen ausreichend Energie erhalten.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "RED-S kann bei problematisch niedriger Energieverfügbarkeit auftreten und betrifft alle Geschlechter. Körpergewicht allein bildet Energieversorgung und physiologische Folgen nicht zuverlässig ab. (Mountjoy et al., 2023)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-k1",
@@ -633,7 +921,8 @@
       "difficulty": "medium",
       "prompt": "In welcher Form speichert der Körper Kohlenhydrate?",
       "answer": "Als Glykogen in Muskulatur und Leber.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "Muskelglykogen stellt gespeicherte Kohlenhydratenergie für die arbeitende Muskulatur bereit; Leberglykogen trägt zur Aufrechterhaltung des Blutzuckers bei. (Thomas et al., 2016)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-k2",
@@ -642,7 +931,8 @@
       "difficulty": "medium",
       "prompt": "Warum sind Kohlenhydrate bei hoher Intensität wichtig?",
       "answer": "Sie können Energie schneller bereitstellen als die ausschließliche Fettverbrennung.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "Mit steigender Belastungsintensität nimmt die Bedeutung der Kohlenhydratoxidation zu. Kohlenhydrate unterstützen deshalb besonders intensive und längere Einheiten. (Thomas et al., 2016)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-k3",
@@ -651,7 +941,8 @@
       "difficulty": "medium",
       "prompt": "Welche Zufuhr ist bei 1–2,5 Stunden Belastung oft ein Orientierungswert?",
       "answer": "Etwa 30–60 g Kohlenhydrate pro Stunde, individuell getestet.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "30–60 g/h ist ein gängiger Orientierungsbereich für Belastungen von etwa 1–2,5 Stunden. Verträglichkeit, Intensität und Sportart bestimmen die individuelle Strategie. (Kerksick et al., 2017)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-k4",
@@ -660,7 +951,8 @@
       "difficulty": "medium",
       "prompt": "Wann ist schnelle Glykogenauffüllung besonders wichtig?",
       "answer": "Wenn die nächste anspruchsvolle Einheit bereits nach wenigen Stunden folgt.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "Bei kurzer Erholungszeit ist eine zügige Kohlenhydratzufuhr wichtig, weil die Glykogenresynthese in wenigen Stunden beschleunigt werden soll. Bei längerer Erholung zählt die Tagesversorgung. (Kerksick et al., 2017)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-p1",
@@ -669,7 +961,8 @@
       "difficulty": "medium",
       "prompt": "Welche Aufgaben übernehmen Proteine?",
       "answer": "Gewebeaufbau und -reparatur sowie Enzym-, Transport- und Immunfunktionen.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "Protein liefert Aminosäuren für Muskelproteinsynthese, Gewebereparatur und weitere Körperfunktionen. Der Bedarf hängt von Trainingsart, Umfang und Energieversorgung ab. (Jäger et al., 2017)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-p2",
@@ -678,7 +971,8 @@
       "difficulty": "medium",
       "prompt": "Welcher Proteinbereich wird für viele Sporttreibende genutzt?",
       "answer": "Etwa 1,2–2,0 g pro kg Körpermasse und Tag als Orientierungsbereich.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "Die ISSN nennt für viele trainierende Erwachsene etwa 1,4–2,0 g/kg/Tag; andere Sporternährungsempfehlungen geben breitere Bereiche an. Der Kurswert ist daher ein Orientierungsrahmen, keine individuelle Verordnung. (Jäger et al., 2017; Thomas et al., 2016)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-p3",
@@ -687,7 +981,8 @@
       "difficulty": "medium",
       "prompt": "Warum Protein über den Tag verteilen?",
       "answer": "Mehrere Portionen unterstützen wiederholt die Muskelproteinsynthese.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "Mehrere proteinliefernde Mahlzeiten verteilen die Versorgung über den Tag und setzen wiederholt einen Reiz für die Muskelproteinsynthese. (Jäger et al., 2017)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-p4",
@@ -696,7 +991,8 @@
       "difficulty": "medium",
       "prompt": "Muss direkt nach dem Training ein Shake getrunken werden?",
       "answer": "Nein. Tagesmenge und eine Mahlzeit innerhalb der nächsten Stunden zählen.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "Das anabole Zeitfenster ist nicht auf wenige Minuten begrenzt. Tagesmenge und eine passende Mahlzeit im zeitlichen Umfeld der Einheit sind entscheidender. (Jäger et al., 2017)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-fm1",
@@ -705,7 +1001,8 @@
       "difficulty": "medium",
       "prompt": "Welche Aufgaben haben Nahrungsfette?",
       "answer": "Energie, Zellmembranen und Aufnahme der Vitamine A, D, E und K.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "Nahrungsfette liefern Energie, sind Bestandteil von Zellmembranen und ermöglichen die Aufnahme der fettlöslichen Vitamine A, D, E und K. (Thomas et al., 2016)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-fm2",
@@ -714,7 +1011,8 @@
       "difficulty": "medium",
       "prompt": "Wofür ist Eisen unter anderem wichtig?",
       "answer": "Für den Sauerstofftransport im Blut.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "Eisen ist Bestandteil von Hämoglobin und Myoglobin und damit zentral für Sauerstofftransport und -speicherung. Supplementierung sollte an Diagnostik und fachliche Beratung gebunden sein. (Thomas et al., 2016)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-fm3",
@@ -723,7 +1021,8 @@
       "difficulty": "medium",
       "prompt": "Warum ist die Schweißrate individuell?",
       "answer": "Sie hängt unter anderem von Intensität, Klima, Kleidung und Physiologie ab.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "Schweißrate und Natriumverluste variieren unter anderem mit Klima, Intensität und individueller Physiologie. Ein einheitlicher Trinkplan passt daher nicht für alle. (Convertino et al., 1996; Ly et al., 2023)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-fm4",
@@ -732,7 +1031,8 @@
       "difficulty": "medium",
       "prompt": "Warum kann übermäßiges Trinken problematisch sein?",
       "answer": "Es kann den Natriumspiegel im Blut gefährlich verdünnen.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "Übermäßige Flüssigkeitsaufnahme kann den Natriumspiegel im Blut verdünnen und eine belastungsassoziierte Hyponatriämie begünstigen. Trinken sollte bedarfsgerecht geplant werden. (Convertino et al., 1996)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-tw1",
@@ -741,7 +1041,8 @@
       "difficulty": "medium",
       "prompt": "Was ist das Ziel einer Mahlzeit vor einer intensiven Einheit?",
       "answer": "Ausreichend Energie liefern und gut verträglich sein.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "Eine vertraute Mahlzeit mit gut verträglichen Kohlenhydraten unterstützt die Energiebereitstellung. Größe und Abstand zum Start müssen an Verdauung und Belastung angepasst werden. (Thomas et al., 2016)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-tw2",
@@ -750,7 +1051,8 @@
       "difficulty": "medium",
       "prompt": "Wann können Kohlenhydrate während des Trainings sinnvoll sein?",
       "answer": "Bei längeren oder sehr intensiven Belastungen.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "Bei längeren oder sehr intensiven Belastungen können Kohlenhydrate die Verfügbarkeit von Energie stabilisieren. Bei kurzen lockeren Einheiten ist zusätzliche Zufuhr oft nicht erforderlich. (Kerksick et al., 2017)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-tw3",
@@ -759,7 +1061,8 @@
       "difficulty": "medium",
       "prompt": "Welche drei Bereiche unterstützt die Regenerationsernährung?",
       "answer": "Flüssigkeit, Kohlenhydrate zur Glykogenauffüllung und Protein.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "Nach einer belastenden Einheit unterstützen Flüssigkeit, Kohlenhydrate und Protein unterschiedliche Regenerationsprozesse: Rehydrierung, Glykogenauffüllung und Gewebereparatur. (Thomas et al., 2016)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-tw4",
@@ -768,7 +1071,8 @@
       "difficulty": "medium",
       "prompt": "Warum Wettkampfverpflegung vorher testen?",
       "answer": "Um Verträglichkeit und Abläufe ohne Wettkampfdruck zu prüfen.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "Das Training ist der sichere Rahmen, um Menge, Timing und Magen-Darm-Verträglichkeit zu testen. Am Wettkampftag sollten keine neuen Produkte oder Routinen eingeführt werden. (Thomas et al., 2016)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-pr1",
@@ -777,7 +1081,8 @@
       "difficulty": "medium",
       "prompt": "Wie sollte sich Ernährung über eine Trainingswoche verändern?",
       "answer": "An Dauer und Intensität der Einheiten sowie Erholungstagen orientieren.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "Die Kohlenhydrat- und Energiezufuhr kann mit der Belastung variieren; an Erholungstagen bleibt eine ausreichende Gesamtversorgung wichtig. (Thomas et al., 2016)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-pr2",
@@ -786,7 +1091,8 @@
       "difficulty": "medium",
       "prompt": "Was ist vor der Einnahme eines Supplementes zu prüfen?",
       "answer": "Bedarf, Wirksamkeit, Dosierung, Nebenwirkungen und Wechselwirkungen.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "Vor einem Supplement müssen Bedarf, Evidenz, Dosis, Nebenwirkungen, Wechselwirkungen und sportrechtliche Zulässigkeit geprüft werden. (AIS; Sport Integrity Australia)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-pr3",
@@ -795,7 +1101,8 @@
       "difficulty": "medium",
       "prompt": "Warum sind Supplemente im Leistungssport ein Risiko?",
       "answer": "Kontamination mit verbotenen Substanzen ist möglich.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "Verunreinigte oder falsch deklarierte Produkte können zu einem positiven Dopingtest führen. Unabhängige Chargenprüfung reduziert, beseitigt das Risiko aber nicht. (Sport Integrity Australia)",
+      "sourceRef": "thomas-2016"
     },
     {
       "id": "sport-pr4",
@@ -804,7 +1111,8 @@
       "difficulty": "medium",
       "prompt": "Was macht eine gute Sporternährungsstrategie aus?",
       "answer": "Sie ist bedarfsgerecht, verträglich, erprobt und im Alltag umsetzbar.",
-      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+      "explanation": "Eine gute Strategie ist evidenzbasiert, ausreichend, individuell verträglich, praktisch umsetzbar und im Training erprobt. (Thomas et al., 2016)",
+      "sourceRef": "thomas-2016"
     }
   ],
   "exams": [],
@@ -833,6 +1141,68 @@
       "id": "electrolytes",
       "term": "Elektrolyte",
       "definition": "Gelöste Mineralstoffe wie Natrium, die Flüssigkeitshaushalt und Nervenfunktion unterstützen."
+    }
+  ],
+  "visualBriefs": [
+    {
+      "id": "visual-energie",
+      "topicId": "grundlagen",
+      "title": "Energieverfügbarkeit verstehen",
+      "description": "Zeigt Energiezufuhr, Trainingsenergieverbrauch und die danach für Körperfunktionen verfügbare Energie. Betont, dass RED-S komplex ist und nicht allein am Gewicht erkannt wird.",
+      "sourceIds": [
+        "thomas-2016",
+        "ioc-reds-2023"
+      ]
+    },
+    {
+      "id": "visual-carbs",
+      "topicId": "kohlenhydrate",
+      "title": "Kohlenhydrate entlang der Belastung",
+      "description": "Zeitstrahl für Versorgung vor, während und nach Belastung mit kontextabhängigen Orientierungswerten.",
+      "sourceIds": [
+        "thomas-2016",
+        "kerksick-timing-2017"
+      ]
+    },
+    {
+      "id": "visual-protein",
+      "topicId": "protein",
+      "title": "Protein über den Tag verteilen",
+      "description": "Veranschaulicht die wiederholte Integration von Protein in Mahlzeiten und die Bedeutung der Tagesmenge.",
+      "sourceIds": [
+        "jager-protein-2017"
+      ]
+    },
+    {
+      "id": "visual-hydration",
+      "topicId": "fette-mikros",
+      "title": "Flüssigkeit und Elektrolyte",
+      "description": "Zeigt individuelle Einflussfaktoren auf Schweißverlust und die bedarfsgerechte Planung von Flüssigkeit und Natrium.",
+      "sourceIds": [
+        "convertino-fluid-1996",
+        "ly-rehydration-2023"
+      ]
+    },
+    {
+      "id": "visual-timing",
+      "topicId": "training-wettkampf",
+      "title": "Vorher – während – danach",
+      "description": "Übersicht über die drei Phasen der Trainings- und Wettkampfversorgung inklusive Mehrfachstarts im Kanusport.",
+      "sourceIds": [
+        "thomas-2016",
+        "kerksick-timing-2017"
+      ]
+    },
+    {
+      "id": "visual-supplement",
+      "topicId": "praxis",
+      "title": "Supplement-Entscheidung",
+      "description": "Prüfschritte zu Bedarf, wissenschaftlicher Evidenz, Wirksamkeit, Risiken und Anti-Doping.",
+      "sourceIds": [
+        "kreider-creatine-2017",
+        "ais-supplements",
+        "sport-integrity-supplements"
+      ]
     }
   ]
 }
