@@ -31,7 +31,7 @@
       "The Adaptive Leadership materials also include five implementation principles from the HBR article. The Study Guide explicitly lists the concept and the 4 A's as exam scope; the five principles are therefore marked as supplementary material."
     ],
     "courseKey": "leadership-skills-ws26-27",
-    "courseRevision": 8
+    "courseRevision": 9
   },
   "sources": [
     {
@@ -653,35 +653,52 @@
       "id": "c-t03",
       "title": "Leadership Philosophy & Leadership Styles",
       "topicId": "t03",
-      "orientation": "A philosophy is an underlying assumption about people; a style is the visible behavior.",
+      "orientation": "This topic separates a leader's underlying assumptions about people from the behaviour followers can observe. First understand Theory X and Theory Y as philosophies; then compare authoritarian, democratic and laissez-faire styles. The exam can ask you to explain the concepts, compare them and apply them to a situation.",
       "sections": [
         {
-          "heading": "Leadership Philosophy",
-          "body": "A personal approach to leadership based on beliefs about human nature, work and one's own cultural perspective. It shapes interactions, relationships, power and activities."
+          "heading": "1. Leadership philosophy and leadership style",
+          "body": "A LEADERSHIP PHILOSOPHY is a person's underlying approach to leadership. It is based on assumptions and attitudes about human nature, work, responsibility and the leader's own cultural outlook. It influences how a leader thinks about followers, power, relationships and decision-making. A philosophy is therefore the set of beliefs behind the leader's choices.\n\nA LEADERSHIP STYLE describes how the leader acts. It refers to observable behaviour: how decisions are made, how much direction is given, how communication takes place and how followers are involved. A style is what followers can see in practice.\n\nThe connection is that philosophy can shape style. A leader who assumes that people avoid work and cannot be trusted with responsibility may favour close control. A leader who assumes that people can be motivated and responsible may be more likely to involve them and share decision-making. However, the relationship is not an absolute rule: a leader may adapt their style to the situation even when their underlying philosophy remains stable."
         },
         {
-          "heading": "McGregor: Theory X and Y",
-          "body": "Douglas McGregor (MIT Sloan, The Human Side of Enterprise, 1960).\nTheory X: people dislike work and avoid it; they need to be directed and controlled; they prefer security over responsibility. Consequence: control, instruct, threaten or persuade.\nTheory Y: work is as natural as play; when committed, people show responsibility and self-control; in the right environment, they seek responsibility. Consequence: define expectations, encourage people, trust their self-motivation and avoid regular dependence on rewards and punishment.\nAccording to the slides, Theory Z (Ouchi) is NOT relevant to the exam."
+          "heading": "2. McGregor's Theory X and Theory Y",
+          "body": "Douglas McGregor presented Theory X and Theory Y in The Human Side of Enterprise (1960). They describe contrasting assumptions that managers may hold about people at work. They are not two fixed personality types into which all employees can be sorted; they are management assumptions that influence how leaders organise and direct work.\n\nTHEORY X assumes that the average person dislikes work and will avoid it if possible; people therefore need to be directed and controlled; and people generally prefer security to responsibility. A leader operating from Theory X may view followers as lazy or unwilling to take initiative. The resulting leadership approach tends to be controlling and directive, with reliance on threats, persuasion or close supervision to ensure that tasks are completed.\n\nTHEORY Y assumes that work can be as natural as play; people can exercise self-direction and self-control when committed to goals; and, under appropriate conditions, people can learn to accept and seek responsibility. A Theory Y leader therefore views followers as capable of motivation and responsibility. The leader clarifies requirements and goals, provides support and allows people room to work towards achievement. The approach is encouraging and supportive and does not rely routinely on rewards and punishments.\n\nThe central contrast is not “strict leader versus nice leader”. It concerns the leader's assumptions about human motivation and responsibility. Theory X expects control to be necessary; Theory Y expects that suitable conditions can enable self-direction and responsibility.\n\nTheory Z is mentioned in the lecture as additional material associated with William Ouchi and the 1980s. The slides explicitly mark it as extra material / not on the exam, so it should not be treated as a core examinable concept for this unit."
         },
         {
-          "heading": "Three Leadership Styles",
-          "body": "Authoritarian: the leader controls and sets the direction, with one-way communication; closely related to Theory X. Advantages: efficient, fast, clear standards. Disadvantages: dependency, submissiveness, less creativity and long-term dissatisfaction.\nDemocratic: followers are considered capable; decisions are shared and communication is two-way; closely related to Theory Y. Advantages: satisfaction, motivation, team spirit and creativity. Disadvantages: requires more time and effort and is slower.\nLaissez-Faire: hands-off, “Non-Leadership”; the work process is neither set nor evaluated; related to neither X nor Y. Usually negative (lack of direction, frustration, low motivation). It can work when used deliberately in a suitable context (Skunk Works, Lockheed Martin)."
+          "heading": "3. Authoritarian leadership style",
+          "body": "An AUTHORITARIAN leader prefers to exercise control and assumes that followers require direction. The leader sets the direction, makes decisions and communicates mainly one way. The lecture describes this style as most similar to Theory X because both are associated with control and direction.\n\nPotential advantages: decisions can be made quickly; tasks and standards can be established clearly; and the group may achieve short-term efficiency, especially when immediate direction is needed or the task is unfamiliar.\n\nPotential disadvantages: followers may become dependent or submissive, their individuality and creativity may be restricted, and prolonged use can lead to dissatisfaction. Because communication is mainly one-way, the leader may also miss useful information from the people doing the work.\n\nExample: during an immediate safety incident, a leader may need to give clear instructions without pausing for a group discussion. That does not mean authoritarian leadership is the best approach for every ordinary situation."
         },
         {
-          "heading": "Relationship Between Philosophy and Style",
-          "body": "A philosophy (assumptions) shapes the preferred style (behavior). Styles are not mutually exclusive, and none is universally best. Leaders have a dominant style but can switch depending on the situation."
+          "heading": "4. Democratic leadership style",
+          "body": "A DEMOCRATIC leader treats followers as capable contributors and works with them. Decision-making and problem-solving are collaborative, and communication flows in both directions. The lecture describes this style as most similar to Theory Y because it reflects confidence in followers' ability and motivation.\n\nPotential advantages: group members may feel more satisfied and involved; motivation, initiative and creativity can increase; and the team can benefit from different perspectives. Participation can also improve commitment because followers have helped shape the decision.\n\nPotential disadvantages: discussion and consultation require time and effort. Decisions may be slower than under an authoritarian style, and the approach may be less efficient when a rapid decision is essential.\n\nExample: when planning a club's season, a coach asks athletes and staff to discuss priorities, contributes their expertise and agrees on a plan with the group. The leader still provides direction, but followers participate in shaping the decision."
+        },
+        {
+          "heading": "5. Laissez-faire leadership style",
+          "body": "LAISSEZ-FAIRE is a hands-off style in which the leader takes a minimal role. The leader does little to establish, guide or evaluate the work process. The lecture describes it as dissimilar to both Theory X and Theory Y and often as “non-leadership”, because followers may receive little direction or support.\n\nPotential advantages: some highly capable and self-directed groups can work effectively with substantial freedom. The lecture gives Skunk Works as an example of a context in which autonomy may be useful. Success depends on the right combination of leader, followers and situation; freedom is not automatically effective.\n\nPotential disadvantages: in many groups, the lack of direction can leave followers uncertain about priorities and responsibilities. Frustration, reduced motivation, poor coordination and unproductive work may result. Laissez-faire should therefore not be confused with democratic leadership: democratic leaders actively involve followers, whereas laissez-faire leaders largely withdraw from the process.\n\nExample: a team of experienced specialists receives a clear goal and has the competence to decide how to reach it. A hands-off approach may work if responsibilities and expectations are already understood. If the team lacks experience or coordination, the same absence of leadership may create confusion."
+        },
+        {
+          "heading": "6. Compare the three styles and apply them",
+          "body": "AUTHORITARIAN: the leader decides and directs; communication is mainly one-way; speed and clarity may be high, but participation and creativity may be restricted. It is most similar to Theory X.\n\nDEMOCRATIC: the leader involves followers in decisions; communication is two-way; motivation, satisfaction and creativity may improve, but decisions can take longer. It is most similar to Theory Y.\n\nLAISSEZ-FAIRE: the leader takes a minimal role; followers receive substantial freedom but little guidance; this may work with capable, self-directed teams but often leads to uncertainty or poor coordination. It is not presented as the direct expression of either Theory X or Theory Y.\n\nWhen applying the concepts to a case, do not identify a style based on one isolated action. Look for the repeated pattern: who makes decisions, how much input followers have, how communication works and how actively the leader guides the work. Then justify the choice using evidence from the case. Finally, explain one likely advantage and one possible limitation in that specific situation."
         }
       ],
       "keyPoints": [
-        "Theory X → more likely authoritarian; Theory Y → more likely democratic",
-        "No leadership style is always best."
+        "Philosophy = underlying assumptions about people, work and responsibility; style = observable leadership behaviour.",
+        "Theory X assumes people avoid work and need direction and control; Theory Y assumes people can be self-directed and accept responsibility under suitable conditions.",
+        "Authoritarian leadership is directive and one-way; democratic leadership is participative and two-way; laissez-faire leadership is hands-off.",
+        "Authoritarian is most similar to Theory X; democratic is most similar to Theory Y; laissez-faire is not a direct match to either.",
+        "The effectiveness of a style depends on the group and situation; no style should be evaluated without context."
       ],
       "examples": [
-        "A coach who prescribes every exercise and punishes deviations acts in an authoritarian way based on Theory X assumptions."
+        "A manager who believes employees avoid responsibility may set every task personally and monitor closely: Theory X assumptions expressed through an authoritarian style.",
+        "A project leader who believes colleagues can take responsibility may agree on goals with the team and invite input into decisions: Theory Y assumptions expressed through a democratic style.",
+        "A group of experienced specialists may work well with substantial autonomy, but a novice team may become confused if the leader withdraws completely."
       ],
       "misconceptions": [
-        "Laissez-Faire is not “extreme Theory Y”.",
-        "Authoritarian leadership is not always bad."
+        "Theory X and Theory Y are assumptions held by leaders, not labels proving that individual employees are inherently lazy or motivated.",
+        "A leadership philosophy is not the same as a leadership style: beliefs are underlying assumptions; style is visible behaviour.",
+        "Democratic leadership is not the absence of leadership. The leader actively facilitates participation and still provides direction.",
+        "Laissez-faire is not simply trusting followers. It involves a minimal leadership role and can produce a lack of coordination.",
+        "Authoritarian leadership may be useful in some urgent situations, but that does not make it the best style for every context.",
+        "Theory Z is marked as extra material / not on the exam in the lecture slides."
       ],
       "objectiveIds": [
         "lo-t03-1",
@@ -691,11 +708,13 @@
       "sourceRefs": [
         "src-phil"
       ],
-      "summary": "A leadership philosophy describes a leader’s assumptions about people and work. McGregor’s Theory X and Y shape preferred styles; Authoritarian, Democratic and Laissez-Faire differ in control, participation and communication.",
+      "summary": "Leadership philosophy describes a leader's underlying assumptions about people, work and responsibility; leadership style describes observable behaviour. McGregor's Theory X assumes people tend to avoid work and require control, whereas Theory Y assumes people can be self-directed and accept responsibility under suitable conditions. The lecture compares three styles: authoritarian (directive, mainly one-way communication), democratic (participative, two-way communication) and laissez-faire (minimal involvement). Each style has potential advantages and disadvantages depending on the people and situation.",
       "takeaways": [
-        "Theory X assumes people need control; Theory Y trusts responsibility and self-direction.",
-        "Authoritarian is similar to Theory X; Democratic is similar to Theory Y; Laissez-Faire differs from both.",
-        "No style is universally best; adaptive leaders change their approach depending on the situation."
+        "Define philosophy and style separately, then explain how assumptions can influence behaviour.",
+        "Compare Theory X and Theory Y through assumptions about work, control, motivation and responsibility.",
+        "For each style, know its decision-making pattern, communication, advantages and disadvantages.",
+        "In a case study, justify the style using observable behaviour rather than guessing the leader's intentions.",
+        "Explain why laissez-faire differs from democratic leadership: active participation versus minimal leader involvement."
       ],
       "learningObjectives": [
         {
