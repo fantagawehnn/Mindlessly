@@ -1,49 +1,88 @@
-# Mindlessly – Anleitung für die aktuelle Entwicklungsfassung
+# Mindlessly – Anleitung
+
+Mindlessly ist eine mobile, offline-orientierte Lern-Web-App (PWA). Die App läuft im Browser und kann auf unterstützten Geräten zum Startbildschirm hinzugefügt werden. Sie ist kein natives Android- oder iOS-Programm.
 
 ## Lokal starten
 
 Voraussetzungen: Python 3 und ein aktueller Browser.
 
-1. Das Repository herunterladen oder klonen.
+1. Repository herunterladen oder klonen.
 2. Im **Repository-Hauptordner** das Startprogramm ausführen:
    - Windows: `py start.py`
    - macOS/Linux: `python3 start.py`
-3. Im Browser `http://localhost:8765` öffnen.
+3. Im Browser [http://localhost:8765](http://localhost:8765) öffnen.
 
-Die App speichert Lernstände und persönliche Inhalte im Browser. Vor dem Löschen von Browserdaten unter „Ich“ eine Sicherung herunterladen.
+Der lokale Server bindet ausschließlich an `127.0.0.1`. Er ist für die Entwicklung auf dem eigenen Rechner gedacht und darf nicht öffentlich oder im lokalen Netzwerk freigegeben werden.
+
+## Bereiche
+
+- **Start:** persönlicher, gemischter Feed mit Wissens- und Lerninhalten.
+- **Entdecken:** neue Wissensimpulse, Themen und externe Kataloginhalte.
+- **Lernen:** Studienprojekte, Wiederholungen, Prüfungsvorbereitung und Tschechisch.
+- **Bibliothek:** gespeicherte Bücher, Artikel, Wissensimpulse, Notizen und Sammlungen.
+- **Profil:** Lernfortschritt, Einstellungen, Sicherung und App-Optionen.
 
 ## Handy / PWA
 
-Die App ist eine Web-App, kein natives Android-APK. Für die Installation auf dem Handy muss sie über HTTPS bereitgestellt werden. Danach in Chrome das Menü öffnen und „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.
+Die App wird über HTTPS bereitgestellt und kann anschließend über die Browserfunktion installiert werden. In Chrome: Menü öffnen und „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.
 
-## Dokumente und Texterkennung
+Die lokale Python-Entwicklungsadresse ist nicht für die Installation auf anderen Geräten gedacht. Für eine Installation auf dem Handy muss die App über eine HTTPS-Adresse erreichbar sein.
 
-Im Bereich „Studium“ können PDF-, DOCX-, PPTX-, TXT- und Markdown-Dateien importiert werden. Bei bildbasierten PDFs und Fotos ist Texterkennung nötig.
+## Dokumente importieren und Texterkennung
 
-- **Am Computer:** `start.py` stellt eine lokale OCR-Schnittstelle bereit, wenn Tesseract installiert und verfügbar ist.
-- **Am Handy oder ohne lokalen Server:** Unter „Ich“ kann die browserbasierte Texterkennung einmalig geladen werden. Dafür ist zunächst eine Internetverbindung erforderlich. Die Erkennung selbst läuft anschließend im Browser.
+Im Bereich **Studium** lassen sich unterstützte PDF-, DOCX-, PPTX-, TXT- und Markdown-Dateien verarbeiten. Bei bildbasierten PDFs und Fotos wird Texterkennung benötigt.
 
-Die Texterkennung kann Fehler machen. Prüfe erkannte Inhalte und daraus erzeugte Lernkarten immer anhand der Originalunterlagen.
+- **Am Computer:** `start.py` stellt eine lokale OCR-Schnittstelle bereit, wenn Tesseract installiert und gefunden wird.
+- **Am Handy oder ohne lokalen Server:** Unter „Profil“ kann die browserbasierte Texterkennung geladen werden. Der erstmalige Download benötigt Internet; die Erkennung läuft danach im Browser.
 
-## Sicherung und Wiederherstellung
+Texterkennung und automatische Extraktion können Fehler machen. Prüfe erkannte Inhalte, Seitenzuordnungen, Grafiken und daraus erzeugte Lernkarten immer anhand der Originalunterlagen.
 
-Unter „Ich“ lässt sich eine Sicherung herunterladen und später wieder einlesen. Sie enthält Lernstände, Projekte, persönliche Wörter, die Wissenssammlung und – sofern vorhanden – eingebettete Dokumentdateien.
+## Lokale KI
 
-Bewahre Sicherungen privat auf. Sie können Vorlesungsunterlagen, Notizen und persönliche Lerninformationen enthalten.
+Die optionale KI-Unterstützung für Studieninhalte ist für eine lokale Ollama-Installation auf dem Computer vorgesehen. Ollama muss lokal laufen und ein passendes Modell bereitstellen. Die automatische Bewertung von Freitextantworten ist nicht als Cloud-KI-Funktion ausgelegt.
 
-## Aktueller Entwicklungs- und Teststatus
+Die lokale KI ist nicht mit Texterkennung gleichzusetzen: OCR extrahiert Text aus Bildern und Scans; Ollama unterstützt optionale Lern- und Bewertungsabläufe.
 
-Die Entwicklungsfassung enthält Feed, Entdecken, gespeicherte Inhalte, Tschechisch, Studium, Wissenssammlung, lokale Speicherung und PWA-Grundlagen. Ein statischer Smoke-Test prüft JavaScript-Syntax, Service Worker, Manifest, lokale Bibliotheksdateien und zentrale App-Einstiegspunkte.
+## Speicherung, Sicherung und Wiederherstellung
 
-**Noch nicht durch diese statischen Tests abgedeckt:**
-- reale Bedienung auf Android und iOS
-- vollständiger Import- und Wiederherstellungstest mit echten Dateien
-- OCR-Qualität bei Fotos und eingescannten PDFs
-- Verhalten im Flugmodus auf unterschiedlichen Geräten
-- Installation und Aktualisierung über GitHub Pages
+Lernstände, persönliche Wörter, Notizen, Projekte und Bibliotheksinhalte werden im Browser gespeichert (IndexedDB und localStorage). Originaldokumente und extrahierte Dateien können ebenfalls lokal abgelegt werden.
 
-Die Entwicklungsfassung darf deshalb nicht als vollständig auf allen Geräten validiert gelten.
+Unter **Profil** kann eine Sicherung exportiert und später wieder importiert werden. Sicherungen können persönliche Notizen, Lernstände und Originaldokumente enthalten:
 
-## KI-Funktionen
+- Speichere sie nur an einem privaten, geschützten Ort.
+- Teile sie nicht öffentlich und committe sie nicht ins Repository.
+- Exportiere regelmäßig eine aktuelle Sicherung.
+- Lösche Browserdaten oder die Website-Speicherung erst, wenn eine aktuelle Sicherung vorhanden ist.
 
-Automatische Texterkennung und lokale Dokumentverarbeitung sind von KI-gestützter Inhaltserstellung zu unterscheiden. Eine verlässlich angebundene lokale KI-Pipeline ist in dieser Repository-Fassung noch nicht als produktiv getestet zu betrachten. Erfinde keine Inhalte aus fehlenden Quellen und prüfe automatisch erzeugte Lernmaterialien immer nach.
+Die App hat im Standalone-Betrieb keine verpflichtende Cloud-Synchronisierung. Browserdaten sind an das jeweilige Browserprofil und Gerät gebunden.
+
+## Offline-Verhalten
+
+Der Service Worker speichert die App-Shell und ausgewählte lokale Module. Bereits gespeicherte Inhalte bleiben offline verfügbar. Neue externe Suchtreffer, Metadaten und der erstmalige Download der OCR-Bibliothek benötigen Internet.
+
+Offline-Verfügbarkeit hängt außerdem davon ab, ob der Browser den lokalen Speicher nicht gelöscht oder wegen Speichermangels verworfen hat.
+
+## Sicherheit und bekannte Grenzen
+
+- Den lokalen Entwicklungsserver nicht im Netzwerk oder Internet freigeben.
+- Der lokale OCR-Endpunkt hat derzeit keine Obergrenze für die Größe eingehender Bilddaten. Verwende ihn nur mit vertrauenswürdigen Dateien.
+- Der Backup-Import prüft die Grundstruktur, begrenzt aber noch nicht streng die Dateigröße, Anzahl eingebetteter Dateien und Gesamtgröße.
+- Eine Content Security Policy ist noch nicht eingerichtet. Die App verwendet derzeit Inline-JavaScript und Inline-CSS.
+- Externe Quellen, Bilder und Medien können beim Öffnen eine Verbindung zu Drittanbietern herstellen.
+- Die App ist nicht als Mehrbenutzersystem mit getrennten Konten und Berechtigungen ausgelegt.
+
+Weitere Details und Prioritäten stehen in [APP_AUDIT.md](APP_AUDIT.md) und [SECURITY.md](SECURITY.md).
+
+## Entwicklungs- und Teststatus
+
+Die GitHub-Actions-Qualitätsprüfung führt statische Tests und Playwright-Browser-Tests aus. Lokal:
+
+```bash
+npm test
+npm run test:e2e
+npm run test:all
+```
+
+Für die E2E-Tests muss Playwright installiert sein. CI verwendet Node.js 22, Playwright 1.58.2 und Chromium.
+
+Die automatisierten Tests decken wichtige App-Einstiege und ausgewählte Abläufe ab. Sie ersetzen keine vollständige Prüfung auf echten Android-/iOS-Geräten. Noch separat zu validieren sind insbesondere OCR-Qualität, sehr große Importe, reale Wiederherstellungen mit umfangreichen Backups und das Verhalten bei knappem Gerätespeicher.
