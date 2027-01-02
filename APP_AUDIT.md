@@ -2,7 +2,7 @@
 
 **Stand:** 02.01.2027  
 **Geprüfter Branch:** `main`  
-**Geprüfter Commit:** `ea5879ba3a7f74e51817f674b8b8f5fbcde50b7c` (Merge von PR #189)
+**Geprüfter Commit:** `c3a768e67126c9a9c2a9520397c595e55df38aeb` (nach PR #193 und #196)
 
 ## 1. Umfang der Prüfung
 
@@ -40,13 +40,13 @@ Diese Maßnahmen reduzieren Risiken, ersetzen aber keine vollständige Sicherhei
 ### S1 – OCR-Endpunkt: Request-Body- und Prozessschutz
 
 **Schweregrad: Mittel (lokale Verfügbarkeit)**  
-**Status: Teilweise mitigiert – Schutzgrenzen umgesetzt, Slow-Client-Restpunkt offen**
+**Status: Mitigiert – Request-Body- und Prozessgrenzen umgesetzt**
 
 `start.py` begrenzt den OCR-Request-Body auf 20 MiB, verlangt eine positive `Content-Length`, prüft den exakten `/ocr`-Pfad, Loopback-Host, erlaubten Origin und unterstützte Bildformate. Höchstens zwei Tesseract-Prozesse laufen gleichzeitig; die Prozesslaufzeit ist auf 90 Sekunden begrenzt. Überlast wird mit 503 und `Retry-After` beantwortet, ein OCR-Timeout mit 504. Tesseract wird ohne Shell über eine Argumentliste gestartet.
 
-**Verbleibendes Risiko:** Das Einlesen des Request-Bodys hat noch keinen separaten Socket-Timeout. Ein lokaler Client, der den Body sehr langsam sendet, könnte einen Server-Thread länger als vorgesehen belegen. Der Server bindet weiterhin ausschließlich an Loopback; die Origin-Prüfung ist keine Authentifizierung gegen lokale HTTP-Clients.
+**Verbleibendes Risiko:** Das Einlesen des Request-Bodys ist auf 10 Sekunden begrenzt; ein Timeout wird mit HTTP 408 beantwortet. Der Server bindet weiterhin ausschließlich an Loopback; die Origin-Prüfung ist keine Authentifizierung gegen lokale HTTP-Clients.
 
-**Nächster Schritt:** Einen begrenzten Socket-Timeout für das Lesen des Request-Bodys ergänzen und mit einem gezielten Regressionstest absichern.
+**Verbleibender Prüfbedarf:** Slow-Body-Timeout und Fehlerantwort sind durch Regressionstests abgesichert; die lokale OCR-Schnittstelle bleibt bewusst ohne Authentifizierung und darf nicht öffentlich exponiert werden.
 
 ### S2 – Backup-Import ohne Größen- und Mengenlimits
 
@@ -82,20 +82,20 @@ Persönliche Bibliothekseinträge können HTTP-/HTTPS-Quellen, Cover, Audio- und
 ### S5 – GitHub-Actions-Abhängigkeiten sind nicht auf unveränderliche Commit-SHAs gepinnt
 
 **Schweregrad: Niedrig bis mittel (Supply Chain)**  
-**Status: Offen**
+**Status: Teilweise mitigiert**
 
-Die Workflows referenzieren GitHub-Actions über Major-Tags wie `actions/checkout@v4` und `actions/setup-node@v4`. Der Archiv-Workflow installiert außerdem 7-Zip und Python-Pakete zur Laufzeit. Eine feste Versions-/Hashbindung aller verwendeten Actions und Python-Pakete ist im geprüften Workflow nicht umgesetzt.
+`actions/checkout` und `actions/setup-node` sind auf vollständige Commit-SHAs gepinnt. Der Quality-Workflow besitzt nur `contents: read`; `contents: write` ist auf den Archiv-Extraktionsjob begrenzt, der Änderungen zurück ins Repository schreibt. Der Archiv-Workflow verwendet `ubuntu-24.04`, ein Job-Zeitlimit und feste Python-Paketversionen. Die Paketversionen sind noch nicht über ein Hash-Lockfile reproduzierbar.
 
-**Auswirkung:** Ein veränderter Action-Tag oder eine veränderte Paketversion kann die CI-Ausführung beeinflussen. Der Archiv-Workflow benötigt Schreibrechte, um extrahierte Dateien zurück ins Repository zu committen.
+**Verbleibendes Risiko:** Python-Abhängigkeiten werden noch ohne Hashprüfung installiert. Der Archiv-Workflow schreibt extrahierte Inhalte nach `main`; Änderungen am Quellarchiv sollten daher weiterhin geprüft und als vertrauenswürdige Eingabe behandelt werden.
 
-**Empfohlene Abhilfe:** Actions auf vollständige Commit-SHAs pinnen und Versionen kommentieren; Standardberechtigungen auf `contents: read` begrenzen; Schreibrechte nur für den tatsächlich commitenden Job vergeben; Python-Abhängigkeiten versionieren und nur vertrauenswürdige Archivänderungen verarbeiten.
+**Empfohlene Abhilfe:** Ein Hash-Lockfile für Python-Abhängigkeiten ergänzen und die Vertrauensgrenze des Archiv-Workflows weiter absichern.
 
 ### S6 – Dynamisches HTML bleibt ein Bereich mit erhöhtem Review-Bedarf
 
 **Schweregrad: Beobachtung, keine bestätigte ausnutzbare XSS-Lücke**  
-**Status: Laufende Prüfung**
+**Status: Teilweise mitigiert – vollständiges Source-to-Sink-Audit weiterhin offen**
 
-Die App rendert viele Oberflächen über `innerHTML` und Template-Strings. In geprüften Modulen wie Bibliothek und Prüfungssimulation werden dynamische Texte an zentralen Stellen escaped; URL-Werte werden separat validiert. Aufgrund der Größe von `index.html` und der Vielzahl von Renderern ist die Prüfung aller Datenflüsse von Import/Backup und Nutzereingaben bis zu jedem HTML-Sink nicht vollständig abgeschlossen.
+Die App rendert viele Oberflächen über `innerHTML` und Template-Strings. In geprüften Modulen wie Bibliothek und Prüfungssimulation werden dynamische Texte an zentralen Stellen escaped; URL-Werte werden separat validiert. Im Rahmen von PR #193 wurden drei konkrete unescaped Pfade in `index.html` korrigiert: der Legacy-Saved-Feed, die `data-id`-Ausgabe bei Studienkarten und die `data-open`-Ausgabe in globalen Suchtreffern. Alle drei Werte werden nun über `esc()` maskiert; Regressionstests prüfen diese Stellen. Aufgrund der Größe von `index.html` und der Vielzahl von Renderern ist die Prüfung aller Datenflüsse von Import/Backup und Nutzereingaben bis zu jedem HTML-Sink weiterhin nicht vollständig abgeschlossen.
 
 **Empfohlene Abhilfe:** Für jeden dynamischen Sink Herkunft und Kontext der Daten dokumentieren; bevorzugt DOM-APIs und `textContent` verwenden; bei HTML-Templates nur geprüfte Escape-Funktionen einsetzen; URL-, Attribut-, CSS- und HTML-Kontexte getrennt behandeln. Tests mit XSS-Teststrings für eigene Wörter, Notizen, Bibliothekseinträge, importierte Kursdaten und Backup-Wiederherstellung ergänzen.
 
@@ -106,15 +106,14 @@ Das Repository enthält:
 - Playwright-Browser-Tests (`npm run test:e2e`)
 - kombinierten Lauf (`npm run test:all`)
 
-Der GitHub-Actions-Lauf #992 für PR #186 war auf dem PR-Head erfolgreich. Er umfasste die Qualitätsprüfung einschließlich Browser-Tests. Das ist kein Nachweis, dass alle oben genannten Sicherheitsrisiken behoben oder alle Geräte-/Importkombinationen getestet sind.
+Die Qualitäts- und Browser-Tests liefen erfolgreich auf den PR-Heads von #193 und #196. PR #193 wurde in `33c167522a987a32ff8980fc5f45dd9417acde3e`, PR #196 in `c3a768e67126c9a9c2a9520397c595e55df38aeb` gemergt. Das ist kein Nachweis, dass alle oben genannten Sicherheitsrisiken behoben oder alle Geräte-/Importkombinationen getestet sind.
 
 ## 6. Priorisierte nächste Schritte
 
-1. **S1 abschließen:** Socket-Timeout für das Lesen des OCR-Request-Bodys ergänzen.
-2. **S6 absichern:** dynamische HTML-Sinks systematisch inventarisieren und Tests mit XSS-Testdaten ergänzen.
-3. **S5 härten:** Actions pinnen, Workflow-Rechte minimieren und Python-Abhängigkeiten festlegen.
-4. **S3 vorbereiten:** CSP Report-Only und Security-Header schrittweise einführen.
-5. **S4 verbessern:** Drittanbieter-Medien standardmäßig erst nach Nutzeraktion laden.
+1. **S6 abschließen:** dynamische HTML-Sinks systematisch inventarisieren und Tests mit XSS-Testdaten für alle Eingabe-/Importpfade ergänzen.
+2. **S5 abschließen:** Python-Abhängigkeiten per Hash-Lockfile fixieren und Archiv-Workflow weiter absichern.
+3. **S3 vorbereiten:** CSP Report-Only und Security-Header schrittweise einführen; zunächst tatsächliche Inline- und Drittanbieter-Abhängigkeiten erfassen.
+4. **S4 verbessern:** Drittanbieter-Medien standardmäßig erst nach Nutzeraktion laden.
 
 ## 7. Grenzen
 
