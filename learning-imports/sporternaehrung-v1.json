@@ -1,0 +1,831 @@
+{
+  "schema": "mindlessly-learning-set",
+  "version": 2,
+  "metadata": {
+    "title": "Sporternährung",
+    "description": "Deutschsprachiger Grundlagenkurs zu Energie, Makronährstoffen, Hydration, Training und Wettkampf.",
+    "language": "de",
+    "level": "Grundlagen bis Leistungssport",
+    "projectType": "topic",
+    "priority": "secondary",
+    "estimatedStudyMinutes": 250,
+    "learningObjectives": [
+      "Energie- und Nährstoffbedarf im Sport erklären.",
+      "Kohlenhydrat-, Protein- und Flüssigkeitsversorgung einordnen.",
+      "Ernährung vor, während und nach Training und Wettkampf planen.",
+      "Sporternährung kritisch und individuell anpassen."
+    ]
+  },
+  "topics": [
+    {
+      "id": "grundlagen",
+      "title": "Grundlagen der Sporternährung",
+      "description": "Energiebedarf, Energiebilanz und Energieverfügbarkeit",
+      "prerequisites": [],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        {
+          "id": "g1",
+          "text": "Energiebilanz und Energieverfügbarkeit unterscheiden."
+        },
+        {
+          "id": "g2",
+          "text": "RED-S und mögliche Warnzeichen einordnen."
+        }
+      ]
+    },
+    {
+      "id": "kohlenhydrate",
+      "title": "Kohlenhydrate und Belastungssteuerung",
+      "description": "Glykogen, Timing und Versorgung",
+      "prerequisites": [
+        "grundlagen"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        {
+          "id": "k1",
+          "text": "Die Rolle von Kohlenhydraten bei Ausdauerbelastungen erklären."
+        },
+        {
+          "id": "k2",
+          "text": "Die Versorgung vor, während und nach Belastungen planen."
+        }
+      ]
+    },
+    {
+      "id": "protein",
+      "title": "Protein und Muskelregeneration",
+      "description": "Proteinbedarf, Qualität und Verteilung",
+      "prerequisites": [
+        "grundlagen"
+      ],
+      "estimatedMinutes": 35,
+      "learningObjectives": [
+        {
+          "id": "p1",
+          "text": "Proteinbedarf und Funktionen erläutern."
+        },
+        {
+          "id": "p2",
+          "text": "Protein über den Tag sinnvoll verteilen."
+        }
+      ]
+    },
+    {
+      "id": "fette-mikros",
+      "title": "Fette, Mikronährstoffe und Flüssigkeit",
+      "description": "Fettsäuren, Vitamine, Mineralstoffe und Hydration",
+      "prerequisites": [
+        "grundlagen"
+      ],
+      "estimatedMinutes": 45,
+      "learningObjectives": [
+        {
+          "id": "fm1",
+          "text": "Fette und Mikronährstoffe einordnen."
+        },
+        {
+          "id": "fm2",
+          "text": "Flüssigkeits- und Elektrolytversorgung verstehen."
+        }
+      ]
+    },
+    {
+      "id": "training-wettkampf",
+      "title": "Ernährung rund um Training und Wettkampf",
+      "description": "Vor, während und nach Belastung",
+      "prerequisites": [
+        "kohlenhydrate",
+        "protein",
+        "fette-mikros"
+      ],
+      "estimatedMinutes": 55,
+      "learningObjectives": [
+        {
+          "id": "tw1",
+          "text": "Mahlzeiten vor und nach Training planen."
+        },
+        {
+          "id": "tw2",
+          "text": "Verpflegung bei langen Einheiten und Wettkämpfen planen."
+        }
+      ]
+    },
+    {
+      "id": "praxis",
+      "title": "Praxis, Supplemente und individuelle Anpassung",
+      "description": "Alltag, Verträglichkeit und kritische Supplementbewertung",
+      "prerequisites": [
+        "training-wettkampf"
+      ],
+      "estimatedMinutes": 40,
+      "learningObjectives": [
+        {
+          "id": "pr1",
+          "text": "Ernährung an Trainingsumfang und Alltag anpassen."
+        },
+        {
+          "id": "pr2",
+          "text": "Supplemente kritisch bewerten."
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "lesson-grundlagen",
+      "topicId": "grundlagen",
+      "title": "Grundlagen der Sporternährung",
+      "orientation": "Sporternährung unterstützt Training, Regeneration und Gesundheit. Entscheidend ist die ausreichende Versorgung über den gesamten Tag – nicht ein einzelnes Lebensmittel.",
+      "sections": [
+        {
+          "heading": "Energiebedarf und Energiebilanz",
+          "body": "Der Energiebedarf setzt sich aus Grundumsatz, thermischem Effekt der Nahrung, Alltagsbewegung und Trainingsverbrauch zusammen. Der Trainingsverbrauch verändert sich mit Dauer, Intensität und Sportart.\n\nDie Energiebilanz beschreibt das Verhältnis von Energieaufnahme und Energieverbrauch über einen Zeitraum. Kurzfristige Schwankungen sind normal. Im Sport muss die Energiezufuhr auch Anpassungsprozesse, Immunsystem, Hormonfunktionen und Gewebereparatur unterstützen."
+        },
+        {
+          "heading": "Energieverfügbarkeit",
+          "body": "Energieverfügbarkeit beschreibt die Energie, die nach Abzug des Trainingsenergieverbrauchs für die übrigen Körperfunktionen verbleibt. Sie ist nicht dasselbe wie die Energiebilanz: Eine scheinbar ausgeglichene Bilanz schließt eine zu geringe Energieverfügbarkeit rund um das Training nicht aus.\n\nLängerfristig niedrige Energieverfügbarkeit kann Regeneration, Immunsystem, Hormonfunktionen, Knochengesundheit und Leistung beeinträchtigen."
+        },
+        {
+          "heading": "RED-S und Warnzeichen",
+          "body": "RED-S (Relative Energy Deficiency in Sport) bezeichnet gesundheitliche und leistungsbezogene Folgen problematisch niedriger Energieverfügbarkeit. Es betrifft alle Geschlechter und ist nicht allein am Körpergewicht erkennbar.\n\nMögliche Warnzeichen sind anhaltende Müdigkeit, wiederkehrende Infekte oder Verletzungen, schlechte Regeneration, Konzentrationsprobleme und hormonelle Veränderungen. Solche Symptome sind unspezifisch und sollten fachlich abgeklärt werden; sie erlauben keine Selbstdiagnose."
+        },
+        {
+          "heading": "Alltagsprinzipien",
+          "body": "Regelmäßige Mahlzeiten, abwechslungsreiche Lebensmittel und eine Anpassung an die Trainingsbelastung bilden die Basis. An langen oder intensiven Tagen steigt häufig besonders der Kohlenhydratbedarf. Protein sollte über den Tag verteilt vorkommen; Fette und Mikronährstoffe gehören ebenfalls dazu.\n\nDie Ernährung darf flexibel sein und sollte zu Appetit, Tagesablauf und Verträglichkeit passen."
+        }
+      ],
+      "keyPoints": [
+        "Energiebedarf und Energiebilanz",
+        "Energieverfügbarkeit",
+        "RED-S und Warnzeichen",
+        "Alltagsprinzipien"
+      ],
+      "summary": "Sporternährung unterstützt Training, Regeneration und Gesundheit. Entscheidend ist die ausreichende Versorgung über den gesamten Tag – nicht ein einzelnes Lebensmittel.",
+      "takeaways": [
+        "Energiebedarf und Energiebilanz",
+        "Energieverfügbarkeit",
+        "RED-S und Warnzeichen",
+        "Alltagsprinzipien"
+      ]
+    },
+    {
+      "id": "lesson-kohlenhydrate",
+      "topicId": "kohlenhydrate",
+      "title": "Kohlenhydrate und Belastungssteuerung",
+      "orientation": "Kohlenhydrate liefern bei intensiven und längeren Belastungen schnell verfügbare Energie. Die passende Versorgung richtet sich nach Dauer, Intensität und Trainingsziel.",
+      "sections": [
+        {
+          "heading": "Glykogen und Leistung",
+          "body": "Kohlenhydrate werden als Glukose genutzt oder als Glykogen in Leber und Muskulatur gespeichert. Muskelglykogen versorgt arbeitende Muskeln; Leberglykogen hilft, den Blutzucker stabil zu halten.\n\nMit steigender Intensität gewinnt die Kohlenhydratverbrennung an Bedeutung. Bei längeren Belastungen können sinkende Glykogenspeicher die Leistungsfähigkeit deutlich begrenzen."
+        },
+        {
+          "heading": "Vor dem Training",
+          "body": "Vor einer langen oder intensiven Einheit ist eine gut verträgliche, kohlenhydratbetonte Mahlzeit einige Stunden vorher sinnvoll. Je kürzer der Abstand zum Start, desto kleiner und leichter verdaulich sollte ein Snack meist sein.\n\nSehr fettreiche, ballaststoffreiche oder ungewohnte Speisen direkt vor intensiver Belastung können Magen-Darm-Beschwerden begünstigen. Die individuelle Verträglichkeit wird im Training getestet."
+        },
+        {
+          "heading": "Während der Belastung",
+          "body": "Bei kurzen lockeren Einheiten ist zusätzliche Energiezufuhr häufig nicht nötig. Bei längeren oder sehr intensiven Belastungen können Kohlenhydrate helfen, Leistung und Konzentration zu stabilisieren.\n\nAls Orientierung gelten bei Belastungen von etwa 1 bis 2,5 Stunden häufig 30–60 g pro Stunde. Bei sehr langen Belastungen können trainierte Personen schrittweise höhere Mengen bis etwa 90 g/h erproben. Das sind Orientierungsbereiche, keine Pflichtwerte."
+        },
+        {
+          "heading": "Regeneration",
+          "body": "Nach einer entleerenden Einheit unterstützen Kohlenhydrate die Glykogenauffüllung. Wenn die nächste harte Einheit erst am Folgetag stattfindet, reicht meist eine normale kohlenhydratreiche Mahlzeitenstruktur.\n\nBei nur wenigen Stunden bis zur nächsten Belastung wird eine frühzeitige Kohlenhydratzufuhr wichtiger."
+        }
+      ],
+      "keyPoints": [
+        "Glykogen und Leistung",
+        "Vor dem Training",
+        "Während der Belastung",
+        "Regeneration"
+      ],
+      "summary": "Kohlenhydrate liefern bei intensiven und längeren Belastungen schnell verfügbare Energie. Die passende Versorgung richtet sich nach Dauer, Intensität und Trainingsziel.",
+      "takeaways": [
+        "Glykogen und Leistung",
+        "Vor dem Training",
+        "Während der Belastung",
+        "Regeneration"
+      ]
+    },
+    {
+      "id": "lesson-protein",
+      "topicId": "protein",
+      "title": "Protein und Muskelregeneration",
+      "orientation": "Protein liefert Aminosäuren für Aufbau, Reparatur und Erhalt von Gewebe. Tagesmenge und Verteilung sind wichtiger als ein enges Zeitfenster nach dem Training.",
+      "sections": [
+        {
+          "heading": "Funktionen",
+          "body": "Proteine bestehen aus Aminosäuren und sind Bausteine von Muskeln und anderem Gewebe. Sie übernehmen außerdem Enzym-, Transport- und Immunfunktionen. Training setzt Anpassungsreize; Aminosäuren unterstützen die anschließende Reparatur und den Aufbau."
+        },
+        {
+          "heading": "Bedarf und Verteilung",
+          "body": "Der Bedarf hängt von Trainingsart, Umfang, Energieverfügbarkeit und Trainingsphase ab. Für viele sportlich aktive Erwachsene werden ungefähr 1,2–2,0 g Protein pro kg Körpermasse und Tag als Orientierungsbereich genutzt.\n\nEine Verteilung auf mehrere Mahlzeiten ist meist sinnvoll. Häufig genutzte Orientierungen liegen bei etwa 0,25–0,4 g/kg pro Mahlzeit. Individuelle Bedürfnisse können abweichen."
+        },
+        {
+          "heading": "Proteinqualität",
+          "body": "Tierische Quellen wie Milchprodukte, Eier, Fisch und Fleisch liefern meist ein vollständiges Aminosäureprofil. Pflanzliche Quellen sind Hülsenfrüchte, Soja, Tofu, Tempeh, Nüsse, Samen und Getreide. Bei überwiegend pflanzlicher Ernährung sorgt Abwechslung über den Tag für eine gute Aminosäureversorgung."
+        },
+        {
+          "heading": "Nach dem Training",
+          "body": "Eine proteinreiche Mahlzeit unterstützt die Muskelproteinsynthese. Das anabole Zeitfenster ist nicht auf wenige Minuten begrenzt. Wer vor dem Training normal gegessen hat, muss nicht sofort einen Shake trinken. Entscheidend bleibt die ausreichende Tagesversorgung."
+        }
+      ],
+      "keyPoints": [
+        "Funktionen",
+        "Bedarf und Verteilung",
+        "Proteinqualität",
+        "Nach dem Training"
+      ],
+      "summary": "Protein liefert Aminosäuren für Aufbau, Reparatur und Erhalt von Gewebe. Tagesmenge und Verteilung sind wichtiger als ein enges Zeitfenster nach dem Training.",
+      "takeaways": [
+        "Funktionen",
+        "Bedarf und Verteilung",
+        "Proteinqualität",
+        "Nach dem Training"
+      ]
+    },
+    {
+      "id": "lesson-fette-mikros",
+      "topicId": "fette-mikros",
+      "title": "Fette, Mikronährstoffe und Flüssigkeit",
+      "orientation": "Fette, Vitamine, Mineralstoffe und Wasser unterstützen zentrale Körperfunktionen. Die Versorgung sollte bedarfsgerecht und nicht pauschal maximiert werden.",
+      "sections": [
+        {
+          "heading": "Fette und Fettsäuren",
+          "body": "Fette liefern Energie, sind Bestandteile von Zellmembranen und ermöglichen die Aufnahme der fettlöslichen Vitamine A, D, E und K. Essenzielle Fettsäuren müssen über die Nahrung aufgenommen werden.\n\nUngesättigte Fettsäuren finden sich unter anderem in Pflanzenölen, Nüssen und Samen. Omega-3-Fettsäuren kommen beispielsweise in fettem Seefisch sowie Lein-, Chia- und Walnussprodukten vor."
+        },
+        {
+          "heading": "Vitamine und Mineralstoffe",
+          "body": "Mikronährstoffe liefern keine Energie, unterstützen aber Stoffwechselprozesse. Eisen ist für den Sauerstofftransport wichtig; Calcium und Vitamin D tragen zur Knochengesundheit bei; B-Vitamine sind am Energiestoffwechsel beteiligt; Magnesium unterstützt Muskel- und Nervenfunktion.\n\nEin hoher Trainingsumfang bedeutet nicht automatisch, dass Supplemente nötig sind. Bei Verdacht auf einen Mangel ist eine gezielte Abklärung sinnvoll."
+        },
+        {
+          "heading": "Flüssigkeit und Schweiß",
+          "body": "Wasser unterstützt Temperaturregulation, Blutvolumen und Transportprozesse. Flüssigkeitsverluste über Schweiß variieren mit Temperatur, Luftfeuchtigkeit, Kleidung, Intensität und individueller Physiologie.\n\nDeutliche Dehydrierung und übermäßiges Trinken können beide problematisch sein. Ein starres Trinkziel passt nicht für jede Person und jede Einheit."
+        },
+        {
+          "heading": "Natrium und Elektrolyte",
+          "body": "Mit dem Schweiß gehen neben Wasser auch Elektrolyte verloren, insbesondere Natrium. Bei langen Belastungen, Hitze und hoher Schweißrate kann Natriumzufuhr sinnvoll sein; bei kurzen Einheiten ist sie oft nicht nötig.\n\nSportgetränke können Flüssigkeit, Natrium und Kohlenhydrate kombinieren. Die Zusammensetzung sollte zu Dauer, Intensität und Verträglichkeit passen."
+        }
+      ],
+      "keyPoints": [
+        "Fette und Fettsäuren",
+        "Vitamine und Mineralstoffe",
+        "Flüssigkeit und Schweiß",
+        "Natrium und Elektrolyte"
+      ],
+      "summary": "Fette, Vitamine, Mineralstoffe und Wasser unterstützen zentrale Körperfunktionen. Die Versorgung sollte bedarfsgerecht und nicht pauschal maximiert werden.",
+      "takeaways": [
+        "Fette und Fettsäuren",
+        "Vitamine und Mineralstoffe",
+        "Flüssigkeit und Schweiß",
+        "Natrium und Elektrolyte"
+      ]
+    },
+    {
+      "id": "lesson-training-wettkampf",
+      "topicId": "training-wettkampf",
+      "title": "Ernährung rund um Training und Wettkampf",
+      "orientation": "Die Versorgung wird entlang der Belastung geplant: gut vorbereitet starten, bei langen Einheiten gezielt zuführen und die Regeneration unterstützen.",
+      "sections": [
+        {
+          "heading": "Vor dem Training",
+          "body": "Eine Hauptmahlzeit einige Stunden vor dem Training kann Kohlenhydrate, Protein und Flüssigkeit liefern. Kurz vor dem Start eignen sich bei Bedarf kleinere, leicht verdauliche Snacks.\n\nVor intensiven Einheiten sind vertraute Lebensmittel meist besser als Experimente. Ballaststoff- und fettreiche Speisen können kurz vor Belastung Beschwerden begünstigen."
+        },
+        {
+          "heading": "Während des Trainings",
+          "body": "Bei kurzen oder lockeren Einheiten reicht oft die normale Tagesversorgung. Bei langen oder intensiven Einheiten können Kohlenhydrate und Flüssigkeit helfen, Leistung und Konzentration zu stabilisieren.\n\nFür lange Ausdauerbelastungen kann ein Start mit 30–60 g Kohlenhydraten pro Stunde sinnvoll sein. Höhere Mengen werden schrittweise im Training erprobt."
+        },
+        {
+          "heading": "Nach dem Training",
+          "body": "Die Regeneration umfasst Flüssigkeitsersatz, Kohlenhydrate zur Glykogenauffüllung und Protein für Reparatur- und Anpassungsprozesse. Eine normale Mahlzeit kann alle drei Bereiche abdecken.\n\nWenn die nächste intensive Einheit bald folgt, werden zeitnahe Kohlenhydrate und Flüssigkeit wichtiger. Schlaf und ausreichende Gesamtenergie bleiben zentrale Faktoren."
+        },
+        {
+          "heading": "Wettkampftag und Mehrfachstarts",
+          "body": "Am Wettkampftag sollte möglichst eine erprobte Routine genutzt werden. Die Mahlzeit vor dem Start sollte gut verträglich und ausreichend kohlenhydratbetont sein. Zwischen mehreren Starts können kleine Snacks und Flüssigkeit helfen.\n\nNeue Lebensmittel, Getränke oder Supplemente sollten nicht erstmals am Wettkampftag getestet werden."
+        }
+      ],
+      "keyPoints": [
+        "Vor dem Training",
+        "Während des Trainings",
+        "Nach dem Training",
+        "Wettkampftag und Mehrfachstarts"
+      ],
+      "summary": "Die Versorgung wird entlang der Belastung geplant: gut vorbereitet starten, bei langen Einheiten gezielt zuführen und die Regeneration unterstützen.",
+      "takeaways": [
+        "Vor dem Training",
+        "Während des Trainings",
+        "Nach dem Training",
+        "Wettkampftag und Mehrfachstarts"
+      ]
+    },
+    {
+      "id": "lesson-praxis",
+      "topicId": "praxis",
+      "title": "Praxis, Supplemente und individuelle Anpassung",
+      "orientation": "Eine gute Strategie ist bedarfsgerecht, individuell verträglich und langfristig umsetzbar. Supplemente ergänzen nur eine passende Basisernährung.",
+      "sections": [
+        {
+          "heading": "Trainingsalltag",
+          "body": "Eine Trainingswoche enthält unterschiedliche Belastungen. Energie- und Kohlenhydratzufuhr können entsprechend variieren. Bei zwei Einheiten am Tag ist wichtig, zwischen den Einheiten ausreichend Energie und Flüssigkeit aufzunehmen."
+        },
+        {
+          "heading": "Verträglichkeit und Unterschiede",
+          "body": "Körpermasse, Trainingsumfang, Umweltbedingungen, Ernährungsform, Vorlieben und Magen-Darm-Verträglichkeit beeinflussen den Bedarf. Allgemeine Richtwerte sind Startpunkte, keine exakten persönlichen Vorgaben.\n\nNeue Strategien werden schrittweise getestet. Ein Ernährungstagebuch kann Zusammenhänge sichtbar machen, sollte aber nicht zu unnötiger Kontrolle oder restriktivem Essverhalten führen."
+        },
+        {
+          "heading": "Supplemente kritisch bewerten",
+          "body": "Supplemente ersetzen keine ausreichende Ernährung. Vor einer Einnahme sollten Bedarf, Wirksamkeit, Dosierung, Nebenwirkungen und Wechselwirkungen geprüft werden.\n\nIm Leistungssport besteht ein Kontaminationsrisiko mit verbotenen Substanzen. Unabhängige Chargenprüfungen können das Risiko reduzieren, aber nicht vollständig ausschließen. Athletinnen und Athleten tragen Verantwortung für eingenommene Substanzen."
+        },
+        {
+          "heading": "Persönliche Strategie",
+          "body": "Ausgangspunkt ist der Trainingsplan: Welche Einheiten sind lang oder intensiv? Wann liegen zwei Einheiten am selben Tag? Wie viel Zeit bleibt dazwischen? Danach werden Mahlzeiten, Snacks und Getränke passend verteilt.\n\nEine Strategie sollte praktisch umsetzbar und über mehrere Wochen erprobt sein. Bei anhaltender Erschöpfung, wiederkehrenden Verletzungen oder Verdacht auf Mangel ist qualifizierte Beratung sinnvoll."
+        }
+      ],
+      "keyPoints": [
+        "Trainingsalltag",
+        "Verträglichkeit und Unterschiede",
+        "Supplemente kritisch bewerten",
+        "Persönliche Strategie"
+      ],
+      "summary": "Eine gute Strategie ist bedarfsgerecht, individuell verträglich und langfristig umsetzbar. Supplemente ergänzen nur eine passende Basisernährung.",
+      "takeaways": [
+        "Trainingsalltag",
+        "Verträglichkeit und Unterschiede",
+        "Supplemente kritisch bewerten",
+        "Persönliche Strategie"
+      ]
+    }
+  ],
+  "content": [
+    {
+      "id": "lesson-grundlagen",
+      "topicId": "grundlagen",
+      "title": "Grundlagen der Sporternährung",
+      "orientation": "Sporternährung unterstützt Training, Regeneration und Gesundheit. Entscheidend ist die ausreichende Versorgung über den gesamten Tag – nicht ein einzelnes Lebensmittel.",
+      "sections": [
+        {
+          "heading": "Energiebedarf und Energiebilanz",
+          "body": "Der Energiebedarf setzt sich aus Grundumsatz, thermischem Effekt der Nahrung, Alltagsbewegung und Trainingsverbrauch zusammen. Der Trainingsverbrauch verändert sich mit Dauer, Intensität und Sportart.\n\nDie Energiebilanz beschreibt das Verhältnis von Energieaufnahme und Energieverbrauch über einen Zeitraum. Kurzfristige Schwankungen sind normal. Im Sport muss die Energiezufuhr auch Anpassungsprozesse, Immunsystem, Hormonfunktionen und Gewebereparatur unterstützen."
+        },
+        {
+          "heading": "Energieverfügbarkeit",
+          "body": "Energieverfügbarkeit beschreibt die Energie, die nach Abzug des Trainingsenergieverbrauchs für die übrigen Körperfunktionen verbleibt. Sie ist nicht dasselbe wie die Energiebilanz: Eine scheinbar ausgeglichene Bilanz schließt eine zu geringe Energieverfügbarkeit rund um das Training nicht aus.\n\nLängerfristig niedrige Energieverfügbarkeit kann Regeneration, Immunsystem, Hormonfunktionen, Knochengesundheit und Leistung beeinträchtigen."
+        },
+        {
+          "heading": "RED-S und Warnzeichen",
+          "body": "RED-S (Relative Energy Deficiency in Sport) bezeichnet gesundheitliche und leistungsbezogene Folgen problematisch niedriger Energieverfügbarkeit. Es betrifft alle Geschlechter und ist nicht allein am Körpergewicht erkennbar.\n\nMögliche Warnzeichen sind anhaltende Müdigkeit, wiederkehrende Infekte oder Verletzungen, schlechte Regeneration, Konzentrationsprobleme und hormonelle Veränderungen. Solche Symptome sind unspezifisch und sollten fachlich abgeklärt werden; sie erlauben keine Selbstdiagnose."
+        },
+        {
+          "heading": "Alltagsprinzipien",
+          "body": "Regelmäßige Mahlzeiten, abwechslungsreiche Lebensmittel und eine Anpassung an die Trainingsbelastung bilden die Basis. An langen oder intensiven Tagen steigt häufig besonders der Kohlenhydratbedarf. Protein sollte über den Tag verteilt vorkommen; Fette und Mikronährstoffe gehören ebenfalls dazu.\n\nDie Ernährung darf flexibel sein und sollte zu Appetit, Tagesablauf und Verträglichkeit passen."
+        }
+      ],
+      "keyPoints": [
+        "Energiebedarf und Energiebilanz",
+        "Energieverfügbarkeit",
+        "RED-S und Warnzeichen",
+        "Alltagsprinzipien"
+      ],
+      "summary": "Sporternährung unterstützt Training, Regeneration und Gesundheit. Entscheidend ist die ausreichende Versorgung über den gesamten Tag – nicht ein einzelnes Lebensmittel.",
+      "takeaways": [
+        "Energiebedarf und Energiebilanz",
+        "Energieverfügbarkeit",
+        "RED-S und Warnzeichen",
+        "Alltagsprinzipien"
+      ]
+    },
+    {
+      "id": "lesson-kohlenhydrate",
+      "topicId": "kohlenhydrate",
+      "title": "Kohlenhydrate und Belastungssteuerung",
+      "orientation": "Kohlenhydrate liefern bei intensiven und längeren Belastungen schnell verfügbare Energie. Die passende Versorgung richtet sich nach Dauer, Intensität und Trainingsziel.",
+      "sections": [
+        {
+          "heading": "Glykogen und Leistung",
+          "body": "Kohlenhydrate werden als Glukose genutzt oder als Glykogen in Leber und Muskulatur gespeichert. Muskelglykogen versorgt arbeitende Muskeln; Leberglykogen hilft, den Blutzucker stabil zu halten.\n\nMit steigender Intensität gewinnt die Kohlenhydratverbrennung an Bedeutung. Bei längeren Belastungen können sinkende Glykogenspeicher die Leistungsfähigkeit deutlich begrenzen."
+        },
+        {
+          "heading": "Vor dem Training",
+          "body": "Vor einer langen oder intensiven Einheit ist eine gut verträgliche, kohlenhydratbetonte Mahlzeit einige Stunden vorher sinnvoll. Je kürzer der Abstand zum Start, desto kleiner und leichter verdaulich sollte ein Snack meist sein.\n\nSehr fettreiche, ballaststoffreiche oder ungewohnte Speisen direkt vor intensiver Belastung können Magen-Darm-Beschwerden begünstigen. Die individuelle Verträglichkeit wird im Training getestet."
+        },
+        {
+          "heading": "Während der Belastung",
+          "body": "Bei kurzen lockeren Einheiten ist zusätzliche Energiezufuhr häufig nicht nötig. Bei längeren oder sehr intensiven Belastungen können Kohlenhydrate helfen, Leistung und Konzentration zu stabilisieren.\n\nAls Orientierung gelten bei Belastungen von etwa 1 bis 2,5 Stunden häufig 30–60 g pro Stunde. Bei sehr langen Belastungen können trainierte Personen schrittweise höhere Mengen bis etwa 90 g/h erproben. Das sind Orientierungsbereiche, keine Pflichtwerte."
+        },
+        {
+          "heading": "Regeneration",
+          "body": "Nach einer entleerenden Einheit unterstützen Kohlenhydrate die Glykogenauffüllung. Wenn die nächste harte Einheit erst am Folgetag stattfindet, reicht meist eine normale kohlenhydratreiche Mahlzeitenstruktur.\n\nBei nur wenigen Stunden bis zur nächsten Belastung wird eine frühzeitige Kohlenhydratzufuhr wichtiger."
+        }
+      ],
+      "keyPoints": [
+        "Glykogen und Leistung",
+        "Vor dem Training",
+        "Während der Belastung",
+        "Regeneration"
+      ],
+      "summary": "Kohlenhydrate liefern bei intensiven und längeren Belastungen schnell verfügbare Energie. Die passende Versorgung richtet sich nach Dauer, Intensität und Trainingsziel.",
+      "takeaways": [
+        "Glykogen und Leistung",
+        "Vor dem Training",
+        "Während der Belastung",
+        "Regeneration"
+      ]
+    },
+    {
+      "id": "lesson-protein",
+      "topicId": "protein",
+      "title": "Protein und Muskelregeneration",
+      "orientation": "Protein liefert Aminosäuren für Aufbau, Reparatur und Erhalt von Gewebe. Tagesmenge und Verteilung sind wichtiger als ein enges Zeitfenster nach dem Training.",
+      "sections": [
+        {
+          "heading": "Funktionen",
+          "body": "Proteine bestehen aus Aminosäuren und sind Bausteine von Muskeln und anderem Gewebe. Sie übernehmen außerdem Enzym-, Transport- und Immunfunktionen. Training setzt Anpassungsreize; Aminosäuren unterstützen die anschließende Reparatur und den Aufbau."
+        },
+        {
+          "heading": "Bedarf und Verteilung",
+          "body": "Der Bedarf hängt von Trainingsart, Umfang, Energieverfügbarkeit und Trainingsphase ab. Für viele sportlich aktive Erwachsene werden ungefähr 1,2–2,0 g Protein pro kg Körpermasse und Tag als Orientierungsbereich genutzt.\n\nEine Verteilung auf mehrere Mahlzeiten ist meist sinnvoll. Häufig genutzte Orientierungen liegen bei etwa 0,25–0,4 g/kg pro Mahlzeit. Individuelle Bedürfnisse können abweichen."
+        },
+        {
+          "heading": "Proteinqualität",
+          "body": "Tierische Quellen wie Milchprodukte, Eier, Fisch und Fleisch liefern meist ein vollständiges Aminosäureprofil. Pflanzliche Quellen sind Hülsenfrüchte, Soja, Tofu, Tempeh, Nüsse, Samen und Getreide. Bei überwiegend pflanzlicher Ernährung sorgt Abwechslung über den Tag für eine gute Aminosäureversorgung."
+        },
+        {
+          "heading": "Nach dem Training",
+          "body": "Eine proteinreiche Mahlzeit unterstützt die Muskelproteinsynthese. Das anabole Zeitfenster ist nicht auf wenige Minuten begrenzt. Wer vor dem Training normal gegessen hat, muss nicht sofort einen Shake trinken. Entscheidend bleibt die ausreichende Tagesversorgung."
+        }
+      ],
+      "keyPoints": [
+        "Funktionen",
+        "Bedarf und Verteilung",
+        "Proteinqualität",
+        "Nach dem Training"
+      ],
+      "summary": "Protein liefert Aminosäuren für Aufbau, Reparatur und Erhalt von Gewebe. Tagesmenge und Verteilung sind wichtiger als ein enges Zeitfenster nach dem Training.",
+      "takeaways": [
+        "Funktionen",
+        "Bedarf und Verteilung",
+        "Proteinqualität",
+        "Nach dem Training"
+      ]
+    },
+    {
+      "id": "lesson-fette-mikros",
+      "topicId": "fette-mikros",
+      "title": "Fette, Mikronährstoffe und Flüssigkeit",
+      "orientation": "Fette, Vitamine, Mineralstoffe und Wasser unterstützen zentrale Körperfunktionen. Die Versorgung sollte bedarfsgerecht und nicht pauschal maximiert werden.",
+      "sections": [
+        {
+          "heading": "Fette und Fettsäuren",
+          "body": "Fette liefern Energie, sind Bestandteile von Zellmembranen und ermöglichen die Aufnahme der fettlöslichen Vitamine A, D, E und K. Essenzielle Fettsäuren müssen über die Nahrung aufgenommen werden.\n\nUngesättigte Fettsäuren finden sich unter anderem in Pflanzenölen, Nüssen und Samen. Omega-3-Fettsäuren kommen beispielsweise in fettem Seefisch sowie Lein-, Chia- und Walnussprodukten vor."
+        },
+        {
+          "heading": "Vitamine und Mineralstoffe",
+          "body": "Mikronährstoffe liefern keine Energie, unterstützen aber Stoffwechselprozesse. Eisen ist für den Sauerstofftransport wichtig; Calcium und Vitamin D tragen zur Knochengesundheit bei; B-Vitamine sind am Energiestoffwechsel beteiligt; Magnesium unterstützt Muskel- und Nervenfunktion.\n\nEin hoher Trainingsumfang bedeutet nicht automatisch, dass Supplemente nötig sind. Bei Verdacht auf einen Mangel ist eine gezielte Abklärung sinnvoll."
+        },
+        {
+          "heading": "Flüssigkeit und Schweiß",
+          "body": "Wasser unterstützt Temperaturregulation, Blutvolumen und Transportprozesse. Flüssigkeitsverluste über Schweiß variieren mit Temperatur, Luftfeuchtigkeit, Kleidung, Intensität und individueller Physiologie.\n\nDeutliche Dehydrierung und übermäßiges Trinken können beide problematisch sein. Ein starres Trinkziel passt nicht für jede Person und jede Einheit."
+        },
+        {
+          "heading": "Natrium und Elektrolyte",
+          "body": "Mit dem Schweiß gehen neben Wasser auch Elektrolyte verloren, insbesondere Natrium. Bei langen Belastungen, Hitze und hoher Schweißrate kann Natriumzufuhr sinnvoll sein; bei kurzen Einheiten ist sie oft nicht nötig.\n\nSportgetränke können Flüssigkeit, Natrium und Kohlenhydrate kombinieren. Die Zusammensetzung sollte zu Dauer, Intensität und Verträglichkeit passen."
+        }
+      ],
+      "keyPoints": [
+        "Fette und Fettsäuren",
+        "Vitamine und Mineralstoffe",
+        "Flüssigkeit und Schweiß",
+        "Natrium und Elektrolyte"
+      ],
+      "summary": "Fette, Vitamine, Mineralstoffe und Wasser unterstützen zentrale Körperfunktionen. Die Versorgung sollte bedarfsgerecht und nicht pauschal maximiert werden.",
+      "takeaways": [
+        "Fette und Fettsäuren",
+        "Vitamine und Mineralstoffe",
+        "Flüssigkeit und Schweiß",
+        "Natrium und Elektrolyte"
+      ]
+    },
+    {
+      "id": "lesson-training-wettkampf",
+      "topicId": "training-wettkampf",
+      "title": "Ernährung rund um Training und Wettkampf",
+      "orientation": "Die Versorgung wird entlang der Belastung geplant: gut vorbereitet starten, bei langen Einheiten gezielt zuführen und die Regeneration unterstützen.",
+      "sections": [
+        {
+          "heading": "Vor dem Training",
+          "body": "Eine Hauptmahlzeit einige Stunden vor dem Training kann Kohlenhydrate, Protein und Flüssigkeit liefern. Kurz vor dem Start eignen sich bei Bedarf kleinere, leicht verdauliche Snacks.\n\nVor intensiven Einheiten sind vertraute Lebensmittel meist besser als Experimente. Ballaststoff- und fettreiche Speisen können kurz vor Belastung Beschwerden begünstigen."
+        },
+        {
+          "heading": "Während des Trainings",
+          "body": "Bei kurzen oder lockeren Einheiten reicht oft die normale Tagesversorgung. Bei langen oder intensiven Einheiten können Kohlenhydrate und Flüssigkeit helfen, Leistung und Konzentration zu stabilisieren.\n\nFür lange Ausdauerbelastungen kann ein Start mit 30–60 g Kohlenhydraten pro Stunde sinnvoll sein. Höhere Mengen werden schrittweise im Training erprobt."
+        },
+        {
+          "heading": "Nach dem Training",
+          "body": "Die Regeneration umfasst Flüssigkeitsersatz, Kohlenhydrate zur Glykogenauffüllung und Protein für Reparatur- und Anpassungsprozesse. Eine normale Mahlzeit kann alle drei Bereiche abdecken.\n\nWenn die nächste intensive Einheit bald folgt, werden zeitnahe Kohlenhydrate und Flüssigkeit wichtiger. Schlaf und ausreichende Gesamtenergie bleiben zentrale Faktoren."
+        },
+        {
+          "heading": "Wettkampftag und Mehrfachstarts",
+          "body": "Am Wettkampftag sollte möglichst eine erprobte Routine genutzt werden. Die Mahlzeit vor dem Start sollte gut verträglich und ausreichend kohlenhydratbetont sein. Zwischen mehreren Starts können kleine Snacks und Flüssigkeit helfen.\n\nNeue Lebensmittel, Getränke oder Supplemente sollten nicht erstmals am Wettkampftag getestet werden."
+        }
+      ],
+      "keyPoints": [
+        "Vor dem Training",
+        "Während des Trainings",
+        "Nach dem Training",
+        "Wettkampftag und Mehrfachstarts"
+      ],
+      "summary": "Die Versorgung wird entlang der Belastung geplant: gut vorbereitet starten, bei langen Einheiten gezielt zuführen und die Regeneration unterstützen.",
+      "takeaways": [
+        "Vor dem Training",
+        "Während des Trainings",
+        "Nach dem Training",
+        "Wettkampftag und Mehrfachstarts"
+      ]
+    },
+    {
+      "id": "lesson-praxis",
+      "topicId": "praxis",
+      "title": "Praxis, Supplemente und individuelle Anpassung",
+      "orientation": "Eine gute Strategie ist bedarfsgerecht, individuell verträglich und langfristig umsetzbar. Supplemente ergänzen nur eine passende Basisernährung.",
+      "sections": [
+        {
+          "heading": "Trainingsalltag",
+          "body": "Eine Trainingswoche enthält unterschiedliche Belastungen. Energie- und Kohlenhydratzufuhr können entsprechend variieren. Bei zwei Einheiten am Tag ist wichtig, zwischen den Einheiten ausreichend Energie und Flüssigkeit aufzunehmen."
+        },
+        {
+          "heading": "Verträglichkeit und Unterschiede",
+          "body": "Körpermasse, Trainingsumfang, Umweltbedingungen, Ernährungsform, Vorlieben und Magen-Darm-Verträglichkeit beeinflussen den Bedarf. Allgemeine Richtwerte sind Startpunkte, keine exakten persönlichen Vorgaben.\n\nNeue Strategien werden schrittweise getestet. Ein Ernährungstagebuch kann Zusammenhänge sichtbar machen, sollte aber nicht zu unnötiger Kontrolle oder restriktivem Essverhalten führen."
+        },
+        {
+          "heading": "Supplemente kritisch bewerten",
+          "body": "Supplemente ersetzen keine ausreichende Ernährung. Vor einer Einnahme sollten Bedarf, Wirksamkeit, Dosierung, Nebenwirkungen und Wechselwirkungen geprüft werden.\n\nIm Leistungssport besteht ein Kontaminationsrisiko mit verbotenen Substanzen. Unabhängige Chargenprüfungen können das Risiko reduzieren, aber nicht vollständig ausschließen. Athletinnen und Athleten tragen Verantwortung für eingenommene Substanzen."
+        },
+        {
+          "heading": "Persönliche Strategie",
+          "body": "Ausgangspunkt ist der Trainingsplan: Welche Einheiten sind lang oder intensiv? Wann liegen zwei Einheiten am selben Tag? Wie viel Zeit bleibt dazwischen? Danach werden Mahlzeiten, Snacks und Getränke passend verteilt.\n\nEine Strategie sollte praktisch umsetzbar und über mehrere Wochen erprobt sein. Bei anhaltender Erschöpfung, wiederkehrenden Verletzungen oder Verdacht auf Mangel ist qualifizierte Beratung sinnvoll."
+        }
+      ],
+      "keyPoints": [
+        "Trainingsalltag",
+        "Verträglichkeit und Unterschiede",
+        "Supplemente kritisch bewerten",
+        "Persönliche Strategie"
+      ],
+      "summary": "Eine gute Strategie ist bedarfsgerecht, individuell verträglich und langfristig umsetzbar. Supplemente ergänzen nur eine passende Basisernährung.",
+      "takeaways": [
+        "Trainingsalltag",
+        "Verträglichkeit und Unterschiede",
+        "Supplemente kritisch bewerten",
+        "Persönliche Strategie"
+      ]
+    }
+  ],
+  "media": [],
+  "sources": [],
+  "questions": [
+    {
+      "id": "sport-g1",
+      "topicId": "grundlagen",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Was umfasst der tägliche Energiebedarf?",
+      "answer": "Grundumsatz, Verdauung, Alltagsbewegung und Training.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-g2",
+      "topicId": "grundlagen",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Was beschreibt die Energiebilanz?",
+      "answer": "Das Verhältnis von Energieaufnahme zu Energieverbrauch über einen Zeitraum.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-g3",
+      "topicId": "grundlagen",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Was ist Energieverfügbarkeit?",
+      "answer": "Energie, die nach Abzug des Trainingsverbrauchs für Körperfunktionen bleibt.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-g4",
+      "topicId": "grundlagen",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Warum ist Körpergewicht kein sicherer RED-S-Indikator?",
+      "answer": "Gewicht allein zeigt nicht, ob Körperfunktionen ausreichend Energie erhalten.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-k1",
+      "topicId": "kohlenhydrate",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "In welcher Form speichert der Körper Kohlenhydrate?",
+      "answer": "Als Glykogen in Muskulatur und Leber.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-k2",
+      "topicId": "kohlenhydrate",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Warum sind Kohlenhydrate bei hoher Intensität wichtig?",
+      "answer": "Sie können Energie schneller bereitstellen als die ausschließliche Fettverbrennung.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-k3",
+      "topicId": "kohlenhydrate",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Welche Zufuhr ist bei 1–2,5 Stunden Belastung oft ein Orientierungswert?",
+      "answer": "Etwa 30–60 g Kohlenhydrate pro Stunde, individuell getestet.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-k4",
+      "topicId": "kohlenhydrate",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Wann ist schnelle Glykogenauffüllung besonders wichtig?",
+      "answer": "Wenn die nächste anspruchsvolle Einheit bereits nach wenigen Stunden folgt.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-p1",
+      "topicId": "protein",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Welche Aufgaben übernehmen Proteine?",
+      "answer": "Gewebeaufbau und -reparatur sowie Enzym-, Transport- und Immunfunktionen.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-p2",
+      "topicId": "protein",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Welcher Proteinbereich wird für viele Sporttreibende genutzt?",
+      "answer": "Etwa 1,2–2,0 g pro kg Körpermasse und Tag als Orientierungsbereich.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-p3",
+      "topicId": "protein",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Warum Protein über den Tag verteilen?",
+      "answer": "Mehrere Portionen unterstützen wiederholt die Muskelproteinsynthese.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-p4",
+      "topicId": "protein",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Muss direkt nach dem Training ein Shake getrunken werden?",
+      "answer": "Nein. Tagesmenge und eine Mahlzeit innerhalb der nächsten Stunden zählen.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-fm1",
+      "topicId": "fette-mikros",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Welche Aufgaben haben Nahrungsfette?",
+      "answer": "Energie, Zellmembranen und Aufnahme der Vitamine A, D, E und K.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-fm2",
+      "topicId": "fette-mikros",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Wofür ist Eisen unter anderem wichtig?",
+      "answer": "Für den Sauerstofftransport im Blut.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-fm3",
+      "topicId": "fette-mikros",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Warum ist die Schweißrate individuell?",
+      "answer": "Sie hängt unter anderem von Intensität, Klima, Kleidung und Physiologie ab.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-fm4",
+      "topicId": "fette-mikros",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Warum kann übermäßiges Trinken problematisch sein?",
+      "answer": "Es kann den Natriumspiegel im Blut gefährlich verdünnen.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-tw1",
+      "topicId": "training-wettkampf",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Was ist das Ziel einer Mahlzeit vor einer intensiven Einheit?",
+      "answer": "Ausreichend Energie liefern und gut verträglich sein.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-tw2",
+      "topicId": "training-wettkampf",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Wann können Kohlenhydrate während des Trainings sinnvoll sein?",
+      "answer": "Bei längeren oder sehr intensiven Belastungen.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-tw3",
+      "topicId": "training-wettkampf",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Welche drei Bereiche unterstützt die Regenerationsernährung?",
+      "answer": "Flüssigkeit, Kohlenhydrate zur Glykogenauffüllung und Protein.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-tw4",
+      "topicId": "training-wettkampf",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Warum Wettkampfverpflegung vorher testen?",
+      "answer": "Um Verträglichkeit und Abläufe ohne Wettkampfdruck zu prüfen.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-pr1",
+      "topicId": "praxis",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Wie sollte sich Ernährung über eine Trainingswoche verändern?",
+      "answer": "An Dauer und Intensität der Einheiten sowie Erholungstagen orientieren.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-pr2",
+      "topicId": "praxis",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Was ist vor der Einnahme eines Supplementes zu prüfen?",
+      "answer": "Bedarf, Wirksamkeit, Dosierung, Nebenwirkungen und Wechselwirkungen.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-pr3",
+      "topicId": "praxis",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Warum sind Supplemente im Leistungssport ein Risiko?",
+      "answer": "Kontamination mit verbotenen Substanzen ist möglich.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    },
+    {
+      "id": "sport-pr4",
+      "topicId": "praxis",
+      "type": "flashcard",
+      "difficulty": "medium",
+      "prompt": "Was macht eine gute Sporternährungsstrategie aus?",
+      "answer": "Sie ist bedarfsgerecht, verträglich, erprobt und im Alltag umsetzbar.",
+      "explanation": "Orientierungswerte müssen an Belastung, Alltag und individuelle Verträglichkeit angepasst werden."
+    }
+  ],
+  "exams": [],
+  "glossary": [
+    {
+      "id": "energy-availability",
+      "term": "Energieverfügbarkeit",
+      "definition": "Energie, die nach Abzug des Trainingsverbrauchs für die übrigen Körperfunktionen verbleibt."
+    },
+    {
+      "id": "glycogen",
+      "term": "Glykogen",
+      "definition": "Speicherform von Kohlenhydraten in Leber und Muskulatur."
+    },
+    {
+      "id": "red-s",
+      "term": "RED-S",
+      "definition": "Gesundheitliche und leistungsbezogene Folgen problematisch niedriger Energieverfügbarkeit im Sport."
+    },
+    {
+      "id": "mps",
+      "term": "Muskelproteinsynthese",
+      "definition": "Aufbau neuer Muskelproteine aus Aminosäuren."
+    },
+    {
+      "id": "electrolytes",
+      "term": "Elektrolyte",
+      "definition": "Gelöste Mineralstoffe wie Natrium, die Flüssigkeitshaushalt und Nervenfunktion unterstützen."
+    }
+  ]
+}
