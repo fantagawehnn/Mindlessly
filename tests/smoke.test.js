@@ -665,8 +665,10 @@ test("imported cloze and calculation questions use dedicated answer interactions
   assert.ok(app.includes("btn('calculation-submit'"));
   assert.ok(app.includes("imported-cloze-grade"));
   assert.ok(app.includes("calculation-grade"));
-});
+  assert.ok(app.includes("const shown=hasBlank?prompt.replace("));
+  assert.ok(app.includes("prompt+' _____'"));
   assert.ok(app.includes("k.importedTolerance!==null&&k.importedTolerance!==undefined"));
+});
 
 
 test("image-label questions validate safe images and marker coordinates and use a dedicated learning interaction", () => {
