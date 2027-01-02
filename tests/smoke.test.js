@@ -133,7 +133,7 @@ test("Czech listening uses verified Tatoeba audio with visible non-commercial at
   const attribution = readFileSync(join(root,"docs/CZECH_AUDIO_ATTRIBUTIONS.md"),"utf8");
   assert.ok(attribution.includes("CC BY-NC 4.0"));
   assert.ok(attribution.includes("must not be used in a commercial version"));
-  assert.equal((moduleSource.match(/audio:\\d+/g)||[]).length,20,"The curated audio set should contain twenty individually checked clips");
+  assert.equal((moduleSource.match(/audio:\d+/g)||[]).length,20,"The curated audio set should contain twenty individually checked clips");
   assert.ok(moduleSource.includes("SpeechRecognition"));
 });
 
