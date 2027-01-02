@@ -31,7 +31,7 @@
       "The Adaptive Leadership materials also include five implementation principles from the HBR article. The Study Guide explicitly lists the concept and the 4 A's as exam scope; the five principles are therefore marked as supplementary material."
     ],
     "courseKey": "leadership-skills-ws26-27",
-    "courseRevision": 5
+    "courseRevision": 6
   },
   "sources": [
     {
@@ -5086,32 +5086,35 @@
       ],
       "type": "multi_select",
       "difficulty": "medium",
-      "prompt": "Was durften Leader in Runde 1 sagen?",
+      "prompt": "What were Leaders allowed to say in Round 1?",
       "options": [
         "Trust me",
         "Hurry up",
         "Just come with me",
         "How do you feel?",
-        "Duck now, the table is ahead"
+        "Duck now, the table is ahead",
+        "Please be quiet, I need to think"
       ],
       "correctIndices": [
         0,
         1,
-        2
+        2,
+        5
       ],
-      "modelAnswer": "Trust me; Hurry up; Just come with me",
-      "explanation": "The phrase “Please be quiet, I need to think” was also allowed. Explanatory guidance and questions were not allowed.",
+      "modelAnswer": "Trust me; Hurry up; Just come with me; Please be quiet, I need to think",
+      "explanation": "The allowed phrases were: “Trust me”, “Just come with me”, “Hurry up”, and “Please be quiet, I need to think”. Explanatory guidance and questions were not allowed.",
       "sourceRefs": [
         {
           "sourceId": "src-work",
           "location": "Folie(n) 21"
         }
       ],
-      "answer": "Trust me; Hurry up; Just come with me",
+      "answer": "Trust me; Hurry up; Just come with me; Please be quiet, I need to think",
       "correctOptions": [
         "Trust me",
         "Hurry up",
-        "Just come with me"
+        "Just come with me",
+        "Please be quiet, I need to think"
       ],
       "sourceId": "src-work",
       "sourceRef": "16 - Effective 2 Way communication in Leadership.pptx",
@@ -5207,7 +5210,13 @@
       "answer": "For example, leadership styles: Round 1 involved one-way communication (similar to Authoritarian); Round 2 involved two-way communication (similar to Democratic). SLII: blindfolded followers need clear Directive Behaviors and Support. Justify each connection.",
       "sourceId": "src-work",
       "sourceRef": "16 - Effective 2 Way communication in Leadership.pptx",
-      "sourceQuote": "Two-Way Communication Workshop · Slides 2–43"
+      "sourceQuote": "Two-Way Communication Workshop · Slides 2–43",
+      "criteria": [
+        "Explains the communication constraints and their effect in Round 1.",
+        "Explains how open, responsive communication changed the leader–follower interaction in Round 2.",
+        "Connects the observations to two relevant course concepts (for example, leadership styles or SLII).",
+        "Justifies each connection with specific evidence from the exercise."
+      ]
     },
     {
       "id": "q-t12-07",
@@ -5229,7 +5238,12 @@
       "answer": "Individual answer. Good answers identify specific behaviors (e.g. explaining steps, inviting questions and listening) and explain their expected impact.",
       "sourceId": "src-work",
       "sourceRef": "16 - Effective 2 Way communication in Leadership.pptx",
-      "sourceQuote": "Two-Way Communication Workshop · Slides 2–43"
+      "sourceQuote": "Two-Way Communication Workshop · Slides 2–43",
+      "criteria": [
+        "Identifies three specific behaviours the learner intends to use.",
+        "Explains how each behaviour could affect follower understanding, confidence, emotions or performance.",
+        "Shows reflection on what the learner would adapt to different followers or situations."
+      ]
     },
     {
       "id": "q-t12-08",
@@ -10409,91 +10423,183 @@
         "type": "Short answer",
         "topic": "Foundations",
         "prompt": "Define leadership and explain its four key elements.",
-        "answer": "Leadership is a process whereby an individual influences a group of individuals to achieve a common goal. The elements are process (ongoing interaction), influence, groups and common goals."
+        "answer": "Leadership is a process whereby an individual influences a group of individuals to achieve a common goal. The elements are process (ongoing interaction), influence, groups and common goals.",
+        "id": "leadership-open-01",
+        "criteria": [
+          "Accurately states the working definition of leadership.",
+          "Explains leadership as a process and identifies influence, a group and common goals.",
+          "Explains what each of the four elements means."
+        ]
       },
       {
         "type": "Short answer",
         "topic": "Power",
         "prompt": "Distinguish expert power from referent power.",
-        "answer": "Expert power comes from perceived knowledge or expertise. Referent power comes from identification with, admiration for or respect toward a person."
+        "answer": "Expert power comes from perceived knowledge or expertise. Referent power comes from identification with, admiration for or respect toward a person.",
+        "id": "leadership-open-02",
+        "criteria": [
+          "Defines expert power as influence based on knowledge or expertise.",
+          "Defines referent power as influence based on identification, admiration or respect.",
+          "Uses a relevant example to distinguish the two power bases."
+        ]
       },
       {
         "type": "Listing",
         "topic": "Trait approach",
         "prompt": "List the five major leadership traits commonly discussed in the Trait Approach.",
-        "answer": "Intelligence, self-confidence, determination, integrity and sociability."
+        "answer": "Intelligence, self-confidence, determination, integrity and sociability.",
+        "id": "leadership-open-03",
+        "criteria": [
+          "Lists five relevant major traits: intelligence, self-confidence, determination, integrity and sociability.",
+          "Does not substitute leadership skills or behaviours for traits."
+        ]
       },
       {
         "type": "Short answer",
         "topic": "Skills approach",
         "prompt": "Name Katz's three skills and briefly define each.",
-        "answer": "Technical skills concern specific methods and tasks; human skills concern working effectively with people; conceptual skills concern understanding complex ideas and the organisation as a whole."
+        "answer": "Technical skills concern specific methods and tasks; human skills concern working effectively with people; conceptual skills concern understanding complex ideas and the organisation as a whole.",
+        "id": "leadership-open-04",
+        "criteria": [
+          "Names technical, human and conceptual skills accurately.",
+          "Defines each skill in terms of the work or capability involved.",
+          "Shows how the relative importance of skills can vary by management level."
+        ]
       },
       {
         "type": "Listing",
         "topic": "Behavioral approach",
         "prompt": "List the two broad behavioural dimensions in the Behavioral Approach.",
-        "answer": "Task-oriented behaviour (initiating structure) and relationship-oriented behaviour (consideration)."
+        "answer": "Task-oriented behaviour (initiating structure) and relationship-oriented behaviour (consideration).",
+        "id": "leadership-open-05",
+        "criteria": [
+          "Identifies task-oriented behaviour / initiating structure.",
+          "Identifies relationship-oriented behaviour / consideration.",
+          "Briefly distinguishes what each dimension focuses on."
+        ]
       },
       {
         "type": "Short answer",
         "topic": "Situational leadership",
         "prompt": "What is the difference between directive and supportive behaviour in SLII?",
-        "answer": "Directive behaviour structures and guides task performance through instructions, goals and monitoring. Supportive behaviour listens, encourages, facilitates involvement and builds confidence."
+        "answer": "Directive behaviour structures and guides task performance through instructions, goals and monitoring. Supportive behaviour listens, encourages, facilitates involvement and builds confidence.",
+        "id": "leadership-open-06",
+        "criteria": [
+          "Explains directive behaviour through structure, instructions, goals or monitoring.",
+          "Explains supportive behaviour through listening, encouragement, participation or confidence-building.",
+          "Clearly distinguishes task guidance from socio-emotional support."
+        ]
       },
       {
         "type": "Listing",
         "topic": "Situational leadership",
         "prompt": "List the four development levels and their corresponding leadership styles.",
-        "answer": "D1–S1 Directing; D2–S2 Coaching; D3–S3 Supporting; D4–S4 Delegating."
+        "answer": "D1–S1 Directing; D2–S2 Coaching; D3–S3 Supporting; D4–S4 Delegating.",
+        "id": "leadership-open-07",
+        "criteria": [
+          "Correctly matches D1 with S1 Directing and D2 with S2 Coaching.",
+          "Correctly matches D3 with S3 Supporting and D4 with S4 Delegating.",
+          "Uses the correct development-level and style labels."
+        ]
       },
       {
         "type": "Listing",
         "topic": "Authentic leadership",
         "prompt": "List the four components of authentic leadership.",
-        "answer": "Self-awareness, internalised moral perspective, balanced processing and relational transparency."
+        "answer": "Self-awareness, internalised moral perspective, balanced processing and relational transparency.",
+        "id": "leadership-open-08",
+        "criteria": [
+          "Lists self-awareness and internalised moral perspective.",
+          "Lists balanced processing and relational transparency.",
+          "Uses the established terminology accurately."
+        ]
       },
       {
         "type": "Listing",
         "topic": "Servant leadership",
         "prompt": "Name five characteristics of servant leadership.",
-        "answer": "Any five of: listening, empathy, healing, awareness, persuasion, conceptualisation, foresight, stewardship, commitment to the growth of people and building community."
+        "answer": "Any five of: listening, empathy, healing, awareness, persuasion, conceptualisation, foresight, stewardship, commitment to the growth of people and building community.",
+        "id": "leadership-open-09",
+        "criteria": [
+          "Names five valid characteristics from the servant leadership model.",
+          "Uses recognised characteristics such as listening, empathy, healing, awareness, persuasion, conceptualisation, foresight, stewardship, growth or community.",
+          "Does not confuse servant leadership characteristics with generic positive traits."
+        ]
       },
       {
         "type": "Listing",
         "topic": "Emotional intelligence",
         "prompt": "List Goleman's five components of emotional intelligence.",
-        "answer": "Self-awareness, self-regulation, motivation, empathy and social skill."
+        "answer": "Self-awareness, self-regulation, motivation, empathy and social skill.",
+        "id": "leadership-open-10",
+        "criteria": [
+          "Lists self-awareness, self-regulation and motivation.",
+          "Lists empathy and social skill.",
+          "Uses Goleman's five-component model rather than a different EI framework."
+        ]
       },
       {
         "type": "Short answer",
         "topic": "Adaptive leadership",
         "prompt": "Distinguish a technical problem from an adaptive challenge.",
-        "answer": "A technical problem can be addressed with existing expertise, procedures or authority. An adaptive challenge requires learning, changes in values or behaviour, and participation by the people affected."
+        "answer": "A technical problem can be addressed with existing expertise, procedures or authority. An adaptive challenge requires learning, changes in values or behaviour, and participation by the people affected.",
+        "id": "leadership-open-11",
+        "criteria": [
+          "Explains that technical problems can be addressed with existing expertise, procedures or authority.",
+          "Explains that adaptive challenges require learning and changes in values, behaviour or relationships.",
+          "Identifies the need for participation by the people affected."
+        ]
       },
       {
         "type": "Short answer",
         "topic": "Two-way communication",
         "prompt": "Explain two techniques that help a leader check shared understanding.",
-        "answer": "Paraphrasing asks the receiver to restate the message in their own words; teach-back asks them to explain the next steps. Open questions and active listening also reveal misunderstandings."
+        "answer": "Paraphrasing asks the receiver to restate the message in their own words; teach-back asks them to explain the next steps. Open questions and active listening also reveal misunderstandings.",
+        "id": "leadership-open-12",
+        "criteria": [
+          "Explains two valid techniques, such as paraphrasing, teach-back, open questions or active listening.",
+          "Explains how each technique checks or improves shared understanding.",
+          "Distinguishes checking understanding from merely repeating the original message."
+        ]
       },
       {
         "type": "Long answer",
         "topic": "Comparison",
         "prompt": "Compare the Trait and Skills Approaches. Explain their assumptions, practical implications and limitations.",
-        "answer": "A strong answer defines both approaches, contrasts personal characteristics with developable competencies, uses examples, explains strengths and limitations, and concludes that traits and skills can complement one another."
+        "answer": "A strong answer defines both approaches, contrasts personal characteristics with developable competencies, uses examples, explains strengths and limitations, and concludes that traits and skills can complement one another.",
+        "id": "leadership-open-13",
+        "criteria": [
+          "Defines both Trait and Skills Approaches and explains their core assumptions.",
+          "Contrasts relatively stable personal characteristics with developable competencies.",
+          "Explains practical implications and at least one strength or limitation of each approach.",
+          "Uses a relevant example and reaches a reasoned conclusion."
+        ]
       },
       {
         "type": "Long answer",
         "topic": "Application",
         "prompt": "A team is highly capable but disengaged after repeated organisational changes. Analyse the situation using Behavioral, Situational and Adaptive Leadership.",
-        "answer": "A strong answer distinguishes task and relationship behaviour, diagnoses competence and commitment for the relevant task before selecting an SLII style, and assesses whether the wider change is an adaptive challenge requiring stakeholder learning. Recommendations should be evidence-based and reassessed."
+        "answer": "A strong answer distinguishes task and relationship behaviour, diagnoses competence and commitment for the relevant task before selecting an SLII style, and assesses whether the wider change is an adaptive challenge requiring stakeholder learning. Recommendations should be evidence-based and reassessed.",
+        "id": "leadership-open-14",
+        "criteria": [
+          "Identifies relevant task and relationship behaviours in the scenario.",
+          "Diagnoses competence and commitment for the specific task before selecting an SLII style.",
+          "Distinguishes an adaptive challenge from a problem solvable by existing expertise.",
+          "Recommends context-sensitive actions and supports them with evidence from the case."
+        ]
       },
       {
         "type": "Long answer",
         "topic": "Critical reflection",
         "prompt": "Evaluate how Authentic, Servant Leadership and Emotional Intelligence can complement one another in a leadership role.",
-        "answer": "A strong answer explains authentic leadership's four components, servant leadership's follower-centred orientation and EI's five capabilities, then shows how they can reinforce trust, development and relationships while recognising tensions, limitations and the need for context-sensitive judgement."
+        "answer": "A strong answer explains authentic leadership's four components, servant leadership's follower-centred orientation and EI's five capabilities, then shows how they can reinforce trust, development and relationships while recognising tensions, limitations and the need for context-sensitive judgement.",
+        "id": "leadership-open-15",
+        "criteria": [
+          "Accurately explains Authentic Leadership, Servant Leadership and Emotional Intelligence.",
+          "Identifies relevant components or characteristics of each approach.",
+          "Explains how the approaches can complement one another in practice.",
+          "Evaluates tensions, limitations or the importance of context rather than only describing the theories."
+        ]
       }
     ],
     "exams": [
