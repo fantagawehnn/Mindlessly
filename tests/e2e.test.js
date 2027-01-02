@@ -761,6 +761,10 @@ await t.test("media link import and library playback previews",async()=>{
       await page.getByText("Eine kurze Einführung").waitFor();
       await page.locator('[data-chapter-action="start-quiz"]').click();
       await page.getByRole("heading",{name:"Kurze Wiederholung",level:2}).waitFor();
+      await page.getByRole("heading",{name:"Was ist der Testbegriff?",level:3}).waitFor();
+      await page.locator("#ls-chapter-reflection").fill("Eine Testdefinition.");
+      await page.locator('[data-chapter-action="reveal"]').click();
+      await page.getByText("Eine Testdefinition.",{exact:true}).last().waitFor();
       await page.locator("#ls-chapter-reflection").fill("Die Kernaussage ist, dass Führung Orientierung und Zusammenarbeit ermöglicht.");
       const savedDraft=await page.evaluate(()=>{
         const state=JSON.parse(localStorage.getItem("mindlessly1")||"{}");
