@@ -2,9 +2,9 @@ name: Mindlessly quality checks
 
 on:
   push:
-    branches: [main, mindlessly-development, mindlessly-e2e-tests]
+    branches: [main, mindlessly-development, mindlessly-e2e-tests, "security/**"]
   pull_request:
-    branches: [main, mindlessly-development, mindlessly-e2e-tests]
+    branches: [main, mindlessly-development, mindlessly-e2e-tests, "security/**"]
 
 permissions:
   contents: read
