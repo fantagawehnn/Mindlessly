@@ -1,7 +1,7 @@
 # Security review – Mindlessly
 
 **Review date:** 2027-01-02  
-**Reviewed revision:** `96d20c33d7543e8e3c9d3713d44e9aa174cd9bb7`
+**Reviewed revision:** `ea5879ba3a7f74e51817f674b8b8f5fbcde50b7c`
 
 This document records security observations from a static repository review. It is not a penetration-test report or a security certification.
 
@@ -9,8 +9,8 @@ This document records security observations from a static repository review. It 
 
 | ID | Severity | Finding | Status |
 | --- | --- | --- | --- |
-| S1 | Medium | Local OCR endpoint has no request-body or concurrency limit | Open |
-| S2 | Medium | Backup import has no strict total-size, file-count or aggregate decoded-size limits | Open |
+| S1 | Medium | Local OCR request body / process controls; slow-body read timeout remains | Partially mitigated (20 MiB, concurrency 2, 90 s process timeout; socket read timeout outstanding) |
+| S2 | Medium | Backup import total-size, file-count and aggregate decoded-size controls | Mitigated (140 MiB JSON, 1,000 files, 40 MiB each, 100 MiB aggregate; sequential staging) |
 | S3 | Medium | No explicit Content Security Policy or centralized security headers | Open |
 | S4 | Low–Medium | User-supplied external media URLs can trigger third-party requests | Product behavior; improve transparency |
 | S5 | Low–Medium | GitHub Actions and runtime-installed Python packages are not all pinned immutably | Open |
@@ -33,9 +33,8 @@ Do not publish exploit details, private backups or personal data in a public iss
 
 ## Remediation order
 
-1. Add request size, content-type and concurrency limits to the local OCR server.
-2. Add pre-parse and aggregate limits to backup import and restore.
-3. Audit every dynamic HTML sink and add XSS regression tests.
-4. Pin GitHub Actions to full commit SHAs and reduce workflow permissions.
-5. Introduce CSP in report-only mode, then enforce it after inline scripts/styles are addressed.
-6. Delay external media requests until the user chooses to load them.
+1. Add a socket read timeout to the OCR endpoint to protect against very slow local request bodies.
+2. Audit every dynamic HTML sink and add XSS regression tests.
+3. Pin GitHub Actions to full commit SHAs and reduce workflow permissions.
+4. Introduce CSP in report-only mode, then enforce it after inline scripts/styles are addressed.
+5. Delay external media requests until the user chooses to load them.
