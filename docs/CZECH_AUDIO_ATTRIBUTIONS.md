@@ -44,3 +44,19 @@ The sentence text is from Tatoeba and is marked there as [CC BY 2.0 FR](https://
 The audio license is non-commercial. These recordings must not be used in a commercial version, paid tier, advertising, or other commercial context without separate permission from the rights holder. If Mindlessly's distribution or business model changes, replace these recordings with commercially compatible audio or obtain additional permission before that change.
 
 The CEFR levels shown in the app are Mindlessly's pedagogical estimates; they are not Tatoeba metadata.
+
+
+## Authentic dialogue audio
+
+Mindlessly also uses one short, curated excerpt from the Prague Database of Spoken Czech 1.0 (PDTSC 1.0): Dialog 001, approximately 00:54.780–01:28.000. The excerpt is streamed directly from the source server and is not bundled or re-hosted.
+
+- Resource: [Prague Database of Spoken Czech 1.0 (PDTSC 1.0)](https://ufal.mff.cuni.cz/pdtsc1.0/)
+- Source transcript and recording metadata: [Dialog 001, part 1](https://ufal.mff.cuni.cz/pdtsc1.0/en/html_data/001/pdtsc_001_1_1.html)
+- Audio file: [pdtsc_001.ogg](https://ufal.mff.cuni.cz/pdtsc1.0/audio_data/pdtsc_001.ogg)
+- Authors: Jan Hajič, Petr Pajas, Pavel Ircing, Nino Peterek, Miroslav Spousta, Marie Mikulová, Martin Grůber and Milan Legát.
+- Recording credits: Anna Havlová and Pavel Češka.
+- License: [CC BY-NC-SA 4.0](https://ufal.mff.cuni.cz/pdtsc1.0/en/dist.html).
+- The German translation, excerpt selection and comprehension questions are adaptations of the source material and are provided under the same CC BY-NC-SA 4.0 license.
+- The audio is streamed with a media fragment and a playback boundary. Mindlessly does not host or redistribute the recording file.
+
+This source is non-commercial and share-alike. It must not be used in a commercial Mindlessly distribution without separate permission or a replacement source with compatible rights.
