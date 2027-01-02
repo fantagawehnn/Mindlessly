@@ -86,4 +86,4 @@ Jede Frage wird unabhängig von Feed-Reihenfolge und vorher gelesenen Karten bea
 - Keine Frage setzt voraus, dass die Person die Erklärung einer anderen Karte gesehen hat.
 - Bei Modellen oder Studien wird deren Name oder Untersuchungsgegenstand in der Frage genannt.
 
-Die automatisierte Prüfung kontrolliert Mindestlänge, Fragezeichen, kontextabhängige Frageanfänge und doppelte Antwortoptionen. Die inhaltliche Eindeutigkeit und fachliche Richtigkeit bleibt zusätzlich redaktionell zu prüfen.
+Die automatisierte Prüfung kontrolliert Mindestlänge und Fragezeichen, bekannte kontextabhängige Frageanfänge, mindestens drei Antwortoptionen, doppelte Optionen, vorhandene Kontextnotizen und ausreichend eigenständige Praxisnotizen. Diese Prüfungen erkennen formale Mängel; die inhaltliche Eindeutigkeit, fachliche Richtigkeit und Qualität plausibler Distraktoren bleiben zusätzlich redaktionell zu prüfen.
