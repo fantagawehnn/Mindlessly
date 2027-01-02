@@ -109,6 +109,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator(".czr-result").waitFor();
       assert.match(await page.locator(".czr-result").textContent(),/5\s*\/\s*5/,"A1 dialogue comprehension should record all five correct answers");
       await page.locator("[data-czr-home]").click();
+      await page.locator("[data-czr-back-to-hub]").click();
       await page.locator('[data-cz2-tab="audio"]').click();
       await page.locator(".cza-panel").waitFor();
       const firstAudioUrl=await page.locator(".cza-audio").getAttribute("src");
