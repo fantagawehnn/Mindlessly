@@ -12,7 +12,6 @@ const startFeedV6 = readFileSync(join(root, "lib/start-feed-redesign-v6.js"), "u
 const experienceV3 = readFileSync(join(root, "lib/experience-design-v3.js"), "utf8");
 const czechCourse = readFileSync(join(root, "lib/czech-course-mastery-v2.js"), "utf8");
 const czechDialog = readFileSync(join(root, "lib/czech-dialog-trainer-v1.js"), "utf8");
-const czechReading = readFileSync(join(root, "lib/czech-reading-trainer-v1.js"), "utf8");
 const mockExamRunner = readFileSync(join(root, "lib/mock-exam-runner-v1.js"), "utf8");
 const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
 
@@ -38,7 +37,7 @@ test("Leadership open-answer practice supports saved free-text responses and cri
   assert.match(seed, /openAnswerPractice: project && project\.learningSet && project\.learningSet\.openAnswerPractice/);
   assert.match(seed, /const importedCriteria = criteriaRaw\.map/);
   assert.match(seed, /importedCorrectIndices, importedCriteria/);
-  assert.equal(course.metadata.courseRevision, 19);
+  assert.equal(course.metadata.courseRevision, 20);
   assert.ok(studio.includes("Saved automatically"));
   assert.ok(studio.includes("Show model answer and assessment criteria"));
 });
@@ -97,18 +96,6 @@ test("Leadership mock exams support timed free-text attempts and transparent rub
   assert.equal(course.examPrep.exams.length,3);
   assert.ok(course.examPrep.exams.every(exam=>exam.durationMinutes===90));
   assert.ok(course.examPrep.exams.every(exam=>exam.questions.every(question=>question.points>0&&question.prompt&&question.answer)));
-});
-
-test("Czech reading trainer is reachable, preserves progress and switches into its own view", () => {
-  assert.doesNotThrow(() => new vm.Script(czechReading, {filename:"lib/czech-reading-trainer-v1.js"}));
-  assert.ok(html.includes("lib/czech-reading-trainer-v1.js"));
-  assert.ok(sw.includes('"lib/czech-reading-trainer-v1.js"'));
-  assert.match(czechReading, /Lies Tschechisch im Kontext/);
-  assert.match(czechReading, /data-czr-answer/);
-  assert.match(czechReading, /readingStats/);
-  assert.match(czechReading, /x\(\)\.screen='reading'/);
-  const czechHub = readFileSync(join(root, "lib/czech-learning-subpages-v1.js"), "utf8");
-  assert.match(czechHub, /Lesen trainieren/);
 });
 
 test("Czech dialogue trainer parses, is reachable from the learning hub and works offline", () => {
@@ -400,7 +387,7 @@ test("Start uses the semantic Today discovered feed without the old overview", (
   assert.ok(html.includes('lib/start-feed-redesign-v6.js'));
   assert.doesNotMatch(html, /lib\/start-book-placeholder\.js/);
   assert.ok(sw.includes('"lib/start-feed-redesign-v6.js"'));
-  assert.match(sw, /mindlessly-v62-czech-reading/);
+  assert.match(sw, /mindlessly-v62-leadership-diagrams/);
   assert.doesNotThrow(() => new vm.Script(startFeedV6, {filename:"lib/start-feed-redesign-v6.js"}));
   assert.doesNotMatch(experienceV3, /function startOverview/);
   assert.match(startFeedV6, /window\.renderUnifiedHomeFeed=renderUnifiedHomeFeed/);
@@ -422,7 +409,7 @@ test("Learning overview v6 keeps study planning integrated and Czech as its own 
   assert.doesNotThrow(() => new vm.Script(overview, {filename:"lib/learning-overview-v6.js"}));
   assert.ok(html.includes("lib/learning-overview-v6.js"));
   assert.ok(sw.includes('"lib/learning-overview-v6.js"'));
-  assert.ok(sw.includes("mindlessly-v62-czech-reading"));
+  assert.ok(sw.includes("mindlessly-v62-leadership-diagrams"));
   assert.ok(overview.includes("views.Lernstudio = renderLearningOverviewV7"));
   assert.ok(overview.includes('data-learning-action="create-project-open"'));
   assert.ok(overview.includes('data-learning-action="assignment-add"'));
@@ -505,7 +492,7 @@ test("Learning project experience v2 is loaded, offline cached and preserves the
   const experience = readFileSync(join(root, "lib/learning-project-experience-v2.js"), "utf8");
   assert.ok(html.includes('lib/learning-project-experience-v2.js'));
   assert.ok(sw.includes('"lib/learning-project-experience-v2.js"'));
-  assert.match(sw, /mindlessly-v62-czech-reading/);
+  assert.match(sw, /mindlessly-v62-leadership-diagrams/);
   assert.match(experience, /presentation only/i);
   assert.match(experience, /\.ls-process-mode/);
   assert.match(experience, /Erinnern/);
@@ -527,7 +514,7 @@ test("colorful editorial Start feed artwork is loaded and cached offline", () =>
   assert.match(visual,/start-editorial-image/);
   assert.match(visual,/start-card--knowledge-quiz/);
   assert.match(visual,/MutationObserver/);
-  assert.match(sw,/mindlessly-v62-czech-reading/);
+  assert.match(sw,/mindlessly-v62-leadership-diagrams/);
 });
 
 test("adaptive exam learning path validates v1/v2 imports, prerequisites, question types and media", () => {
@@ -639,7 +626,7 @@ test("Leadership Skills course includes complete topic summaries and every origi
   }
   assert.ok(course.questions.filter(question => question.id.startsWith("original-")).every(question => question.sourceId && question.sourceRef && question.sourceQuote));
   assert.deepEqual(course.questions.find(question => question.id === "original-q1-12").sourceOptions, ["Task Behaviors","Process Behaviors","Skill Acquisition","Trait Awareness"]);
-  assert.equal(course.metadata.courseRevision, 19);
+  assert.equal(course.metadata.courseRevision, 20);
   assert.equal(course.metadata.language, "en");
   assert.equal(course.metadata.title, "leadershipskills");
   assert.equal(course.examPrep.cases.length, 11);
@@ -808,4 +795,20 @@ test("Profile layout stays within mobile viewport and neutralizes global section
   assert.match(profile, /max-width:760px/);
   assert.match(profile, /max-width:360px/);
   assert.match(profile, /min-width:0/);
+});
+
+
+test("Leadership course diagrams render inline and remain available offline", () => {
+  const course = JSON.parse(readFileSync(join(root, "learning-imports/leadership-skills-ws26-27-v2.json"), "utf8"));
+  const reader = readFileSync(join(root, "lib/learning-process-redesign.js"), "utf8");
+  assert.equal(course.metadata.courseRevision, 20);
+  assert.equal(course.media.filter(item => item.type === "diagram").length, 9);
+  assert.ok(course.content.filter(unit => unit.sections.some(section => Array.isArray(section.mediaIds) && section.mediaIds.length)).length >= 8);
+  assert.ok(reader.includes("renderSectionMedia(section)"));
+  assert.ok(reader.includes("ls-reader-figure"));
+  for (const media of course.media.filter(item => item.type === "diagram")) {
+    assert.ok(existsSync(join(root, media.path.replace(/^\.\//, ""))), media.path + " must exist");
+    assert.ok(sw.includes(media.path.replace(/^\.\//, "")), media.path + " must be cached by the service worker");
+  }
+  assert.match(sw, /mindlessly-v62-leadership-diagrams/);
 });

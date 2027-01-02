@@ -30,6 +30,7 @@ Neutral surfaces dominate. Violet, crimson and blue are used for focused labels,
 ## Content patterns
 - Social feed rhythm with variable post formats and natural vertical flow.
 - Visual micro-lessons: one clear idea per section, supported by diagrams, comparisons, timelines, annotated imagery or illustrations.
+- In course explanations, source-based model diagrams appear inline at the relevant point in the explanation, with a concise caption and source attribution. Recreated diagrams must preserve the model's relationships and terminology and remain readable on mobile; course graphics are cached for offline use.
 - Inline recall prompts and quizzes that belong to the content flow.
 - Photo/video stories and compact article/book previews where appropriate.
 - Neutral card surfaces; visual richness comes from content, not arbitrary pastel card fills.
