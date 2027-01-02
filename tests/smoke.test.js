@@ -24,6 +24,19 @@ function mainInlineScript(source) {
   return source.slice(contentStart, end);
 }
 
+test("Leadership open-answer practice supports saved free-text responses and criterion-based self-assessment", () => {
+  const studio = readFileSync(join(root, "lib/learning-studio.js"), "utf8");
+  const course = JSON.parse(readFileSync(join(root, "learning-imports/leadership-skills-ws26-27-v2.json"), "utf8"));
+  const practice = course.examPrep.openQuestions;
+  assert.equal(practice.length, 15);
+  assert.ok(practice.every(item => item.id && item.answer && Array.isArray(item.criteria) && item.criteria.length >= 2));
+  assert.ok(studio.includes("data-open-practice-answer"));
+  assert.ok(studio.includes("data-open-practice-rating"));
+  assert.ok(studio.includes("openAnswerPractice"));
+  assert.ok(studio.includes("Saved automatically"));
+  assert.ok(studio.includes("Show model answer and assessment criteria"));
+});
+
 test("Leadership mock exams support timed free-text attempts and transparent rubric scoring", () => {
   assert.doesNotThrow(() => new vm.Script(mockExamRunner, {filename:"lib/mock-exam-runner-v1.js"}));
   assert.ok(html.includes('lib/mock-exam-runner-v1.js'));
