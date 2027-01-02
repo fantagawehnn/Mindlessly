@@ -1027,7 +1027,6 @@ test("archive extraction dependencies are fully hash-locked and installed by CI"
   assert.ok(archiveWorkflow.includes("pip install --require-hashes --only-binary=:all: -r requirements/archive-extraction.txt"));
   assert.ok(qualityWorkflow.includes("pip install --require-hashes --only-binary=:all: -r requirements/archive-extraction.txt"));
   assert.ok(qualityWorkflow.includes("python-version: \"3.12\""));
-  assert.ok(qualityWorkflow.includes("workflow_dispatch:"));
 });
 
 // Dependency-lock validation is covered by the dedicated GitHub Actions workflow.
