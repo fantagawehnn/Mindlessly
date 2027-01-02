@@ -2,7 +2,7 @@
 
 ## Zweck
 
-Die Wissensdatenbank ist der gemeinsame, offline verfügbare Index für redaktionelle Wissenskarten. Sie trennt künftig drei Ebenen:
+Die Wissensdatenbank ist der gemeinsame, offline verfügbare Index für redaktionelle Wissenskarten. Sie trennt künftig drei Ebenen: Die Reihenfolge im Start-Feed ist eine Präsentationsreihenfolge und darf keine Lernreihenfolge oder inhaltliche Abhängigkeit voraussetzen.
 
 1. **Primäre Inhaltskategorie** – eine der sieben ursprünglichen Kategorien.
 2. **Themengebiet** – eine der 21 fachlichen Themenwelten.
