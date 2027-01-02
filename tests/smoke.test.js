@@ -107,7 +107,8 @@ test("Czech reading trainer is reachable, preserves progress and switches into i
   assert.match(czechReading, /data-czr-answer/);
   assert.match(czechReading, /readingStats/);
   assert.match(czechReading, /x\(\)\.screen='reading'/);
-  assert.match(html, /Lesen trainieren/);
+  const czechHub = readFileSync(join(root, "lib/czech-learning-subpages-v1.js"), "utf8");
+  assert.match(czechHub, /Lesen trainieren/);
 });
 
 test("Czech dialogue trainer parses, is reachable from the learning hub and works offline", () => {
