@@ -1,42 +1,75 @@
 # Mindlessly
 
-Mindlessly is an offline-first, mobile-friendly learning and personal knowledge app. The current stable development target is `main`; ongoing work is isolated on feature branches and merged after checks.
+Mindlessly is an offline-first, mobile-friendly personal learning app. It combines a continuous knowledge feed with structured study projects, language learning, a personal library and local progress tracking.
 
-## Product and design guidance
+> **Project status:** active development. The current integration branch is `main`. The app is a browser-based PWA, not a native Android or iOS application.
 
-- **[Design Guide](DESIGN_GUIDE.md):** verbindliche visuelle Regeln für alle App-Bereiche und künftige UI-Arbeiten.
-- **[Repository instructions](AGENTS.md):** verpflichtende Arbeitsregeln, damit neue Entwicklungs-Chats den Design Guide vor UI-Änderungen berücksichtigen.
+## Product areas
 
-## Main areas
+- **Start:** a continuous, personalized mixed feed with knowledge, study and language-learning content.
+- **Entdecken:** knowledge discovery, topic exploration and external catalogue results.
+- **Lernen:** due study reviews, learning projects, exam preparation and the separate Czech learning area.
+- **Bibliothek:** saved knowledge, books, articles, notes and personal collections.
+- **Profil:** progress, settings, backups, installation and local storage status.
 
-- **Feed and discovery:** short learning cards, topic preferences, saved items and spaced review.
-- **Czech:** vocabulary, personal word lists, grammar explanations, singular and plural declension examples, and mixed practice.
-- **Study:** local projects, document import, review cards and different practice modes.
-- **Knowledge library:** personal book and research-article records with notes and search.
-- **Personal progress:** daily goals, reading history, learning statistics and local settings.
+## Architecture and data
+
+- The application shell and much of the UI are in `index.html`; feature modules live in `lib/`.
+- Learning state is stored locally in the browser using IndexedDB and localStorage.
+- The service worker caches the app shell and selected local assets for offline use.
+- Backups are user-managed JSON files and may include original documents. Keep them private.
+- There is no required cloud account or default cloud synchronization in the standalone app.
+- Optional document text recognition runs locally: through Tesseract on the computer when available, or through a browser-loaded Tesseract.js worker.
+- Optional AI assistance for study content is designed to use a local Ollama instance on the computer. Free-text grading is not sent to a cloud AI service by this app.
+
+External discovery, metadata lookup and first-time OCR engine download require an internet connection. Previously cached app content and saved local data remain available offline, subject to browser storage availability.
 
 ## Run locally
 
 Requirements: Python 3 and a modern browser.
 
 1. Clone the repository.
-2. From the repository root, run `python start.py` (or `py start.py` on Windows).
+2. From the repository root, run `python start.py` (Windows: `py start.py`).
 3. Open [http://localhost:8765](http://localhost:8765).
 
-The local server is used for document handling and optional OCR integration. The app itself stores learning data in the browser's IndexedDB. Do not clear browser data before exporting a backup.
+The Python server binds to loopback (`127.0.0.1`) and serves the project files. If Tesseract OCR is installed and detected, it also exposes the local OCR endpoint. Do not expose this development server to a network or the public internet.
 
-## Install as an app
+## Install as a PWA
 
-The project includes a web app manifest and service worker. The service worker precaches the app shell, fonts, JSZip and the local PDF.js module/worker. For installation on a phone, serve the repository over HTTPS (for example, GitHub Pages) and use the browser's install option. A local Python server is not a native Android package.
+The repository includes `manifest.json` and `sw.js`. Serve the app over HTTPS (for example, through a static hosting provider), then use the browser's install option. A local Python server is for development and is not a native app package.
 
-## Development checks
+## Development and tests
 
-Run `npm test` with Node.js 20 or newer. The smoke tests check JavaScript syntax, the service worker, the PWA manifest, local library assets and key app entry points.
+Requirements: Node.js 20 or newer. CI currently uses Node.js 22.
 
-These are static checks, not a substitute for testing on real Android and desktop browsers. Import quality, OCR, offline behavior and backup restoration must still be checked in the target browsers.
+- `npm test`: static and smoke tests.
+- `npm run test:e2e`: Playwright browser tests; Playwright must be installed locally.
+- `npm run test:all`: both test suites.
 
-## Privacy and content quality
+The GitHub Actions quality workflow installs Playwright 1.58.2 and Chromium before running `npm run test:all`. To reproduce the browser test setup locally:
 
-Learning data and personal notes are stored locally in the browser unless an explicitly configured synchronization mechanism is used. Backups and imported course files may contain private material; do not commit them to this public repository.
+```bash
+npm install --no-save --package-lock=false playwright@1.58.2
+npx playwright install chromium
+npm run test:all
+```
 
-AI-generated or automatically extracted learning content must be checked against its source documents before it is treated as correct.
+Automated tests cover JavaScript syntax, key app flows, navigation, responsive overflow, selected imports, backup behavior and offline loading. They do not replace manual testing on real Android/iOS devices or validation with representative user documents.
+
+## Privacy and security
+
+- Browser data belongs to the browser profile and device. Clearing site data can remove learning progress and original files; export a backup first.
+- Imported files, notes and backups may contain sensitive personal or study information. Do not commit them to the repository.
+- The local OCR endpoint currently has no request-body size limit. Keep the local server private and process only trusted files.
+- Backup import validates the basic structure but does not yet enforce strict limits on total file size, embedded file count or aggregate payload size.
+- A strict Content Security Policy is not yet configured. The app currently relies on inline scripts and styles, so CSP adoption requires a planned refactor.
+- See [SECURITY.md](SECURITY.md) for the current review, risk priorities and responsible disclosure guidance.
+
+## Documentation
+
+- [German user guide](ANLEITUNG.md)
+- [Technical and security audit](APP_AUDIT.md)
+- [Security review and hardening backlog](SECURITY.md)
+- [Design guide](DESIGN_GUIDE.md)
+- [Design system](DESIGN_SYSTEM.md)
+- [Repository instructions](AGENTS.md)
