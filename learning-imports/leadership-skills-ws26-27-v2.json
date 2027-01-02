@@ -31,7 +31,7 @@
       "The Adaptive Leadership materials also include five implementation principles from the HBR article. The Study Guide explicitly lists the concept and the 4 A's as exam scope; the five principles are therefore marked as supplementary material."
     ],
     "courseKey": "leadership-skills-ws26-27",
-    "courseRevision": 16
+    "courseRevision": 17
   },
   "sources": [
     {
@@ -1432,30 +1432,55 @@
       "id": "c-t11",
       "title": "Adaptive Leadership",
       "topicId": "t11",
-      "orientation": "Adaptive Leadership combines forward-looking adaptation with collective mobilization. In addition to the exam-relevant 4 A's, the lecture presents five implementation principles.",
+      "orientation": "Adaptive Leadership mobilises a group to adapt to and thrive in challenging environments. It is proactive rather than merely reactive: leaders anticipate change, articulate what it means, adapt responses through learning and remain accountable through transparency and feedback. The four A's are the exam focus; the five HBR implementation principles are supplementary material.",
       "sections": [
         {
-          "heading": "Definition",
-          "body": "A leadership approach in which a group is mobilized to adapt and thrive in challenging environments."
+          "heading": "1. What Adaptive Leadership means",
+          "body": "Adaptive Leadership is an approach that involves mobilising a group of individuals to adapt to and thrive in challenging environments. The focus is not only on the leader's personal ability to respond to change, but on enabling a group to understand a challenge, learn and act together.\n\nA challenging environment does not necessarily mean a crisis. The lecture explicitly states that Adaptive Leadership also applies to difficult, unusual or out-of-the-ordinary operational situations. Examples may include changes in customer expectations, new technology, organisational growth, resource constraints or unexpected disruptions. The central requirement is that the group must adapt rather than simply continue using an approach that no longer fits.\n\nThe lecture highlights agility, flexibility and adaptability. REACTIVE leadership responds after a change has already happened. Reaction is sometimes necessary, but if leaders only react they can remain constantly behind events. ADAPTIVE leadership is more proactive: it identifies emerging issues early, anticipates what may happen next, learns quickly and integrates feedback into future responses.\n\nThe goal is not change for its own sake. The group must adapt in a way that allows it to continue functioning and thrive in the challenging environment."
         },
         {
-          "heading": "The 4 A's",
-          "body": "Anticipation: identify future needs, trends and options.\nArticulation: communicate these to the team and stakeholders to build understanding and support.\nAdaptation: learn continuously and adjust responses.\nAccountability: maximum transparency in decisions and openness to criticism and feedback."
+          "heading": "2. The 4 A's of Adaptive Leadership",
+          "body": "The lecture's central framework is the FOUR A's: ANTICIPATION, ARTICULATION, ADAPTATION and ACCOUNTABILITY. They describe connected practices that help a group prepare for change, understand it, respond and learn.\n\n1. ANTICIPATION — Identify likely future needs, trends and options. Leaders look ahead rather than waiting until a problem has fully emerged. They monitor developments, consider possible scenarios and ask what the group may need next. Anticipation does not mean predicting the future with certainty; it means recognising signals and preparing for plausible developments.\n\nExample: an event organiser monitors weather forecasts, heat warnings, transport disruptions and changing participant needs before the event weekend, then identifies possible response options in advance.\n\n2. ARTICULATION — Communicate anticipated needs and challenges so that people develop a shared understanding and support for action. Leaders explain what is changing, why it matters and what may need to be done. Articulation helps create collective understanding rather than leaving individuals to interpret the situation separately.\n\nExample: the organiser explains the heat risk to staff, participants, suppliers and public authorities, shares the evidence and clarifies why schedule changes may be needed.\n\n3. ADAPTATION — Learn continuously and adjust responses as new information becomes available. Leaders integrate feedback, monitor outcomes and change plans when the evidence shows that the original response is insufficient. Adaptation is iterative: the group acts, learns and adjusts again.\n\nExample: after monitoring temperatures and participant feedback, the organiser moves activities to cooler hours, adds water stations and changes staffing arrangements where necessary.\n\n4. ACCOUNTABILITY — Make decision-making transparent and remain open to challenges and feedback. Leaders explain the information and reasoning behind decisions, acknowledge uncertainty and mistakes, and allow stakeholders to question the process. Accountability supports trust and learning because people can understand why a decision was made and how it may be revised.\n\nExample: the organiser communicates the reasons for the schedule change, explains which information was available at the time and invites feedback from participants and staff.\n\nThe four A's can be remembered as a connected cycle: look ahead (Anticipation), create shared understanding (Articulation), learn and adjust (Adaptation), and remain transparent and answerable (Accountability). In practice, feedback from accountability and adaptation can also improve future anticipation."
         },
         {
-          "heading": "Five Implementation Principles (Supplementary Material)",
-          "body": "1. Evidence-based learning and adaptation: continuously evaluate measures based on outcomes. Set clear success criteria, collect relevant operational data continuously and determine which changes in data or trends should trigger adaptation. Include different professional perspectives.\n2. Stress-test underlying theories, assumptions, and beliefs: systematically question assumptions and hypotheses and test them against possible future scenarios rather than using them as unquestioned foundations for decisions.\n3. Streamline deliberative decision making: keep decision-making processes open, dynamic and capable of action. Explain assumptions, the information base and reasons for decisions; avoid silo thinking and paralyzing risk aversion.\n4. Strengthen transparency, inclusion, and accountability: make decisions and the information available at the time traceable, involve relevant stakeholders including affected groups, acknowledge mistakes openly and use after-action reviews to support learning and trust.\n5. Mobilize collective action: promote cross-sector and cross-level collaboration, partnerships and dialogue. Identify shared goals and opportunities for action across organizational silos and enable joint action.\nThe HBR authors derive these principles from the response to the Covid-19 crisis; they are also intended to support longer-term recovery and resilience. The Study Guide explicitly lists the concept and the 4 A's as exam scope; the five principles are marked as supplementary material."
+          "heading": "3. Reactive leadership and adaptive leadership",
+          "body": "REACTIVE leadership responds to changes once they have already affected the organisation. It may be necessary when an unexpected event occurs, but relying on reaction alone means the organisation is often responding late and under pressure.\n\nADAPTIVE leadership aims to identify changes early and prepare the group to respond. It includes anticipating likely developments, communicating what they mean, learning quickly and integrating feedback. The distinction is therefore not that reactive action is always wrong; it is that effective leadership cannot rely only on reacting after the fact.\n\nAdaptive leadership also differs from simply creating a plan and following it regardless of new information. A plan may provide an initial direction, but adaptive leaders remain willing to revise it when evidence, feedback or conditions change."
+        },
+        {
+          "heading": "4. Five principles to guide Adaptive Leadership (supplementary)",
+          "body": "The HBR article “5 Principles to Guide Adaptive Leadership” (September 2020) discusses five principles for applying adaptive leadership, particularly in the context of the COVID-19 crisis. The Study Guide lists the concept and the four A's as exam scope; these five principles are supplementary material. They help deepen understanding of how the four A's can be put into practice.\n\n1. ENSURE EVIDENCE-BASED LEARNING AND ADAPTATION — Continuously assess actions and outcomes. Define measures of success or failure, collect relevant operational data, interpret evidence and establish how changes in data or trends should trigger changes in action. Learning should draw on diverse perspectives, not only one professional group.\n\n2. STRESS-TEST UNDERLYING THEORIES, ASSUMPTIONS AND BELIEFS — Examine the assumptions behind decisions instead of treating them as unquestionable facts. Test hypotheses against different possible future scenarios and ask what would happen if the assumptions proved wrong. This helps identify weaknesses before they cause serious problems.\n\n3. STREAMLINE DELIBERATIVE DECISION-MAKING — Keep decision processes open, dynamic and capable of action even when information is changing or contradictory. Leaders should be clear about the evidence and assumptions behind decisions and explain what is being done and why. Avoid narrow silo thinking and decision processes that become paralysed by uncertainty.\n\n4. STRENGTHEN TRANSPARENCY, INCLUSION AND ACCOUNTABILITY — Make decisions and the information available at the time open to scrutiny. Include relevant stakeholders, especially people affected by the decisions. Acknowledge mistakes and use reviews to identify lessons. Transparency and inclusion support trust and create opportunities for shared learning.\n\n5. MOBILISE COLLECTIVE ACTION — Build collaboration across sectors, professions, organisations and levels. Identify shared goals, develop partnerships and create dialogue across groups that might otherwise work in isolation. Complex challenges often require coordinated action that no single organisation can deliver alone.\n\nThese five principles connect to the four A's. Evidence-based learning supports Adaptation; stress-testing assumptions improves Anticipation; streamlined decision-making helps groups act; transparency and inclusion support Articulation and Accountability; and collective action mobilises the group to respond."
+        },
+        {
+          "heading": "5. Applying Adaptive Leadership to a practical situation",
+          "body": "Imagine a sports organisation preparing for an outdoor event while weather patterns, participant numbers and transport conditions are uncertain. A purely reactive organisation waits until problems occur and then makes last-minute changes. An adaptive organisation mobilises its people and partners earlier.\n\nANTICIPATION: monitor weather forecasts, attendance trends, transport information and resource availability. Identify possible scenarios and response options.\n\nARTICULATION: explain the emerging risks and needs to staff, athletes, volunteers, suppliers and relevant authorities. Create a shared understanding of why preparation is necessary.\n\nADAPTATION: adjust the event schedule, staffing, equipment or participant communication as new information becomes available. Review what works and change what does not.\n\nACCOUNTABILITY: explain decisions transparently, make the reasoning visible, invite feedback and acknowledge where previous assumptions were wrong.\n\nThe case should be analysed as a collective process. Adaptive Leadership is not simply the leader personally being flexible; it is the leader mobilising the group to understand and respond to the challenge together."
+        },
+        {
+          "heading": "6. How to answer an exam question on Adaptive Leadership",
+          "body": "For a DEFINITION question, explain that Adaptive Leadership mobilises a group to adapt to and thrive in challenging environments. Clarify that challenging does not mean crisis only; the approach also applies to difficult or unusual operational situations.\n\nFor a 4 A's question, name and explain all four in order: Anticipation (future needs, trends and options), Articulation (shared understanding and support), Adaptation (continuous learning and adjustment) and Accountability (transparency and openness to feedback and challenge). Use one practical example to show how they connect.\n\nFor an APPLICATION question, identify the challenge, explain what should be anticipated, how the need should be communicated, what the group may need to adapt and how the leader will remain accountable. Make clear how the group is mobilised, not only what the leader does individually.\n\nFor an EVALUATION or DISCUSSION question, explain the value of proactive learning, flexibility, feedback and collective action. You can use the five HBR principles to deepen the answer, but remember that the Study Guide explicitly identifies the concept and the four A's as exam scope; the five principles are supplementary."
         }
       ],
       "keyPoints": [
-        "Anticipation → Articulation → Adaptation → Accountability",
-        "Supplementary material: learn from evidence, test assumptions, focus decision-making, strengthen transparency/inclusion/accountability and mobilize collective action."
+        "Adaptive Leadership mobilises a group to adapt to and thrive in challenging environments; challenges are not limited to crises.",
+        "Reactive leadership responds after changes occur; adaptive leadership anticipates, learns early and integrates feedback.",
+        "The 4 A's are Anticipation, Articulation, Adaptation and Accountability.",
+        "Anticipation identifies future needs, trends and options; Articulation builds shared understanding and support.",
+        "Adaptation means continuous learning and adjustment; Accountability means transparency and openness to challenge and feedback.",
+        "The five HBR principles are supplementary: evidence-based learning, stress-testing assumptions, streamlined deliberative decisions, transparency/inclusion/accountability and collective action.",
+        "The Study Guide lists the concept and 4 A's as exam scope, not the five principles as separate required content."
       ],
       "examples": [
-        "An event team identifies a heat risk, explains it to partners, adjusts the schedule and makes the reasons transparent."
+        "An event team anticipates a heat risk, articulates it to staff and participants, adapts the schedule and explains decisions transparently.",
+        "An organisation tests assumptions about future demand, gathers new evidence and changes its response as trends develop.",
+        "A leader mobilises partners across departments and organisations to respond to a challenge that no single team can solve alone."
       ],
       "misconceptions": [
-        "Adaptive Leadership is not the same as SLII: SLII adapts the style to followers' development level, while Adaptive Leadership mobilizes people to adapt to challenges."
+        "Adaptive Leadership is not limited to crises; it applies to difficult and unusual operational environments too.",
+        "Adaptive Leadership is not simply reacting quickly after a problem occurs; it includes anticipation and proactive preparation.",
+        "Adaptation is not a one-off plan change; it involves continuous learning and adjustment.",
+        "Accountability is not only accepting blame; in the 4 A's it includes transparency in decision-making and openness to challenge and feedback.",
+        "Adaptive Leadership mobilises a group; it is not just an individual leader changing their own behaviour.",
+        "The five HBR implementation principles are supplementary material, while the Study Guide explicitly lists the concept and 4 A's as exam scope.",
+        "Adaptive Leadership is not the same as Situational Leadership II: SLII matches leadership style to a follower's task-specific development level; Adaptive Leadership mobilises a group to respond to a broader challenge."
       ],
       "objectiveIds": [
         "lo-t11-1",
@@ -1464,12 +1489,13 @@
       "sourceRefs": [
         "src-q3"
       ],
-      "summary": "Adaptive Leadership mobilizes groups to adapt and thrive in challenging environments. The four A's form a cycle of anticipating the future, communicating, adapting and taking accountability.",
+      "summary": "Adaptive Leadership mobilises a group to adapt to and thrive in challenging environments. It is proactive rather than merely reactive and applies to difficult operational situations as well as crises. The four A's are Anticipation, Articulation, Adaptation and Accountability: identify future needs, communicate them to build shared understanding, learn and adjust responses, and make decisions transparent and open to feedback. The HBR article adds five supplementary implementation principles, while the Study Guide identifies the concept and four A's as exam scope.",
       "takeaways": [
-        "Anticipation identifies future needs, trends and options.",
-        "Articulation communicates them; Adaptation changes responses through learning.",
-        "Accountability means transparency and openness to challenges and feedback.",
-        "The five implementation principles supplement the 4 A's; the Study Guide does not list them separately as exam content."
+        "Define Adaptive Leadership and explain why it applies beyond crises.",
+        "Memorise the four A's in order and be able to explain each with an example.",
+        "Distinguish proactive adaptation from merely reacting after a change has occurred.",
+        "Show how the leader mobilises a group and creates collective understanding and action.",
+        "Know that the five HBR principles supplement the four A's but are not separately listed in the Study Guide's exam scope."
       ],
       "learningObjectives": [
         {
