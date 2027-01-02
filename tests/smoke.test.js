@@ -658,13 +658,16 @@ test("imported cloze and calculation questions use dedicated answer interactions
   const studio = readFileSync(join(root,"lib/learning-studio.js"),"utf8");
   const app = readFileSync(join(root,"index.html"),"utf8");
   assert.ok(studio.includes("importedUnit:String(q.unit || '')"));
-  assert.ok(studio.includes("importedTolerance:Number.isFinite(Number(q.tolerance))"));
+  assert.ok(studio.includes("importedTolerance:q.tolerance!==null&&q.tolerance!==undefined"));
   assert.ok(app.includes("function importedClozeView(c)"));
   assert.ok(app.includes("function calculationQuestionView(c)"));
   assert.ok(app.includes("btn('imported-cloze-submit'"));
   assert.ok(app.includes("btn('calculation-submit'"));
   assert.ok(app.includes("imported-cloze-grade"));
   assert.ok(app.includes("calculation-grade"));
+  assert.ok(app.includes("const shown=hasBlank?prompt.replace("));
+  assert.ok(app.includes("prompt+' _____'"));
+  assert.ok(app.includes("k.importedTolerance!==null&&k.importedTolerance!==undefined"));
 });
 
 
