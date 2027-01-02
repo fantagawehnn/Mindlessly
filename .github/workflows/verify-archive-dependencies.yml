@@ -3,16 +3,8 @@ name: Verify archive dependency lock
 on:
   pull_request:
     branches: [main]
-    paths:
-      - "requirements/archive-extraction.txt"
-      - ".github/workflows/verify-archive-dependencies.yml"
-      - ".github/workflows/extract-leadership-archive.yml"
   push:
     branches: ["security/**"]
-    paths:
-      - "requirements/archive-extraction.txt"
-      - ".github/workflows/verify-archive-dependencies.yml"
-      - ".github/workflows/extract-leadership-archive.yml"
   workflow_dispatch:
 
 permissions:
