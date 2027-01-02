@@ -87,3 +87,25 @@ Jede Frage wird unabhängig von Feed-Reihenfolge und vorher gelesenen Karten bea
 - Bei Modellen oder Studien wird deren Name oder Untersuchungsgegenstand in der Frage genannt.
 
 Die automatisierte Prüfung kontrolliert Mindestlänge und Fragezeichen, bekannte kontextabhängige Frageanfänge, mindestens drei Antwortoptionen, doppelte Optionen, vorhandene Kontextnotizen und ausreichend eigenständige Praxisnotizen. Diese Prüfungen erkennen formale Mängel; die inhaltliche Eindeutigkeit, fachliche Richtigkeit und Qualität plausibler Distraktoren bleiben zusätzlich redaktionell zu prüfen.
+
+
+## Ergänzte Direktlinks für Sportwissenschaft
+
+Für 16 bestehende Karten wurden direkte DOI-Links ergänzt. Die bibliografische Identität und – soweit verfügbar – die thematische Passung der Abstracts wurden abgeglichen:
+
+| Karten | Quelle | DOI |
+|---|---|---|
+| 60 und 63 | Meeusen et al. (2013), Overtraining Syndrome Consensus Statement | [10.1249/mss.0b013e318279a10a](https://doi.org/10.1249/mss.0b013e318279a10a) |
+| 61 und 64 | Halson (2014), Monitoring Training Load to Understand Fatigue in Athletes | [10.1007/s40279-014-0253-z](https://doi.org/10.1007/s40279-014-0253-z) |
+| 62 | Foster et al. (2001), A New Approach to Monitoring Exercise Training | [10.1519/00124278-200102000-00019](https://doi.org/10.1519/00124278-200102000-00019) |
+| 69 | Brooks (2018), The Science and Translation of Lactate Shuttle Theory | [10.1016/j.cmet.2018.03.008](https://doi.org/10.1016/j.cmet.2018.03.008) |
+| 70 | Joyner & Coyle (2008), Endurance Exercise Performance | [10.1113/jphysiol.2007.143834](https://doi.org/10.1113/jphysiol.2007.143834) |
+| 72 | Blagrove et al. (2017), Strength Training and Running Performance | [10.1007/s40279-017-0835-7](https://doi.org/10.1007/s40279-017-0835-7) |
+| 73 und 82 | Kellmann et al. (2018), Recovery and Performance in Sport | [10.1123/ijspp.2017-0759](https://doi.org/10.1123/ijspp.2017-0759) |
+| 75 | Jäger et al. (2017), Protein and Exercise | [10.1186/s12970-017-0177-8](https://doi.org/10.1186/s12970-017-0177-8) |
+| 76 | Mountjoy et al. (2023), IOC REDs Consensus Statement | [10.1136/bjsports-2023-106994](https://doi.org/10.1136/bjsports-2023-106994) |
+| 77 und 78 | Thomas, Erdman & Burke (2016), Nutrition and Athletic Performance | [10.1016/j.jand.2015.12.006](https://doi.org/10.1016/j.jand.2015.12.006) |
+| 79 | Sawka et al. (2007), Exercise and Fluid Replacement | [10.1249/mss.0b013e31802ca597](https://doi.org/10.1249/mss.0b013e31802ca597) |
+| 80 | Maughan et al. (2018), IOC Dietary Supplements Consensus Statement | [10.1136/bjsports-2018-099027](https://doi.org/10.1136/bjsports-2018-099027) |
+
+Die Jahresangabe der Quelle von Karte 72 wurde von 2018 auf 2017 korrigiert. Der Abgleich ist bibliografisch und abstractbasiert; eine vollständige Prüfung aller Kartenaussagen anhand der Volltexte ist nicht erfolgt. Die Statuswerte bleiben daher `unverified-link`.
