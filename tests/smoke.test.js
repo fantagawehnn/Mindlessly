@@ -35,6 +35,8 @@ test("Leadership open-answer practice supports saved free-text responses and cri
   assert.ok(studio.includes("openAnswerPractice"));
   const seed = readFileSync(join(root, "lib/leadership-course-seed.js"), "utf8");
   assert.match(seed, /openAnswerPractice: project && project\.learningSet && project\.learningSet\.openAnswerPractice/);
+  assert.match(seed, /const importedCriteria = criteriaRaw\.map/);
+  assert.match(seed, /importedCorrectIndices, importedCriteria/);
   assert.equal(course.metadata.courseRevision, 6);
   assert.ok(studio.includes("Saved automatically"));
   assert.ok(studio.includes("Show model answer and assessment criteria"));
