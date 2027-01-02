@@ -47,7 +47,7 @@ Mindlessly verbindet die Dynamik einer persönlichen Social-App mit der visuelle
 
 ## 4. Visuelle Wissensvermittlung
 
-- Komplexe Inhalte werden nach Möglichkeit durch Infografiken, Diagramme, Vergleiche, Abläufe, Karten und aussagekräftige Illustrationen erklärt.
+- Komplexe Inhalte werden nach Möglichkeit durch Infografiken, Diagramme, Vergleiche, Abläufe, Karten und aussagekräftige Illustrationen erklärt. Bei importierten Kursen werden relevante Modelle und Schaubilder aus den Originalunterlagen direkt im passenden Erklärungsabschnitt eingebunden. Wenn die Quelldatei nicht als Webgrafik nutzbar ist, wird das Modell fachlich korrekt und barrierearm als SVG nachgezeichnet; Bildunterschrift und Herkunft bleiben sichtbar.
 - Ein Beitrag vermittelt pro Abschnitt einen klaren Gedanken.
 - Längere Themen können in aufeinander aufbauende Abschnitte zerlegt werden.
 - Kurze Quiz- und Verständnisfragen können direkt in den Lernfluss eingebettet sein.
@@ -128,7 +128,7 @@ Mindlessly verbindet die Dynamik einer persönlichen Social-App mit der visuelle
 - Änderungen sind primär visuell und dürfen keine Datenmodelle, Lernlogik, Import-/Exportfunktionen, Offline-Fähigkeiten oder Navigationsziele entfernen.
 - Keine künstlichen Inhalte oder Platzhalter, um Flächen zu füllen.
 - Neue Styles müssen zentral und bereichsübergreifend konsistent sein.
-- Service-Worker-Cache und Offline-Verfügbarkeit werden bei neuen Assets berücksichtigt.
+- Service-Worker-Cache und Offline-Verfügbarkeit werden bei neuen Assets berücksichtigt. Eingebundene Kursgrafiken müssen lokal im Repository liegen, im Service Worker vorgeladen werden und auch ohne Netzwerk innerhalb der Lerneinheit sichtbar bleiben.
 
 
 ## 10. Start-Feed — „Heute entdeckt“ (verbindlich, 30.12.2026)

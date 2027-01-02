@@ -31,7 +31,7 @@
       "The Adaptive Leadership materials also include five implementation principles from the HBR article. The Study Guide explicitly lists the concept and the 4 A's as exam scope; the five principles are therefore marked as supplementary material."
     ],
     "courseKey": "leadership-skills-ws26-27",
-    "courseRevision": 19
+    "courseRevision": 20
   },
   "sources": [
     {
@@ -496,7 +496,10 @@
       "sections": [
         {
           "heading": "1. What leadership means",
-          "body": "The working definition used throughout this course is: Leadership is a process whereby an individual influences a group of individuals to achieve a common goal.\n\nThis definition is deliberately broader than the idea that a leader is simply the person with the highest position. It describes something that happens between people: one person or several people influence a group, and that influence is directed towards a shared purpose. Leadership therefore involves leaders and followers, communication, interaction and a goal that gives their joint activity direction.\n\nThe definition is a working definition for this course. In an exam answer, reproduce its central wording accurately and then explain the four elements rather than replacing it with a vague statement such as “leadership means telling people what to do.”"
+          "body": "The working definition used throughout this course is: Leadership is a process whereby an individual influences a group of individuals to achieve a common goal.\n\nThis definition is deliberately broader than the idea that a leader is simply the person with the highest position. It describes something that happens between people: one person or several people influence a group, and that influence is directed towards a shared purpose. Leadership therefore involves leaders and followers, communication, interaction and a goal that gives their joint activity direction.\n\nThe definition is a working definition for this course. In an exam answer, reproduce its central wording accurately and then explain the four elements rather than replacing it with a vague statement such as “leadership means telling people what to do.”",
+          "mediaIds": [
+            "leadership-process"
+          ]
         },
         {
           "heading": "2. The four elements of the definition",
@@ -824,7 +827,10 @@
         },
         {
           "heading": "2. Katz (1955): Technical, Human and Conceptual Skills",
-          "body": "Katz identifies three categories of skill that affect leadership. All three are important, but their relative importance changes according to the leader's level in the organisation.\n\nTECHNICAL SKILLS — Knowledge about and proficiency in a specific type of work or activity. They include specialised competencies, analytical ability, and the use of appropriate tools and techniques. Technical skills are hands-on capabilities related to a product, process or professional task. Example: a workshop manager understands the equipment, operating procedures and technical requirements needed to deliver an event safely. Katz considers Technical Skills most important at lower management levels, where leaders work closely with operational tasks and employees doing the work.\n\nHUMAN SKILLS — The ability to work with people. This includes understanding one's own perspective and the perspectives of others, helping group members cooperate towards common goals, and creating an atmosphere of trust and empowerment. Human Skills are important at ALL organisational levels. Supervisors need them to support staff; middle managers need them to coordinate teams and departments; and senior leaders need them to communicate direction, build commitment and maintain relationships.\n\nCONCEPTUAL SKILLS — The ability to do the mental work of shaping the meaning of organisational policies and issues: what an organisation stands for and where it is going. Conceptual Skills include working with abstract and hypothetical ideas, seeing the organisation as a whole, developing a vision and creating a strategic plan. Example: a senior leader decides how an organisation should respond to long-term changes in participation, funding and technology. Katz considers Conceptual Skills most important at top management levels.\n\nThe relative pattern is therefore: Technical Skills are especially important at lower levels; Human Skills matter at every level; Conceptual Skills are especially important at top levels. This does not mean that a senior leader needs no technical understanding or that a frontline supervisor needs no conceptual thinking. It describes differences in emphasis, not an absolute division."
+          "body": "Katz identifies three categories of skill that affect leadership. All three are important, but their relative importance changes according to the leader's level in the organisation.\n\nTECHNICAL SKILLS — Knowledge about and proficiency in a specific type of work or activity. They include specialised competencies, analytical ability, and the use of appropriate tools and techniques. Technical skills are hands-on capabilities related to a product, process or professional task. Example: a workshop manager understands the equipment, operating procedures and technical requirements needed to deliver an event safely. Katz considers Technical Skills most important at lower management levels, where leaders work closely with operational tasks and employees doing the work.\n\nHUMAN SKILLS — The ability to work with people. This includes understanding one's own perspective and the perspectives of others, helping group members cooperate towards common goals, and creating an atmosphere of trust and empowerment. Human Skills are important at ALL organisational levels. Supervisors need them to support staff; middle managers need them to coordinate teams and departments; and senior leaders need them to communicate direction, build commitment and maintain relationships.\n\nCONCEPTUAL SKILLS — The ability to do the mental work of shaping the meaning of organisational policies and issues: what an organisation stands for and where it is going. Conceptual Skills include working with abstract and hypothetical ideas, seeing the organisation as a whole, developing a vision and creating a strategic plan. Example: a senior leader decides how an organisation should respond to long-term changes in participation, funding and technology. Katz considers Conceptual Skills most important at top management levels.\n\nThe relative pattern is therefore: Technical Skills are especially important at lower levels; Human Skills matter at every level; Conceptual Skills are especially important at top levels. This does not mean that a senior leader needs no technical understanding or that a frontline supervisor needs no conceptual thinking. It describes differences in emphasis, not an absolute division.",
+          "mediaIds": [
+            "katz-three-skills"
+          ]
         },
         {
           "heading": "3. Katz's model applied across management levels",
@@ -832,7 +838,10 @@
         },
         {
           "heading": "4. Mumford et al. (2000): the Skills Model",
-          "body": "Mumford and colleagues developed a capability model to identify factors that contribute to exemplary job performance in organisations. It examines the relationship between a leader's knowledge and skills and their performance. The model suggests that many people have the potential to develop leadership capability.\n\nThe model contains FIVE COMPONENTS. Three are CORE COMPONENTS: Individual Attributes, Competencies and Leadership Outcomes. Two are INFLUENTIAL COMPONENTS: Career Experiences and Environmental Influences. The core components describe the capabilities and outcomes in the model; the influential components help explain how those capabilities develop and operate in a particular context.\n\nThe broad logic is that individual attributes support the development and use of competencies; competencies contribute to leadership outcomes; and career experiences and environmental influences affect the process. This is not a simple guarantee that a particular attribute automatically produces effective performance. It is a framework for understanding the different factors involved."
+          "body": "Mumford and colleagues developed a capability model to identify factors that contribute to exemplary job performance in organisations. It examines the relationship between a leader's knowledge and skills and their performance. The model suggests that many people have the potential to develop leadership capability.\n\nThe model contains FIVE COMPONENTS. Three are CORE COMPONENTS: Individual Attributes, Competencies and Leadership Outcomes. Two are INFLUENTIAL COMPONENTS: Career Experiences and Environmental Influences. The core components describe the capabilities and outcomes in the model; the influential components help explain how those capabilities develop and operate in a particular context.\n\nThe broad logic is that individual attributes support the development and use of competencies; competencies contribute to leadership outcomes; and career experiences and environmental influences affect the process. This is not a simple guarantee that a particular attribute automatically produces effective performance. It is a framework for understanding the different factors involved.",
+          "mediaIds": [
+            "mumford-skills-model"
+          ]
         },
         {
           "heading": "5. Mumford: Individual Attributes",
@@ -950,7 +959,10 @@
         },
         {
           "heading": "5. Blake and Mouton's Leadership Grid",
-          "body": "The Managerial Grid, also called the Leadership Grid, was developed by Robert Blake and Jane Mouton in the early 1960s. It describes leadership behaviour through two orientations: CONCERN FOR PRODUCTION and CONCERN FOR PEOPLE. Concern for Production refers to attention to results, policies, processes, workload, product development, sales volume and the completion of work. It is not limited to factories or industrial production; it can refer to achieving results in any organisation. Concern for People refers to attention to team building, trust, organisational commitment, working conditions and the quality of social relationships.\n\nEach orientation is rated from 1 to 9. A score of 1 represents minimum concern and 9 represents maximum concern. The first number in a grid coordinate is Concern for Production (task/results) and the second number is Concern for People (relationship/people). Therefore, 9,1 means high concern for production and low concern for people, while 1,9 means low concern for production and high concern for people.\n\nThe Grid describes typical combinations of the two dimensions. It is a framework for assessing and discussing behaviour, not a rule that one style will always work best in every situation."
+          "body": "The Managerial Grid, also called the Leadership Grid, was developed by Robert Blake and Jane Mouton in the early 1960s. It describes leadership behaviour through two orientations: CONCERN FOR PRODUCTION and CONCERN FOR PEOPLE. Concern for Production refers to attention to results, policies, processes, workload, product development, sales volume and the completion of work. It is not limited to factories or industrial production; it can refer to achieving results in any organisation. Concern for People refers to attention to team building, trust, organisational commitment, working conditions and the quality of social relationships.\n\nEach orientation is rated from 1 to 9. A score of 1 represents minimum concern and 9 represents maximum concern. The first number in a grid coordinate is Concern for Production (task/results) and the second number is Concern for People (relationship/people). Therefore, 9,1 means high concern for production and low concern for people, while 1,9 means low concern for production and high concern for people.\n\nThe Grid describes typical combinations of the two dimensions. It is a framework for assessing and discussing behaviour, not a rule that one style will always work best in every situation.",
+          "mediaIds": [
+            "blake-mouton-grid"
+          ]
         },
         {
           "heading": "6. The five main Leadership Grid styles",
@@ -1060,7 +1072,10 @@
         },
         {
           "heading": "5. Matching development levels and leadership styles",
-          "body": "The SLII model matches each development level with a corresponding leadership style:\n\nD1 → S1 DIRECTING: the follower is motivated but lacks competence, so provide clear structure, instructions and close guidance.\n\nD2 → S2 COACHING: the follower has begun to develop competence but has lost some commitment, so continue giving direction while also explaining, encouraging and listening.\n\nD3 → S3 SUPPORTING: the follower has moderate-to-high competence but variable commitment, so reduce direction and provide support, feedback and shared problem solving.\n\nD4 → S4 DELEGATING: the follower has high competence and high commitment, so transfer responsibility and allow autonomy with minimal intervention.\n\nThe practical sequence is DIAGNOSE → MATCH → ADAPT. First identify the specific task. Then assess competence and commitment using evidence. Next choose the matching style and provide the right balance of direction and support. Finally, observe progress and reassess: as competence and commitment change, the appropriate style may change too.\n\nDo not automatically move through D1, D2, D3 and D4 in a fixed timetable. Development can rise or fall, and a follower may be at different levels for different tasks. The leader's role is to respond to the current situation rather than assume that everyone develops at the same speed."
+          "body": "The SLII model matches each development level with a corresponding leadership style:\n\nD1 → S1 DIRECTING: the follower is motivated but lacks competence, so provide clear structure, instructions and close guidance.\n\nD2 → S2 COACHING: the follower has begun to develop competence but has lost some commitment, so continue giving direction while also explaining, encouraging and listening.\n\nD3 → S3 SUPPORTING: the follower has moderate-to-high competence but variable commitment, so reduce direction and provide support, feedback and shared problem solving.\n\nD4 → S4 DELEGATING: the follower has high competence and high commitment, so transfer responsibility and allow autonomy with minimal intervention.\n\nThe practical sequence is DIAGNOSE → MATCH → ADAPT. First identify the specific task. Then assess competence and commitment using evidence. Next choose the matching style and provide the right balance of direction and support. Finally, observe progress and reassess: as competence and commitment change, the appropriate style may change too.\n\nDo not automatically move through D1, D2, D3 and D4 in a fixed timetable. Development can rise or fall, and a follower may be at different levels for different tasks. The leader's role is to respond to the current situation rather than assume that everyone develops at the same speed.",
+          "mediaIds": [
+            "slii-development-matrix"
+          ]
         },
         {
           "heading": "6. Applying SLII to the case “Why Aren't They Listening?”",
@@ -1146,7 +1161,10 @@
         },
         {
           "heading": "2. The four components of Authentic Leadership",
-          "body": "The course uses four components associated with Walumbwa and colleagues. Together, they describe how self-knowledge, internal values, fair consideration of information and open relationships are expressed in leadership behaviour.\n\nSELF-AWARENESS — Knowing and understanding one's own strengths, weaknesses, values, motives, emotions and impact on other people. Self-awareness includes recognising how one's behaviour affects followers and being willing to seek feedback. Example: a leader recognises that they become impatient under time pressure and asks colleagues to point out when this behaviour affects the team.\n\nINTERNALIZED MORAL PERSPECTIVE — Making decisions according to internal moral values and principles rather than simply following external pressure, social expectations or the desire for approval. The leader uses an internal ethical compass to guide behaviour, including when acting according to those values is difficult. Example: a manager refuses to hide a safety problem even when senior colleagues pressure them to protect the organisation's image.\n\nBALANCED PROCESSING — Objectively considering relevant information before making a decision. The leader actively seeks different perspectives, including views that challenge their own assumptions, and avoids giving their own opinion automatic priority. Example: before changing a team's schedule, a leader asks affected employees for input, listens to objections and considers evidence before deciding.\n\nRELATIONAL TRANSPARENCY — Presenting oneself openly and honestly in relationships. The leader communicates genuine thoughts and feelings appropriately, admits mistakes and avoids presenting a misleading image. Transparency does not mean sharing every private thought or emotion without judgement; it means being appropriately open and consistent rather than pretending to be someone else. Example: a leader explains the reason for a difficult decision and openly acknowledges where they made an error.\n\nThe four components are connected but distinct. Self-Awareness concerns knowing oneself; Internalized Moral Perspective concerns what guides one's actions; Balanced Processing concerns how information and viewpoints are considered; Relational Transparency concerns how the leader presents themselves in relationships."
+          "body": "The course uses four components associated with Walumbwa and colleagues. Together, they describe how self-knowledge, internal values, fair consideration of information and open relationships are expressed in leadership behaviour.\n\nSELF-AWARENESS — Knowing and understanding one's own strengths, weaknesses, values, motives, emotions and impact on other people. Self-awareness includes recognising how one's behaviour affects followers and being willing to seek feedback. Example: a leader recognises that they become impatient under time pressure and asks colleagues to point out when this behaviour affects the team.\n\nINTERNALIZED MORAL PERSPECTIVE — Making decisions according to internal moral values and principles rather than simply following external pressure, social expectations or the desire for approval. The leader uses an internal ethical compass to guide behaviour, including when acting according to those values is difficult. Example: a manager refuses to hide a safety problem even when senior colleagues pressure them to protect the organisation's image.\n\nBALANCED PROCESSING — Objectively considering relevant information before making a decision. The leader actively seeks different perspectives, including views that challenge their own assumptions, and avoids giving their own opinion automatic priority. Example: before changing a team's schedule, a leader asks affected employees for input, listens to objections and considers evidence before deciding.\n\nRELATIONAL TRANSPARENCY — Presenting oneself openly and honestly in relationships. The leader communicates genuine thoughts and feelings appropriately, admits mistakes and avoids presenting a misleading image. Transparency does not mean sharing every private thought or emotion without judgement; it means being appropriately open and consistent rather than pretending to be someone else. Example: a leader explains the reason for a difficult decision and openly acknowledges where they made an error.\n\nThe four components are connected but distinct. Self-Awareness concerns knowing oneself; Internalized Moral Perspective concerns what guides one's actions; Balanced Processing concerns how information and viewpoints are considered; Relational Transparency concerns how the leader presents themselves in relationships.",
+          "mediaIds": [
+            "authentic-leadership-components"
+          ]
         },
         {
           "heading": "3. Influences that support authentic leadership",
@@ -1251,7 +1269,10 @@
         },
         {
           "heading": "3. The Servant Leadership model: antecedent conditions",
-          "body": "The model in the lecture is organised into three broad parts: ANTECEDENT CONDITIONS, SERVANT LEADER BEHAVIORS and OUTCOMES. Antecedent conditions are factors that exist before or around the leader's behaviour and influence how Servant Leadership can be expressed.\n\nCONTEXT AND CULTURE — The organisation's purpose, culture, norms, structure and wider environment affect whether servant behaviours are encouraged and possible. A culture that values trust, participation and service may support the approach; a highly controlling culture may make it more difficult.\n\nLEADER ATTRIBUTES — Personal qualities, values and motivations influence whether a leader is inclined and able to serve followers. A genuine concern for others and an orientation towards ethical responsibility can support servant behaviours.\n\nFOLLOWER RECEPTIVITY — Followers differ in how willing or ready they are to receive this form of leadership. Some may welcome empowerment, participation and autonomy; others may initially prefer clear direction or may distrust a leader who changes established patterns. Servant Leadership is therefore not experienced identically by every follower.\n\nAntecedent conditions are not the behaviours themselves. They help explain the circumstances in which servant leadership may develop and have an effect."
+          "body": "The model in the lecture is organised into three broad parts: ANTECEDENT CONDITIONS, SERVANT LEADER BEHAVIORS and OUTCOMES. Antecedent conditions are factors that exist before or around the leader's behaviour and influence how Servant Leadership can be expressed.\n\nCONTEXT AND CULTURE — The organisation's purpose, culture, norms, structure and wider environment affect whether servant behaviours are encouraged and possible. A culture that values trust, participation and service may support the approach; a highly controlling culture may make it more difficult.\n\nLEADER ATTRIBUTES — Personal qualities, values and motivations influence whether a leader is inclined and able to serve followers. A genuine concern for others and an orientation towards ethical responsibility can support servant behaviours.\n\nFOLLOWER RECEPTIVITY — Followers differ in how willing or ready they are to receive this form of leadership. Some may welcome empowerment, participation and autonomy; others may initially prefer clear direction or may distrust a leader who changes established patterns. Servant Leadership is therefore not experienced identically by every follower.\n\nAntecedent conditions are not the behaviours themselves. They help explain the circumstances in which servant leadership may develop and have an effect.",
+          "mediaIds": [
+            "servant-leadership-model"
+          ]
         },
         {
           "heading": "4. The seven Servant Leader Behaviors",
@@ -1353,7 +1374,10 @@
         },
         {
           "heading": "3. Goleman's five components of EI",
-          "body": "Goleman's framework identifies FIVE COMPONENTS: Self-Awareness, Self-Regulation, Motivation, Empathy and Social Skills. The first three are primarily concerned with SELF-MANAGEMENT; the last two concern how a person DEALS WITH OTHERS.\n\n1. SELF-AWARENESS — Recognising and understanding one's own emotions, strengths, weaknesses, values and motives, as well as the impact one's behaviour has on others. A self-aware leader notices emotional triggers and understands how their mood can influence decisions and team climate. Example: a manager recognises that tight deadlines make them impatient and plans how to respond calmly when problems arise.\n\n2. SELF-REGULATION — Managing disruptive emotions and impulses rather than reacting automatically. It includes thinking before acting, maintaining standards of honesty and integrity, adapting to change and staying composed under pressure. Example: when a project fails, a leader avoids blaming an employee in anger, takes time to understand what happened and responds constructively.\n\n3. MOTIVATION — Having an internal drive to achieve goals and improve performance for reasons beyond external rewards such as money, status or recognition. It includes commitment, initiative, optimism and persistence. Example: a leader continues improving a project because the goal is meaningful and they value doing excellent work, not only because a bonus is available.\n\n4. EMPATHY — Understanding other people's emotional states and considering their feelings and perspectives when making decisions. Empathy helps leaders recognise what followers need and how organisational decisions may affect them. It does not mean agreeing with everyone or trying to please every person. Example: a manager notices that an employee is unusually quiet after a difficult meeting and checks in before assuming that the person is disengaged.\n\n5. SOCIAL SKILLS — Managing relationships and networks effectively, finding common ground, communicating clearly and moving people in a shared direction. Social skills include influence, collaboration, conflict management and the ability to build and maintain relationships. Example: a leader brings two colleagues with opposing views into a constructive discussion and helps them agree on a workable solution.\n\nThe distinction between the five components matters. Self-Awareness is noticing and understanding one's emotions; Self-Regulation is managing one's response; Motivation is the internal drive to pursue goals; Empathy is understanding others' emotions; Social Skills are the behaviours used to manage relationships and achieve cooperation."
+          "body": "Goleman's framework identifies FIVE COMPONENTS: Self-Awareness, Self-Regulation, Motivation, Empathy and Social Skills. The first three are primarily concerned with SELF-MANAGEMENT; the last two concern how a person DEALS WITH OTHERS.\n\n1. SELF-AWARENESS — Recognising and understanding one's own emotions, strengths, weaknesses, values and motives, as well as the impact one's behaviour has on others. A self-aware leader notices emotional triggers and understands how their mood can influence decisions and team climate. Example: a manager recognises that tight deadlines make them impatient and plans how to respond calmly when problems arise.\n\n2. SELF-REGULATION — Managing disruptive emotions and impulses rather than reacting automatically. It includes thinking before acting, maintaining standards of honesty and integrity, adapting to change and staying composed under pressure. Example: when a project fails, a leader avoids blaming an employee in anger, takes time to understand what happened and responds constructively.\n\n3. MOTIVATION — Having an internal drive to achieve goals and improve performance for reasons beyond external rewards such as money, status or recognition. It includes commitment, initiative, optimism and persistence. Example: a leader continues improving a project because the goal is meaningful and they value doing excellent work, not only because a bonus is available.\n\n4. EMPATHY — Understanding other people's emotional states and considering their feelings and perspectives when making decisions. Empathy helps leaders recognise what followers need and how organisational decisions may affect them. It does not mean agreeing with everyone or trying to please every person. Example: a manager notices that an employee is unusually quiet after a difficult meeting and checks in before assuming that the person is disengaged.\n\n5. SOCIAL SKILLS — Managing relationships and networks effectively, finding common ground, communicating clearly and moving people in a shared direction. Social skills include influence, collaboration, conflict management and the ability to build and maintain relationships. Example: a leader brings two colleagues with opposing views into a constructive discussion and helps them agree on a workable solution.\n\nThe distinction between the five components matters. Self-Awareness is noticing and understanding one's emotions; Self-Regulation is managing one's response; Motivation is the internal drive to pursue goals; Empathy is understanding others' emotions; Social Skills are the behaviours used to manage relationships and achieve cooperation.",
+          "mediaIds": [
+            "emotional-intelligence-five-components"
+          ]
         },
         {
           "heading": "4. Self-management and managing relationships",
@@ -1440,7 +1464,10 @@
         },
         {
           "heading": "2. The 4 A's of Adaptive Leadership",
-          "body": "The lecture's central framework is the FOUR A's: ANTICIPATION, ARTICULATION, ADAPTATION and ACCOUNTABILITY. They describe connected practices that help a group prepare for change, understand it, respond and learn.\n\n1. ANTICIPATION — Identify likely future needs, trends and options. Leaders look ahead rather than waiting until a problem has fully emerged. They monitor developments, consider possible scenarios and ask what the group may need next. Anticipation does not mean predicting the future with certainty; it means recognising signals and preparing for plausible developments.\n\nExample: an event organiser monitors weather forecasts, heat warnings, transport disruptions and changing participant needs before the event weekend, then identifies possible response options in advance.\n\n2. ARTICULATION — Communicate anticipated needs and challenges so that people develop a shared understanding and support for action. Leaders explain what is changing, why it matters and what may need to be done. Articulation helps create collective understanding rather than leaving individuals to interpret the situation separately.\n\nExample: the organiser explains the heat risk to staff, participants, suppliers and public authorities, shares the evidence and clarifies why schedule changes may be needed.\n\n3. ADAPTATION — Learn continuously and adjust responses as new information becomes available. Leaders integrate feedback, monitor outcomes and change plans when the evidence shows that the original response is insufficient. Adaptation is iterative: the group acts, learns and adjusts again.\n\nExample: after monitoring temperatures and participant feedback, the organiser moves activities to cooler hours, adds water stations and changes staffing arrangements where necessary.\n\n4. ACCOUNTABILITY — Make decision-making transparent and remain open to challenges and feedback. Leaders explain the information and reasoning behind decisions, acknowledge uncertainty and mistakes, and allow stakeholders to question the process. Accountability supports trust and learning because people can understand why a decision was made and how it may be revised.\n\nExample: the organiser communicates the reasons for the schedule change, explains which information was available at the time and invites feedback from participants and staff.\n\nThe four A's can be remembered as a connected cycle: look ahead (Anticipation), create shared understanding (Articulation), learn and adjust (Adaptation), and remain transparent and answerable (Accountability). In practice, feedback from accountability and adaptation can also improve future anticipation."
+          "body": "The lecture's central framework is the FOUR A's: ANTICIPATION, ARTICULATION, ADAPTATION and ACCOUNTABILITY. They describe connected practices that help a group prepare for change, understand it, respond and learn.\n\n1. ANTICIPATION — Identify likely future needs, trends and options. Leaders look ahead rather than waiting until a problem has fully emerged. They monitor developments, consider possible scenarios and ask what the group may need next. Anticipation does not mean predicting the future with certainty; it means recognising signals and preparing for plausible developments.\n\nExample: an event organiser monitors weather forecasts, heat warnings, transport disruptions and changing participant needs before the event weekend, then identifies possible response options in advance.\n\n2. ARTICULATION — Communicate anticipated needs and challenges so that people develop a shared understanding and support for action. Leaders explain what is changing, why it matters and what may need to be done. Articulation helps create collective understanding rather than leaving individuals to interpret the situation separately.\n\nExample: the organiser explains the heat risk to staff, participants, suppliers and public authorities, shares the evidence and clarifies why schedule changes may be needed.\n\n3. ADAPTATION — Learn continuously and adjust responses as new information becomes available. Leaders integrate feedback, monitor outcomes and change plans when the evidence shows that the original response is insufficient. Adaptation is iterative: the group acts, learns and adjusts again.\n\nExample: after monitoring temperatures and participant feedback, the organiser moves activities to cooler hours, adds water stations and changes staffing arrangements where necessary.\n\n4. ACCOUNTABILITY — Make decision-making transparent and remain open to challenges and feedback. Leaders explain the information and reasoning behind decisions, acknowledge uncertainty and mistakes, and allow stakeholders to question the process. Accountability supports trust and learning because people can understand why a decision was made and how it may be revised.\n\nExample: the organiser communicates the reasons for the schedule change, explains which information was available at the time and invites feedback from participants and staff.\n\nThe four A's can be remembered as a connected cycle: look ahead (Anticipation), create shared understanding (Articulation), learn and adjust (Adaptation), and remain transparent and answerable (Accountability). In practice, feedback from accountability and adaptation can also improve future anticipation.",
+          "mediaIds": [
+            "adaptive-leadership-four-as"
+          ]
         },
         {
           "heading": "3. Reactive leadership and adaptive leadership",
@@ -11345,5 +11372,79 @@
         ]
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "id": "leadership-process",
+      "title": "Leadership as a process",
+      "type": "diagram",
+      "path": "./assets/leadership/leadership-process.svg",
+      "description": "Adapted from the lecture definition: an individual influences a group towards a common goal. The four elements are process, influence, group and common goal.",
+      "source": "Leadership Explained lecture"
+    },
+    {
+      "id": "katz-three-skills",
+      "title": "Katz's three-skill model",
+      "type": "diagram",
+      "path": "./assets/leadership/katz-three-skills.svg",
+      "description": "Conceptual, human and technical skills are all relevant, but their relative importance changes across management levels.",
+      "source": "Skills Approach lecture · Katz (1955)"
+    },
+    {
+      "id": "mumford-skills-model",
+      "title": "Mumford's Skills Model",
+      "type": "diagram",
+      "path": "./assets/leadership/mumford-skills-model.svg",
+      "description": "Individual attributes and contextual influences contribute to competencies and leadership outcomes.",
+      "source": "Skills Approach lecture · Mumford et al. (2000)"
+    },
+    {
+      "id": "blake-mouton-grid",
+      "title": "Blake and Mouton's Leadership Grid",
+      "type": "diagram",
+      "path": "./assets/leadership/blake-mouton-grid.svg",
+      "description": "The grid plots concern for production against concern for people and identifies five classic behaviour patterns.",
+      "source": "Behavioral Approach lecture · Blake and Mouton reading"
+    },
+    {
+      "id": "slii-development-matrix",
+      "title": "SLII: development levels and leadership styles",
+      "type": "diagram",
+      "path": "./assets/leadership/slii-development-matrix.svg",
+      "description": "The course's D1–D4 development levels are matched with S1–S4 leadership styles for a specific task.",
+      "source": "Situational Approach lecture"
+    },
+    {
+      "id": "authentic-leadership-components",
+      "title": "Four components of Authentic Leadership",
+      "type": "diagram",
+      "path": "./assets/leadership/authentic-leadership-components.svg",
+      "description": "Self-Awareness, Internalized Moral Perspective, Balanced Processing and Relational Transparency.",
+      "source": "Authentic Leadership lecture · Northouse reading"
+    },
+    {
+      "id": "servant-leadership-model",
+      "title": "Servant Leadership: model overview",
+      "type": "diagram",
+      "path": "./assets/leadership/servant-leadership-model.svg",
+      "description": "The model connects antecedent conditions with seven servant-leader behaviours and follower, organisational and community outcomes.",
+      "source": "Servant Leadership Revisited lecture"
+    },
+    {
+      "id": "emotional-intelligence-five-components",
+      "title": "Goleman's five EI components",
+      "type": "diagram",
+      "path": "./assets/leadership/emotional-intelligence-five-components.svg",
+      "description": "The first three components primarily support self-management; empathy and social skills support relationships.",
+      "source": "Emotional Intelligence lecture · What Makes a Leader?"
+    },
+    {
+      "id": "adaptive-leadership-four-as",
+      "title": "Adaptive Leadership: the four A's",
+      "type": "diagram",
+      "path": "./assets/leadership/adaptive-leadership-four-as.svg",
+      "description": "Anticipation, Articulation, Adaptation and Accountability form a repeating cycle.",
+      "source": "Adaptive Leadership lecture"
+    }
+  ]
 }
