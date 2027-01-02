@@ -101,6 +101,12 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('[data-cza-action="next"]').click();
       const secondAudioPhrase=await page.locator("[data-cza-phrase]").textContent();
       assert.notEqual(firstAudioPhrase,secondAudioPhrase,"Next should advance to a different Czech listening prompt");
+      await page.locator('[data-cz2-tab="practice"]').click();
+      await page.locator('[data-cza-start]').click();
+      await page.locator('.cza-card h2').waitFor();
+      await page.locator('[data-cza-answer]').first().click();
+      await page.locator('.cza-feedback').waitFor();
+      await page.locator('[data-cza-next]').click();
       await page.locator('[data-cz2-tab="home"]').click();
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator("[data-learning-action='open-studies']").first().click();
