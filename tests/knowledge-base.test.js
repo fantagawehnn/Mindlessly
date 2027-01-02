@@ -47,7 +47,7 @@ test("knowledge database is loaded before feed classification and included in of
   assert.ok(html.includes("window.MindlesslyKnowledgeRows=C"));
   assert.ok(html.includes('lib/knowledge-base-v1.js'));
   assert.ok(sw.includes('"lib/knowledge-base-v1.js"'));
-  assert.match(sw,/const VERSION="mindlessly-v77-sport-nutrition-learning-feed"/);
+  assert.match(sw,/const VERSION="mindlessly-v78-knowledge-and-sport-sources"/);
   const feed=readFileSync(join(root,"lib/feed-intelligence-v1.js"),"utf8");
   assert.match(feed,/topicAreaId:item\?\.topicAreaId/);
   assert.match(feed,/dataset\.feedTopicArea/);
@@ -68,12 +68,18 @@ test("all editorial knowledge cards and quiz questions work independently",()=>{
   const sandbox={window:{MindlesslyKnowledgeRows:rows}};
   vm.runInNewContext(source,sandbox);
   const kb=sandbox.window.MindlesslyKnowledgeBase;
-  assert.equal(rows.length,137,"the full editorial dataset must be checked");
+  assert.equal(rows.length,141,"the full editorial dataset must be checked");
   assert.match(rows[73].s,/Thomas, Erdman & Burke \(2016\)/,"card 74 citation must match its linked Nutrition and Athletic Performance record");
   assert.doesNotMatch(rows[73].s,/IOC Consensus Statement/,"card 74 must not imply a second unlinked source");
   assert.match(rows[80].s,/Fullagar et al\. \(2014\)/,"card 81 must use the indexed publication year");
   assert.match(rows[116].s,/Kirschen, Jones & Hale \(2018\)/,"card 117 citation must match PMID 29944513");
   assert.equal(rows[116].sourceUrl,"https://pubmed.ncbi.nlm.nih.gov/29944513/");
+  const sportSourceLinks={"60":"https://doi.org/10.1249/mss.0b013e318279a10a","61":"https://doi.org/10.1007/s40279-014-0253-z","62":"https://doi.org/10.1519/00124278-200102000-00019","63":"https://doi.org/10.1249/mss.0b013e318279a10a","64":"https://doi.org/10.1007/s40279-014-0253-z","69":"https://doi.org/10.1016/j.cmet.2018.03.008","70":"https://doi.org/10.1113/jphysiol.2007.143834","72":"https://doi.org/10.1007/s40279-017-0835-7","73":"https://doi.org/10.1123/ijspp.2017-0759","75":"https://doi.org/10.1186/s12970-017-0177-8","76":"https://doi.org/10.1136/bjsports-2023-106994","77":"https://doi.org/10.1016/j.jand.2015.12.006","78":"https://doi.org/10.1016/j.jand.2015.12.006","79":"https://doi.org/10.1249/mss.0b013e31802ca597","80":"https://doi.org/10.1136/bjsports-2018-099027","82":"https://doi.org/10.1123/ijspp.2017-0759"};
+  for(const [id,url] of Object.entries(sportSourceLinks)){assert.equal(rows[Number(id)-1].sourceUrl,url);assert.equal(kb.getByLegacyId(Number(id)).source.url,url);assert.equal(kb.getByLegacyId(Number(id)).sourceStatus,'unverified-link');}
+  assert.match(rows[71].s,/Blagrove et al\. \(2017\)/);
+  const topicAssignments={138:'gesellschaft-politik-recht',139:'geografie-laender-kulturen',140:'natur-umwelt-nachhaltigkeit',141:'kunst-kultur-kreativitaet'};
+  for(const [id,topic] of Object.entries(topicAssignments)){assert.equal(rows[Number(id)-1].topicAreaId,topic);assert.equal(kb.getByLegacyId(Number(id)).topicAreaId,topic);}
+
 
   for(const row of rows){
     assert.ok(row.h.trim().length>0,`card ${row.i} needs a standalone title`);
