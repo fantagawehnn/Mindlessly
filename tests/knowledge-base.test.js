@@ -79,7 +79,7 @@ test("all editorial knowledge cards and quiz questions work independently",()=>{
     assert.ok(row.a.length>=3,`question on card ${row.i} needs at least three answer options`);
     assert.equal(new Set(row.a.map(value=>value.trim().toLocaleLowerCase("de"))).size,row.a.length,`question on card ${row.i} must not repeat answer options`);
   }
-  for(const row of rows.slice(133)) assert.match(row.sourceUrl,/^https:\/\//,`new card ${row.i} must have a direct HTTPS source link`);
+  for(const row of rows.slice(133)) { assert.match(row.sourceUrl,/^https:\/\//,`new card ${row.i} must have a direct HTTPS source link`); assert.equal(kb.getByLegacyId(row.i).source.url,row.sourceUrl,`new card ${row.i} must expose its source URL in the knowledge index`); assert.equal(kb.getByLegacyId(row.i).sourceStatus,"unverified-link"); }
   const questionIssues=kb.validate().issues.filter(issue=>issue.code.startsWith("question-"));
   assert.equal(questionIssues.length,0,"all editorial quiz questions must pass validation");
 });
