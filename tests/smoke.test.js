@@ -593,7 +593,7 @@ test("Leadership Skills course includes complete topic summaries and every origi
   }
   assert.ok(course.questions.filter(question => question.id.startsWith("original-")).every(question => question.sourceId && question.sourceRef && question.sourceQuote));
   assert.deepEqual(course.questions.find(question => question.id === "original-q1-12").sourceOptions, ["Task Behaviors","Process Behaviors","Skill Acquisition","Trait Awareness"]);
-  assert.equal(course.metadata.courseRevision, 5);
+  assert.equal(course.metadata.courseRevision, 6);
   assert.equal(course.metadata.language, "en");
   assert.equal(course.metadata.title, "leadershipskills");
   assert.equal(course.examPrep.cases.length, 11);
