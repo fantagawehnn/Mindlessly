@@ -66,6 +66,7 @@ test("Leadership course supports a read-first topic learning flow with targeted 
   assert.ok(process.includes("function topicQuestions(project, topicId)"));
   assert.ok(process.includes("function topicLearningView(project)"));
   assert.ok(process.includes("Verständnisfragen starten"));
+  assert.ok(process.includes("const nextContentIndex = content.findIndex"));
   assert.ok(process.includes("Musterlösung / Kerngedanke"));
   assert.ok(process.includes("topicLearningProgress"));
   assert.ok(process.includes("data-topic-flow-rating"));
