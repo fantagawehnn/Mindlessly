@@ -87,3 +87,13 @@ Jede Frage wird unabhängig von Feed-Reihenfolge und vorher gelesenen Karten bea
 - Bei Modellen oder Studien wird deren Name oder Untersuchungsgegenstand in der Frage genannt.
 
 Die automatisierte Prüfung kontrolliert Mindestlänge und Fragezeichen, bekannte kontextabhängige Frageanfänge, mindestens drei Antwortoptionen, doppelte Optionen, vorhandene Kontextnotizen und ausreichend eigenständige Praxisnotizen. Diese Prüfungen erkennen formale Mängel; die inhaltliche Eindeutigkeit, fachliche Richtigkeit und Qualität plausibler Distraktoren bleiben zusätzlich redaktionell zu prüfen.
+
+
+## Quellenkorrekturen (2027-01-02)
+
+Bei der bibliografischen Stichprobenprüfung werden Link und Quellenangabe getrennt abgeglichen. In dieser Korrekturrunde wurden drei Angaben bereinigt:
+- Karte 74: Die Quellenangabe nennt nur noch Thomas, Erdman & Burke (2016), da der hinterlegte PMID-Link auf *Nutrition and Athletic Performance* verweist und nicht zusätzlich auf ein REDs-Konsensuspapier.
+- Karte 81: Das Publikationsjahr der Fullagar-Übersichtsarbeit wurde anhand des indexierten Datensatzes auf 2014 korrigiert.
+- Karte 117: PMID 29944513 verweist auf Kirschen, Jones & Hale (2018), *The Impact of Sleep Duration on Performance Among Competitive Athletes*. Die zuvor eingetragene Fullagar-Referenz wurde ersetzt.
+
+Diese Korrekturen bestätigen die bibliografische Zuordnung, nicht automatisch jede inhaltliche Aussage der Karten. Die Links bleiben deshalb im Status `unverified-link`, bis die vollständige Aussage und ihr Kontext redaktionell geprüft wurden.
