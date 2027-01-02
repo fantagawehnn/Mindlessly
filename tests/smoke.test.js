@@ -56,6 +56,23 @@ test("Leadership open-answer questions support local Ollama assessment without a
   assert.ok(!app.includes("api.openai.com"));
 });
 
+test("Leadership course supports a read-first topic learning flow with targeted comprehension checks", () => {
+  const process = readFileSync(join(root, "lib/learning-process-redesign.js"), "utf8");
+  const course = JSON.parse(readFileSync(join(root, "learning-imports/leadership-skills-ws26-27-v2.json"), "utf8"));
+  const firstTopic = course.topics[0];
+  assert.equal(firstTopic.id, "t01");
+  assert.ok(course.content.some(unit => unit.topicId === firstTopic.id && unit.sections.length >= 3));
+  assert.ok(course.questions.filter(question => question.topicId === firstTopic.id).length >= 6);
+  assert.ok(process.includes("function topicQuestions(project, topicId)"));
+  assert.ok(process.includes("function topicLearningView(project)"));
+  assert.ok(process.includes("Verständnisfragen starten"));
+  assert.ok(process.includes("const nextContentIndex = content.findIndex"));
+  assert.ok(process.includes("Musterlösung / Kerngedanke"));
+  assert.ok(process.includes("topicLearningProgress"));
+  assert.ok(process.includes("data-topic-flow-rating"));
+  assert.ok(process.includes("record.phase = 'complete'"));
+});
+
 test("Leadership mock exams support timed free-text attempts and transparent rubric scoring", () => {
   assert.doesNotThrow(() => new vm.Script(mockExamRunner, {filename:"lib/mock-exam-runner-v1.js"}));
   assert.ok(html.includes('lib/mock-exam-runner-v1.js'));
@@ -370,7 +387,7 @@ test("Start uses the semantic Today discovered feed without the old overview", (
   assert.ok(html.includes('lib/start-feed-redesign-v6.js'));
   assert.doesNotMatch(html, /lib\/start-book-placeholder\.js/);
   assert.ok(sw.includes('"lib/start-feed-redesign-v6.js"'));
-  assert.match(sw, /mindlessly-v60-czech-course-fix/);
+  assert.match(sw, /mindlessly-v61-topic-learning-flow/);
   assert.doesNotThrow(() => new vm.Script(startFeedV6, {filename:"lib/start-feed-redesign-v6.js"}));
   assert.doesNotMatch(experienceV3, /function startOverview/);
   assert.match(startFeedV6, /window\.renderUnifiedHomeFeed=renderUnifiedHomeFeed/);
@@ -392,7 +409,7 @@ test("Learning overview v6 keeps study planning integrated and Czech as its own 
   assert.doesNotThrow(() => new vm.Script(overview, {filename:"lib/learning-overview-v6.js"}));
   assert.ok(html.includes("lib/learning-overview-v6.js"));
   assert.ok(sw.includes('"lib/learning-overview-v6.js"'));
-  assert.ok(sw.includes("mindlessly-v60-czech-course-fix"));
+  assert.ok(sw.includes("mindlessly-v61-topic-learning-flow"));
   assert.ok(overview.includes("views.Lernstudio = renderLearningOverviewV7"));
   assert.ok(overview.includes('data-learning-action="create-project-open"'));
   assert.ok(overview.includes('data-learning-action="assignment-add"'));
@@ -475,7 +492,7 @@ test("Learning project experience v2 is loaded, offline cached and preserves the
   const experience = readFileSync(join(root, "lib/learning-project-experience-v2.js"), "utf8");
   assert.ok(html.includes('lib/learning-project-experience-v2.js'));
   assert.ok(sw.includes('"lib/learning-project-experience-v2.js"'));
-  assert.match(sw, /mindlessly-v60-czech-course-fix/);
+  assert.match(sw, /mindlessly-v61-topic-learning-flow/);
   assert.match(experience, /presentation only/i);
   assert.match(experience, /\.ls-process-mode/);
   assert.match(experience, /Erinnern/);
@@ -497,7 +514,7 @@ test("colorful editorial Start feed artwork is loaded and cached offline", () =>
   assert.match(visual,/start-editorial-image/);
   assert.match(visual,/start-card--knowledge-quiz/);
   assert.match(visual,/MutationObserver/);
-  assert.match(sw,/mindlessly-v60-czech-course-fix/);
+  assert.match(sw,/mindlessly-v61-topic-learning-flow/);
 });
 
 test("adaptive exam learning path validates v1/v2 imports, prerequisites, question types and media", () => {
