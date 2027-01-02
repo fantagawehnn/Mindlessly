@@ -116,7 +116,7 @@ Für 16 bestehende Karten wurden direkte DOI-Links ergänzt. Die bibliografische
 | 76 | Mountjoy et al. (2023), IOC REDs Consensus Statement | [10.1136/bjsports-2023-106994](https://doi.org/10.1136/bjsports-2023-106994) |
 | 77 und 78 | Thomas, Erdman & Burke (2016), Nutrition and Athletic Performance | [10.1016/j.jand.2015.12.006](https://doi.org/10.1016/j.jand.2015.12.006) |
 | 79 | Sawka et al. (2007), Exercise and Fluid Replacement | [10.1249/mss.0b013e31802ca597](https://doi.org/10.1249/mss.0b013e31802ca597) |
-| 80 | Maughan et al. (2018), IOC Dietary Supplements Consensus Statement | [10.1136/bjsports-2018-099027](https://doi.org/10.1136/bjsports-2018-099027) |
+| 80 | McNulty et al. (2019), Effects of the Menstrual Cycle on Exercise Performance | [10.1136/bjsports-2018-099027](https://doi.org/10.1136/bjsports-2018-099027) |
 
 Die Jahresangabe der Quelle von Karte 72 wurde von 2018 auf 2017 korrigiert. Der Abgleich ist bibliografisch und abstractbasiert; eine vollständige Prüfung aller Kartenaussagen anhand der Volltexte ist nicht erfolgt. Die Statuswerte bleiben daher `unverified-link`.
 
