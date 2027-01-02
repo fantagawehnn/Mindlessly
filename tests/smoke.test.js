@@ -111,7 +111,7 @@ test("Czech dialogue trainer parses, is reachable from the learning hub and work
   assert.match(czechDialog, /dialogStats/);
 });
 
-test("Czech audio practice parses, is reachable from the hub and is cached offline", () => {
+test("Czech listening uses verified Tatoeba audio with visible non-commercial attribution", () => {
   const moduleSource = readFileSync(join(root,"lib/czech-audio-practice-v2.js"),"utf8");
   const hub = readFileSync(join(root,"lib/czech-learning-subpages-v1.js"),"utf8");
   const app = readFileSync(join(root,"index.html"),"utf8");
@@ -130,6 +130,10 @@ test("Czech audio practice parses, is reachable from the hub and is cached offli
   assert.ok(moduleSource.includes("api.tatoeba.org/v1/audio/"));
   assert.ok(moduleSource.includes("<audio class=\\"cza-audio\\" controls"));
   assert.ok(moduleSource.includes("tatoeba.org/user/profile/slampisko"));
+  const attribution = readFileSync(join(root,"docs/CZECH_AUDIO_ATTRIBUTIONS.md"),"utf8");
+  assert.ok(attribution.includes("CC BY-NC 4.0"));
+  assert.ok(attribution.includes("must not be used in a commercial version"));
+  assert.equal((moduleSource.match(/audio:\\d+/g)||[]).length,20,"The curated audio set should contain twenty individually checked clips");
   assert.ok(moduleSource.includes("SpeechRecognition"));
 });
 
