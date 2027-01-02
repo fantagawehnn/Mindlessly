@@ -640,6 +640,21 @@ test("image-label questions validate safe images and marker coordinates and use 
   assert.ok(prompt.includes('"markers"'));
 });
 
+
+test("open-answer questions preserve assessment criteria and use reveal-then-self-assess interactions", () => {
+  const studio=readFileSync(join(root,"lib/learning-studio.js"),"utf8");
+  const app=readFileSync(join(root,"index.html"),"utf8");
+  const prompt=readFileSync(join(root,"learning-imports/ERSTELLUNGSPROMPT.md"),"utf8");
+  assert.ok(studio.includes("const criteriaRaw = Array.isArray(q.criteria)"));
+  assert.ok(studio.includes("importedCriteria"));
+  assert.ok(app.includes("function openAnswerView(c)"));
+  assert.ok(app.includes("imported-open-answer"));
+  assert.ok(app.includes("open-answer-reveal"));
+  assert.ok(app.includes("open-answer-grade"));
+  assert.ok(app.includes("['open_question','short_answer','essay','open','oral','case_study','case']"));
+  assert.ok(prompt.includes("Bewertung erfolgt anschließend durch die lernende Person"));
+});
+
 test("imported matching questions preserve pairs and use a dedicated pair-matching interaction", () => {
   const studio = readFileSync(join(root,"lib/learning-studio.js"),"utf8");
   const app = readFileSync(join(root,"index.html"),"utf8");
