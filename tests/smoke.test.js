@@ -41,9 +41,16 @@ test("Leadership open-answer practice supports saved free-text responses and cri
   assert.match(seed, /openAnswerPractice: project && project\.learningSet && project\.learningSet\.openAnswerPractice/);
   assert.match(seed, /const importedCriteria = criteriaRaw\.map/);
   assert.match(seed, /importedCorrectIndices, importedCriteria/);
-  assert.equal(course.metadata.courseRevision, 23);
+  assert.equal(course.metadata.courseRevision, 24);
+  assert.ok(practice.every(item => ['knowledge','understanding','application','analysis_transfer'].includes(item.dimension)));
+  assert.deepEqual(Object.fromEntries(['knowledge','understanding','application','analysis_transfer'].map(dimension => [dimension, practice.filter(item => item.dimension === dimension).length])), {knowledge:6,understanding:5,application:2,analysis_transfer:2});
+  assert.ok(studio.includes('dimensionLabels'));
   assert.ok(studio.includes("Saved automatically"));
   assert.ok(studio.includes("Show model answer and assessment criteria"));
+  const process = readFileSync(join(root, "lib/learning-process-redesign.js"), "utf8");
+  assert.ok(process.includes("Freitext nach Lernziel"));
+  assert.ok(process.includes("assessmentProgressMarkup"));
+  assert.ok(process.includes("lokal bewertet"));
 });
 
 test("Leadership open-answer questions support local Ollama assessment without a cloud endpoint", () => {
@@ -126,7 +133,7 @@ test("Czech listening uses verified Tatoeba audio with visible non-commercial at
   assert.ok(app.includes("lib/czech-audio-practice-v2.js"));
   assert.ok(worker.includes("lib/czech-audio-practice-v2.js"));
   assert.ok(worker.includes("lib/czech-reading-trainer-v1.js"));
-  assert.ok(worker.includes('mindlessly-v69-progress-dimensions'));
+  assert.ok(worker.includes('mindlessly-v70-skill-diagnostics'));
   assert.ok(moduleSource.includes("CC BY-NC 4.0"));
   assert.ok(moduleSource.includes("api.tatoeba.org/v1/audios/"));
   assert.ok(moduleSource.includes('<audio class="cza-audio" controls'));
@@ -439,7 +446,7 @@ test("Start uses the semantic Today discovered feed without the old overview", (
   assert.ok(html.includes('lib/start-feed-redesign-v6.js'));
   assert.doesNotMatch(html, /lib\/start-book-placeholder\.js/);
   assert.ok(sw.includes('"lib/start-feed-redesign-v6.js"'));
-  assert.match(sw, /mindlessly-v69-progress-dimensions/);
+  assert.match(sw, /mindlessly-v70-skill-diagnostics/);
   assert.doesNotThrow(() => new vm.Script(startFeedV6, {filename:"lib/start-feed-redesign-v6.js"}));
   assert.doesNotMatch(experienceV3, /function startOverview/);
   assert.match(startFeedV6, /window\.renderUnifiedHomeFeed=renderUnifiedHomeFeed/);
@@ -461,7 +468,7 @@ test("Learning overview v6 keeps study planning integrated and Czech as its own 
   assert.doesNotThrow(() => new vm.Script(overview, {filename:"lib/learning-overview-v6.js"}));
   assert.ok(html.includes("lib/learning-overview-v6.js"));
   assert.ok(sw.includes('"lib/learning-overview-v6.js"'));
-  assert.ok(sw.includes("mindlessly-v69-progress-dimensions"));
+  assert.ok(sw.includes("mindlessly-v70-skill-diagnostics"));
   assert.ok(overview.includes("views.Lernstudio = renderLearningOverviewV7"));
   assert.ok(overview.includes('data-learning-action="create-project-open"'));
   assert.ok(overview.includes('data-learning-action="assignment-add"'));
@@ -544,7 +551,7 @@ test("Learning project experience v2 is loaded, offline cached and preserves the
   const experience = readFileSync(join(root, "lib/learning-project-experience-v2.js"), "utf8");
   assert.ok(html.includes('lib/learning-project-experience-v2.js'));
   assert.ok(sw.includes('"lib/learning-project-experience-v2.js"'));
-  assert.match(sw, /mindlessly-v69-progress-dimensions/);
+  assert.match(sw, /mindlessly-v70-skill-diagnostics/);
   assert.match(experience, /presentation only/i);
   assert.match(experience, /\.ls-process-mode/);
   assert.match(experience, /Erinnern/);
@@ -566,7 +573,7 @@ test("colorful editorial Start feed artwork is loaded and cached offline", () =>
   assert.match(visual,/start-editorial-image/);
   assert.match(visual,/start-card--knowledge-quiz/);
   assert.match(visual,/MutationObserver/);
-  assert.match(sw,/mindlessly-v69-progress-dimensions/);
+  assert.match(sw,/mindlessly-v70-skill-diagnostics/);
 });
 
 test("adaptive exam learning path validates v1/v2 imports, prerequisites, question types and media", () => {
@@ -678,7 +685,7 @@ test("Leadership Skills course includes complete topic summaries and every origi
   }
   assert.ok(course.questions.filter(question => question.id.startsWith("original-")).every(question => question.sourceId && question.sourceRef && question.sourceQuote));
   assert.deepEqual(course.questions.find(question => question.id === "original-q1-12").sourceOptions, ["Task Behaviors","Process Behaviors","Skill Acquisition","Trait Awareness"]);
-  assert.equal(course.metadata.courseRevision, 23);
+  assert.equal(course.metadata.courseRevision, 24);
   assert.equal(course.metadata.language, "en");
   assert.equal(course.metadata.title, "leadershipskills");
   assert.equal(course.examPrep.cases.length, 11);
@@ -856,7 +863,7 @@ test("Profile layout stays within mobile viewport and neutralizes global section
 test("Leadership course diagrams render inline and remain available offline", () => {
   const course = JSON.parse(readFileSync(join(root, "learning-imports/leadership-skills-ws26-27-v2.json"), "utf8"));
   const reader = readFileSync(join(root, "lib/learning-process-redesign.js"), "utf8");
-  assert.equal(course.metadata.courseRevision, 23);
+  assert.equal(course.metadata.courseRevision, 24);
   assert.equal(course.media.filter(item => item.type === "diagram").length, 20);
   assert.ok(course.content.filter(unit => unit.sections.some(section => Array.isArray(section.mediaIds) && section.mediaIds.length)).length >= 12);
   assert.ok(reader.includes("renderSectionMedia(section)"));
@@ -865,7 +872,7 @@ test("Leadership course diagrams render inline and remain available offline", ()
     assert.ok(existsSync(join(root, media.path.replace(/^\.\//, ""))), media.path + " must exist");
     assert.ok(sw.includes(media.path.replace(/^\.\//, "")), media.path + " must be cached by the service worker");
   }
-  assert.match(sw, /mindlessly-v69-progress-dimensions/);
+  assert.match(sw, /mindlessly-v70-skill-diagnostics/);
 });
 
 
@@ -879,7 +886,7 @@ test("All supporting Leadership diagrams are attached to the right course sectio
     assert.ok(existsSync(join(root, media.path.replace(/^\.\//, ""))), media.path + " exists");
     assert.ok(sw.includes(media.path.replace(/^\.\//, "")), media.path + " is cached offline");
   }
-  assert.match(sw, /mindlessly-v69-progress-dimensions/);
+  assert.match(sw, /mindlessly-v70-skill-diagnostics/);
 });
 
 
@@ -890,7 +897,7 @@ test("Leadership exam comparison map is inline and offline cached", () => {
   assert.ok(course.content[12].sections[1].mediaIds.includes(media.id));
   assert.ok(existsSync(join(root, media.path.replace(/^\.\//, ""))));
   assert.ok(sw.includes(media.path.replace(/^\.\//, "")));
-  assert.match(sw, /mindlessly-v69-progress-dimensions/);
+  assert.match(sw, /mindlessly-v70-skill-diagnostics/);
 });
 
 
@@ -898,7 +905,7 @@ test("Leadership course audit: memory aids, visual coverage and original quiz bl
   const course = JSON.parse(readFileSync(join(root, "learning-imports/leadership-skills-ws26-27-v2.json"), "utf8"));
   const reader = readFileSync(join(root, "lib/learning-process-redesign.js"), "utf8");
   const sw = readFileSync(join(root, "sw.js"), "utf8");
-  assert.equal(course.metadata.courseRevision, 23);
+  assert.equal(course.metadata.courseRevision, 24);
   assert.equal(course.content.length, 13);
   assert.ok(course.content.every(unit => unit.memoryAid && unit.memoryAid.mnemonic && unit.memoryAid.examTip), "every topic has a mnemonic and exam tip");
   assert.ok(reader.includes("ls-reader-memory-aid"));
@@ -959,5 +966,5 @@ test("learning project progress separates card recall from completed comprehensi
   assert.ok(process.includes("const totalTopicBlocks"));
   assert.ok(process.includes("KARTENABRUF"));
   assert.ok(process.includes("Themenblöcke bearbeitet"));
-  assert.match(sw, /mindlessly-v69-progress-dimensions/);
+  assert.match(sw, /mindlessly-v70-skill-diagnostics/);
 });

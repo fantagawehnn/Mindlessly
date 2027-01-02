@@ -31,7 +31,7 @@
       "The Adaptive Leadership materials also include five implementation principles from the HBR article. The Study Guide explicitly lists the concept and the 4 A's as exam scope; the five principles are therefore marked as supplementary material."
     ],
     "courseKey": "leadership-skills-ws26-27",
-    "courseRevision": 23
+    "courseRevision": 24
   },
   "sources": [
     {
@@ -10969,7 +10969,8 @@
           "Accurately states the working definition of leadership.",
           "Explains leadership as a process and identifies influence, a group and common goals.",
           "Explains what each of the four elements means."
-        ]
+        ],
+        "dimension": "understanding"
       },
       {
         "type": "Short answer",
@@ -10981,7 +10982,8 @@
           "Defines expert power as influence based on knowledge or expertise.",
           "Defines referent power as influence based on identification, admiration or respect.",
           "Uses a relevant example to distinguish the two power bases."
-        ]
+        ],
+        "dimension": "understanding"
       },
       {
         "type": "Listing",
@@ -10992,7 +10994,8 @@
         "criteria": [
           "Lists five relevant major traits: intelligence, self-confidence, determination, integrity and sociability.",
           "Does not substitute leadership skills or behaviours for traits."
-        ]
+        ],
+        "dimension": "knowledge"
       },
       {
         "type": "Short answer",
@@ -11004,7 +11007,8 @@
           "Names technical, human and conceptual skills accurately.",
           "Defines each skill in terms of the work or capability involved.",
           "Shows how the relative importance of skills can vary by management level."
-        ]
+        ],
+        "dimension": "understanding"
       },
       {
         "type": "Listing",
@@ -11016,7 +11020,8 @@
           "Identifies task-oriented behaviour / initiating structure.",
           "Identifies relationship-oriented behaviour / consideration.",
           "Briefly distinguishes what each dimension focuses on."
-        ]
+        ],
+        "dimension": "knowledge"
       },
       {
         "type": "Short answer",
@@ -11028,7 +11033,8 @@
           "Explains directive behaviour through structure, instructions, goals or monitoring.",
           "Explains supportive behaviour through listening, encouragement, participation or confidence-building.",
           "Clearly distinguishes task guidance from socio-emotional support."
-        ]
+        ],
+        "dimension": "understanding"
       },
       {
         "type": "Listing",
@@ -11040,7 +11046,8 @@
           "Correctly matches D1 with S1 Directing and D2 with S2 Coaching.",
           "Correctly matches D3 with S3 Supporting and D4 with S4 Delegating.",
           "Uses the correct development-level and style labels."
-        ]
+        ],
+        "dimension": "knowledge"
       },
       {
         "type": "Listing",
@@ -11052,7 +11059,8 @@
           "Lists self-awareness and internalised moral perspective.",
           "Lists balanced processing and relational transparency.",
           "Uses the established terminology accurately."
-        ]
+        ],
+        "dimension": "knowledge"
       },
       {
         "type": "Listing",
@@ -11064,7 +11072,8 @@
           "Names five valid characteristics from the servant leadership model.",
           "Uses recognised characteristics such as listening, empathy, healing, awareness, persuasion, conceptualisation, foresight, stewardship, growth or community.",
           "Does not confuse servant leadership characteristics with generic positive traits."
-        ]
+        ],
+        "dimension": "knowledge"
       },
       {
         "type": "Listing",
@@ -11076,7 +11085,8 @@
           "Lists self-awareness, self-regulation and motivation.",
           "Lists empathy and social skill.",
           "Uses Goleman's five-component model rather than a different EI framework."
-        ]
+        ],
+        "dimension": "knowledge"
       },
       {
         "type": "Short answer",
@@ -11088,7 +11098,8 @@
           "Explains that technical problems can be addressed with existing expertise, procedures or authority.",
           "Explains that adaptive challenges require learning and changes in values, behaviour or relationships.",
           "Identifies the need for participation by the people affected."
-        ]
+        ],
+        "dimension": "understanding"
       },
       {
         "type": "Short answer",
@@ -11100,7 +11111,8 @@
           "Explains two valid techniques, such as paraphrasing, teach-back, open questions or active listening.",
           "Explains how each technique checks or improves shared understanding.",
           "Distinguishes checking understanding from merely repeating the original message."
-        ]
+        ],
+        "dimension": "application"
       },
       {
         "type": "Long answer",
@@ -11113,7 +11125,8 @@
           "Contrasts relatively stable personal characteristics with developable competencies.",
           "Explains practical implications and at least one strength or limitation of each approach.",
           "Uses a relevant example and reaches a reasoned conclusion."
-        ]
+        ],
+        "dimension": "analysis_transfer"
       },
       {
         "type": "Long answer",
@@ -11126,7 +11139,8 @@
           "Diagnoses competence and commitment for the specific task before selecting an SLII style.",
           "Distinguishes an adaptive challenge from a problem solvable by existing expertise.",
           "Recommends context-sensitive actions and supports them with evidence from the case."
-        ]
+        ],
+        "dimension": "application"
       },
       {
         "type": "Long answer",
@@ -11139,7 +11153,8 @@
           "Identifies relevant components or characteristics of each approach.",
           "Explains how the approaches can complement one another in practice.",
           "Evaluates tensions, limitations or the importance of context rather than only describing the theories."
-        ]
+        ],
+        "dimension": "analysis_transfer"
       }
     ],
     "exams": [

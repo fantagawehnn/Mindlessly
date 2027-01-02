@@ -142,6 +142,13 @@ Fortschritt darf nicht auf eine einzige Prozentzahl reduziert werden. Mindestens
 - **Anwendung/Transfer:** Kann sie Wissen auf neue Situationen übertragen und Entscheidungen begründen?
 - **Prüfungsleistung:** Wie gut gelingt die Bearbeitung einer repräsentativen Prüfungssimulation?
 
+Offene Übungsfragen sollen – soweit fachlich sinnvoll – einem Kompetenzbereich zugeordnet werden (Wissen, Verständnis, Anwendung oder Analyse/Transfer). Die Lernanalyse zählt je Bereich getrennt:
+- beantwortete Aufgaben,
+- abgegebene Selbsteinschätzungen,
+- vorhandene lokale KI-Bewertungen.
+
+Diese Kennzahlen beschreiben die Übungsabdeckung, nicht automatisch die erreichte Kompetenz. Selbstbewertung, lokale KI-Rückmeldung und offizielle Prüfungsleistung müssen klar unterscheidbar bleiben. Nicht klassifizierte Aufgaben werden nicht stillschweigend einem Bereich zugeschlagen.
+
 Ein einzelner Quizscore, die Lesezeit oder eine Selbsteinschätzung allein beweist keine sichere Beherrschung. Nicht erhobene Fähigkeiten werden als unbekannt behandelt, nicht als bestanden.
 
 ### Feedback und KI-Bewertung
