@@ -477,6 +477,9 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByText("Du hast noch keine eigenen Wörter hinzugefügt.").waitFor();
     });
     await t.test("Czech grammar answer is stored",async()=>{
+      // Isolate this persistence test from grammar answers created by earlier adaptive practice.
+      await page.evaluate(()=>{const state=JSON.parse(localStorage.getItem("mindlessly1")||"{}");state.czGrammar=state.czGrammar||{};state.czGrammar.answers={};localStorage.setItem("mindlessly1",JSON.stringify(state));});
+      await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator("[data-learning-action='open-czech']").first().click();
       await page.locator('[data-cz2-tab="grammar"]').click();
