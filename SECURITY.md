@@ -1,7 +1,7 @@
 # Security review – Mindlessly
 
 **Review date:** 2027-01-02  
-**Reviewed revision:** `ea5879ba3a7f74e51817f674b8b8f5fbcde50b7c`
+**Reviewed revision:** `c3a768e67126c9a9c2a9520397c595e55df38aeb`
 
 This document records security observations from a static repository review. It is not a penetration-test report or a security certification.
 
@@ -9,12 +9,12 @@ This document records security observations from a static repository review. It 
 
 | ID | Severity | Finding | Status |
 | --- | --- | --- | --- |
-| S1 | Medium | Local OCR request body / process controls; slow-body read timeout remains | Partially mitigated (20 MiB, concurrency 2, 90 s process timeout; socket read timeout outstanding) |
+| S1 | Medium | Local OCR request body / process controls | Mitigated (20 MiB body cap, 10 s socket timeout, concurrency 2, 90 s process timeout) |
 | S2 | Medium | Backup import total-size, file-count and aggregate decoded-size controls | Mitigated (140 MiB JSON, 1,000 files, 40 MiB each, 100 MiB aggregate; sequential staging) |
 | S3 | Medium | No explicit Content Security Policy or centralized security headers | Open |
 | S4 | Low–Medium | User-supplied external media URLs can trigger third-party requests | Product behavior; improve transparency |
-| S5 | Low–Medium | GitHub Actions and runtime-installed Python packages are not all pinned immutably | Open |
-| S6 | Review item | Many dynamic HTML sinks; reviewed examples escape user text, but a complete source-to-sink audit is outstanding | Ongoing |
+| S5 | Low–Medium | GitHub Actions and runtime-installed Python packages are not all pinned immutably | Partially mitigated (Actions pinned to full SHAs, scoped permissions, Python package versions fixed; hashes/lockfile outstanding) |
+| S6 | Review item | Many dynamic HTML sinks; reviewed examples escape user text, but a complete source-to-sink audit is outstanding | Partially mitigated (three unsafe legacy paths escaped and regression-tested; full audit ongoing) |
 
 See [APP_AUDIT.md](APP_AUDIT.md) for evidence, impact and recommended remediation.
 
@@ -33,8 +33,7 @@ Do not publish exploit details, private backups or personal data in a public iss
 
 ## Remediation order
 
-1. Add a socket read timeout to the OCR endpoint to protect against very slow local request bodies.
-2. Audit every dynamic HTML sink and add XSS regression tests.
-3. Pin GitHub Actions to full commit SHAs and reduce workflow permissions.
-4. Introduce CSP in report-only mode, then enforce it after inline scripts/styles are addressed.
-5. Delay external media requests until the user chooses to load them.
+1. Complete the source-to-sink review of dynamic HTML and add regression tests for remaining contexts.
+2. Introduce CSP in report-only mode, collect violations, then enforce it after inline scripts/styles are addressed.
+3. Add hash-locked Python dependencies and review the archive workflow's trusted-input boundary.
+4. Delay external media requests until the user chooses to load them.
