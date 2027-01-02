@@ -68,7 +68,7 @@ test("all editorial knowledge cards and quiz questions work independently",()=>{
   const sandbox={window:{MindlesslyKnowledgeRows:rows}};
   vm.runInNewContext(source,sandbox);
   const kb=sandbox.window.MindlesslyKnowledgeBase;
-  assert.equal(rows.length,137,"the full editorial dataset must be checked");
+  assert.equal(rows.length,141,"the full editorial dataset must be checked");
   for(const row of rows){
     assert.ok(row.h.trim().length>0,`card ${row.i} needs a standalone title`);
     assert.ok(row.x.trim().length>0,`card ${row.i} needs a complete explanation`);
@@ -79,6 +79,10 @@ test("all editorial knowledge cards and quiz questions work independently",()=>{
     assert.ok(row.a.length>=3,`question on card ${row.i} needs at least three answer options`);
     assert.equal(new Set(row.a.map(value=>value.trim().toLocaleLowerCase("de"))).size,row.a.length,`question on card ${row.i} must not repeat answer options`);
   }
+  assert.equal(kb.getByLegacyId(138).topicAreaId,"gesellschaft-politik-recht","GDPR card belongs to society and law");
+  assert.equal(kb.getByLegacyId(139).topicAreaId,"geografie-laender-kulturen","map projection card belongs to geography");
+  assert.equal(kb.getByLegacyId(140).topicAreaId,"natur-umwelt-nachhaltigkeit","urban heat card belongs to environment");
+  assert.equal(kb.getByLegacyId(141).topicAreaId,"kunst-kultur-kreativitaet","intangible heritage card belongs to arts and culture");
   for(const row of rows.slice(133)){ assert.match(row.sourceUrl,/^https:\/\//,`new card ${row.i} must have a direct HTTPS source link`); assert.equal(kb.getByLegacyId(row.i).source.url,row.sourceUrl,`new card ${row.i} must expose its source URL in the knowledge index`); assert.equal(kb.getByLegacyId(row.i).sourceStatus,"unverified-link"); }
   const questionIssues=kb.validate().issues.filter(issue=>issue.code.startsWith("question-"));
   assert.equal(questionIssues.length,0,`all editorial quiz questions must pass validation: ${JSON.stringify(questionIssues)}`);
