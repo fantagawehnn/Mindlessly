@@ -96,7 +96,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('[data-cz2-tab="audio"]').click();
       await page.locator(".cza-panel").waitFor();
       const firstAudioUrl=await page.locator(".cza-audio").getAttribute("src");
-      assert.match(firstAudioUrl,/api\.tatoeba\.org\/v1\/audio\//,"Listening exercises should use real Tatoeba recordings");
+      assert.match(firstAudioUrl,/api\.tatoeba\.org\/v1\/audios\//,"Listening exercises should use real Tatoeba recordings");
       await page.locator("[data-cza-choice]").first().click();
       await page.locator(".cza-reveal p[lang=cs]").waitFor();
       await page.locator('[data-cza-action="next"]').click();
