@@ -515,7 +515,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.goto(origin+"#"+encodeURIComponent("Čeština"),{waitUntil:"domcontentloaded"});
       await page.locator("#boot").waitFor({state:"hidden"});
       await page.locator(".cz2-shell").waitFor();
-      assert.equal(await page.locator("[data-cz2-tab]").count(),6);
+      assert.equal(await page.locator("[data-cz2-tab]").count(),7);
     });
     await t.test("knowledge library create, search, edit and delete",async()=>{
       await page.locator('#nav button[data-route="Sammlung"]').click();
