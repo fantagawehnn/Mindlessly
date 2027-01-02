@@ -516,6 +516,7 @@ test("Start uses the semantic Today discovered feed without the old overview", (
   assert.doesNotMatch(html, /lib\/start-book-placeholder\.js/);
   assert.ok(sw.includes('"lib/start-feed-redesign-v6.js"'));
   assert.match(sw, /mindlessly-v79-sport-nutrition-quality/);
+  assert.match(sw, /const PREVIOUS_VERSION="mindlessly-v78-leadership-sequential-learning"/);
   assert.doesNotThrow(() => new vm.Script(startFeedV6, {filename:"lib/start-feed-redesign-v6.js"}));
   assert.doesNotMatch(experienceV3, /function startOverview/);
   assert.match(startFeedV6, /window\.renderUnifiedHomeFeed=renderUnifiedHomeFeed/);
