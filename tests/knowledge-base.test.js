@@ -66,7 +66,7 @@ test("all editorial knowledge cards and quiz questions work independently",()=>{
   const sandbox={window:{MindlesslyKnowledgeRows:rows}};
   vm.runInNewContext(source,sandbox);
   const kb=sandbox.window.MindlesslyKnowledgeBase;
-  assert.equal(rows.length,60,"the full editorial dataset must be checked");
+  assert.equal(rows.length,134,"the full editorial dataset must be checked");
   for(const row of rows){
     assert.ok(row.h.trim().length>0,`card ${row.i} needs a standalone title`);
     assert.ok(row.x.trim().length>0,`card ${row.i} needs a complete explanation`);
