@@ -42,7 +42,7 @@ Diese Maßnahmen reduzieren Risiken, ersetzen aber keine vollständige Sicherhei
 
 In `start.py` wird der Request-Body anhand des übermittelten `Content-Length` vollständig eingelesen und an Tesseract übergeben. Eine maximale Größe, ein Limit für gleichzeitige OCR-Prozesse und eine explizite Behandlung fehlender/ungültiger Längen sind nicht implementiert. Tesseract darf bis zu 90 Sekunden laufen; der Server nutzt `ThreadingHTTPServer`.
 
-**Auswirkung:** Ein lokaler Client oder eine Webseite, die den lokalen Endpunkt erreicht, könnte über sehr große oder viele OCR-Anfragen Speicher, CPU und Threads binden. Der Server lauscht nur auf Loopback, wodurch das Risiko auf den lokalen Rechner bzw. Browserkontext begrenzt ist. Die Origin-Prüfung ist eine zusätzliche Browserbarriere, aber keine Authentifizierung gegen beliebige lokale HTTP-Clients.
+**Auswirkung:** Ein lokaler Prozess kann über sehr große oder viele OCR-Anfragen Speicher, CPU und Threads binden. Der Server lauscht nur auf Loopback. Die Origin-Prüfung blockiert normale Cross-Origin-Browseranfragen, ist aber keine Authentifizierung gegen lokale HTTP-Clients, die Header selbst setzen können.
 
 **Empfohlene Abhilfe:** Request-Body auf eine begründete Maximalgröße begrenzen (z. B. 15–20 MiB), fehlende/ungültige `Content-Length` ablehnen, Content-Type prüfen, Timeout gezielt beantworten und gleichzeitige OCR-Prozesse begrenzen. Zusätzlich Host-Header strikt auf die beiden erlaubten Loopback-Hosts prüfen.
 
