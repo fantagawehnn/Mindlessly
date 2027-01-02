@@ -75,7 +75,7 @@ test("all editorial knowledge cards and quiz questions work independently",()=>{
     assert.ok(row.e.trim().length>=20,`practice note on card ${row.i} must stand on its own`);
     assert.ok(row.m.trim().length>0,`context note on card ${row.i} must be present`);
     assert.ok(row.f.trim().length>=25,`question on card ${row.i} needs enough context`);
-    assert.match(row.f,/[?]\s*$/, `question on card ${row.i} must be a complete question`);
+    assert.match(row.f,/[?？]\s*$/u, `question on card ${row.i} must be a complete question`);
     assert.ok(row.a.length>=3,`question on card ${row.i} needs at least three answer options`);
     assert.equal(new Set(row.a.map(value=>value.trim().toLocaleLowerCase("de"))).size,row.a.length,`question on card ${row.i} must not repeat answer options`);
   }
