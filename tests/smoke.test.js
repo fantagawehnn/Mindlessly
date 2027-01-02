@@ -499,7 +499,8 @@ test("Start cards open a detail view and study reviews reveal inline", () => {
   assert.match(startFeedV6, /data-start-study-reveal/);
   assert.match(startFeedV6, /studyCursor/);
   assert.match(startFeedV6, /contentSinceQuestion>=2/);
-  assert.match(startFeedV6, /startStudyMarkup\(startState\.dueStudies\[startState\.studyCursor\+\+\]\)/);
+  assert.match(startFeedV6, /startNextStudyMarkup\(\)/);
+  assert.match(startFeedV6, /nextHomeStudyReview\(\)/);
   assert.match(startFeedV6, /data-home-study-rate="0"/);
   assert.match(startFeedV6, /data-home-study-rate="2"/);
   assert.match(startFeedV6, /data-start-speak=/);
@@ -1043,7 +1044,7 @@ test("quiz answer feedback marks the selected answer and reveals the correct opt
   assert.ok(process.includes("data-u=\"pick\" data-v=\"'+index+'\""), "study quiz options are clickable through the shared quiz handler");
   assert.ok(process.includes("correct ? 'is-correct'+(selected?' is-selected':'')"), "study quiz highlights a selected correct answer");
   assert.ok(process.includes("selected ? 'is-wrong is-selected'"), "study quiz highlights a selected wrong answer");
-  assert.ok(process.includes("question.correctIndices.includes(optionIndex) ? 'is-correct' + (Number(selected) === optionIndex ? ' is-selected' : '')"), "chapter quiz highlights the selected correct answer");
+  assert.ok(process.includes("question.correctIndices.includes(optionIndex) ? 'is-correct'+(selected?' is-selected':'')"), "chapter quiz highlights correct and selected answers");
   assert.match(process, /\.ls-quiz-option\.is-selected/);
   assert.match(process, /\.ls-chapter-quiz-option\.is-selected/);
   assert.match(sw, /mindlessly-v76-authentic-czech-dialogue/);
