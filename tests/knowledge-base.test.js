@@ -47,7 +47,7 @@ test("knowledge database is loaded before feed classification and included in of
   assert.ok(html.includes("window.MindlesslyKnowledgeRows=C"));
   assert.ok(html.includes('lib/knowledge-base-v1.js'));
   assert.ok(sw.includes('"lib/knowledge-base-v1.js"'));
-  assert.match(sw,/const VERSION="mindlessly-v70-skill-diagnostics"/);
+  assert.match(sw,/const VERSION="mindlessly-v71-authentic-czech-dialogue"/);
   const feed=readFileSync(join(root,"lib/feed-intelligence-v1.js"),"utf8");
   assert.match(feed,/topicAreaId:item\?\.topicAreaId/);
   assert.match(feed,/dataset\.feedTopicArea/);
