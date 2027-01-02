@@ -62,13 +62,17 @@ test("all editorial knowledge cards and quiz questions work independently",()=>{
   const rows=dataset.split("\n").filter(line=>line.trim()).map((line,index)=>{
     const fields=line.split("|");
     assert.ok(fields.length>=11,`card ${index+1} must contain all legacy fields`);
-    return {i:index+1,t:fields[0],k:fields[1],n:Number(fields[2]),h:fields[3],q:fields[4],x:fields[5],e:fields[6],m:fields[7],s:fields[8],f:fields[9],a:fields[10].split(";"),sourceUrl:fields[11]||""};
+    return {i:index+1,t:fields[0],k:fields[1],n:Number(fields[2]),h:fields[3],q:fields[4],x:fields[5],e:fields[6],m:fields[7],s:fields[8],f:fields[9],a:fields[10].split(";"),sourceUrl:fields[11]||"",topicAreaId:fields[12]||""};
   });
   const source=readFileSync(join(root,"lib/knowledge-base-v1.js"),"utf8");
   const sandbox={window:{MindlesslyKnowledgeRows:rows}};
   vm.runInNewContext(source,sandbox);
   const kb=sandbox.window.MindlesslyKnowledgeBase;
   assert.equal(rows.length,137,"the full editorial dataset must be checked");
+  assert.equal(kb.getByLegacyId(18).topicAreaId,"geografie-laender-kulturen","Tschechiens längster Fluss belongs to geography, not language or ecology");
+  for(const id of [24,25,26,96]) assert.equal(kb.getByLegacyId(id).topicAreaId,"naturwissenschaften",`natural-science card ${id} must use its explicit topic assignment`);
+  assert.equal(kb.classify({t:"Wissen",h:"Beispiel",topicAreaId:"geografie-laender-kulturen"}).topicAreaId,"geografie-laender-kulturen","explicit topic metadata must override heuristic inference");
+
   for(const row of rows){
     assert.ok(row.h.trim().length>0,`card ${row.i} needs a standalone title`);
     assert.ok(row.x.trim().length>0,`card ${row.i} needs a complete explanation`);
