@@ -37,7 +37,7 @@ test("Leadership open-answer practice supports saved free-text responses and cri
   assert.match(seed, /openAnswerPractice: project && project\.learningSet && project\.learningSet\.openAnswerPractice/);
   assert.match(seed, /const importedCriteria = criteriaRaw\.map/);
   assert.match(seed, /importedCorrectIndices, importedCriteria/);
-  assert.equal(course.metadata.courseRevision, 10);
+  assert.equal(course.metadata.courseRevision, 11);
   assert.ok(studio.includes("Saved automatically"));
   assert.ok(studio.includes("Show model answer and assessment criteria"));
 });
@@ -626,7 +626,7 @@ test("Leadership Skills course includes complete topic summaries and every origi
   }
   assert.ok(course.questions.filter(question => question.id.startsWith("original-")).every(question => question.sourceId && question.sourceRef && question.sourceQuote));
   assert.deepEqual(course.questions.find(question => question.id === "original-q1-12").sourceOptions, ["Task Behaviors","Process Behaviors","Skill Acquisition","Trait Awareness"]);
-  assert.equal(course.metadata.courseRevision, 10);
+  assert.equal(course.metadata.courseRevision, 11);
   assert.equal(course.metadata.language, "en");
   assert.equal(course.metadata.title, "leadershipskills");
   assert.equal(course.examPrep.cases.length, 11);
