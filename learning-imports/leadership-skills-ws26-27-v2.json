@@ -4817,7 +4817,13 @@
       "answer": "There is no single correct personal answer. A strong reflection identifies one specific strength and one development area using Self-Awareness, Internalized Moral Perspective, Balanced Processing or Relational Transparency; supports both with a concrete example or feedback; and names a realistic action that could improve the weaker area.",
       "sourceId": "src-assign",
       "sourceRef": "Self-Assessment-Fragebögen und Assignments",
-      "sourceQuote": "Authentic Leadership Self-Assessment Questionnaire"
+      "sourceQuote": "Authentic Leadership Self-Assessment Questionnaire",
+      "criteria": [
+        "Identifies a specific strength and links it accurately to one of the four components.",
+        "Identifies a genuine development area and explains its relevance to one's leadership behaviour.",
+        "Uses a concrete example, experience or feedback as evidence.",
+        "Proposes a realistic action and explains how it could support development."
+      ]
     },
     {
       "id": "q-t09-01",
