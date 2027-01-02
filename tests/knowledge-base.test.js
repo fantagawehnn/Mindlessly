@@ -55,9 +55,11 @@ test("knowledge database is loaded before feed classification and included in of
 
 
 test("all editorial knowledge cards and quiz questions work independently",()=>{
-  const match=html.match(/const C=`([\s\S]*?)`\.split/);
-  assert.ok(match,"legacy knowledge dataset must be discoverable");
-  const rows=match[1].split("\n").filter(line=>line.trim()).map((line,index)=>{
+  const declaration=html.indexOf("const C=`");
+  const terminator=html.indexOf("`.split('\\n')",declaration);
+  assert.ok(declaration>=0 && terminator>declaration,"legacy knowledge dataset must be discoverable");
+  const dataset=html.slice(declaration+"const C=`".length,terminator);
+  const rows=dataset.split("\n").filter(line=>line.trim()).map((line,index)=>{
     const fields=line.split("|");
     assert.ok(fields.length>=11,`card ${index+1} must contain all legacy fields`);
     return {i:index+1,t:fields[0],k:fields[1],n:Number(fields[2]),h:fields[3],q:fields[4],x:fields[5],e:fields[6],m:fields[7],s:fields[8],f:fields[9],a:fields[10].split(";")};
@@ -73,7 +75,7 @@ test("all editorial knowledge cards and quiz questions work independently",()=>{
     assert.ok(row.e.trim().length>=20,`practice note on card ${row.i} must stand on its own`);
     assert.ok(row.m.trim().length>0,`context note on card ${row.i} must be present`);
     assert.ok(row.f.trim().length>=25,`question on card ${row.i} needs enough context`);
-    assert.match(row.f,/[?]\s*$/, `question on card ${row.i} must be a complete question`);
+    assert.match(row.f,/[?]\\s*$/, `question on card ${row.i} must be a complete question`);
     assert.ok(row.a.length>=3,`question on card ${row.i} needs at least three answer options`);
     assert.equal(new Set(row.a.map(value=>value.trim().toLocaleLowerCase("de"))).size,row.a.length,`question on card ${row.i} must not repeat answer options`);
   }
