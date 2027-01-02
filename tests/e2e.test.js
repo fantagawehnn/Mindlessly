@@ -95,12 +95,13 @@ test("Mindlessly browser end-to-end",async t=>{
       assert.match(await page.locator("#cz-practice summary").textContent(),/\d+\s*\/\s*\d+/);
       await page.locator('[data-cz2-tab="audio"]').click();
       await page.locator(".cza-panel").waitFor();
-      const firstAudioPhrase=await page.locator("[data-cza-phrase]").textContent();
+      const firstAudioUrl=await page.locator(".cza-audio").getAttribute("src");
+      assert.match(firstAudioUrl,/api\.tatoeba\.org\/v1\/audios\//,"Listening exercises should use real Tatoeba recordings");
       await page.locator("[data-cza-choice]").first().click();
-      await page.locator(".cza-status").waitFor();
+      await page.locator(".cza-reveal p[lang=cs]").waitFor();
       await page.locator('[data-cza-action="next"]').click();
-      const secondAudioPhrase=await page.locator("[data-cza-phrase]").textContent();
-      assert.notEqual(firstAudioPhrase,secondAudioPhrase,"Next should advance to a different Czech listening prompt");
+      const secondAudioUrl=await page.locator(".cza-audio").getAttribute("src");
+      assert.notEqual(firstAudioUrl,secondAudioUrl,"Next should advance to a different recorded sentence");
       await page.locator('[data-cz2-tab="practice"]').click();
       await page.locator('[data-cza-start]').click();
       await page.locator('.cza-card h2').waitFor();
