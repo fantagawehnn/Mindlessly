@@ -101,7 +101,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('[data-cz2-tab="grammar"]').click();
       await page.locator('[data-czexp-open="reading"]').click();
       await page.locator(".czr-list").waitFor();
-      assert.equal(await page.locator(".czr-list > button").count(),11,"Reading practice should include six texts and five graded dialogues");
+      assert.equal(await page.locator(".czr-list > button").count(),12,"Reading practice should include seven texts and five graded dialogues");
       await page.locator('[data-czr-open="a1-cafe-dialog"]').click();
       await page.locator(".czr-text").waitFor();
       assert.match(await page.locator(".czr-text").textContent(),/Číšník:/,"Dialogue speakers should be shown in context");
