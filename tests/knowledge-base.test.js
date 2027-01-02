@@ -47,7 +47,7 @@ test("knowledge database is loaded before feed classification and included in of
   assert.ok(html.includes("window.MindlesslyKnowledgeRows=C"));
   assert.ok(html.includes('lib/knowledge-base-v1.js'));
   assert.ok(sw.includes('"lib/knowledge-base-v1.js"'));
-  assert.match(sw,/const VERSION="mindlessly-v75-sport-science-source-links"/);
+  assert.match(sw,/const VERSION="mindlessly-v76-general-source-links"/);
   const feed=readFileSync(join(root,"lib/feed-intelligence-v1.js"),"utf8");
   assert.match(feed,/topicAreaId:item\?\.topicAreaId/);
   assert.match(feed,/dataset\.feedTopicArea/);
@@ -83,6 +83,9 @@ test("all editorial knowledge cards and quiz questions work independently",()=>{
   const sportSourceLinks={60:"https://doi.org/10.1249/mss.0b013e318279a10a",61:"https://doi.org/10.1007/s40279-014-0253-z",62:"https://doi.org/10.1519/00124278-200102000-00019",63:"https://doi.org/10.1249/mss.0b013e318279a10a",64:"https://doi.org/10.1007/s40279-014-0253-z",69:"https://doi.org/10.1016/j.cmet.2018.03.008",70:"https://doi.org/10.1113/jphysiol.2007.143834",72:"https://doi.org/10.1007/s40279-017-0835-7",73:"https://doi.org/10.1123/ijspp.2017-0759",75:"https://doi.org/10.1186/s12970-017-0177-8",76:"https://doi.org/10.1136/bjsports-2023-106994",77:"https://doi.org/10.1016/j.jand.2015.12.006",78:"https://doi.org/10.1016/j.jand.2015.12.006",79:"https://doi.org/10.1249/mss.0b013e31802ca597",80:"https://doi.org/10.1136/bjsports-2018-099027",82:"https://doi.org/10.1123/ijspp.2017-0759"};
   for(const [id,url] of Object.entries(sportSourceLinks)){assert.equal(rows[Number(id)-1].sourceUrl,url,"card "+id+" must retain its DOI source link");assert.equal(kb.getByLegacyId(Number(id)).source.url,url,"card "+id+" must expose its DOI source link");assert.equal(kb.getByLegacyId(Number(id)).sourceStatus,"unverified-link","card "+id+" must remain conservatively unverified");}
   assert.match(rows[72-1].s,/Blagrove et al\. \(2017\)/,"card 72 publication year must match its source");
+  const additionalSourceLinks={12:"https://doi.org/10.1108/02651339710170221",39:"https://doi.org/10.1086/257790",85:"https://doi.org/10.1146/annurev-psych-122414-033417",88:"https://doi.org/10.1016/s1364-6613(03)00028-7",103:"https://doi.org/10.2165/11319770-000000000-00000",104:"https://doi.org/10.1249/mss.0b013e31806010e0",105:"https://doi.org/10.1097/00005768-199807000-00023",107:"https://doi.org/10.2165/00007256-200939060-00003",108:"https://doi.org/10.2165/00007256-200939060-00003",113:"https://doi.org/10.1519/jsc.0b013e31823a3e2d",115:"https://doi.org/10.1080/1750984x.2012.723728"};
+  for(const [id,url] of Object.entries(additionalSourceLinks)){assert.equal(rows[Number(id)-1].sourceUrl,url,"card "+id+" must retain its DOI source link");assert.equal(kb.getByLegacyId(Number(id)).source.url,url,"card "+id+" must expose its DOI source link");assert.equal(kb.getByLegacyId(Number(id)).sourceStatus,"unverified-link","card "+id+" must remain conservatively unverified");}
+  assert.match(rows[38-1].s,/Güllich, Macnamara & Hambrick \(2021\)/,"card 38 publication year must match its source");
   const questionIssues=kb.validate().issues.filter(issue=>issue.code.startsWith("question-"));
   assert.equal(questionIssues.length,0,`all editorial quiz questions must pass validation: ${JSON.stringify(questionIssues)}`);
 });
