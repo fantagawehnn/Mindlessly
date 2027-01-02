@@ -31,7 +31,7 @@
       "The Adaptive Leadership materials also include five implementation principles from the HBR article. The Study Guide explicitly lists the concept and the 4 A's as exam scope; the five principles are therefore marked as supplementary material."
     ],
     "courseKey": "leadership-skills-ws26-27",
-    "courseRevision": 22
+    "courseRevision": 23
   },
   "sources": [
     {
@@ -507,11 +507,17 @@
         },
         {
           "heading": "3. How leadership research developed",
-          "body": "The lecture materials present six broad stages. The dates are approximate and the approaches overlap; they are not six completely separate periods.\n\n1. TRAIT APPROACH — Around 1900, early “Great Man” theories asked which qualities distinguish leaders from followers. The focus was on characteristics believed to be inborn or relatively stable, so attention was centred on the leader. Interest in traits returned in later research, including during the 1980s and 2000s.\n\n2. BEHAVIOR APPROACH — From the 1930s, researchers increasingly examined what leaders actually do. Instead of asking only who leaders are, they studied observable actions and patterns of behaviour. This remains a leader-centred perspective, but it focuses on actions rather than personal characteristics.\n\n3. SITUATIONAL APPROACH — From the 1960s, research emphasised that no single leadership approach is best in every circumstance. Effective leadership depends on the situation; leaders may need to change their behaviour according to the task and the people involved.\n\n4. “NEW” LEADERSHIP — From the mid-1980s, approaches highlighted vision, charisma and the ability to transform people and organisations. Transformational leadership is an important example. This development began before the relational approach became prominent.\n\n5. RELATIONAL APPROACH — In the 1990s, research increasingly examined the dynamics between leaders and followers and the role of the situation. Leadership was understood through the relationship and interaction among these elements, rather than through the leader alone.\n\n6. EMERGING APPROACHES — From around 2000 onwards, approaches such as Authentic, Spiritual and Servant Leadership became more prominent. These perspectives examine, among other things, values, ethics, service and the development of followers.\n\nChronology matters: the lecture places “New” Leadership in the mid-1980s and the Relational Approach in the 1990s. Although the slide sequence groups the relational stage before the “New” Leadership slide, the dates show that the mid-1980s development came first. In a chronological exam answer, use the dates rather than simply copying the slide order."
+          "body": "The lecture materials present six broad stages. The dates are approximate and the approaches overlap; they are not six completely separate periods.\n\n1. TRAIT APPROACH — Around 1900, early “Great Man” theories asked which qualities distinguish leaders from followers. The focus was on characteristics believed to be inborn or relatively stable, so attention was centred on the leader. Interest in traits returned in later research, including during the 1980s and 2000s.\n\n2. BEHAVIOR APPROACH — From the 1930s, researchers increasingly examined what leaders actually do. Instead of asking only who leaders are, they studied observable actions and patterns of behaviour. This remains a leader-centred perspective, but it focuses on actions rather than personal characteristics.\n\n3. SITUATIONAL APPROACH — From the 1960s, research emphasised that no single leadership approach is best in every circumstance. Effective leadership depends on the situation; leaders may need to change their behaviour according to the task and the people involved.\n\n4. “NEW” LEADERSHIP — From the mid-1980s, approaches highlighted vision, charisma and the ability to transform people and organisations. Transformational leadership is an important example. This development began before the relational approach became prominent.\n\n5. RELATIONAL APPROACH — In the 1990s, research increasingly examined the dynamics between leaders and followers and the role of the situation. Leadership was understood through the relationship and interaction among these elements, rather than through the leader alone.\n\n6. EMERGING APPROACHES — From around 2000 onwards, approaches such as Authentic, Spiritual and Servant Leadership became more prominent. These perspectives examine, among other things, values, ethics, service and the development of followers.\n\nChronology matters: the lecture places “New” Leadership in the mid-1980s and the Relational Approach in the 1990s. Although the slide sequence groups the relational stage before the “New” Leadership slide, the dates show that the mid-1980s development came first. In a chronological exam answer, use the dates rather than simply copying the slide order.",
+          "mediaIds": [
+            "leadership-research-timeline"
+          ]
         },
         {
           "heading": "4. Six aspects of leadership",
-          "body": "The course also describes leadership through six aspects. These are different lenses for understanding the same broad phenomenon; they are not six unrelated types of leader.\n\nTRAIT — A distinguishing quality or characteristic of a person. The lecture describes traits as inborn or relatively stable, such as certain physical, behavioural or personal characteristics. The trait perspective asks what characteristics are associated with leaders.\n\nABILITY — The capacity to lead. The slides distinguish ability from an inborn trait: leadership ability can develop through experience. It describes whether a person is capable of taking on leadership.\n\nSKILL — A competence developed to perform a task effectively. Skills are learned and practised, such as planning an event, communicating clearly or solving a problem. A person may have the potential or capacity to lead but still need to develop the skills required for a particular task.\n\nBEHAVIOR — What leaders observably do: their actions towards followers in different situations. Examples include giving instructions, asking questions, providing feedback and involving people in decisions.\n\nRELATIONSHIP — The communication and interaction between leaders and followers. This perspective considers followers' interests, needs, attitudes and motivations. Leadership depends partly on the quality of this relationship, not only on the leader's personal characteristics.\n\nINFLUENCE PROCESS — The process through which leaders affect followers. This aspect connects directly to the course definition: leadership is an ongoing process of influence within a group pursuing a common goal.\n\nA useful distinction: trait describes a characteristic; ability describes capacity; skill describes developed competence; behaviour describes observable action; relationship describes interaction; and influence process describes how influence takes place."
+          "body": "The course also describes leadership through six aspects. These are different lenses for understanding the same broad phenomenon; they are not six unrelated types of leader.\n\nTRAIT — A distinguishing quality or characteristic of a person. The lecture describes traits as inborn or relatively stable, such as certain physical, behavioural or personal characteristics. The trait perspective asks what characteristics are associated with leaders.\n\nABILITY — The capacity to lead. The slides distinguish ability from an inborn trait: leadership ability can develop through experience. It describes whether a person is capable of taking on leadership.\n\nSKILL — A competence developed to perform a task effectively. Skills are learned and practised, such as planning an event, communicating clearly or solving a problem. A person may have the potential or capacity to lead but still need to develop the skills required for a particular task.\n\nBEHAVIOR — What leaders observably do: their actions towards followers in different situations. Examples include giving instructions, asking questions, providing feedback and involving people in decisions.\n\nRELATIONSHIP — The communication and interaction between leaders and followers. This perspective considers followers' interests, needs, attitudes and motivations. Leadership depends partly on the quality of this relationship, not only on the leader's personal characteristics.\n\nINFLUENCE PROCESS — The process through which leaders affect followers. This aspect connects directly to the course definition: leadership is an ongoing process of influence within a group pursuing a common goal.\n\nA useful distinction: trait describes a characteristic; ability describes capacity; skill describes developed competence; behaviour describes observable action; relationship describes interaction; and influence process describes how influence takes place.",
+          "mediaIds": [
+            "leadership-dimensions-map"
+          ]
         },
         {
           "heading": "5. Trait leadership and process leadership",
@@ -565,7 +571,13 @@
           "id": "lo-t01-3",
           "text": "Distinguish the aspects of Leadership (Trait, Ability, Skill, Behavior, Relationship, Process)"
         }
-      ]
+      ],
+      "memoryAid": {
+        "title": "Die Grundformel von Leadership",
+        "mnemonic": "P–E–G–Z = Prozess – Einfluss – Gruppe – Ziel.",
+        "explanation": "Leadership ist kein einzelner Befehl: Es ist ein Prozess, in dem Einfluss innerhalb einer Gruppe auf ein gemeinsames Ziel gerichtet wird. Für die sechs Blickwinkel hilft T–A–S–B–R–P: Trait, Ability, Skill, Behavior, Relationship, Process.",
+        "examTip": "Bei einer Definitionsfrage zuerst die vier Elemente nennen und anschließend jedes Element an einem Beispiel erklären."
+      }
     },
     {
       "id": "c-t02",
@@ -579,7 +591,10 @@
         },
         {
           "heading": "2. Assigned and emergent leadership",
-          "body": "ASSIGNED LEADERSHIP is based on occupying a formal position in an organisation. Examples include a team leader, manager or department head. The organisation formally gives the person responsibility and authority associated with the role.\n\nEMERGENT LEADERSHIP develops when other group members perceive someone as an influential member, regardless of formal position or title. It emerges over time through communication and behaviour. The lecture highlights behaviours such as verbal involvement and being informed. A person may become influential because they contribute relevant information, communicate clearly, help the group make sense of a problem or build trust.\n\nThe two forms can exist at the same time. A department head is an assigned leader, but a respected colleague may be the person others actually turn to for advice and direction. Conversely, someone can hold a formal leadership role without becoming influential within the group. A strong case analysis therefore asks both: who has the formal position, and who is actually influencing the group?\n\nDo not confuse emergent leadership with simply being popular. The relevant point is perceived influence that develops through the person's communication and behaviour."
+          "body": "ASSIGNED LEADERSHIP is based on occupying a formal position in an organisation. Examples include a team leader, manager or department head. The organisation formally gives the person responsibility and authority associated with the role.\n\nEMERGENT LEADERSHIP develops when other group members perceive someone as an influential member, regardless of formal position or title. It emerges over time through communication and behaviour. The lecture highlights behaviours such as verbal involvement and being informed. A person may become influential because they contribute relevant information, communicate clearly, help the group make sense of a problem or build trust.\n\nThe two forms can exist at the same time. A department head is an assigned leader, but a respected colleague may be the person others actually turn to for advice and direction. Conversely, someone can hold a formal leadership role without becoming influential within the group. A strong case analysis therefore asks both: who has the formal position, and who is actually influencing the group?\n\nDo not confuse emergent leadership with simply being popular. The relevant point is perceived influence that develops through the person's communication and behaviour.",
+          "mediaIds": [
+            "assigned-emergent-leadership"
+          ]
         },
         {
           "heading": "3. Power: the six bases",
@@ -653,7 +668,13 @@
           "id": "lo-t02-4",
           "text": "Name universal positive and negative leadership attributes"
         }
-      ]
+      ],
+      "memoryAid": {
+        "title": "Amt oder Anerkennung?",
+        "mnemonic": "Assigned = Amt. Emergent = Anerkennung. Position Power = L–R–C–I; Personal Power = E–R.",
+        "explanation": "Legitimate, Reward, Coercive und Information Power stammen aus der Position (L–R–C–I). Expert und Referent Power beruhen auf der Person (E–R). Merksatz: „Lara regelt Chancen und Informationen; Expert:innen überzeugen durch Referenz.“",
+        "examTip": "Bei Fallbeispielen prüfen: Folgt das Team wegen des Titels oder weil die Person tatsächlich Einfluss und Vertrauen gewonnen hat?"
+      }
     },
     {
       "id": "c-t03",
@@ -738,7 +759,13 @@
           "id": "lo-t03-3",
           "text": "Explain the relationship between leadership philosophy and leadership style"
         }
-      ]
+      ],
+      "memoryAid": {
+        "title": "Theory X/Y und drei Führungsstile",
+        "mnemonic": "X = Kontrolle, Y = Vertrauen. A–D–L = Autoritär – Demokratisch – Laissez-faire.",
+        "explanation": "Theory X unterstellt eher Arbeitsunwillen und Kontrollbedarf; Theory Y geht von Verantwortungsbereitschaft und Entwicklungspotenzial aus. Autoritär entscheidet die Führungskraft, demokratisch wird beteiligt, Laissez-faire lässt weitgehend frei handeln.",
+        "examTip": "Philosophie ist die Annahme über Menschen; der Stil ist das beobachtbare Führungsverhalten. Nicht als identische Begriffe darstellen."
+      }
     },
     {
       "id": "c-t04",
@@ -822,7 +849,13 @@
           "id": "lo-t04-3",
           "text": "Evaluate strengths, limitations and practical applications"
         }
-      ]
+      ],
+      "memoryAid": {
+        "title": "Traits und Big Five auseinanderhalten",
+        "mnemonic": "Big Five = OCEAN. Die fünf Leadership Traits: Intelligenz, Selbstvertrauen, Entschlossenheit, Integrität, Soziabilität.",
+        "explanation": "OCEAN steht für Openness, Conscientiousness, Extraversion, Agreeableness und Neuroticism. Die fünf klassischen Führungseigenschaften sind eine andere Liste. Beide Listen nicht vermischen.",
+        "examTip": "Bei einer Frage nach den fünf Major Leadership Traits nicht automatisch OCEAN aufzählen."
+      }
     },
     {
       "id": "c-t05",
@@ -942,7 +975,13 @@
           "id": "lo-t05-3",
           "text": "Evaluate strengths and criticism"
         }
-      ]
+      ],
+      "memoryAid": {
+        "title": "Katz und Mumford",
+        "mnemonic": "Katz = T–H–C: Technical, Human, Conceptual. Mumford = A–K–E: Attributes → Competencies → Outcomes.",
+        "explanation": "Bei Katz verschiebt sich die relative Bedeutung: unten mehr technische, auf allen Ebenen menschliche und oben besonders konzeptionelle Fähigkeiten. Bei Mumford führen individuelle Voraussetzungen und Erfahrung über Problemlöse-, Sozial- und Wissenskompetenzen zu Führungsergebnissen; Kontext wirkt mit.",
+        "examTip": "Katz fragt: Welche Fähigkeiten braucht eine Führungsebene? Mumford fragt: Wie entstehen Führungskompetenzen und wirksame Ergebnisse?"
+      }
     },
     {
       "id": "c-t06",
@@ -1055,7 +1094,13 @@
           "id": "lo-t06-3",
           "text": "Describe the research foundations, strengths and criticism"
         }
-      ]
+      ],
+      "memoryAid": {
+        "title": "Behavioral Approach und Leadership Grid",
+        "mnemonic": "Zwei Achsen: Aufgabe und Beziehung. Im Grid: 1/1 wenig beides, 9/1 Aufgabe, 1/9 Menschen, 5/5 Mitte, 9/9 Team.",
+        "explanation": "Der Behavioral Approach fragt, was Führungskräfte tun. Task Behaviors strukturieren die Arbeit; Relationship Behaviors unterstützen Menschen und Beziehungen. Die beiden Dimensionen sind unabhängig voneinander.",
+        "examTip": "Beschreibe zuerst beobachtbares Verhalten und ordne es dann den beiden Achsen zu. Nicht aus Persönlichkeitseigenschaften auf den Stil schließen."
+      }
     },
     {
       "id": "c-t07",
@@ -1156,7 +1201,13 @@
           "id": "lo-t07-3",
           "text": "Evaluate strengths, criticism and practical applications"
         }
-      ]
+      ],
+      "memoryAid": {
+        "title": "D-Entwicklungsstand mit S-Führungsstil koppeln",
+        "mnemonic": "D1→S1 Ansagen; D2→S2 Coachen; D3→S3 Unterstützen; D4→S4 Delegieren.",
+        "explanation": "D beschreibt Kompetenz und Commitment der Person für eine konkrete Aufgabe; S beschreibt das passende Führungsverhalten. Mit wachsender Aufgabenkompetenz sinkt tendenziell die notwendige Direktive. D3 kann trotz hoher Kompetenz schwankendes Commitment haben.",
+        "examTip": "Immer auf die konkrete Aufgabe beziehen. Eine Person kann bei Aufgabe A D4 und bei Aufgabe B D1 sein."
+      }
     },
     {
       "id": "c-t08",
@@ -1181,7 +1232,10 @@
         },
         {
           "heading": "4. George's five dimensions",
-          "body": "Bill George describes Authentic Leadership through five dimensions. Each dimension links an underlying orientation to how it appears in practice.\n\nPURPOSE → PASSION. Authentic leaders understand their purpose and connect it to work that matters to them. Passion reflects the energy and commitment that arise from a meaningful purpose. It is not simply enthusiasm; it is sustained motivation connected to what the leader wants to contribute.\n\nVALUES → BEHAVIOR. Values guide the leader's decisions and actions. Authenticity is visible when behaviour is consistent with those values, particularly when pressure or competing interests make the choice difficult.\n\nRELATIONSHIPS → CONNECTEDNESS. Authentic leaders build genuine, trusting relationships. Connectedness means engaging with people in a way that creates mutual understanding and meaningful connection rather than treating relationships only as instruments for personal success.\n\nSELF-DISCIPLINE → CONSISTENCY. Self-discipline helps leaders act consistently with their purpose and values. It supports focus, reliability and the ability to follow through, rather than changing direction simply to gain approval.\n\nHEART → COMPASSION. Heart represents care and compassion for other people. It involves understanding others' experiences and treating them with humanity, not merely pursuing results.\n\nThese five dimensions complement the four components associated with Walumbwa et al. They are two different frameworks, so do not mix the labels or present George's five dimensions as a replacement for the four-component model."
+          "body": "Bill George describes Authentic Leadership through five dimensions. Each dimension links an underlying orientation to how it appears in practice.\n\nPURPOSE → PASSION. Authentic leaders understand their purpose and connect it to work that matters to them. Passion reflects the energy and commitment that arise from a meaningful purpose. It is not simply enthusiasm; it is sustained motivation connected to what the leader wants to contribute.\n\nVALUES → BEHAVIOR. Values guide the leader's decisions and actions. Authenticity is visible when behaviour is consistent with those values, particularly when pressure or competing interests make the choice difficult.\n\nRELATIONSHIPS → CONNECTEDNESS. Authentic leaders build genuine, trusting relationships. Connectedness means engaging with people in a way that creates mutual understanding and meaningful connection rather than treating relationships only as instruments for personal success.\n\nSELF-DISCIPLINE → CONSISTENCY. Self-discipline helps leaders act consistently with their purpose and values. It supports focus, reliability and the ability to follow through, rather than changing direction simply to gain approval.\n\nHEART → COMPASSION. Heart represents care and compassion for other people. It involves understanding others' experiences and treating them with humanity, not merely pursuing results.\n\nThese five dimensions complement the four components associated with Walumbwa et al. They are two different frameworks, so do not mix the labels or present George's five dimensions as a replacement for the four-component model.",
+          "mediaIds": [
+            "george-five-dimensions"
+          ]
         },
         {
           "heading": "5. “Discovering Your Authentic Leadership”: the development process",
@@ -1260,7 +1314,13 @@
           "id": "lo-t08-3",
           "text": "Distinguish the practical and theoretical approaches and evaluate criticism"
         }
-      ]
+      ],
+      "memoryAid": {
+        "title": "Authentic Leadership: vier Komponenten",
+        "mnemonic": "S–I–B–R: Self-awareness, Internalized moral perspective, Balanced processing, Relational transparency.",
+        "explanation": "Selbstkenntnis, innere Werteorientierung, ausgewogene Informationsverarbeitung und transparente Beziehungen bilden das theoretische Vier-Komponenten-Modell. George ergänzt in seinem praxisorientierten Ansatz Purpose, Values, Relationships, Self-discipline und Heart.",
+        "examTip": "Vier theoretische Komponenten und Georges fünf Entwicklungsdimensionen sind zwei unterschiedliche Modelle. In der Klausur klar benennen, welches gefragt ist."
+      }
     },
     {
       "id": "c-t09",
@@ -1368,7 +1428,13 @@
           "id": "lo-t09-3",
           "text": "Evaluate advantages and disadvantages"
         }
-      ]
+      ],
+      "memoryAid": {
+        "title": "Servant Leadership: erst dienen, dann führen",
+        "mnemonic": "VOR–TUN–WIRKEN: Voraussetzungen → Führungsverhalten → Ergebnisse.",
+        "explanation": "Das Modell verbindet Kontext und Eigenschaften mit sieben Servant-Leader-Verhaltensweisen und den Ergebnissen für Mitarbeitende, Organisation und Gemeinschaft. Die zehn Charakteristika sind eine separate Merkliste, nicht dieselben sieben Verhaltensweisen.",
+        "examTip": "Die zehn Charakteristika nicht mit den sieben behaviors verwechseln. Beim Modell die Dreiteilung Antecedents–Behaviors–Outcomes erklären."
+      }
     },
     {
       "id": "c-t10",
@@ -1465,7 +1531,13 @@
           "id": "lo-t10-2",
           "text": "Distinguish the five components and identify them in examples"
         }
-      ]
+      ],
+      "memoryAid": {
+        "title": "Golemans fünf EI-Komponenten",
+        "mnemonic": "Drei nach innen, zwei nach außen: Self-awareness, Self-regulation, Motivation | Empathy, Social skills.",
+        "explanation": "Erst sich selbst erkennen, steuern und motivieren; dann andere verstehen und Beziehungen gestalten. Die vier Quadranten des Kurs-Selbsttests sind ein anderes Raster und nicht Golemans Fünferliste.",
+        "examTip": "Ein Fallbeispiel anhand des konkreten Verhaltens zuordnen: eigene Emotion regulieren = Self-regulation; Gefühle anderer erkennen = Empathy."
+      }
     },
     {
       "id": "c-t11",
@@ -1548,7 +1620,13 @@
           "id": "lo-t11-2",
           "text": "Explain and apply the 4 A's"
         }
-      ]
+      ],
+      "memoryAid": {
+        "title": "Die 4 A's der Adaptive Leadership",
+        "mnemonic": "Vorausschauen – Vermitteln – Verändern – Verantworten.",
+        "explanation": "Anticipation erkennt Trends und zukünftige Bedürfnisse; Articulation kommuniziert sie und baut Verständnis auf; Adaptation lernt und passt Lösungen an; Accountability schafft Transparenz und übernimmt Verantwortung.",
+        "examTip": "Die Reihenfolge als Prozess erklären und jedes A auf dieselbe Fallstudie anwenden."
+      }
     },
     {
       "id": "c-t12",
@@ -1636,7 +1714,13 @@
           "id": "lo-t12-2",
           "text": "Explain the key takeaways and connect them to theory"
         }
-      ]
+      ],
+      "memoryAid": {
+        "title": "Zwei-Wege-Kommunikation",
+        "mnemonic": "Senden ist nicht Verstehen: Botschaft → Rückmeldung → Anpassung.",
+        "explanation": "Die erste Runde zeigt die Grenzen eingeschränkter Kommunikation. Die zweite Runde ermöglicht Rückfragen, Feedback und gemeinsame Verständnissicherung. Beobachtung und Rollenwechsel helfen, die Wirkung des Kommunikationswegs zu erkennen.",
+        "examTip": "Nicht nur sagen, dass offene Kommunikation besser ist: erkläre, wie Feedback Missverständnisse sichtbar macht und Korrekturen ermöglicht."
+      }
     },
     {
       "id": "c-t13",
@@ -1730,7 +1814,13 @@
           "id": "lo-t13-2",
           "text": "Explain similarities and differences between leadership approaches"
         }
-      ]
+      ],
+      "memoryAid": {
+        "title": "Klausur-Fallanalyse in vier Schritten",
+        "mnemonic": "B–E–T–B: Beobachtung – Evidenz – Theorie – Begründung.",
+        "explanation": "Beschreibe zuerst das konkrete Verhalten (Beobachtung), nenne Textbelege (Evidenz), ordne es einem Modell zu (Theorie) und begründe, warum dieses Modell passt und welche Alternative weniger gut passt.",
+        "examTip": "Nicht nur eine Theorie nennen. Immer mindestens zwei konkrete Hinweise aus dem Fall mit den Modellmerkmalen verknüpfen und bei Bedarf eine Alternative abgrenzen."
+      }
     }
   ],
   "glossary": [
@@ -5364,9 +5454,9 @@
       "correctOptions": [
         "Articulation"
       ],
-      "sourceId": "src-q3",
-      "sourceRef": "Quiz_Leadership Skills - 2026 - EQ Adaptive.pdf",
-      "sourceQuote": "Socrative-Wiederholungsquiz 3 · Fragen 1–14"
+      "sourceId": "src-guide",
+      "sourceRef": "Study Guide - WS 26-27.pdf; 5 Principles to Guide Adaptive Leadership.pdf",
+      "sourceQuote": "Additional transfer practice based on the stated course scope; not an original Socrative question."
     },
     {
       "id": "q-t11-05",
@@ -5398,9 +5488,9 @@
       "correctOptions": [
         "Adaptation"
       ],
-      "sourceId": "src-q3",
-      "sourceRef": "Quiz_Leadership Skills - 2026 - EQ Adaptive.pdf",
-      "sourceQuote": "Socrative-Wiederholungsquiz 3 · Fragen 1–14"
+      "sourceId": "src-guide",
+      "sourceRef": "Study Guide - WS 26-27.pdf; 5 Principles to Guide Adaptive Leadership.pdf",
+      "sourceQuote": "Additional transfer practice based on the stated course scope; not an original Socrative question."
     },
     {
       "id": "q-t11-06",
@@ -5432,9 +5522,9 @@
         }
       ],
       "answer": "Anticipation; Articulation; Adaptation; Accountability",
-      "sourceId": "src-q3",
-      "sourceRef": "Quiz_Leadership Skills - 2026 - EQ Adaptive.pdf",
-      "sourceQuote": "Socrative-Wiederholungsquiz 3 · Fragen 1–14"
+      "sourceId": "src-guide",
+      "sourceRef": "Study Guide - WS 26-27.pdf; 5 Principles to Guide Adaptive Leadership.pdf",
+      "sourceQuote": "Additional transfer practice based on the stated course scope; not an original Socrative question."
     },
     {
       "id": "q-t11-07",
@@ -5454,9 +5544,9 @@
         }
       ],
       "answer": "Anticipation: assess water-level trends and alternatives. Articulation: inform the federation, teams and sponsors. Adaptation: test and adjust dates or courses. Accountability: disclose the criteria and seek feedback.",
-      "sourceId": "src-q3",
-      "sourceRef": "Quiz_Leadership Skills - 2026 - EQ Adaptive.pdf",
-      "sourceQuote": "Socrative-Wiederholungsquiz 3 · Fragen 1–14"
+      "sourceId": "src-guide",
+      "sourceRef": "Study Guide - WS 26-27.pdf; 5 Principles to Guide Adaptive Leadership.pdf",
+      "sourceQuote": "Additional transfer practice based on the stated course scope; not an original Socrative question."
     },
     {
       "id": "q-t11-08",
@@ -5480,9 +5570,9 @@
         }
       ],
       "answer": "Both respond to changing conditions. SLII adapts the leadership style to followers' Competence and Commitment for a specific task; Adaptive Leadership mobilizes a group to adapt to challenges (the four A's).",
-      "sourceId": "src-q3",
-      "sourceRef": "Quiz_Leadership Skills - 2026 - EQ Adaptive.pdf",
-      "sourceQuote": "Socrative-Wiederholungsquiz 3 · Fragen 1–14"
+      "sourceId": "src-guide",
+      "sourceRef": "Study Guide - WS 26-27.pdf; 07 - LS - Situational Approach.pptx",
+      "sourceQuote": "Additional transfer practice based on the stated course scope; not an original Socrative question."
     },
     {
       "id": "q-t12-01",
@@ -11522,6 +11612,38 @@
       "path": "./assets/leadership/leadership-approach-comparison-map.svg",
       "description": "A diagnostic question for each approach helps identify the most relevant theory in a new case and justify the choice with evidence.",
       "source": "Synthesis of the Leadership Skills Study Guide and lecture models"
+    },
+    {
+      "id": "leadership-research-timeline",
+      "title": "Entwicklung der Leadership-Forschung",
+      "type": "diagram",
+      "path": "./assets/leadership/leadership-research-timeline.svg",
+      "description": "Chronological overview of the six research waves used in the lecture.",
+      "source": "Leadership Explained lecture · development of leadership research"
+    },
+    {
+      "id": "leadership-dimensions-map",
+      "title": "Sechs Blickwinkel auf Leadership",
+      "type": "diagram",
+      "path": "./assets/leadership/leadership-dimensions-map.svg",
+      "description": "Trait, Ability, Skill, Behavior, Relationship and Process are six different lenses, not six chronological stages.",
+      "source": "Leadership Explained lecture"
+    },
+    {
+      "id": "assigned-emergent-leadership",
+      "title": "Assigned and Emergent Leadership",
+      "type": "diagram",
+      "path": "./assets/leadership/assigned-emergent-leadership.svg",
+      "description": "Formal appointment and influence that emerges through group recognition are distinct routes to leadership.",
+      "source": "Leadership Explained lecture"
+    },
+    {
+      "id": "george-five-dimensions",
+      "title": "George's five dimensions of Authentic Leadership",
+      "type": "diagram",
+      "path": "./assets/leadership/george-five-dimensions.svg",
+      "description": "Purpose, Values, Relationships, Self-discipline and Heart form the practical development approach described in Discovering Your Authentic Leadership.",
+      "source": "Discovering Your Authentic Leadership · George et al. (2007)"
     }
   ]
 }
