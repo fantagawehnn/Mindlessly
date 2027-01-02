@@ -15,6 +15,11 @@ test('Sporternährung course is a valid German topic package with a prerequisite
  assert.equal(set.meta.projectType,'topic');
  assert.equal(set.topics.length,6);
  assert.equal(set.questions.length,24);
+ assert.equal(set.sources.length,9);
+ assert.equal(set.media.length,6);
+ assert.equal(set.visualBriefs.length,6);
+ assert.ok(set.lessons.every(lesson=>lesson.sourceIds&&lesson.sourceIds.length>0));
+ assert.ok(set.questions.every(question=>question.sourceRef&&question.explanation.length>70));
  const plan=engine.buildPlan(set,Date.parse('2027-01-02T12:00:00Z'));
  assert.equal(plan.examDate,null);
  assert.deepEqual(Array.from(plan.topicOrder),['grundlagen','kohlenhydrate','protein','fette-mikros','training-wettkampf','praxis']);
@@ -39,4 +44,6 @@ test('A complete learning feed is available separately and sport topic cards are
  assert.match(overview,/open-learning-feed/);
  assert.match(app,/const topicCards=approvedStudyCards\.filter/);
  assert.match(app,/selectedTopic/);
+ assert.match(app,/hasExam=!!\(project/);
+ assert.match(app,/free=hasExam&&card\.format==='freitext'/);
 });
