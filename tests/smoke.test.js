@@ -115,9 +115,9 @@ test("Czech adaptive practice shares vocabulary and grammar review state", () =>
   assert.ok(html.includes("lib/czech-adaptive-practice-v1.js"));
   assert.ok(sw.includes('"lib/czech-adaptive-practice-v1.js"'));
   assert.ok(czechSubpages.includes("data-cza-start"));
-  assert.match(czechAdaptive, /S\\.w/);
+  assert.match(czechAdaptive, /S\.w/);
   assert.match(czechAdaptive, /grammarReview/);
-  assert.match(czechAdaptive, /INTERVALS=\\[0,1,3,7,21\\]/);
+  assert.match(czechAdaptive, /INTERVALS=\[0,1,3,7,21\]/);
 });
 
 test("Czech course mastery engine parses and is available offline", () => {
