@@ -98,3 +98,18 @@ test("knowledge validation detects incomplete and context-dependent standalone q
   const validIssues=sandbox.window.MindlesslyKnowledgeBase.validate().issues.filter(issue=>issue.id==="knowledge-001");
   assert.equal(validIssues.length,0,"a complete standalone question should pass validation");
 });
+
+
+test("Leadership Skills has a distinct source question for every chapter checkpoint",()=>{
+  const course=JSON.parse(readFileSync(join(root,"learning-imports/leadership-skills-ws26-27-v2.json"),"utf8"));
+  for(const unit of course.content){
+    const chapterCount=(unit.sections||[]).length+1;
+    const pool=course.questions.filter(question=>
+      String(question.topicId)===String(unit.topicId) &&
+      String(question.prompt||question.question||"").trim() &&
+      String(question.modelAnswer||question.answer||"").trim()
+    );
+    assert.ok(pool.length>=chapterCount,`${unit.title} needs one distinct source question for each of its ${chapterCount} chapters`);
+    assert.equal(new Set(pool.slice(0,chapterCount).map(question=>question.id)).size,chapterCount,`${unit.title} must not reuse a source question across chapter checkpoints`);
+  }
+});
