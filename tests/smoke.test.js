@@ -1001,3 +1001,19 @@ test("learning project progress separates card recall from completed comprehensi
   assert.ok(process.includes("Themenblöcke bearbeitet"));
   assert.match(sw, /mindlessly-v73-chapter-learning-flow/);
 });
+
+
+test("archive extraction dependencies are hash-locked and installed by both workflows", () => {
+  const quality = readFileSync(join(root, ".github/workflows/quality.yml"), "utf8");
+  const archive = readFileSync(join(root, ".github/workflows/extract-leadership-archive.yml"), "utf8");
+  const requirements = readFileSync(join(root, "requirements/archive-extraction.txt"), "utf8");
+  const install = "python -m pip install --require-hashes --only-binary=:all: -r requirements/archive-extraction.txt";
+  assert.ok(quality.includes("actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"));
+  assert.ok(archive.includes("actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"));
+  assert.ok(quality.includes('python-version: "3.12"'));
+  assert.ok(archive.includes('python-version: "3.12"'));
+  assert.ok(quality.includes(install));
+  assert.ok(archive.includes(install));
+  for (const dependency of ["pypdf==6.4.1","python-docx==1.2.0","python-pptx==1.0.2","lxml==6.0.2","Pillow==12.0.0","XlsxWriter==3.2.9","typing_extensions==4.15.0"]) assert.ok(requirements.includes(dependency));
+  assert.equal((requirements.match(/--hash=sha256:[a-f0-9]{64}/g)||[]).length,8);
+});
