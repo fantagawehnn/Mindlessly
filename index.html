@@ -2032,7 +2032,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
   let mediaPreview='';
   if(x.type==='video'&&link){
    let embed='';
-   try{const u=new URL(link);if(u.hostname==='youtu.be'||u.hostname.endsWith('youtube.com')){const id=u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v')||u.pathname.match(/\/embed\/([^/]+)/)?.[1];if(id&&/^[A-Za-z0-9_-]{6,20}$/.test(id))embed='https://www.youtube-nocookie.com/embed/'+id;}else if(u.hostname.endsWith('vimeo.com')){const id=u.pathname.split('/').filter(Boolean).pop();if(/^\d{5,15}$/.test(id||''))embed='https://player.vimeo.com/video/'+id;}}catch{}
+   try{const u=new URL(link);if(u.hostname==='youtu.be'||u.hostname==='youtube.com'||u.hostname.endsWith('.youtube.com')){const id=u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v')||u.pathname.match(/\/embed\/([^/]+)/)?.[1];if(id&&/^[A-Za-z0-9_-]{6,20}$/.test(id))embed='https://www.youtube-nocookie.com/embed/'+id;}else if(u.hostname==='vimeo.com'||u.hostname.endsWith('.vimeo.com')){const id=u.pathname.split('/').filter(Boolean).pop();if(/^\d{5,15}$/.test(id||''))embed='https://player.vimeo.com/video/'+id;}}catch{}
    if(embed)mediaPreview='<div class="library-video-preview"><iframe src="'+esc(embed)+'" title="Video: '+esc(x.title)+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>';
    else if(mediaUrl&&/\.(mp4|webm|ogv)(\?|$)/i.test(mediaUrl))mediaPreview='<video controls playsinline preload="metadata" src="'+esc(mediaUrl)+'"></video>';
   }else if((x.type==='audio'||x.type==='podcast')&&mediaUrl)mediaPreview='<audio controls preload="none" src="'+esc(mediaUrl)+'"></audio>';
@@ -2257,7 +2257,7 @@ document.addEventListener('change',e=>{if(e.target.id==='model'){S.model=e.targe
   const parsed=new URL(url),host=parsed.hostname.replace(/^www\./,'').toLowerCase();
   const set=(id,value)=>{const el=$(id);if(el&&value&&!el.value.trim())el.value=String(value).slice(0,12000)};
   const type=$('ktype');
-  const kind=/(youtube\.com|youtu\.be|vimeo\.com|twitch\.tv)/.test(host)?'video':
+  const kind=/(^|\.)(youtube\.com|youtu\.be|vimeo\.com|twitch\.tv)$/.test(host)?'video':
    /(spotify\.com|podcasts\.apple\.com|podcasts\.google\.com|soundcloud\.com|podbean\.com|buzzsprout\.com|overcast\.fm)/.test(host)?'podcast':
    /\.(mp3|m4a|wav|ogg)(\?|$)/i.test(url)?'audio':
    /\.(jpe?g|png|gif|webp|avif)(\?|$)/i.test(url)?'impulse':'article';
