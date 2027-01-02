@@ -1759,22 +1759,33 @@ else if(c.opts?.length>1)list.push(c);else skipped++}
 busy=skipped?`${skipped} Karten übersprungen: Aus dem Material lässt sich dafür keine falsche Aussage belegen.`:'';if(list.length)R={mode,list:list.slice(0,20),i:0,log:[],end:0}};
 // Import mit Vorschau: erst nach Bestätigung, Vorhandenes bleibt standardmäßig
 let PENDING=null;
+const BACKUP_LIMITS={json:140*1024*1024,file:40*1024*1024,total:100*1024*1024,count:1000};
 document.addEventListener('change',async e=>{if(e.target.id!=='imp')return;e.stopPropagation();const file=e.target.files[0];e.target.value='';
 try{
+if(!file)throw Error('Keine Sicherungsdatei ausgewählt.');
+if(file.size>BACKUP_LIMITS.json)throw Error('Die Sicherung ist größer als 140 MiB. Bitte teile sie in kleinere Sicherungen auf.');
 const B=JSON.parse(await file.text());
 if(!B?.study||!Array.isArray(B.study.projects)||!Array.isArray(B.study.cards)||!B.study.st||typeof B.study.st!=='object'||Array.isArray(B.study.st))throw Error('Ungültige Sicherungsstruktur.');
 if(B._files!=null&&!Array.isArray(B._files))throw Error('Die Dateiliste der Sicherung ist beschädigt.');
-const files=B._files||[],names=new Set();
-for(const entry of files){if(!Array.isArray(entry)||entry.length!==2||typeof entry[0]!=='string'||!entry[0]||entry[0]==='state'||entry[0].length>512||typeof entry[1]!=='string'||!/^data:[^,]*;base64,[A-Za-z0-9+/]*={0,2}$/.test(entry[1])||names.has(entry[0]))throw Error('Die Dateiliste der Sicherung ist ungültig.');names.add(entry[0])}
+const files=B._files||[],names=new Set();let totalFileBytes=0;
+if(files.length>BACKUP_LIMITS.count)throw Error('Die Sicherung enthält mehr als 1.000 Originaldateien. Eine so große Dateiliste wird nicht importiert.');
+for(const entry of files){
+if(!Array.isArray(entry)||entry.length!==2||typeof entry[0]!=='string'||!entry[0]||entry[0]==='state'||entry[0].length>512||typeof entry[1]!=='string'||!/^data:[^,]*;base64,[A-Za-z0-9+/]*={0,2}$/.test(entry[1])||names.has(entry[0]))throw Error('Die Dateiliste der Sicherung ist ungültig.');
+const encoded=entry[1].slice(entry[1].indexOf(',')+1),padding=(encoded.match(/=+$/)||[''])[0].length,decodedBytes=Math.floor(encoded.length*3/4)-padding;
+if(decodedBytes>BACKUP_LIMITS.file)throw Error('Eine Originaldatei ist größer als 40 MiB: '+entry[0]);
+totalFileBytes+=decodedBytes;
+if(totalFileBytes>BACKUP_LIMITS.total)throw Error('Die Originaldateien überschreiten zusammen 100 MiB. Bitte erstelle mehrere kleinere Sicherungen.');
+names.add(entry[0])
+}
 PENDING=B;const known=['read','like','save','no','w','q','weight','days','day','n','goal','cz','quiz','pts','right','asked','theme','study','gen','del','share','t','synced','note','tags','time','rday','_files','czCustom','czGrammar','czMixed','czLearningV2','knowledge','learn','model','orig','ui'],lost=Object.keys(B).filter(k=>!known.includes(k)),dup=(a,b)=>a.filter(x=>b.some(y=>y.id===x.id)).length;
-$('pop').innerHTML=`<b style="font-size:1.3rem">Vorschau</b><p>Projekte: ${B.study.projects.length} (${dup(B.study.projects,Y.projects)} schon vorhanden)<br>Karten: ${B.study.cards.length} (${dup(B.study.cards,Y.cards)} schon vorhanden)<br>Lernstände: ${Object.keys(B.study.st||{}).length}<br>Gespeicherte Feed-Karten: ${Object.keys(B.save||{}).length}<br>Tagesziel: ${B.goal}<br>Originaldateien: ${files.length}${B._files?'':' (in Sicherungen der alten App nicht enthalten)'}<br>Nicht übernommen: ${lost.join(', ')||'nichts erkannt'}; Gelöschtes bleibt gelöscht.</p><label><input type="checkbox" id="ovr" style="width:auto"> Vorhandene Projekte, Karten und Einstellungen durch die Sicherung ersetzen</label><button data-u="impok">Importieren</button><button data-x="1">Abbrechen</button>`;$('pop').hidden=false
+$('pop').innerHTML=`<b style="font-size:1.3rem">Vorschau</b><p>Projekte: ${B.study.projects.length} (${dup(B.study.projects,Y.projects)} schon vorhanden)<br>Karten: ${B.study.cards.length} (${dup(B.study.cards,Y.cards)} schon vorhanden)<br>Lernstände: ${Object.keys(B.study.st||{}).length}<br>Gespeicherte Feed-Karten: ${Object.keys(B.save||{}).length}<br>Tagesziel: ${B.goal}<br>Originaldateien: ${files.length} (bis 1.000 Dateien; zusammen max. 100 MiB)${B._files?'':' (in Sicherungen der alten App nicht enthalten)'}<br>Nicht übernommen: ${lost.join(', ')||'nichts erkannt'}; Gelöschtes bleibt gelöscht.</p><label><input type="checkbox" id="ovr" style="width:auto"> Vorhandene Projekte, Karten und Einstellungen durch die Sicherung ersetzen</label><button data-u="impok">Importieren</button><button data-x="1">Abbrechen</button>`;$('pop').hidden=false
 }catch(x){$('sync').textContent='Sicherung konnte nicht geprüft werden: '+(x.message||'Datei beschädigt')+' Bestehende Daten wurden nicht verändert.'}},true);
 document.addEventListener('click',async e=>{if(!e.target.closest('[data-u="impok"]')||!PENDING)return;const B=PENDING,over=$('ovr').checked;PENDING=null;$('pop').hidden=true;
 const cp=x=>JSON.parse(JSON.stringify(x??null)),keep=over?null:cp({p:Y.projects,c:Y.cards,s:Y.st,set:Object.fromEntries(['goal','cz','quiz','theme','share','weight'].map(k=>[k,S[k]])),own:Y.projects.length>0});
 try{
 const before=cp(S),customBefore={...W};
 try{
-const staged=await Promise.all((B._files||[]).map(async([n,u])=>{const response=await fetch(u);if(!response.ok)throw Error('Originaldatei '+n+' konnte nicht gelesen werden.');return[n,await response.blob()]}));
+const staged=[];for(const[n,u]of(B._files||[])){const response=await fetch(u);if(!response.ok)throw Error('Originaldatei '+n+' konnte nicht gelesen werden.');staged.push([n,await response.blob()])}
 merge(cp(B),true);
 if(keep){const back=(now,old)=>now.map(x=>{const o=old.find(o=>o.id===x.id);return o?{...x,...o,tr:{...x.tr,...o.tr},guide:o.guide?.length?o.guide:x.guide}:x});Y.projects=back(Y.projects,keep.p);Y.cards=back(Y.cards,keep.c);Object.assign(Y.st,keep.s);if(keep.own)Object.assign(S,keep.set)}
 const have=await tx('readonly',s=>s.getAllKeys()),write=staged.filter(([n])=>over||!have.includes(n));
