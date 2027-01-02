@@ -679,7 +679,7 @@ test("imported cloze and calculation questions use dedicated answer interactions
   assert.ok(app.includes("imported-cloze-grade"));
   assert.ok(app.includes("calculation-grade"));
   assert.ok(app.includes("k.importedTolerance!==null&&k.importedTolerance!==undefined"));
-  assert.ok(app.includes("prompt.replace(/\\\\{\\\\{blank\\\\}\\\\}/gi,'_____')"));
+  assert.ok(app.includes("prompt.replace(/\\{\\{blank\\}\}/gi,'_____')"));
   assert.ok(studio.includes("q.tolerance!==null&&q.tolerance!==undefined"));
 });
 
