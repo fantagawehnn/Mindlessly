@@ -31,7 +31,7 @@
       "The Adaptive Leadership materials also include five implementation principles from the HBR article. The Study Guide explicitly lists the concept and the 4 A's as exam scope; the five principles are therefore marked as supplementary material."
     ],
     "courseKey": "leadership-skills-ws26-27",
-    "courseRevision": 21
+    "courseRevision": 22
   },
   "sources": [
     {
@@ -1650,7 +1650,10 @@
         },
         {
           "heading": "2. Recognising the approaches: the central question",
-          "body": "Use the following diagnostic questions when reading a case.\n\nTRAIT APPROACH — WHO IS THE LEADER? Look for relatively stable personal characteristics associated with leadership, such as Intelligence, Self-Confidence, Determination, Integrity and Sociability. The focus is on qualities the person possesses.\n\nSKILLS APPROACH — WHAT CAN THE LEADER DO? Look for capabilities and knowledge that can be learned and developed. Katz distinguishes Technical, Human and Conceptual Skills; Mumford explains individual attributes, competencies, outcomes and contextual influences.\n\nBEHAVIORAL APPROACH — WHAT DOES THE LEADER DO? Look for observable actions towards tasks and people. Classify Task Behaviors and Relationship Behaviors separately; use the Leadership Grid if the case describes concern for production and concern for people.\n\nSITUATIONAL LEADERSHIP (SLII) — WHAT DOES THIS FOLLOWER NEED FOR THIS TASK? Look for the follower's task-specific competence and commitment. Diagnose D1–D4 and match the appropriate style S1–S4: Directing, Coaching, Supporting or Delegating.\n\nAUTHENTIC LEADERSHIP — DOES THE LEADER ACT IN A SELF-AWARE, VALUES-BASED AND TRANSPARENT WAY? Look for Self-Awareness, Internalized Moral Perspective, Balanced Processing and Relational Transparency.\n\nSERVANT LEADERSHIP — HOW DOES THE LEADER PUT FOLLOWERS FIRST AND SUPPORT THEIR GROWTH? Look for follower needs, empowerment, ethical behaviour, development and community value.\n\nEMOTIONAL INTELLIGENCE — HOW DOES THE LEADER RECOGNISE AND MANAGE EMOTIONS? Look for Self-Awareness, Self-Regulation, Motivation, Empathy and Social Skills.\n\nADAPTIVE LEADERSHIP — HOW DOES THE LEADER MOBILISE A GROUP TO ADAPT TO A CHALLENGE? Look for Anticipation, Articulation, Adaptation and Accountability.\n\nLEADERSHIP PHILOSOPHIES AND STYLES — WHAT DOES THE LEADER ASSUME ABOUT PEOPLE, AND HOW DO THEY BEHAVE? Distinguish Theory X/Y as underlying assumptions from authoritarian, democratic and laissez-faire styles as observable patterns.\n\nWORKSHOP: TWO-WAY COMMUNICATION — HOW DOES COMMUNICATION AFFECT PERFORMANCE AND FOLLOWER EMOTIONS? Identify the roles, restricted and open communication rounds, and the three workshop takeaways."
+          "body": "Use the following diagnostic questions when reading a case.\n\nTRAIT APPROACH — WHO IS THE LEADER? Look for relatively stable personal characteristics associated with leadership, such as Intelligence, Self-Confidence, Determination, Integrity and Sociability. The focus is on qualities the person possesses.\n\nSKILLS APPROACH — WHAT CAN THE LEADER DO? Look for capabilities and knowledge that can be learned and developed. Katz distinguishes Technical, Human and Conceptual Skills; Mumford explains individual attributes, competencies, outcomes and contextual influences.\n\nBEHAVIORAL APPROACH — WHAT DOES THE LEADER DO? Look for observable actions towards tasks and people. Classify Task Behaviors and Relationship Behaviors separately; use the Leadership Grid if the case describes concern for production and concern for people.\n\nSITUATIONAL LEADERSHIP (SLII) — WHAT DOES THIS FOLLOWER NEED FOR THIS TASK? Look for the follower's task-specific competence and commitment. Diagnose D1–D4 and match the appropriate style S1–S4: Directing, Coaching, Supporting or Delegating.\n\nAUTHENTIC LEADERSHIP — DOES THE LEADER ACT IN A SELF-AWARE, VALUES-BASED AND TRANSPARENT WAY? Look for Self-Awareness, Internalized Moral Perspective, Balanced Processing and Relational Transparency.\n\nSERVANT LEADERSHIP — HOW DOES THE LEADER PUT FOLLOWERS FIRST AND SUPPORT THEIR GROWTH? Look for follower needs, empowerment, ethical behaviour, development and community value.\n\nEMOTIONAL INTELLIGENCE — HOW DOES THE LEADER RECOGNISE AND MANAGE EMOTIONS? Look for Self-Awareness, Self-Regulation, Motivation, Empathy and Social Skills.\n\nADAPTIVE LEADERSHIP — HOW DOES THE LEADER MOBILISE A GROUP TO ADAPT TO A CHALLENGE? Look for Anticipation, Articulation, Adaptation and Accountability.\n\nLEADERSHIP PHILOSOPHIES AND STYLES — WHAT DOES THE LEADER ASSUME ABOUT PEOPLE, AND HOW DO THEY BEHAVE? Distinguish Theory X/Y as underlying assumptions from authoritarian, democratic and laissez-faire styles as observable patterns.\n\nWORKSHOP: TWO-WAY COMMUNICATION — HOW DOES COMMUNICATION AFFECT PERFORMANCE AND FOLLOWER EMOTIONS? Identify the roles, restricted and open communication rounds, and the three workshop takeaways.",
+          "mediaIds": [
+            "leadership-approach-comparison-map"
+          ]
         },
         {
           "heading": "3. The most important comparisons",
@@ -11511,6 +11514,14 @@
       "path": "./assets/leadership/communication-workshop-rounds.svg",
       "description": "Round 1 restricts communication; Round 2 rotates roles and allows open two-way communication. No performance outcome is assumed.",
       "source": "Effective 2 Way Communication in Leadership workshop slides"
+    },
+    {
+      "id": "leadership-approach-comparison-map",
+      "title": "Leadership approaches: exam comparison map",
+      "type": "diagram",
+      "path": "./assets/leadership/leadership-approach-comparison-map.svg",
+      "description": "A diagnostic question for each approach helps identify the most relevant theory in a new case and justify the choice with evidence.",
+      "source": "Synthesis of the Leadership Skills Study Guide and lecture models"
     }
   ]
 }
