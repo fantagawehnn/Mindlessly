@@ -760,7 +760,7 @@ await t.test("media link import and library playback previews",async()=>{
       await page.getByRole("heading",{name:"Einführung: Überblick und Lernziele",level:1}).waitFor();
       await page.getByText("Eine kurze Einführung").waitFor();
       await page.locator('[data-chapter-action="start-quiz"]').click();
-      await page.getByRole("heading",{name:"Kurze Wiederholung",level:2}).waitFor();
+      await page.getByRole("heading",{name:"Bevor es weitergeht",level:2}).waitFor();
       const savedQuizProgress=await page.evaluate(()=>{
         const state=JSON.parse(localStorage.getItem("mindlessly1")||"{}");
         return state.study?.projects?.find(project=>project.name==="Import-Testmodul")?.chapterLearningProgress?.["content-1"];
