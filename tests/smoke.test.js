@@ -12,6 +12,7 @@ const startFeedV6 = readFileSync(join(root, "lib/start-feed-redesign-v6.js"), "u
 const experienceV3 = readFileSync(join(root, "lib/experience-design-v3.js"), "utf8");
 const czechCourse = readFileSync(join(root, "lib/czech-course-mastery-v2.js"), "utf8");
 const czechDialog = readFileSync(join(root, "lib/czech-dialog-trainer-v1.js"), "utf8");
+const czechReading = readFileSync(join(root, "lib/czech-reading-trainer-v1.js"), "utf8");
 const mockExamRunner = readFileSync(join(root, "lib/mock-exam-runner-v1.js"), "utf8");
 const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
 
@@ -96,6 +97,18 @@ test("Leadership mock exams support timed free-text attempts and transparent rub
   assert.equal(course.examPrep.exams.length,3);
   assert.ok(course.examPrep.exams.every(exam=>exam.durationMinutes===90));
   assert.ok(course.examPrep.exams.every(exam=>exam.questions.every(question=>question.points>0&&question.prompt&&question.answer)));
+});
+
+test("Czech reading trainer is reachable, preserves progress and switches into its own view", () => {
+  assert.doesNotThrow(() => new vm.Script(czechReading, {filename:"lib/czech-reading-trainer-v1.js"}));
+  assert.ok(html.includes("lib/czech-reading-trainer-v1.js"));
+  assert.ok(sw.includes('"lib/czech-reading-trainer-v1.js"'));
+  assert.match(czechReading, /Lies Tschechisch im Kontext/);
+  assert.match(czechReading, /data-czr-answer/);
+  assert.match(czechReading, /readingStats/);
+  assert.match(czechReading, /x\(\)\.screen='reading'/);
+  const czechHub = readFileSync(join(root, "lib/czech-learning-subpages-v1.js"), "utf8");
+  assert.match(czechHub, /Lesen trainieren/);
 });
 
 test("Czech dialogue trainer parses, is reachable from the learning hub and works offline", () => {
@@ -387,7 +400,7 @@ test("Start uses the semantic Today discovered feed without the old overview", (
   assert.ok(html.includes('lib/start-feed-redesign-v6.js'));
   assert.doesNotMatch(html, /lib\/start-book-placeholder\.js/);
   assert.ok(sw.includes('"lib/start-feed-redesign-v6.js"'));
-  assert.match(sw, /mindlessly-v61-knowledge-base/);
+  assert.match(sw, /mindlessly-v62-czech-reading/);
   assert.doesNotThrow(() => new vm.Script(startFeedV6, {filename:"lib/start-feed-redesign-v6.js"}));
   assert.doesNotMatch(experienceV3, /function startOverview/);
   assert.match(startFeedV6, /window\.renderUnifiedHomeFeed=renderUnifiedHomeFeed/);
@@ -409,7 +422,7 @@ test("Learning overview v6 keeps study planning integrated and Czech as its own 
   assert.doesNotThrow(() => new vm.Script(overview, {filename:"lib/learning-overview-v6.js"}));
   assert.ok(html.includes("lib/learning-overview-v6.js"));
   assert.ok(sw.includes('"lib/learning-overview-v6.js"'));
-  assert.ok(sw.includes("mindlessly-v61-knowledge-base"));
+  assert.ok(sw.includes("mindlessly-v62-czech-reading"));
   assert.ok(overview.includes("views.Lernstudio = renderLearningOverviewV7"));
   assert.ok(overview.includes('data-learning-action="create-project-open"'));
   assert.ok(overview.includes('data-learning-action="assignment-add"'));
@@ -492,7 +505,7 @@ test("Learning project experience v2 is loaded, offline cached and preserves the
   const experience = readFileSync(join(root, "lib/learning-project-experience-v2.js"), "utf8");
   assert.ok(html.includes('lib/learning-project-experience-v2.js'));
   assert.ok(sw.includes('"lib/learning-project-experience-v2.js"'));
-  assert.match(sw, /mindlessly-v61-knowledge-base/);
+  assert.match(sw, /mindlessly-v62-czech-reading/);
   assert.match(experience, /presentation only/i);
   assert.match(experience, /\.ls-process-mode/);
   assert.match(experience, /Erinnern/);
@@ -514,7 +527,7 @@ test("colorful editorial Start feed artwork is loaded and cached offline", () =>
   assert.match(visual,/start-editorial-image/);
   assert.match(visual,/start-card--knowledge-quiz/);
   assert.match(visual,/MutationObserver/);
-  assert.match(sw,/mindlessly-v61-knowledge-base/);
+  assert.match(sw,/mindlessly-v62-czech-reading/);
 });
 
 test("adaptive exam learning path validates v1/v2 imports, prerequisites, question types and media", () => {
