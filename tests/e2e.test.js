@@ -761,6 +761,16 @@ await t.test("media link import and library playback previews",async()=>{
       await page.getByText("Eine kurze Einführung").waitFor();
       await page.locator('[data-chapter-action="start-quiz"]').click();
       await page.getByRole("heading",{name:"Kurze Wiederholung",level:2}).waitFor();
+      await page.locator("#ls-chapter-reflection").fill("Die Kernaussage ist, dass Führung Orientierung und Zusammenarbeit ermöglicht.");
+      await page.locator('[data-chapter-review-action="reveal"]').click();
+      await page.getByText("Musterantwort / Kernpunkte").waitFor();
+      await page.locator('[data-chapter-review-rating="2"]').click();
+      const savedReview=await page.evaluate(()=>{
+        const state=JSON.parse(localStorage.getItem("mindlessly1")||"{}");
+        return state.study?.projects?.find(project=>project.name==="Import-Testmodul")?.chapterLearningProgress?.["content-1"]?.chapterReviews?.["0"];
+      });
+      assert.equal(savedReview?.revealed,true,"The learner's answer comparison must persist");
+      assert.equal(savedReview?.rating,2,"The learner's self-rating must persist");
       const savedQuizProgress=await page.evaluate(()=>{
         const state=JSON.parse(localStorage.getItem("mindlessly1")||"{}");
         return state.study?.projects?.find(project=>project.name==="Import-Testmodul")?.chapterLearningProgress?.["content-1"];
