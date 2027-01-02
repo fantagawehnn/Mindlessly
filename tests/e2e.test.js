@@ -94,11 +94,6 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#cz-practice > summary").click();
       assert.match(await page.locator("#cz-practice summary").textContent(),/\d+\s*\/\s*\d+/);
       await page.locator('[data-cz2-tab="grammar"]').click();
-      await page.locator("#cz-theory").waitFor();
-      await page.locator("#cz-practice").waitFor();
-      await page.locator("#cz-practice > summary").click();
-      assert.match(await page.locator("#cz-practice summary").textContent(),/\d+\s*\/\s*\d+/);
-      await page.locator('[data-cz2-tab="grammar"]').click();
       await page.locator('[data-czexp-open="reading"]').click();
       await page.locator(".czr-list").waitFor();
       assert.equal(await page.locator(".czr-list > button").count(),12,"Reading practice should include seven texts and five graded dialogues");
