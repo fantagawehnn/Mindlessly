@@ -757,9 +757,13 @@ await t.test("media link import and library playback previews",async()=>{
       await page.locator('[data-content-open="0"]').waitFor();
       await page.getByRole("heading",{name:"Deine Lerninhalte"}).waitFor();
       await page.locator('[data-content-open="0"]').click();
-      await page.getByRole("heading",{name:"Einführung",level:1}).waitFor();
-      await page.getByRole("heading",{name:"Definition",level:3}).waitFor();
+      await page.getByRole("heading",{name:"Einführung: Überblick und Lernziele",level:1}).waitFor();
       await page.getByText("Eine kurze Einführung").waitFor();
+      await page.locator('[data-chapter-action="start-quiz"]').click();
+      await page.getByRole("heading",{name:"Kurze Wiederholung",level:2}).waitFor();
+      await page.locator('[data-chapter-action="continue"]').click();
+      await page.getByRole("heading",{name:"Definition",level:1}).waitFor();
+      await page.getByText("Ein Testinhalt").waitFor();
       const importedSet=await page.evaluate(()=>{
         const state=JSON.parse(localStorage.getItem("mindlessly1")||"{}");
         return state.study?.projects?.find(project=>project.name==="Import-Testmodul")?.learningSet||null;
