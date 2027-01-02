@@ -12,7 +12,7 @@ Die Einordnung folgt dem Inhalt. Medien- und Feed-Familien sind keine primären 
 
 ## Datensatz
 
-Jeder vorhandene Feed-Datensatz behält seine bisherigen Felder und erhält zusätzlich:
+Jeder vorhandene Feed-Datensatz behält seine bisherigen Felder und erhält zusätzlich. Ein optionales zwölftes, pipe-getrenntes Feld speichert die direkte Quellen-URL und wird als `sourceUrl` in den strukturierten Datensatz übernommen:
 
 | Feld | Bedeutung |
 |---|---|
