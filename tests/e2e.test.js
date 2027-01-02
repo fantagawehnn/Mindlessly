@@ -460,22 +460,30 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.getByText("Du hast noch keine eigenen Wörter hinzugefügt.").waitFor();
     });
     await t.test("Czech grammar answer is stored",async()=>{
-      await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator("[data-learning-action='open-czech']").first().click();
-      await page.locator('[data-cz2-tab="grammar"]').click();
-      await page.locator('[data-czexp-open="grammar-learn"]').click();
-      await page.locator('[data-czexp-lesson]').first().click();
-      const feedback=page.locator(".czx-check p");
-      await page.locator(".czx-check button").first().click();
-      const result=await feedback.textContent();
-      assert.match(result,/Richtig|Noch nicht/,"The grammar lesson should show immediate feedback");
-      await page.reload({waitUntil:"domcontentloaded"});await page.locator("#boot").waitFor({state:"hidden"});
-      await page.locator('#nav button[data-route="Lernen"]').click();
-      await page.locator("[data-learning-action='open-czech']").first().click();
-      await page.locator('[data-cz2-tab="grammar"]').click();
-      await page.locator('[data-czexp-open="grammar-learn"]').click();
-      await page.locator('[data-czexp-lesson]').first().click();
-      assert.equal(await page.locator(".czx-check p").textContent(),result,"The grammar answer and feedback should persist after reload");
+      const isolated=await freshPage();
+      const grammarPage=isolated.page;
+      try {
+        await grammarPage.locator('#nav button[data-route="Lernen"]').click();
+        await grammarPage.locator("[data-learning-action='open-czech']").first().click();
+        await grammarPage.locator('[data-cz2-tab="grammar"]').click();
+        await grammarPage.locator('[data-czexp-open="grammar-learn"]').click();
+        await grammarPage.locator('[data-czexp-lesson]').first().click();
+        const feedback=grammarPage.locator(".czx-check p");
+        const answer=grammarPage.locator(".czx-check button:not([disabled])").first();
+        await answer.waitFor({state:"visible"});
+        await answer.click();
+        const result=await feedback.textContent();
+        assert.match(result,/Richtig|Noch nicht/,"The grammar lesson should show immediate feedback");
+        await grammarPage.reload({waitUntil:"domcontentloaded"});await grammarPage.locator("#boot").waitFor({state:"hidden"});
+        await grammarPage.locator('#nav button[data-route="Lernen"]').click();
+        await grammarPage.locator("[data-learning-action='open-czech']").first().click();
+        await grammarPage.locator('[data-cz2-tab="grammar"]').click();
+        await grammarPage.locator('[data-czexp-open="grammar-learn"]').click();
+        await grammarPage.locator('[data-czexp-lesson]').first().click();
+        assert.equal(await grammarPage.locator(".czx-check p").textContent(),result,"The grammar answer and feedback should persist after reload");
+      } finally {
+        await isolated.context.close();
+      }
     });
     await t.test("Czech lessons require vocabulary, grammar, sentence-building and final exams",async()=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
