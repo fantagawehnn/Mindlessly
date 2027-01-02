@@ -42,6 +42,20 @@ test("Leadership open-answer practice supports saved free-text responses and cri
   assert.ok(studio.includes("Show model answer and assessment criteria"));
 });
 
+test("Leadership open-answer questions support local Ollama assessment without a cloud endpoint", () => {
+  const studio = readFileSync(join(root, "lib/learning-studio.js"), "utf8");
+  const app = readFileSync(join(root, "index.html"), "utf8");
+  assert.ok(studio.includes("data-open-practice-grade"));
+  assert.ok(studio.includes("location.hostname"));
+  assert.ok(studio.includes("aiAssessment:null"));
+  assert.ok(app.includes("async function assessOpenPractice(button)"));
+  assert.ok(app.includes("const OL='http://localhost:11434'"));
+  assert.ok(app.includes("data-open-practice-grade"));
+  assert.ok(app.includes("Return exactly one criteria entry per criterion"));
+  assert.ok(app.includes("practice.aiAssessment={score:"));
+  assert.ok(!app.includes("api.openai.com"));
+});
+
 test("Leadership mock exams support timed free-text attempts and transparent rubric scoring", () => {
   assert.doesNotThrow(() => new vm.Script(mockExamRunner, {filename:"lib/mock-exam-runner-v1.js"}));
   assert.ok(html.includes('lib/mock-exam-runner-v1.js'));
