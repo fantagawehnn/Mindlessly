@@ -754,3 +754,14 @@ test("Adaptive successive relearning preserves card state and schedules retrieva
   const mixedQueue=engine.sortCards(mixedCards,mixedStates,{project,now});
   assert.deepEqual(Array.from(mixedQueue.slice(0,2).map(item=>item.id)),["base-new","advanced-new"],"established topics should be interleaved");
 });
+
+
+test("Profile layout stays within mobile viewport and neutralizes global section sizing", () => {
+  const profile = readFileSync(join(root, "lib/profile-redesign.js"), "utf8");
+  assert.doesNotThrow(() => new vm.Script(profile, {filename:"lib/profile-redesign.js"}));
+  assert.match(profile, /profile-redesign > section/);
+  assert.match(profile, /minmax\(0,1fr\)/);
+  assert.match(profile, /max-width:760px/);
+  assert.match(profile, /max-width:360px/);
+  assert.match(profile, /min-width:0/);
+});
