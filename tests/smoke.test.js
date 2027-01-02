@@ -1001,3 +1001,18 @@ test("learning project progress separates card recall from completed comprehensi
   assert.ok(process.includes("Themenblöcke bearbeitet"));
   assert.match(sw, /mindlessly-v74-chapter-review-recall/);
 });
+
+
+test("quiz answer feedback marks the selected answer and reveals the correct option", () => {
+  const process = readFileSync(join(root, "lib/learning-process-redesign.js"), "utf8");
+  assert.ok(html.includes('class="home-study-option${R.show?(ok?\' is-correct\':R.selected===i?\' is-wrong\':\'\'):\'\'}"'), "main quiz options receive correct or wrong feedback classes");
+  assert.ok(html.includes("R.show&&R.selected===i?'× ':''"), "main quiz marks the selected wrong answer");
+  assert.match(html, /R\.selected=null/);
+  assert.ok(process.includes("data-u=\"pick\" data-v=\"'+index+'\""), "study quiz options are clickable through the shared quiz handler");
+  assert.ok(process.includes("correct ? 'is-correct'+(selected?' is-selected':'')"), "study quiz highlights a selected correct answer");
+  assert.ok(process.includes("selected ? 'is-wrong is-selected'"), "study quiz highlights a selected wrong answer");
+  assert.ok(process.includes("question.correctIndices.includes(optionIndex) ? 'is-correct' + (Number(selected) === optionIndex ? ' is-selected' : '')"), "chapter quiz highlights the selected correct answer");
+  assert.match(process, /\.ls-quiz-option\.is-selected/);
+  assert.match(process, /\.ls-chapter-quiz-option\.is-selected/);
+  assert.match(sw, /mindlessly-v75-quiz-answer-feedback/);
+});
