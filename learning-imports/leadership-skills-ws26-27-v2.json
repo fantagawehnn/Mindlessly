@@ -31,7 +31,7 @@
       "The Adaptive Leadership materials also include five implementation principles from the HBR article. The Study Guide explicitly lists the concept and the 4 A's as exam scope; the five principles are therefore marked as supplementary material."
     ],
     "courseKey": "leadership-skills-ws26-27",
-    "courseRevision": 9
+    "courseRevision": 10
   },
   "sources": [
     {
@@ -735,39 +735,51 @@
       "id": "c-t04",
       "title": "Trait Approach",
       "topicId": "t04",
-      "orientation": "One of the first systematic attempts to study leadership: what distinguishes leaders?",
+      "orientation": "The Trait Approach asks which relatively stable characteristics are associated with effective leaders. Learn the five major leadership traits, the Big Five personality dimensions and the approach's practical value and limitations. The exam may ask you to define, list, apply or critically evaluate the approach.",
       "sections": [
         {
-          "heading": "Concept",
-          "body": "Focuses exclusively on the leader and their innate characteristics (“Great Man” theories). Traits are fixed (intelligence, height) or difficult to change (extraversion, emotional stability). Leaders are born, not made."
+          "heading": "1. Core idea of the Trait Approach",
+          "body": "The Trait Approach is one of the earliest systematic attempts to study leadership. It focuses on qualities and characteristics possessed by leaders in different fields. Early “Great Man” theories assumed that fundamental differences separate leaders from followers and that some people are naturally suited to leadership because of their traits.\n\nA trait is a characteristic of a person. The lecture groups traits broadly as physical, behavioural or personal. Some characteristics are relatively fixed, such as height; others may be difficult to change, such as aspects of extraversion or emotional stability. The approach traditionally assumes that leaders are born rather than made, although later research has developed more nuanced views of personality and leadership.\n\nThe central focus remains the leader: which characteristics are associated with leadership, and how can organisations identify people who may be suitable for leadership roles? Unlike the Situational Approach, the Trait Approach does not primarily explain how the leader should change behaviour according to the situation."
         },
         {
-          "heading": "Five Major Traits",
-          "body": "• Intelligence: verbal, perceptual and reasoning abilities; problem-solving\n• Self-Confidence: confidence in one's own abilities, self-esteem and belief in one's impact\n• Determination: the drive to complete a task; initiative, persistence, drive and, where relevant, dominance\n• Integrity: honesty, trustworthiness and character\n• Sociability: seeking good relationships; being friendly, outgoing, tactful and diplomatic"
+          "heading": "2. Five major leadership traits",
+          "body": "The lecture identifies five major traits commonly associated with leadership. You should be able to name each one, explain what it means and recognise it in an example.\n\nINTELLIGENCE — Verbal, perceptual and reasoning capabilities. It includes the ability to understand information, think through problems and make sense of complex situations. Intelligence is positively related to leadership in the lecture. For example, a project leader analyses competing constraints and explains a workable solution clearly to the team.\n\nSELF-CONFIDENCE — Certainty about one's competencies and skills, including self-esteem and self-assurance. A self-confident leader believes they can influence others and gives followers confidence in the direction being pursued. Confidence should not be confused with arrogance or an unwillingness to listen.\n\nDETERMINATION — The desire to get a job done. It includes initiative, persistence, drive and perseverance when challenges arise. A determined leader continues working towards a goal when progress becomes difficult, while still being able to reassess an ineffective approach.\n\nINTEGRITY — Honesty, trustworthiness and character. Integrity is associated with ethical leadership, loyalty and dependability. The lecture contrasts it negatively with ruthlessness and deceptiveness. Followers are more likely to trust a leader whose words and actions are consistent.\n\nSOCIABILITY — An inclination to seek pleasant social relationships. It includes being friendly, outgoing, courteous, tactful and diplomatic, as well as having good interpersonal skills and pursuing cooperative relationships. A sociable leader can build relationships and communicate effectively with different people."
         },
         {
-          "heading": "Big Five, EI and Renewed Interest",
-          "body": "Positively associated with leadership effectiveness: Extraversion, Conscientiousness, Openness and low Neuroticism. Agreeableness has only a weak association. EI is discussed as part of the Trait Approach. Newer potential models include Curiosity, Insight, Engagement and Determination; selection should consider more than current performance."
+          "heading": "3. The Big Five personality dimensions",
+          "body": "The Big Five is a broad model of personality dimensions. The lecture highlights relationships between these dimensions and leadership effectiveness. Know the five dimensions and the direction of association described in the course.\n\nEXTRAVERSION — The tendency to be sociable, assertive and energetic. The lecture identifies extraversion as positively related to leadership. It can support visibility, communication and willingness to take initiative.\n\nCONSCIENTIOUSNESS — The tendency to be organised, dependable, disciplined and responsible. It supports planning, persistence and reliable follow-through.\n\nOPENNESS TO EXPERIENCE — The tendency to be curious, imaginative and receptive to new ideas. It can support learning, flexibility and consideration of different perspectives.\n\nLOW NEUROTICISM — Greater emotional stability and less tendency towards anxiety or emotional volatility. Emotional stability can help leaders remain composed under pressure.\n\nAGREEABLENESS — The tendency to be cooperative, considerate and accommodating. The lecture notes that agreeableness was found to be only weakly associated with leadership in the studies it references.\n\nThe Big Five are personality dimensions, not five leadership styles. They describe tendencies that may be relevant to leadership; they do not guarantee that a person will be an effective leader. Context, behaviour, skills and relationships also matter."
         },
         {
-          "heading": "Leadership Potential & Development (Egon Zehnder)",
-          "body": "The HBR material distinguishes current competence from development potential. Four potential traits are Curiosity, Insight, Engagement and Determination. They help predict how leaders may develop. Eight key Leadership Competencies are Results Orientation, Strategic Orientation, Collaboration & Influence, Team Leadership, Developing Organizational Capabilities, Change Leadership, Market Understanding and Inclusiveness. Organizations should first identify the competencies critical for a role, then assess potential and current competence separately, create a Growth Map and provide suitable development opportunities (e.g. job rotation, stretch assignments, coaching and targeted support). Curiosity correlates with all eight competencies; Insight especially with Strategic Orientation and Market Understanding; Determination with Results Orientation and Change Leadership; Engagement with Team Leadership, Collaboration & Influence and Developing Organizational Capabilities."
+          "heading": "4. How the Trait Approach is used",
+          "body": "The Trait Approach can be useful for organisations and individuals. Organisations may use a desired set of leadership characteristics when identifying talent for future positions or developing selection criteria for management roles. Individuals can use trait-based reflection to increase self-knowledge, identify strengths and recognise areas where further development may be possible.\n\nFor example, a sports organisation selecting a youth programme coordinator might look for dependability, integrity, communication ability and confidence. These traits provide a starting point for considering a candidate's potential. They should not be treated as a complete prediction of future performance: the candidate's actual behaviour, skills and ability to respond to the group and situation must also be considered.\n\nTrait questionnaires and self-assessments can support reflection, but they are not definitive proof that someone will or will not become an effective leader. Use them as one source of information rather than as an automatic selection decision."
         },
         {
-          "heading": "Evaluation",
-          "body": "Strengths: easy to understand, extensive research base, emphasizes the leader in the leadership process and provides a starting point for profiles.\nWeaknesses: no consensus on the traits, ignores the situation and outcomes, and offers limited guidance for training.\nApplications: talent identification, selection criteria and self-assessment."
+          "heading": "5. Strengths and limitations",
+          "body": "STRENGTHS — The approach is relatively easy to understand and is supported by a large body of research. It highlights the leader as an important component of the leadership process and provides a useful starting point for identifying characteristics that may be associated with leadership. It can also help organisations think systematically about selection and help individuals reflect on their own strengths.\n\nLIMITATIONS — Researchers have not reached complete agreement about a definitive list of leadership traits. The approach gives insufficient attention to the situation and may overlook how different contexts require different responses. It also does not adequately explain leadership outcomes: possessing a particular trait does not automatically show that a leader will be effective. Finally, a focus on relatively stable traits is less useful for designing training and development than approaches that examine learnable skills and behaviours.\n\nA balanced evaluation therefore recognises that traits can matter, but they are not a complete explanation of leadership. Effective leadership also involves learned skills, observable behaviour, relationships and the situation."
+        },
+        {
+          "heading": "6. Applying and evaluating the approach in a case",
+          "body": "When a case describes a leader, identify evidence of characteristics rather than simply naming actions. For example, repeatedly keeping promises and communicating honestly may indicate integrity; persisting through setbacks may indicate determination; and building cooperative relationships may indicate sociability.\n\nThen evaluate what the trait explanation can and cannot tell you. It may help explain why followers trust the leader or why the person is considered for a leadership role. It does not, by itself, explain whether the leader adapts their behaviour to the task, develops followers' skills or creates an effective relationship in a particular situation.\n\nA strong exam answer should define the Trait Approach, identify the relevant trait using evidence from the case, explain how that trait may support leadership, and add a limitation—for example, that the approach does not sufficiently account for situational demands or actual leadership outcomes."
         }
       ],
       "keyPoints": [
-        "Mnemonic: Intelligence, Self-Confidence, Determination, Integrity, Sociability",
-        "There is no definitive, universally valid list of traits.",
-        "Potential is not the same as current performance: Curiosity, Insight, Engagement and Determination help assess future development."
+        "The Trait Approach is an early systematic approach focused on relatively stable characteristics of leaders.",
+        "Five major traits: Intelligence, Self-Confidence, Determination, Integrity and Sociability.",
+        "The Big Five dimensions are Extraversion, Conscientiousness, Openness, Neuroticism (leadership association described as low neuroticism) and Agreeableness.",
+        "The lecture reports positive associations for Extraversion, Conscientiousness, Openness and low Neuroticism; Agreeableness is only weakly associated in the cited studies.",
+        "Strengths include clarity and a large research base; limitations include lack of consensus, limited attention to situation and outcomes, and weaker usefulness for training."
       ],
       "examples": [
-        "A Remarkable Turnaround: Carol Baines demonstrates Determination (continues leading despite cancer treatment), Sociability and Integrity."
+        "A leader who communicates honestly, keeps commitments and accepts responsibility demonstrates Integrity.",
+        "A project lead who maintains effort after setbacks and takes initiative demonstrates Determination.",
+        "A leader who builds cooperative relationships and handles disagreement tactfully demonstrates Sociability."
       ],
       "misconceptions": [
-        "The five major traits are not the Big Five."
+        "The five major leadership traits are not the same list as the Big Five personality dimensions.",
+        "A trait associated with leadership does not guarantee effective leadership in every situation.",
+        "Self-confidence is not arrogance; the lecture links it to belief in one's competence and ability to influence.",
+        "The Trait Approach is not primarily about what leaders do or how they adapt to a situation; those are central concerns of other approaches.",
+        "The lecture's Big Five summary describes Agreeableness as only weakly associated with leadership in the studies discussed, not as universally irrelevant."
       ],
       "objectiveIds": [
         "lo-t04-1",
@@ -777,12 +789,13 @@
       "sourceRefs": [
         "src-trait"
       ],
-      "summary": "The Trait Approach asks which relatively stable characteristics distinguish successful leaders. The five central traits and the Big Five help describe and select leaders but do not provide a universally valid guarantee of success.",
+      "summary": "The Trait Approach examines personal characteristics associated with leaders. The lecture identifies five major leadership traits—Intelligence, Self-Confidence, Determination, Integrity and Sociability—and discusses the Big Five personality dimensions. It can support talent identification and self-awareness, but it has limitations: no definitive consensus on the essential traits, insufficient attention to situations and outcomes, and limited guidance for training. Traits can contribute to leadership, but they do not explain leadership effectiveness on their own.",
       "takeaways": [
-        "The five traits are Intelligence, Self-Confidence, Determination, Integrity and Sociability.",
-        "Big Five: Extraversion, Conscientiousness, Openness, Agreeableness and Neuroticism.",
-        "The approach helps with selection and reflection but neglects the situation and development.",
-        "The HBR model links four potential traits to eight role-dependent Leadership Competencies and targeted development assignments."
+        "Be able to define the Trait Approach and explain its leader-centred focus.",
+        "Memorise the five major leadership traits and give a short example of each.",
+        "Name the Big Five dimensions and recall the course's stated relationship with leadership.",
+        "Evaluate the approach with at least two strengths and two limitations.",
+        "In a case, connect a trait to evidence and then explain what the trait perspective cannot account for."
       ],
       "learningObjectives": [
         {
