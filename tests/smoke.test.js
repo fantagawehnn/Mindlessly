@@ -176,6 +176,13 @@ test("Czech listening uses verified Tatoeba audio with visible non-commercial at
   assert.ok(attribution.includes("must not be used in a commercial version"));
   assert.equal((moduleSource.match(/audio:\d+/g)||[]).length,20,"The curated audio set should contain twenty individually checked clips");
   assert.ok(moduleSource.includes("SpeechRecognition"));
+  assert.ok(moduleSource.includes("pdtsc_001.ogg"));
+  assert.ok(moduleSource.includes("CC BY-NC-SA 4.0"));
+  assert.ok(moduleSource.includes("data-cza-dialogue-audio"));
+  assert.ok(moduleSource.includes("dialogueCorrect>=4"));
+  assert.ok(moduleSource.includes("Anna Havlová"));
+  assert.ok(attribution.includes("PDTSC 1.0"));
+  assert.ok(attribution.includes("CC BY-NC-SA 4.0"));
 });
 
 
@@ -1014,7 +1021,7 @@ test("quiz answer feedback marks the selected answer and reveals the correct opt
   assert.ok(process.includes("question.correctIndices.includes(optionIndex) ? 'is-correct' + (Number(selected) === optionIndex ? ' is-selected' : '')"), "chapter quiz highlights the selected correct answer");
   assert.match(process, /\.ls-quiz-option\.is-selected/);
   assert.match(process, /\.ls-chapter-quiz-option\.is-selected/);
-  assert.match(sw, /mindlessly-v75-quiz-answer-feedback/);
+  assert.match(sw, /mindlessly-v76-authentic-czech-dialogue/);
 });
 
 
