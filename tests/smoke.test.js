@@ -926,3 +926,9 @@ test("backup import protects resources without restricting multi-file study uplo
   assert.match(html, /upload=files=>\{const p=proj\(\);for\(const f of\[\.\.\.files\]\.sort/);
   assert.match(html, /queue=queue\.then\(\(\)=>handle\(p,f\)\)/);
 });
+
+test("legacy saved-feed and study-card renderers escape imported identifiers and text", () => {
+  assert.ok(html.includes('<button data-open="${esc(c.i)}">${esc(c.h)}</button><small>${esc(c.t)}, ${esc(c.k)}</small>'), "saved-feed list escapes identifiers and user-visible text");
+  assert.ok(html.includes('data-id="${esc(c.id)}"'), "study card action escapes imported card IDs");
+  assert.ok(html.includes('data-open="'+esc(c.i)+'"'), "global search escapes feed-card identifiers");
+});
