@@ -80,6 +80,8 @@ test("all editorial knowledge cards and quiz questions work independently",()=>{
     assert.equal(new Set(row.a.map(value=>value.trim().toLocaleLowerCase("de"))).size,row.a.length,`question on card ${row.i} must not repeat answer options`);
   }
   for(const row of rows.slice(133)){ assert.match(row.sourceUrl,/^https:\/\//,`new card ${row.i} must have a direct HTTPS source link`); assert.equal(kb.getByLegacyId(row.i).source.url,row.sourceUrl,`new card ${row.i} must expose its source URL in the knowledge index`); assert.equal(kb.getByLegacyId(row.i).sourceStatus,"unverified-link"); }
+  const reviewedSourceLinks={60:"https://doi.org/10.1249/mss.0b013e318279a10a",61:"https://doi.org/10.1007/s40279-014-0253-z",62:"https://doi.org/10.1519/00124278-200102000-00019",63:"https://doi.org/10.1249/mss.0b013e318279a10a",64:"https://doi.org/10.1007/s40279-014-0253-z",73:"https://doi.org/10.1123/ijspp.2017-0759"};
+  for(const [id,url] of Object.entries(reviewedSourceLinks)){assert.equal(rows[Number(id)-1].sourceUrl,url,"card "+id+" must retain its DOI source link");assert.equal(kb.getByLegacyId(Number(id)).source.url,url,"card "+id+" must expose its DOI source link");assert.equal(kb.getByLegacyId(Number(id)).sourceStatus,"unverified-link","card "+id+" must remain conservatively unverified");}
   const questionIssues=kb.validate().issues.filter(issue=>issue.code.startsWith("question-"));
   assert.equal(questionIssues.length,0,`all editorial quiz questions must pass validation: ${JSON.stringify(questionIssues)}`);
 });
