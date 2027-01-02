@@ -109,9 +109,7 @@ test("Mindlessly browser end-to-end",async t=>{
       for (const answer of [1,1,0,2,0]) {
         await page.locator('[data-czr-answer="'+answer+'"]').click();
         await page.locator(".czr-feedback").waitFor();
-        if (answer !== 0 || (await page.locator(".czr-head").textContent()).includes("Frage")) {
-          await page.locator("[data-czr-next]").click();
-        }
+        await page.locator("[data-czr-next]").click();
       }
       await page.locator(".czr-result").waitFor();
       assert.match(await page.locator(".czr-result").textContent(),/5\s*\/\s*5/,"A1 dialogue comprehension should record all five correct answers");
