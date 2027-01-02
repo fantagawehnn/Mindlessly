@@ -9,15 +9,15 @@ on:
       - "course-materials/leadership-skills/Leadership skills (1).z*"
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 jobs:
   extract:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           fetch-depth: 0
 
@@ -43,7 +43,7 @@ jobs:
 
       - name: Extract searchable text from course documents
         run: |
-          python -m pip install --quiet pypdf python-docx python-pptx
+          python -m pip install --quiet pypdf==6.4.1 python-docx==1.2.0 python-pptx==1.0.2
           python - <<'PY'
           from pathlib import Path
           from pypdf import PdfReader
@@ -87,6 +87,7 @@ jobs:
           print(f"Extracted text from {count} course documents")
           if count == 0:
               raise SystemExit("No course text was extracted")
+          PY
 
       - name: Commit extracted files
         run: |
