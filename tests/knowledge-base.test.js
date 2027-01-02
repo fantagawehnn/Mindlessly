@@ -80,3 +80,18 @@ test("all editorial knowledge cards and quiz questions work independently",()=>{
   const questionIssues=kb.validate().issues.filter(issue=>issue.code.startsWith("question-"));
   assert.equal(questionIssues.length,0,"all editorial quiz questions must pass validation");
 });
+
+
+test("knowledge validation detects incomplete and context-dependent standalone questions",()=>{
+  const rows=[
+    {i:1,t:"Sport",k:"Studie",n:2,h:"Tapering im Ausdauersport",q:"Trainingsumfang vor dem Wettkampf reduzieren",x:"Ein Tapering reduziert vor einem Wettkampf den Trainingsumfang, während die Intensität weitgehend erhalten bleibt.",e:"Reduziere den Umfang vor einem wichtigen Wettkampf schrittweise.",m:"Die Dauer und Reduktion hängen von Sportart und Trainingsumfang ab.",s:"Bosquet et al. (2007)",f:"Welche Trainingsvariable bleibt während eines Taperings typischerweise relativ hoch?",a:["die Intensität","der Umfang","beides sinkt gleich"]},
+    {i:2,t:"Sport",k:"Grundlagen",n:1,h:"Trainingsplanung",q:"Trainingsplanung ordnet Belastung und Erholung.",x:"Eine Trainingsplanung berücksichtigt Belastung, Anpassung und Erholung.",e:"",m:"",s:"Beispielquelle (2020)",f:"Was passiert danach?",a:["Erholung","Erholung","Belastung"]}
+  ];
+  const sandbox={window:{MindlesslyKnowledgeRows:rows}};
+  vm.runInNewContext(readFileSync(join(root,"lib/knowledge-base-v1.js"),"utf8"),sandbox);
+  const issues=sandbox.window.MindlesslyKnowledgeBase.validate().issues.filter(issue=>issue.id==="knowledge-002");
+  const codes=new Set(issues.map(issue=>issue.code));
+  for(const code of ["practice-note-too-short","missing-context-note","question-too-short","question-context-dependent","insufficient-answer-options","duplicate-answer-option"]) assert.ok(codes.has(code),`expected validation issue: ${code}`);
+  const validIssues=sandbox.window.MindlesslyKnowledgeBase.validate().issues.filter(issue=>issue.id==="knowledge-001");
+  assert.equal(validIssues.length,0,"a complete standalone question should pass validation");
+});
