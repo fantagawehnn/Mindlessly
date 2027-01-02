@@ -28,10 +28,11 @@
       "The thematic summaries are available as 13 structured learning units and are based on the Study Guide, lecture slides, the relevant Northouse chapters and HBR articles.",
       "Additional uploads were checked: the extra Trait-Skills quiz is identical to original quiz 2, and the extra EQ-Adaptive quiz is identical to original quiz 3. Neither was counted twice.",
       "Two additional original quiz blocks were added: Behavioral & Situational Leadership (20 questions) and Authentic, Servant Leadership & Emotional Intelligence (23 questions). Original wording was edited only where OCR errors affected readability.",
-      "The Adaptive Leadership materials also include five implementation principles from the HBR article. The Study Guide explicitly lists the concept and the 4 A's as exam scope; the five principles are therefore marked as supplementary material."
+      "The Adaptive Leadership materials also include five implementation principles from the HBR article. The Study Guide explicitly lists the concept and the 4 A's as exam scope; the five principles are therefore marked as supplementary material.",
+      "Revision 25 maps every original quiz question to a specific topic learning objective, corrects the topic placement of original questions on traits, behavior and management, and removes repeated factual prompts from Mock Exam 3."
     ],
     "courseKey": "leadership-skills-ws26-27",
-    "courseRevision": 24
+    "courseRevision": 25
   },
   "sources": [
     {
@@ -6228,6 +6229,9 @@
       ],
       "correctOptions": [
         "Relational Approach"
+      ],
+      "objectiveIds": [
+        "lo-t01-2"
       ]
     },
     {
@@ -6255,6 +6259,9 @@
       ],
       "correctOptions": [
         "Trait Approach"
+      ],
+      "objectiveIds": [
+        "lo-t01-2"
       ]
     },
     {
@@ -6282,6 +6289,9 @@
       ],
       "correctOptions": [
         "Situational Approach"
+      ],
+      "objectiveIds": [
+        "lo-t01-2"
       ]
     },
     {
@@ -6309,6 +6319,9 @@
       ],
       "correctOptions": [
         "Emerging Leadership Approaches"
+      ],
+      "objectiveIds": [
+        "lo-t01-2"
       ]
     },
     {
@@ -6336,11 +6349,14 @@
       ],
       "correctOptions": [
         "Behavior Approach"
+      ],
+      "objectiveIds": [
+        "lo-t01-2"
       ]
     },
     {
       "id": "original-q1-06",
-      "topicId": "t01",
+      "topicId": "t04",
       "type": "short_answer",
       "prompt": "A __________ is a distinguishing quality or characteristic an individual is born with.",
       "answer": "Trait",
@@ -6353,11 +6369,14 @@
         "Originalquiz",
         "Klausurrelevant",
         "Socrative"
+      ],
+      "objectiveIds": [
+        "lo-t04-1"
       ]
     },
     {
       "id": "original-q1-07",
-      "topicId": "t01",
+      "topicId": "t06",
       "type": "short_answer",
       "prompt": "Leadership __________ refers to observable actions of leaders toward followers in various situations.",
       "answer": "Behavior",
@@ -6370,6 +6389,9 @@
         "Originalquiz",
         "Klausurrelevant",
         "Socrative"
+      ],
+      "objectiveIds": [
+        "lo-t06-1"
       ]
     },
     {
@@ -6387,6 +6409,9 @@
         "Originalquiz",
         "Klausurrelevant",
         "Socrative"
+      ],
+      "objectiveIds": [
+        "lo-t01-3"
       ]
     },
     {
@@ -6410,6 +6435,9 @@
       ],
       "correctOptions": [
         "False"
+      ],
+      "objectiveIds": [
+        "lo-t04-1"
       ]
     },
     {
@@ -6433,6 +6461,9 @@
       ],
       "correctOptions": [
         "True"
+      ],
+      "objectiveIds": [
+        "lo-t05-1"
       ]
     },
     {
@@ -6450,6 +6481,9 @@
         "Originalquiz",
         "Klausurrelevant",
         "Socrative"
+      ],
+      "objectiveIds": [
+        "lo-t01-1"
       ]
     },
     {
@@ -6474,11 +6508,14 @@
         "Process Behaviors",
         "Skill Acquisition",
         "Trait Awareness"
+      ],
+      "objectiveIds": [
+        "lo-t06-1"
       ]
     },
     {
       "id": "original-q1-13",
-      "topicId": "t01",
+      "topicId": "t02",
       "type": "single_choice",
       "prompt": "Leadership and management are…",
       "answer": "More similar than different",
@@ -6499,11 +6536,14 @@
       ],
       "correctOptions": [
         "More similar than different"
+      ],
+      "objectiveIds": [
+        "lo-t02-3"
       ]
     },
     {
       "id": "original-q1-14",
-      "topicId": "t01",
+      "topicId": "t02",
       "type": "single_choice",
       "prompt": "According to most academic sources, leadership is about __________ and management is about __________.",
       "answer": "Seeking constructive change; establishing order",
@@ -6525,6 +6565,9 @@
       ],
       "correctOptions": [
         "Seeking constructive change; establishing order"
+      ],
+      "objectiveIds": [
+        "lo-t02-3"
       ]
     },
     {
@@ -6542,6 +6585,9 @@
         "Originalquiz",
         "Klausurrelevant",
         "Socrative"
+      ],
+      "objectiveIds": [
+        "lo-t02-1"
       ]
     },
     {
@@ -6559,6 +6605,9 @@
         "Originalquiz",
         "Klausurrelevant",
         "Socrative"
+      ],
+      "objectiveIds": [
+        "lo-t02-1"
       ]
     },
     {
@@ -6586,6 +6635,9 @@
       ],
       "correctOptions": [
         "Legitimate Power"
+      ],
+      "objectiveIds": [
+        "lo-t02-2"
       ]
     },
     {
@@ -6613,6 +6665,9 @@
       ],
       "correctOptions": [
         "Coercive Power"
+      ],
+      "objectiveIds": [
+        "lo-t02-2"
       ]
     },
     {
@@ -6640,6 +6695,9 @@
       ],
       "correctOptions": [
         "Expert Power"
+      ],
+      "objectiveIds": [
+        "lo-t02-2"
       ]
     },
     {
@@ -6667,6 +6725,9 @@
       ],
       "correctOptions": [
         "Referent Power"
+      ],
+      "objectiveIds": [
+        "lo-t02-2"
       ]
     },
     {
@@ -6697,6 +6758,9 @@
         "Reward Power",
         "Coercive Power",
         "Information Power"
+      ],
+      "objectiveIds": [
+        "lo-t02-2"
       ]
     },
     {
@@ -6725,6 +6789,9 @@
       "correctOptions": [
         "Referent Power",
         "Expert Power"
+      ],
+      "objectiveIds": [
+        "lo-t02-2"
       ]
     },
     {
@@ -6752,6 +6819,9 @@
       ],
       "correctOptions": [
         "Coercive Power"
+      ],
+      "objectiveIds": [
+        "lo-t02-2"
       ]
     },
     {
@@ -6769,6 +6839,9 @@
         "Originalquiz",
         "Klausurrelevant",
         "Socrative"
+      ],
+      "objectiveIds": [
+        "lo-t02-4"
       ]
     },
     {
@@ -6786,6 +6859,9 @@
         "Originalquiz",
         "Klausurrelevant",
         "Socrative"
+      ],
+      "objectiveIds": [
+        "lo-t02-4"
       ]
     },
     {
@@ -6803,6 +6879,9 @@
         "Originalquiz",
         "Klausurrelevant",
         "Socrative"
+      ],
+      "objectiveIds": [
+        "lo-t03-3"
       ]
     },
     {
@@ -6820,6 +6899,9 @@
         "Originalquiz",
         "Klausurrelevant",
         "Socrative"
+      ],
+      "objectiveIds": [
+        "lo-t03-3"
       ]
     },
     {
@@ -6838,7 +6920,10 @@
         "Klausurrelevant",
         "Socrative"
       ],
-      "sourceNote": "Original question retained; subject-matter correction note added because the attribution is incorrect. According to the slides, Theory Z is not relevant to the exam."
+      "sourceNote": "Supplementary only. Theory Z is associated with William Ouchi, not Douglas McGregor, and the lecture marks it as outside the exam scope.",
+      "objectiveIds": [
+        "lo-t03-1"
+      ]
     },
     {
       "id": "original-q1-29",
@@ -6862,6 +6947,9 @@
       ],
       "correctOptions": [
         "Theory X"
+      ],
+      "objectiveIds": [
+        "lo-t03-1"
       ]
     },
     {
@@ -6887,6 +6975,9 @@
       ],
       "correctOptions": [
         "Laissez-Faire"
+      ],
+      "objectiveIds": [
+        "lo-t03-2"
       ]
     },
     {
@@ -6912,6 +7003,9 @@
       ],
       "correctOptions": [
         "Authoritarian"
+      ],
+      "objectiveIds": [
+        "lo-t03-2"
       ]
     },
     {
@@ -6937,6 +7031,9 @@
       ],
       "correctOptions": [
         "Authoritarian"
+      ],
+      "objectiveIds": [
+        "lo-t03-2"
       ]
     },
     {
@@ -6962,6 +7059,9 @@
       ],
       "correctOptions": [
         "Democratic"
+      ],
+      "objectiveIds": [
+        "lo-t03-2"
       ]
     },
     {
@@ -6986,6 +7086,10 @@
         "Democratic",
         "Laissez-Faire",
         "Disconnected Coordination"
+      ],
+      "objectiveIds": [
+        "lo-t03-2",
+        "lo-t03-3"
       ]
     },
     {
@@ -7003,6 +7107,9 @@
         "Originalquiz",
         "Klausurrelevant",
         "Socrative"
+      ],
+      "objectiveIds": [
+        "lo-t04-1"
       ]
     },
     {
@@ -7028,6 +7135,9 @@
       ],
       "correctOptions": [
         "The Leader"
+      ],
+      "objectiveIds": [
+        "lo-t04-1"
       ]
     },
     {
@@ -7051,6 +7161,9 @@
       ],
       "correctOptions": [
         "False"
+      ],
+      "objectiveIds": [
+        "lo-t04-1"
       ]
     },
     {
@@ -7074,6 +7187,9 @@
       ],
       "correctOptions": [
         "True"
+      ],
+      "objectiveIds": [
+        "lo-t04-3"
       ]
     },
     {
@@ -7100,6 +7216,9 @@
       ],
       "correctOptions": [
         "Determination"
+      ],
+      "objectiveIds": [
+        "lo-t04-1"
       ]
     },
     {
@@ -7126,6 +7245,9 @@
       ],
       "correctOptions": [
         "Sociability"
+      ],
+      "objectiveIds": [
+        "lo-t04-1"
       ]
     },
     {
@@ -7152,6 +7274,9 @@
       ],
       "correctOptions": [
         "Integrity"
+      ],
+      "objectiveIds": [
+        "lo-t04-1"
       ]
     },
     {
@@ -7177,6 +7302,9 @@
       ],
       "correctOptions": [
         "The Big Five Personality Traits"
+      ],
+      "objectiveIds": [
+        "lo-t04-2"
       ]
     },
     {
@@ -7200,6 +7328,9 @@
       ],
       "correctOptions": [
         "False"
+      ],
+      "objectiveIds": [
+        "lo-t04-2"
       ]
     },
     {
@@ -7217,6 +7348,9 @@
         "Originalquiz",
         "Klausurrelevant",
         "Socrative"
+      ],
+      "objectiveIds": [
+        "lo-t10-1"
       ]
     },
     {
@@ -7240,6 +7374,9 @@
       ],
       "correctOptions": [
         "True"
+      ],
+      "objectiveIds": [
+        "lo-t04-3"
       ]
     },
     {
@@ -7257,6 +7394,9 @@
         "Originalquiz",
         "Klausurrelevant",
         "Socrative"
+      ],
+      "objectiveIds": [
+        "lo-t05-1"
       ]
     },
     {
@@ -7282,6 +7422,9 @@
       ],
       "correctOptions": [
         "The Leader"
+      ],
+      "objectiveIds": [
+        "lo-t05-1"
       ]
     },
     {
@@ -7299,6 +7442,9 @@
         "Originalquiz",
         "Klausurrelevant",
         "Socrative"
+      ],
+      "objectiveIds": [
+        "lo-t05-1"
       ]
     },
     {
@@ -7323,6 +7469,9 @@
       ],
       "correctOptions": [
         "Technical Skills"
+      ],
+      "objectiveIds": [
+        "lo-t05-1"
       ]
     },
     {
@@ -7347,6 +7496,9 @@
       ],
       "correctOptions": [
         "Conceptual Skills"
+      ],
+      "objectiveIds": [
+        "lo-t05-1"
       ]
     },
     {
@@ -7371,6 +7523,9 @@
       ],
       "correctOptions": [
         "Human Skills"
+      ],
+      "objectiveIds": [
+        "lo-t05-1"
       ]
     },
     {
@@ -7394,6 +7549,9 @@
       ],
       "correctOptions": [
         "False"
+      ],
+      "objectiveIds": [
+        "lo-t05-1"
       ]
     },
     {
@@ -7419,6 +7577,9 @@
       ],
       "correctOptions": [
         "Influential Determinants"
+      ],
+      "objectiveIds": [
+        "lo-t05-2"
       ]
     },
     {
@@ -7443,6 +7604,9 @@
       ],
       "correctOptions": [
         "Individual Attributes"
+      ],
+      "objectiveIds": [
+        "lo-t05-2"
       ]
     },
     {
@@ -7467,6 +7631,9 @@
       ],
       "correctOptions": [
         "Leadership Outcomes"
+      ],
+      "objectiveIds": [
+        "lo-t05-2"
       ]
     },
     {
@@ -7484,6 +7651,9 @@
         "Originalquiz",
         "Klausurrelevant",
         "Socrative"
+      ],
+      "objectiveIds": [
+        "lo-t10-1"
       ]
     },
     {
@@ -7501,6 +7671,9 @@
         "Originalquiz",
         "Klausurrelevant",
         "Socrative"
+      ],
+      "objectiveIds": [
+        "lo-t10-2"
       ]
     },
     {
@@ -7526,6 +7699,9 @@
       ],
       "correctOptions": [
         "All of the above"
+      ],
+      "objectiveIds": [
+        "lo-t10-2"
       ]
     },
     {
@@ -7552,6 +7728,9 @@
       ],
       "correctOptions": [
         "Self-Regulation"
+      ],
+      "objectiveIds": [
+        "lo-t10-2"
       ]
     },
     {
@@ -7578,6 +7757,9 @@
       ],
       "correctOptions": [
         "Social Skills"
+      ],
+      "objectiveIds": [
+        "lo-t10-2"
       ]
     },
     {
@@ -7604,6 +7786,9 @@
       ],
       "correctOptions": [
         "Motivation"
+      ],
+      "objectiveIds": [
+        "lo-t10-2"
       ]
     },
     {
@@ -7630,6 +7815,9 @@
       ],
       "correctOptions": [
         "Empathy"
+      ],
+      "objectiveIds": [
+        "lo-t10-2"
       ]
     },
     {
@@ -7656,6 +7844,9 @@
       ],
       "correctOptions": [
         "Self-Regulation"
+      ],
+      "objectiveIds": [
+        "lo-t10-2"
       ]
     },
     {
@@ -7673,6 +7864,9 @@
         "Originalquiz",
         "Klausurrelevant",
         "Socrative"
+      ],
+      "objectiveIds": [
+        "lo-t11-1"
       ]
     },
     {
@@ -7704,6 +7898,9 @@
         "Adaptation",
         "Anticipation",
         "Articulation"
+      ],
+      "objectiveIds": [
+        "lo-t11-2"
       ]
     },
     {
@@ -7729,6 +7926,9 @@
       ],
       "correctOptions": [
         "Anticipation"
+      ],
+      "objectiveIds": [
+        "lo-t11-2"
       ]
     },
     {
@@ -7754,6 +7954,9 @@
       ],
       "correctOptions": [
         "Articulation"
+      ],
+      "objectiveIds": [
+        "lo-t11-2"
       ]
     },
     {
@@ -7779,6 +7982,9 @@
       ],
       "correctOptions": [
         "Adaptation"
+      ],
+      "objectiveIds": [
+        "lo-t11-2"
       ]
     },
     {
@@ -7804,6 +8010,9 @@
       ],
       "correctOptions": [
         "Accountability"
+      ],
+      "objectiveIds": [
+        "lo-t11-2"
       ]
     },
     {
@@ -11441,10 +11650,13 @@
             "type": "Listing",
             "points": 10,
             "timeMinutes": 7,
-            "prompt": "List the four components of authentic leadership.",
-            "answer": "Self-awareness, internalised moral perspective, balanced processing and relational transparency.",
+            "prompt": "Name the three main antecedent conditions in the Servant Leadership Model.",
+            "answer": "Context and culture; leader attributes; follower receptivity.",
             "rubric": [
-              "2.5 points per correct component"
+              "Context and culture (3)",
+              "Leader attributes (3)",
+              "Follower receptivity (3)",
+              "Clear and complete list (1)"
             ]
           },
           {
@@ -11461,10 +11673,13 @@
             "type": "Listing",
             "points": 10,
             "timeMinutes": 6,
-            "prompt": "List Goleman's five components of emotional intelligence.",
-            "answer": "Self-awareness, self-regulation, motivation, empathy and social skill.",
+            "prompt": "List the four dimensions of the EI assessment framework used in the course.",
+            "answer": "Self-Awareness, Self-Management, Social Awareness and Relationship Management.",
             "rubric": [
-              "2 points per correct component"
+              "Self-Awareness (2.5)",
+              "Self-Management (2.5)",
+              "Social Awareness (2.5)",
+              "Relationship Management (2.5)"
             ]
           },
           {
