@@ -543,6 +543,15 @@ test("Mindlessly browser end-to-end",async t=>{
       await editedEntry.waitFor({state:"detached"});
     });
 await t.test("media link import and library playback previews",async()=>{
+      await page.route("https://cdn.example.test/video.jpg",route=>route.fulfill({
+        status:200,contentType:"image/png",body:Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l2cAAAAASUVORK5CYII=","base64")
+      }));
+      await page.route("https://cdn.example.test/episode.mp3",route=>route.fulfill({
+        status:200,contentType:"audio/mpeg",body:Buffer.from("SUQz","base64")
+      }));
+      await page.route("https://www.youtube-nocookie.com/embed/**",route=>route.fulfill({
+        status:200,contentType:"text/html",body:"<!doctype html><html><body></body></html>"
+      }));
       await page.route("https://noembed.com/embed?**",route=>route.fulfill({
         status:200,contentType:"application/json",
         body:JSON.stringify({title:"Test Video: Training Load",author_name:"Test Channel",provider_name:"YouTube",thumbnail_url:"https://cdn.example.test/video.jpg"})
