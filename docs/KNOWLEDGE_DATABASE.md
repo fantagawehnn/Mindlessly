@@ -109,3 +109,23 @@ Für 16 bestehende Karten wurden direkte DOI-Links ergänzt. Die bibliografische
 | 80 | Maughan et al. (2018), IOC Dietary Supplements Consensus Statement | [10.1136/bjsports-2018-099027](https://doi.org/10.1136/bjsports-2018-099027) |
 
 Die Jahresangabe der Quelle von Karte 72 wurde von 2018 auf 2017 korrigiert. Der Abgleich ist bibliografisch und abstractbasiert; eine vollständige Prüfung aller Kartenaussagen anhand der Volltexte ist nicht erfolgt. Die Statuswerte bleiben daher `unverified-link`.
+
+
+## Weitere direkte Quellenlinks und Metadatenkorrektur
+
+Für elf weitere Wissenskarten wurden DOI-Links ergänzt. Die bibliografischen Datensätze wurden über Bibliora anhand von Titel, Autorenschaft und Publikationsjahr abgeglichen:
+
+| Karte | Quelle | DOI |
+|---|---|---|
+| 12 | Gwinner (1997), Image Creation and Image Transfer in Event Sponsorship | [10.1108/02651339710170221](https://doi.org/10.1108/02651339710170221) |
+| 39 | Rottenberg (1956), The Baseball Players’ Labor Market | [10.1086/257790](https://doi.org/10.1086/257790) |
+| 85 | Wood & Rünger, Psychology of Habit | [10.1146/annurev-psych-122414-033417](https://doi.org/10.1146/annurev-psych-122414-033417) |
+| 88 | Monsell (2003), Task Switching | [10.1016/S1364-6613(03)00028-7](https://doi.org/10.1016/S1364-6613(03)00028-7) |
+| 103 | Issurin (2010), New Horizons for the Methodology and Physiology of Training Periodization | [10.2165/11319770-000000000-00000](https://doi.org/10.2165/11319770-000000000-00000) |
+| 104 | Bosquet et al. (2007), Effects of Tapering on Performance | [10.1249/mss.0b013e31806010e0](https://doi.org/10.1249/mss.0b013e31806010e0) |
+| 105 | Foster (1998), Monitoring Training in Athletes | [10.1097/00005768-199807000-00023](https://doi.org/10.1097/00005768-199807000-00023) |
+| 107 und 108 | Faude, Kindermann & Meyer (2009), Lactate Threshold Concepts | [10.2165/00007256-200939060-00003](https://doi.org/10.2165/00007256-200939060-00003) |
+| 113 | Wilson et al., Concurrent Training Meta-Analysis | [10.1519/jsc.0b013e31823a3e2d](https://doi.org/10.1519/jsc.0b013e31823a3e2d) |
+| 115 | Wulf, Attentional Focus and Motor Learning | [10.1080/1750984x.2012.723728](https://doi.org/10.1080/1750984x.2012.723728) |
+
+Die Jahresangabe bei Karte 38 wurde auf 2021 korrigiert, passend zum bibliografischen Datensatz von Güllich, Macnamara & Hambrick. Die DOI-Links wurden bibliografisch abgeglichen; die Volltexte und die vollständige inhaltliche Passung aller Karten wurden nicht durchgehend geprüft. Daher bleiben die Quellenstatuswerte `unverified-link`.
