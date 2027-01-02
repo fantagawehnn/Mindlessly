@@ -40,6 +40,7 @@ test("Leadership course maps every question to a valid learning objective and ke
   assert.ok(reflection && reflection.text.includes("Reflect on one's own leadership approach"));
   assert.ok(course.examPrep.openQuestions.some(question => question.id === "leadership-open-16" && question.criteria.length >= 3));
   assert.ok(course.coverageMatrix.some(row => row.objectiveId === "lo-t08-4" && row.questionIds.includes("q-t08-12")));
+  assert.ok(course.questions.find(question => question.id === "q-t08-12").criteria.length >= 3);
   const mockExams = course.examPrep.exams;
   const prompts = mockExams.flatMap(exam => exam.questions.map(question => question.prompt.trim().toLowerCase().replace(/[^a-z0-9]+/g, " ")));
   assert.equal(new Set(prompts).size, prompts.length);
