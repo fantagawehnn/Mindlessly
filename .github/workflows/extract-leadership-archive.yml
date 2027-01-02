@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/extract-leadership-archive.yml"
+      - "requirements/archive-extraction.txt"
       - "course-materials/leadership-skills/Leadership skills (1).zip"
       - "course-materials/leadership-skills/Leadership skills (1).z*"
   workflow_dispatch:
