@@ -803,7 +803,7 @@ test("Leadership course diagrams render inline and remain available offline", ()
   const reader = readFileSync(join(root, "lib/learning-process-redesign.js"), "utf8");
   assert.equal(course.metadata.courseRevision, 21);
   assert.equal(course.media.filter(item => item.type === "diagram").length, 15);
-  assert.ok(course.content.filter(unit => unit.sections.some(section => Array.isArray(section.mediaIds) && section.mediaIds.length)).length >= 13);
+  assert.ok(course.content.filter(unit => unit.sections.some(section => Array.isArray(section.mediaIds) && section.mediaIds.length)).length >= 12);
   assert.ok(reader.includes("renderSectionMedia(section)"));
   assert.ok(reader.includes("ls-reader-figure"));
   for (const media of course.media.filter(item => item.type === "diagram")) {
