@@ -767,14 +767,14 @@ await t.test("media link import and library playback previews",async()=>{
         return state.study?.projects?.find(project=>project.name==="Import-Testmodul")?.chapterLearningProgress?.["content-1"]?.chapterReviews?.["0"]?.answer;
       });
       assert.equal(savedDraft,"Die Kernaussage ist, dass Führung Orientierung und Zusammenarbeit ermöglicht.","Open chapter-review answers must autosave while typing");
-      await page.locator('[data-chapter-review-action="reveal"]').click();
+      await page.locator('[data-chapter-action="reveal"]').click();
       await page.waitForFunction(()=>{
         const state=JSON.parse(localStorage.getItem("mindlessly1")||"{}");
         const project=state.study?.projects?.find(project=>project.name==="Import-Testmodul");
         return project?.chapterLearningProgress?.["content-1"]?.chapterReviews?.["0"]?.revealed===true;
       });
       await page.getByText("Musterantwort / Kernpunkte").waitFor(); 
-      await page.locator('[data-chapter-review-rating="2"]').click();
+      await page.locator('[data-chapter-action="rate"][data-rating="2"]').click();
       const savedReview=await page.evaluate(()=>{
         const state=JSON.parse(localStorage.getItem("mindlessly1")||"{}");
         return state.study?.projects?.find(project=>project.name==="Import-Testmodul")?.chapterLearningProgress?.["content-1"]?.chapterReviews?.["0"];
@@ -783,12 +783,12 @@ await t.test("media link import and library playback previews",async()=>{
       assert.equal(savedReview?.rating,2,"The learner's self-rating must persist");
       await page.locator("#ls-chapter-reflection").fill("Ich überarbeite meine Erklärung und ergänze ein Beispiel.");
       await page.locator(".ls-reader-head").click();
-      await page.locator('[data-chapter-review-action="reveal"]').waitFor();
+      await page.locator('[data-chapter-action="reveal"]').waitFor();
       await page.getByText("Musterantwort / Kernpunkte").waitFor({state:"detached"});
       assert.equal(await page.locator('[data-chapter-action="continue"]').isDisabled(),true,"Changing an answer must invalidate its previous self-assessment");
       await page.locator("#ls-chapter-reflection").fill("Die Kernaussage ist, dass Führung Orientierung und Zusammenarbeit ermöglicht.");
-      await page.locator('[data-chapter-review-action="reveal"]').click();
-      await page.locator('[data-chapter-review-rating="2"]').click();
+      await page.locator('[data-chapter-action="reveal"]').click();
+      await page.locator('[data-chapter-action="rate"][data-rating="2"]').click();
       const savedQuizProgress=await page.evaluate(()=>{
         const state=JSON.parse(localStorage.getItem("mindlessly1")||"{}");
         return state.study?.projects?.find(project=>project.name==="Import-Testmodul")?.chapterLearningProgress?.["content-1"];
