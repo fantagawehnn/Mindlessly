@@ -11,7 +11,8 @@ const library = readFileSync(join(root, "lib/library-visual-v1.js"), "utf8");
 const startFeedV6 = readFileSync(join(root, "lib/start-feed-redesign-v6.js"), "utf8");
 const experienceV3 = readFileSync(join(root, "lib/experience-design-v3.js"), "utf8");
 const czechCourse = readFileSync(join(root, "lib/czech-course-mastery-v2.js"), "utf8");
-const czechDialog = readFileSync(join(root, "lib/czech-dialog-trainer-v1.js"), "utf8");\nconst czechReading = readFileSync(join(root, "lib/czech-reading-trainer-v1.js"), "utf8");
+const czechDialog = readFileSync(join(root, "lib/czech-dialog-trainer-v1.js"), "utf8");
+const czechReading = readFileSync(join(root, "lib/czech-reading-trainer-v1.js"), "utf8");
 const mockExamRunner = readFileSync(join(root, "lib/mock-exam-runner-v1.js"), "utf8");
 const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
 
