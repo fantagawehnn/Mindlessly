@@ -1007,7 +1007,7 @@ test("quiz answer feedback marks the selected answer and reveals the correct opt
   const process = readFileSync(join(root, "lib/learning-process-redesign.js"), "utf8");
   assert.ok(html.includes('class="home-study-option${R.show?(ok?\' is-correct\':R.selected===i?\' is-wrong\':\'\'):\'\'}"'), "main quiz options receive correct or wrong feedback classes");
   assert.ok(html.includes("R.show&&R.selected===i?'× ':''"), "main quiz marks the selected wrong answer");
-  assert.ok(process.includes('data-u="pick" data-v="'+index+'"'), "study quiz options are clickable through the shared quiz handler");
+  assert.match(process, /data-u="pick" data-v="'\\+index\\+'"/, "study quiz options are clickable through the shared quiz handler");
   assert.ok(process.includes("correct ? 'is-correct'+(selected?' is-selected':'')"), "study quiz highlights a selected correct answer");
   assert.ok(process.includes("selected ? 'is-wrong is-selected'"), "study quiz highlights a selected wrong answer");
   assert.ok(process.includes("question.correctIndices.includes(optionIndex) ? 'is-correct' + (Number(selected) === optionIndex ? ' is-selected' : '')"), "chapter quiz highlights the selected correct answer");
