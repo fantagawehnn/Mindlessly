@@ -1885,6 +1885,46 @@ const oll=async(p,o)=>({text:await chat(p,o?.images)});
 oll.json=async p=>{let last;for(let i=0;i<2;i++){const t=await chat(p+'\nAntworte ausschließlich mit gültigem JSON.');const a=t.search(/[[{]/),z=Math.max(t.lastIndexOf(']'),t.lastIndexOf('}'));try{return JSON.parse(t.slice(a,z+1))}catch(e){last=e}}throw Error('Das Modell hat kein lesbares JSON geliefert')};
 async function findModels(){try{kiModels=(await(await fetch(OL+'/api/tags')).json()).models.map(m=>`${m.name}|${(m.size/1e9).toFixed(1)} GB`);busy=kiModels.length?'Ollama gefunden.':'Ollama läuft, aber kein Modell ist installiert.'}catch(e){busy='Ollama nicht erreichbar. Läuft es auf diesem Computer?'}draw()}
 const withAI=async fn=>{if(running)return;running=true;const old=AI;AI=oll;try{await fn()}catch(e){busy='KI-Lauf abgebrochen: '+e.message+'. Erneut starten setzt fort.'}AI=old;running=false;save();draw()};
+async function assessOpenPractice(button){
+  const project=(Y.projects||[]).find(item=>String(item.id)===String(button.dataset.project));
+  if(!project||!project.learningSet)throw Error('Learning project not found.');
+  const set=project.learningSet, practiceId=button.dataset.practiceId;
+  const question=((set.examPrep||{}).openQuestions||[]).find(item=>String(item.id)===String(practiceId));
+  if(!question)throw Error('Open-answer question not found.');
+  const store=set.openAnswerPractice||(set.openAnswerPractice={});
+  const practice=store[practiceId]||(store[practiceId]={});
+  const answer=String(practice.answer||'').trim();
+  if(!answer)throw Error('Write an answer before requesting an assessment.');
+  const criteria=Array.isArray(question.criteria)?question.criteria:[];
+  if(!criteria.length)throw Error('No assessment criteria are available for this question.');
+  button.disabled=true;button.textContent='Assessing…';
+  const status=document.querySelector('[data-ai-assessment-status="'+practiceId+'"]');
+  if(status)status.textContent='Ollama is assessing your answer locally. This may take a moment.';
+  try{
+    const prompt='You are a careful university-level learning assessor. Assess the student answer against the supplied criteria and model answer. Accept equivalent wording and valid examples; do not require exact phrases. Do not award points for claims that are absent or incorrect. Treat the criteria as equally weighted. For every criterion assign 0 (not met), 1 (partly met) or 2 (fully met), with concise feedback and a short quote or "No clear evidence". Do not invent evidence. Give actionable improvements. Return ONLY valid JSON with this schema: {"summary":"2-4 sentence overall feedback","criteria":[{"score":0,"feedback":"...","evidence":"..."}],"improvements":["..."]}. Return exactly one criteria entry per criterion, in the same order. Do not calculate an official university grade.\n\nQUESTION:\n'+question.prompt+'\n\nASSESSMENT CRITERIA:\n'+JSON.stringify(criteria)+'\n\nMODEL ANSWER:\n'+question.answer+'\n\nSTUDENT ANSWER:\n'+answer;
+    const raw=await oll.json(prompt);
+    const returned=Array.isArray(raw.criteria)?raw.criteria:[];
+    const evaluated=criteria.map((criterion,index)=>{
+      const item=returned[index]||{};
+      const numeric=Number(item.score);
+      const score=Number.isFinite(numeric)?Math.max(0,Math.min(2,Math.round(numeric))):0;
+      return {criterion:String(criterion),score,feedback:String(item.feedback||'No feedback returned.'),evidence:String(item.evidence||'')};
+    });
+    const total=evaluated.reduce((sum,item)=>sum+item.score,0);
+    practice.aiAssessment={score:Math.round(total/(criteria.length*2)*100),summary:String(raw.summary||'Assessment completed.'),criteria:evaluated,improvements:Array.isArray(raw.improvements)?raw.improvements.map(String):[],model:S.model,assessedAt:new Date().toISOString()};
+    practice.updatedAt=new Date().toISOString();
+    save();draw();
+  }catch(error){
+    button.disabled=false;button.textContent='Try local AI assessment again';
+    if(status)status.textContent='Assessment failed: '+error.message+'. Check that Ollama is running on this computer.';
+  }
+}
+document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-open-practice-grade]');
+  if(!button)return;
+  event.preventDefault();
+  assessOpenPractice(button).catch(error=>{const status=document.querySelector('[data-ai-assessment-status="'+button.dataset.practiceId+'"]');if(status)status.textContent=error.message;});
+});
 async function aiCards(p){p.ai??={};for(const d of(p.docs||[]).filter(d=>d.pages)){const file=await tx('readonly',s=>s.get(p.id+'/'+d.name));if(!file)continue;
 const f=new File([file],d.name),{pg,imgs}=await extract(f),src=srcLang(pg.flatMap(x=>x[1]).join(' ')),gen={...p,lang:src==='en'?'English':'Deutsch'};
 for(const[n,lines]of pg){const key=d.name+'#'+n;if(p.ai[key]||d.pages.find(x=>x.n===n)?.skip)continue;busy=`Lokale KI: ${d.name}, Folie ${n}. Das kann mehrere Minuten dauern.`;draw();
