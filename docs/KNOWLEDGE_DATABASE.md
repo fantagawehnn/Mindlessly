@@ -87,3 +87,17 @@ Jede Frage wird unabhängig von Feed-Reihenfolge und vorher gelesenen Karten bea
 - Bei Modellen oder Studien wird deren Name oder Untersuchungsgegenstand in der Frage genannt.
 
 Die automatisierte Prüfung kontrolliert Mindestlänge und Fragezeichen, bekannte kontextabhängige Frageanfänge, mindestens drei Antwortoptionen, doppelte Optionen, vorhandene Kontextnotizen und ausreichend eigenständige Praxisnotizen. Diese Prüfungen erkennen formale Mängel; die inhaltliche Eindeutigkeit, fachliche Richtigkeit und Qualität plausibler Distraktoren bleiben zusätzlich redaktionell zu prüfen.
+
+
+## Ergänzte Direktlinks für Sportwissenschaft
+
+Für sechs bestehende Karten wurden die Quellenangaben mit bibliografischen Datensätzen und Abstracts abgeglichen und direkte DOI-Links ergänzt:
+
+| Karten | Quelle | DOI |
+|---|---|---|
+| 60 und 63 | Meeusen et al. (2013), Overtraining Syndrome Consensus Statement | [10.1249/mss.0b013e318279a10a](https://doi.org/10.1249/mss.0b013e318279a10a) |
+| 61 und 64 | Halson (2014), Monitoring Training Load to Understand Fatigue in Athletes | [10.1007/s40279-014-0253-z](https://doi.org/10.1007/s40279-014-0253-z) |
+| 62 | Foster et al. (2001), A New Approach to Monitoring Exercise Training | [10.1519/00124278-200102000-00019](https://doi.org/10.1519/00124278-200102000-00019) |
+| 73 | Kellmann et al. (2018), Recovery and Performance in Sport: Consensus Statement | [10.1123/ijspp.2017-0759](https://doi.org/10.1123/ijspp.2017-0759) |
+
+Der Abgleich bestätigt bibliografische Identität und eine grundsätzliche thematische Passung der Abstracts zu den jeweiligen Karten. Er ersetzt keine vollständige Prüfung des Volltexts und der einzelnen Formulierungen. Deshalb bleiben alle sechs Quellenlinks im Produkt als unverified-link gekennzeichnet.
