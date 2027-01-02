@@ -399,7 +399,7 @@ test("Start uses the semantic Today discovered feed without the old overview", (
   assert.ok(html.includes('lib/start-feed-redesign-v6.js'));
   assert.doesNotMatch(html, /lib\/start-book-placeholder\.js/);
   assert.ok(sw.includes('"lib/start-feed-redesign-v6.js"'));
-  assert.match(sw, /mindlessly-v64-leadership-comparison/);
+  assert.match(sw, /mindlessly-v65-czech-adaptive-practice/);
   assert.doesNotThrow(() => new vm.Script(startFeedV6, {filename:"lib/start-feed-redesign-v6.js"}));
   assert.doesNotMatch(experienceV3, /function startOverview/);
   assert.match(startFeedV6, /window\.renderUnifiedHomeFeed=renderUnifiedHomeFeed/);
@@ -421,7 +421,7 @@ test("Learning overview v6 keeps study planning integrated and Czech as its own 
   assert.doesNotThrow(() => new vm.Script(overview, {filename:"lib/learning-overview-v6.js"}));
   assert.ok(html.includes("lib/learning-overview-v6.js"));
   assert.ok(sw.includes('"lib/learning-overview-v6.js"'));
-  assert.ok(sw.includes("mindlessly-v64-leadership-comparison"));
+  assert.ok(sw.includes("mindlessly-v65-czech-adaptive-practice"));
   assert.ok(overview.includes("views.Lernstudio = renderLearningOverviewV7"));
   assert.ok(overview.includes('data-learning-action="create-project-open"'));
   assert.ok(overview.includes('data-learning-action="assignment-add"'));
@@ -504,7 +504,7 @@ test("Learning project experience v2 is loaded, offline cached and preserves the
   const experience = readFileSync(join(root, "lib/learning-project-experience-v2.js"), "utf8");
   assert.ok(html.includes('lib/learning-project-experience-v2.js'));
   assert.ok(sw.includes('"lib/learning-project-experience-v2.js"'));
-  assert.match(sw, /mindlessly-v64-leadership-comparison/);
+  assert.match(sw, /mindlessly-v65-czech-adaptive-practice/);
   assert.match(experience, /presentation only/i);
   assert.match(experience, /\.ls-process-mode/);
   assert.match(experience, /Erinnern/);
@@ -526,7 +526,7 @@ test("colorful editorial Start feed artwork is loaded and cached offline", () =>
   assert.match(visual,/start-editorial-image/);
   assert.match(visual,/start-card--knowledge-quiz/);
   assert.match(visual,/MutationObserver/);
-  assert.match(sw,/mindlessly-v64-leadership-comparison/);
+  assert.match(sw,/mindlessly-v65-czech-adaptive-practice/);
 });
 
 test("adaptive exam learning path validates v1/v2 imports, prerequisites, question types and media", () => {
@@ -825,7 +825,7 @@ test("Leadership course diagrams render inline and remain available offline", ()
     assert.ok(existsSync(join(root, media.path.replace(/^\.\//, ""))), media.path + " must exist");
     assert.ok(sw.includes(media.path.replace(/^\.\//, "")), media.path + " must be cached by the service worker");
   }
-  assert.match(sw, /mindlessly-v64-leadership-comparison/);
+  assert.match(sw, /mindlessly-v65-czech-adaptive-practice/);
 });
 
 
@@ -839,7 +839,7 @@ test("All supporting Leadership diagrams are attached to the right course sectio
     assert.ok(existsSync(join(root, media.path.replace(/^\.\//, ""))), media.path + " exists");
     assert.ok(sw.includes(media.path.replace(/^\.\//, "")), media.path + " is cached offline");
   }
-  assert.match(sw, /mindlessly-v64-leadership-comparison/);
+  assert.match(sw, /mindlessly-v65-czech-adaptive-practice/);
 });
 
 
@@ -850,5 +850,5 @@ test("Leadership exam comparison map is inline and offline cached", () => {
   assert.ok(course.content[12].sections[1].mediaIds.includes(media.id));
   assert.ok(existsSync(join(root, media.path.replace(/^\.\//, ""))));
   assert.ok(sw.includes(media.path.replace(/^\.\//, "")));
-  assert.match(sw, /mindlessly-v64-leadership-comparison/);
+  assert.match(sw, /mindlessly-v65-czech-adaptive-practice/);
 });
