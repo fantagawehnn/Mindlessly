@@ -82,7 +82,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator(".cz2-shell").waitFor();
       await page.locator(".cz2-center-header").waitFor();
       await page.locator(".cz2-center-progress").waitFor();
-      assert.equal(await page.locator("[data-cz2-tab]").count(),6,"The Czech learning area should expose six clear destinations");
+      assert.equal(await page.locator("[data-cz2-tab]").count(),7,"The Czech learning area should expose seven clear destinations");
       await page.locator('[data-cz2-tab="progress"]').click();
       await page.locator(".cz2-progress-hero").waitFor();
       assert.equal(await page.locator(".cz2-progress-list > div").count(),5,"Progress should show five language competencies");
@@ -93,6 +93,15 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator("#cz-practice").waitFor();
       await page.locator("#cz-practice > summary").click();
       assert.match(await page.locator("#cz-practice summary").textContent(),/\d+\s*\/\s*\d+/);
+      await page.locator('[data-cz2-tab="audio"]').click();
+      await page.locator(".cza-panel").waitFor();
+      const firstAudioPhrase=await page.locator("[data-cza-phrase]").textContent();
+      await page.locator("[data-cza-choice]").first().click();
+      await page.locator(".cza-status").waitFor();
+      await page.locator('[data-cza-action="next"]').click();
+      const secondAudioPhrase=await page.locator("[data-cza-phrase]").textContent();
+      assert.notEqual(firstAudioPhrase,secondAudioPhrase,"Next should advance to a different Czech listening prompt");
+      await page.locator('[data-cz2-tab="home"]').click();
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator("[data-learning-action='open-studies']").first().click();
       await page.getByRole("heading",{name:"Studium"}).waitFor();
@@ -129,7 +138,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator("[data-learning-action='open-czech']").first().click();
       await page.locator(".cz2-shell").waitFor();
-      assert.equal(await page.locator("[data-cz2-tab]").count(),6,"The Czech learning navigation should persist when the user returns");
+      assert.equal(await page.locator("[data-cz2-tab]").count(),7,"The Czech learning navigation should persist when the user returns");
       await page.locator('#nav button[data-route="Lernen"]').click();
       await page.locator("[data-learning-action='open-studies']").first().click();
       await page.waitForFunction(()=>location.hash.includes("Studium"));
