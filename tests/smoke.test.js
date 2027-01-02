@@ -926,3 +926,14 @@ test("backup import protects resources without restricting multi-file study uplo
   assert.match(html, /upload=files=>\{const p=proj\(\);for\(const f of\[\.\.\.files\]\.sort/);
   assert.match(html, /queue=queue\.then\(\(\)=>handle\(p,f\)\)/);
 });
+
+
+test("learning project progress separates card recall from completed comprehension blocks", () => {
+  const process = readFileSync(join(root, "lib/learning-process-redesign.js"), "utf8");
+  const sw = readFileSync(join(root, "sw.js"), "utf8");
+  assert.ok(process.includes("const completedTopicBlocks"));
+  assert.ok(process.includes("const totalTopicBlocks"));
+  assert.ok(process.includes("KARTENABRUF"));
+  assert.ok(process.includes("Themenblöcke bearbeitet"));
+  assert.match(sw, /mindlessly-v68-progress-dimensions/);
+});
