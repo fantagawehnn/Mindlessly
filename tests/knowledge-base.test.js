@@ -52,3 +52,29 @@ test("knowledge database is loaded before feed classification and included in of
   assert.match(feed,/topicAreaId:item\?\.topicAreaId/);
   assert.match(feed,/dataset\.feedTopicArea/);
 });
+
+
+test("all editorial knowledge cards and quiz questions work independently",()=>{
+  const match=html.match(/const C=`([\\s\\S]*?)`\\.split/);
+  assert.ok(match,"legacy knowledge dataset must be discoverable");
+  const rows=match[1].split("\\n").filter(line=>line.trim()).map((line,index)=>{
+    const fields=line.split("|");
+    assert.ok(fields.length>=11,`card ${index+1} must contain all legacy fields`);
+    return {i:index+1,t:fields[0],k:fields[1],n:Number(fields[2]),h:fields[3],q:fields[4],x:fields[5],e:fields[6],m:fields[7],s:fields[8],f:fields[9],a:fields[10].split(";")};
+  });
+  const source=readFileSync(join(root,"lib/knowledge-base-v1.js"),"utf8");
+  const sandbox={window:{MindlesslyKnowledgeRows:rows}};
+  vm.runInNewContext(source,sandbox);
+  const kb=sandbox.window.MindlesslyKnowledgeBase;
+  assert.equal(rows.length,60,"the full editorial dataset must be checked");
+  for(const row of rows){
+    assert.ok(row.h.trim().length>0,`card ${row.i} needs a standalone title`);
+    assert.ok(row.x.trim().length>0,`card ${row.i} needs a complete explanation`);
+    assert.ok(row.f.trim().length>=25,`question on card ${row.i} needs enough context`);
+    assert.match(row.f,/[?]\\s*$/, `question on card ${row.i} must be a complete question`);
+    assert.ok(row.a.length>=3,`question on card ${row.i} needs at least three answer options`);
+    assert.equal(new Set(row.a.map(value=>value.trim().toLocaleLowerCase("de"))).size,row.a.length,`question on card ${row.i} must not repeat answer options`);
+  }
+  const questionIssues=kb.validate().issues.filter(issue=>issue.code.startsWith("question-"));
+  assert.deepEqual(questionIssues.map(issue=>issue.id),[]);
+});
