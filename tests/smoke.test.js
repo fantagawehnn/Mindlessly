@@ -56,6 +56,22 @@ test("Leadership open-answer questions support local Ollama assessment without a
   assert.ok(!app.includes("api.openai.com"));
 });
 
+test("Leadership course supports a read-first topic learning flow with targeted comprehension checks", () => {
+  const process = readFileSync(join(root, "lib/learning-process-redesign.js"), "utf8");
+  const course = JSON.parse(readFileSync(join(root, "learning-imports/leadership-skills-ws26-27-v2.json"), "utf8"));
+  const firstTopic = course.topics[0];
+  assert.equal(firstTopic.id, "t01");
+  assert.ok(course.content.some(unit => unit.topicId === firstTopic.id && unit.sections.length >= 3));
+  assert.ok(course.questions.filter(question => question.topicId === firstTopic.id).length >= 6);
+  assert.ok(process.includes("function topicQuestions(project, topicId)"));
+  assert.ok(process.includes("function topicLearningView(project)"));
+  assert.ok(process.includes("Verständnisfragen starten"));
+  assert.ok(process.includes("Musterlösung / Kerngedanke"));
+  assert.ok(process.includes("topicLearningProgress"));
+  assert.ok(process.includes("data-topic-flow-rating"));
+  assert.ok(process.includes("record.phase = 'complete'"));
+});
+
 test("Leadership mock exams support timed free-text attempts and transparent rubric scoring", () => {
   assert.doesNotThrow(() => new vm.Script(mockExamRunner, {filename:"lib/mock-exam-runner-v1.js"}));
   assert.ok(html.includes('lib/mock-exam-runner-v1.js'));
