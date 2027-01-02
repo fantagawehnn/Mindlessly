@@ -907,6 +907,19 @@ test("Leadership course audit: memory aids, visual coverage and original quiz bl
 });
 
 
+test("Leadership archive extraction dependencies are fully hash-locked for Ubuntu Python 3.12", () => {
+  const workflow = readFileSync(join(root, ".github/workflows/extract-leadership-archive.yml"), "utf8");
+  const lock = readFileSync(join(root, "requirements/archive-extraction.txt"), "utf8");
+  assert.match(workflow, /actions\/setup-python@[a-f0-9]{40}/);
+  assert.match(workflow, /python-version: "3\.12"/);
+  assert.match(workflow, /pip install --require-hashes --only-binary=:all: -r requirements\/archive-extraction\.txt/);
+  assert.doesNotMatch(workflow, /pip install[^\n]*pypdf==|pip install[^\n]*python-docx==|pip install[^\n]*python-pptx==/);
+  for (const dependency of ["pypdf==6.4.1", "python-docx==1.2.0", "python-pptx==1.0.2", "lxml==6.0.2", "Pillow==12.0.0", "XlsxWriter==3.2.9", "typing_extensions==4.15.0"]) {
+    assert.ok(lock.includes(dependency), dependency + " must be pinned");
+  }
+  assert.equal((lock.match(/--hash=sha256:/g) || []).length, 9, "all selected wheels must have explicit SHA256 hashes");
+});
+
 test("local OCR endpoint limits payload size, origin, content type and concurrency", () => {
   assert.match(pythonServer, /OCR_MAX_BYTES = 20 \* 1024 \* 1024/);
   assert.match(pythonServer, /OCR_CONCURRENCY = threading\.BoundedSemaphore\(2\)/);
