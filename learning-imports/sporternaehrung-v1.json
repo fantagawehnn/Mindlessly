@@ -14,7 +14,8 @@
       "Kohlenhydrat-, Protein- und Flüssigkeitsversorgung einordnen.",
       "Ernährung vor, während und nach Training und Wettkampf planen.",
       "Sporternährung kritisch und individuell anpassen."
-    ]
+    ],
+    "courseRevision": 2
   },
   "topics": [
     {
@@ -316,6 +317,9 @@
         "Während des Trainings",
         "Nach dem Training",
         "Wettkampftag und Mehrfachstarts"
+      ],
+      "examples": [
+        "Bei einem Wettkampftag mit mehreren Kanu-Läufen sollte die Hauptmahlzeit vorher erprobt sein. Zwischen den Starts eignen sich kleine, gut verträgliche Kohlenhydrat-Snacks und Flüssigkeit; neue Produkte werden nicht erstmals am Wettkampftag getestet."
       ]
     },
     {
@@ -540,6 +544,9 @@
         "Während des Trainings",
         "Nach dem Training",
         "Wettkampftag und Mehrfachstarts"
+      ],
+      "examples": [
+        "Bei einem Wettkampftag mit mehreren Kanu-Läufen sollte die Hauptmahlzeit vorher erprobt sein. Zwischen den Starts eignen sich kleine, gut verträgliche Kohlenhydrat-Snacks und Flüssigkeit; neue Produkte werden nicht erstmals am Wettkampftag getestet."
       ]
     },
     {
