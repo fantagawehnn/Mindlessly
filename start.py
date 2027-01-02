@@ -2,6 +2,7 @@ import functools
 import http.server
 import os
 import shutil
+import socket
 import subprocess
 import threading
 from urllib.parse import parse_qs, urlsplit
@@ -15,6 +16,7 @@ L = subprocess.run([T, "--list-langs"], capture_output=True, text=True, timeout=
 
 OCR_MAX_BYTES = 20 * 1024 * 1024
 OCR_TIMEOUT_SECONDS = 90
+OCR_BODY_TIMEOUT_SECONDS = 10
 OCR_CONCURRENCY = threading.BoundedSemaphore(2)
 ALLOWED_HOSTS = {"localhost:8765", "127.0.0.1:8765"}
 ALLOWED_ORIGINS = {"http://localhost:8765", "http://127.0.0.1:8765"}
@@ -60,7 +62,12 @@ class H(http.server.SimpleHTTPRequestHandler):
             return
 
         try:
-            image = self.rfile.read(length)
+            # Bound how long a local client may take to deliver the declared body.
+            self.connection.settimeout(OCR_BODY_TIMEOUT_SECONDS)
+            try:
+                image = self.rfile.read(length)
+            except socket.timeout:
+                return self.send_error(408, "Request body read timed out")
             if len(image) != length:
                 return self.send_error(400, "Incomplete request body")
 

@@ -908,6 +908,10 @@ test("local OCR endpoint limits payload size, origin, content type and concurren
   assert.match(pythonServer, /Content-Length required/);
   assert.match(pythonServer, /Unsupported image content type/);
   assert.match(pythonServer, /OCR processing timed out/);
+  assert.match(pythonServer, /OCR_BODY_TIMEOUT_SECONDS = 10/);
+  assert.match(pythonServer, /self\.connection\.settimeout\(OCR_BODY_TIMEOUT_SECONDS\)/);
+  assert.match(pythonServer, /except socket\.timeout/);
+  assert.match(pythonServer, /Request body read timed out/);
   assert.match(pythonServer, /parsed\.path != "\/ocr"/);
 });
 
