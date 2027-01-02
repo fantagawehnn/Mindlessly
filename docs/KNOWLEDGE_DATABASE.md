@@ -63,3 +63,27 @@ Die 21 Themengebiete entsprechen der redaktionellen Taxonomie in `docs/FEED_CARD
 5. Direktlinks werden nur ergänzt, wenn sie auf die tatsächlich genannte Quelle zeigen.
 6. Unsicherheiten, Grenzen und Übertragbarkeit werden im Inhalt genannt; Quellenstatus und Evidenzart dürfen nicht verwechselt werden.
 7. Neue Inhalte verändern keine bestehenden Nutzerstände oder Spaced-Repetition-Daten.
+
+
+## Qualitätsstandard: unabhängig lesbare Karten
+
+Der Start-Feed darf Karten in beliebiger Reihenfolge mischen. Deshalb darf kein Eintrag Vorwissen aus einer vorherigen Karte voraussetzen.
+
+- Titel und Erklärung nennen das konkrete Thema und funktionieren ohne vorherige Feed-Karte.
+- Abkürzungen und Fachbegriffe werden bei der ersten Verwendung ausgeschrieben oder kurz erklärt.
+- Pronomen wie „dabei“, „danach“, „dieser Effekt“ oder „das Modell“ dürfen nicht auf eine andere Karte verweisen. Der Bezug wird innerhalb derselben Karte ausdrücklich benannt.
+- Praxisbeispiele enthalten genug Kontext, um ohne vorherige Karte verständlich zu sein.
+- Einschränkungen und Übertragungsgrenzen stehen auf derselben Karte wie die Aussage.
+
+## Qualitätsstandard: eigenständige Verständnisfragen
+
+Jede Frage wird unabhängig von Feed-Reihenfolge und vorher gelesenen Karten beantwortbar formuliert.
+
+- Die Frage nennt den Gegenstand ausdrücklich, statt nur „Was bleibt?“, „Wie heißt der Effekt?“ oder „Was passiert danach?“ zu fragen.
+- Die Frage enthält alle nötigen Bedingungen, Bezugsgrößen und Einheiten.
+- Antwortoptionen sind grammatikalisch parallel, eindeutig unterscheidbar und beziehen sich auf genau die Frage.
+- Es gibt eine klar begründbare richtige Antwort; Distraktoren sind plausibel, aber nicht mehrdeutig.
+- Keine Frage setzt voraus, dass die Person die Erklärung einer anderen Karte gesehen hat.
+- Bei Modellen oder Studien wird deren Name oder Untersuchungsgegenstand in der Frage genannt.
+
+Die automatisierte Prüfung kontrolliert Mindestlänge, Fragezeichen, kontextabhängige Frageanfänge und doppelte Antwortoptionen. Die inhaltliche Eindeutigkeit und fachliche Richtigkeit bleibt zusätzlich redaktionell zu prüfen.
