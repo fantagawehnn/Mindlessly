@@ -2568,7 +2568,7 @@ function renderUnifiedHomeFeedLegacy(){
  const diversify=items=>{const pool=[...items],chosen=[],used=new Set();while(pool.length&&chosen.length<homeStudyLimit){let at=pool.findIndex(card=>!used.has(String(card.p)+'::'+String(card.ch||'Allgemein')));if(at<0)at=0;const card=pool.splice(at,1)[0];chosen.push(card);used.add(String(card.p)+'::'+String(card.ch||'Allgemein'));}return chosen;};
  const weakTopics=studyTopicInsights(approvedStudyCards),weakTopicKeys=new Set(weakTopics.map(topic=>String(topic.projectId)+'::'+String(topic.topic)));
  const chapterSequenceCompare=(a,b)=>{if(!a.learningGate||!b.learningGate||String(a.p)!==String(b.p)||String(a.learningContentId)!==String(b.learningContentId))return 0;return Number(a.learningChapterIndex)-Number(b.learningChapterIndex);};
- const dueStudyCards=approvedStudyCards.filter(isDue).sort((a,b)=>score(b)-score(a)||chapterSequenceCompare(a,b));
+ const dueStudyCards=approvedStudyCards.filter(isDue).sort((a,b)=>{const sequence=chapterSequenceCompare(a,b);if(sequence)return sequence;if(!!a.learningGate!==!!b.learningGate)return a.learningGate?-1:1;return score(b)-score(a);});
  const targetedCards=approvedStudyCards.filter(card=>!isDue(card)&&weakTopicKeys.has(String(card.p)+'::'+String(card.ch||'Allgemein'))).sort((a,b)=>score(b,false)-score(a,false));
  const exploratoryCards=approvedStudyCards.filter(c=>!isDue(c)&&!weakTopicKeys.has(String(c.p)+'::'+String(c.ch||'Allgemein'))&&status(c)<=3).sort((a,b)=>score(b,false)-score(a,false));
  const topicCards=approvedStudyCards.filter(card=>{const project=Y.projects.find(item=>String(item.id)===String(card.p));return project?.learningSet?.metadata?.projectType==='topic'&&!isDue(card);}).sort((a,b)=>score(b,false)-score(a,false));
