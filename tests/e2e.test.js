@@ -459,6 +459,7 @@ test("Mindlessly browser end-to-end",async t=>{
       await page.locator('#cz-words > summary').click();
       await page.getByText("Du hast noch keine eigenen Wörter hinzugefügt.").waitFor();
     });
+      await page.locator('[data-cz2-tab="audio"]').click();
       await page.locator('[data-cza-action="dialogue"]').click();
       const dialogueAudioUrl=await page.locator(".cza-dialogue-audio").getAttribute("src");
       assert.match(dialogueAudioUrl,/ufal\.mff\.cuni\.cz\/pdtsc1\.0\/audio_data\/pdtsc_001\.ogg/,"Dialog listening should stream the licensed PDTSC recording");
