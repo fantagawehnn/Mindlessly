@@ -31,7 +31,7 @@
       "The Adaptive Leadership materials also include five implementation principles from the HBR article. The Study Guide explicitly lists the concept and the 4 A's as exam scope; the five principles are therefore marked as supplementary material."
     ],
     "courseKey": "leadership-skills-ws26-27",
-    "courseRevision": 7
+    "courseRevision": 8
   },
   "sources": [
     {
@@ -568,39 +568,50 @@
       "id": "c-t02",
       "title": "Forms of Leadership, Power & Key Distinctions",
       "topicId": "t02",
-      "orientation": "Who leads, where does influence come from, and what does not count as leadership?",
+      "orientation": "This unit explains who can lead, where influence comes from and how leadership differs from coercion and management. These distinctions are essential for analysing short cases: do not assume that the person with the title is the most influential, or that every use of power is constructive leadership.",
       "sections": [
         {
-          "heading": "Trait vs. Process",
-          "body": "Trait perspective: leadership resides IN a small number of people (born leaders). Process perspective: leadership emerges through interaction and can be learned (made leaders)."
+          "heading": "1. Leadership as a trait or as a process",
+          "body": "The course distinguishes two perspectives. LEADERSHIP AS A TRAIT assumes that leadership resides in selected individuals who possess distinguishing, relatively stable characteristics. This is the “born leader” perspective: the central question is which personal qualities make someone a leader. LEADERSHIP AS A PROCESS sees leadership as something that occurs through interaction between leaders and followers. Influence is developed and exercised in a social context, so leadership can be learned rather than being restricted to people born with particular qualities.\n\nThese perspectives are not necessarily mutually exclusive in real life. A person may have helpful personal characteristics and also develop leadership through practice. For an exam comparison, however, state the central contrast clearly: trait = characteristics of the person; process = interaction and influence between people."
         },
         {
-          "heading": "Assigned vs. Emergent",
-          "body": "Assigned: leadership based on a formal position (team leader, manager, department head). Emergent: others perceive someone as the most influential member, regardless of title. It develops over time through communication and behavior, e.g. verbal participation and being well-informed."
+          "heading": "2. Assigned and emergent leadership",
+          "body": "ASSIGNED LEADERSHIP is based on occupying a formal position in an organisation. Examples include a team leader, manager or department head. The organisation formally gives the person responsibility and authority associated with the role.\n\nEMERGENT LEADERSHIP develops when other group members perceive someone as an influential member, regardless of formal position or title. It emerges over time through communication and behaviour. The lecture highlights behaviours such as verbal involvement and being informed. A person may become influential because they contribute relevant information, communicate clearly, help the group make sense of a problem or build trust.\n\nThe two forms can exist at the same time. A department head is an assigned leader, but a respected colleague may be the person others actually turn to for advice and direction. Conversely, someone can hold a formal leadership role without becoming influential within the group. A strong case analysis therefore asks both: who has the formal position, and who is actually influencing the group?\n\nDo not confuse emergent leadership with simply being popular. The relevant point is perceived influence that develops through the person's communication and behaviour."
         },
         {
-          "heading": "Six Bases of Power (French & Raven)",
-          "body": "Power is the ability or potential to influence beliefs, attitudes or actions.\n• Referent: identification and likeability (a popular teacher)\n• Expert: perceived competence (a knowledgeable tour guide)\n• Legitimate: status or formal authority (a judge)\n• Reward: ability to provide rewards (a manager who grants bonuses)\n• Coercive: ability to punish (a coach benches a player)\n• Information: knowledge others need (a manager knows the new promotion criteria)\nPosition Power: Legitimate, Reward, Coercive, Information. Personal Power: Referent, Expert."
+          "heading": "3. Power: the six bases",
+          "body": "Power is the capability or potential to influence other people's beliefs, attitudes or actions. French and Raven's six bases of power explain different sources of that influence. The course groups them into Position Power and Personal Power.\n\nREFERENT POWER — Influence based on identification, respect or admiration. Followers are willing to listen because they identify with or look up to the person. Example: team members follow a captain because they respect the captain's character and want to be associated with them. Referent Power is Personal Power.\n\nEXPERT POWER — Influence based on perceived knowledge, competence or expertise. Example: a team trusts a physiotherapist's advice about rehabilitation because the physiotherapist has relevant professional knowledge. Expert Power is Personal Power.\n\nLEGITIMATE POWER — Influence based on a recognised formal position or authority. Example: a department head allocates responsibilities because this authority belongs to the role. Legitimate Power is Position Power.\n\nREWARD POWER — Influence based on the ability to provide valued rewards or benefits. Example: a manager can award a bonus or assign a desirable development opportunity. Reward Power is Position Power.\n\nCOERCIVE POWER — Influence based on the ability to impose punishment or negative consequences. Example: a manager can issue a formal warning for misconduct. Coercive Power is Position Power. It may produce compliance, but it does not automatically create commitment or shared purpose.\n\nINFORMATION POWER — Influence based on access to information that others need. Example: a project coordinator has the latest event requirements and can explain what the team must do. In the lecture's classification, Information Power is Position Power.\n\nClassification to memorise: Personal Power = Referent + Expert. Position Power = Legitimate + Reward + Coercive + Information. Do not move Information Power into the Personal category when reproducing the course table."
         },
         {
-          "heading": "Coercion and Management",
-          "body": "Coercion means influencing others against their will. It serves only the leader’s goals and contradicts the course working definition.\nManagement creates order and consistency (planning/budgeting, organizing/staffing, controlling/problem-solving). Leadership creates change and movement (setting direction, aligning people, motivating and inspiring). They are formally different but, in practice, more similar than different."
+          "heading": "4. Leadership, coercion and management",
+          "body": "COERCION means influencing people to do something against their will. Coercive Power is one of the six power bases, but coercion is not the same as leadership as defined in this course. The lecture contrasts coercion, which is concerned only with the leader's goals, with leadership that works with followers towards a common goal. A leader may possess coercive power, but relying on coercion alone does not satisfy the shared-purpose element of the working definition.\n\nLEADERSHIP AND MANAGEMENT are formally different concepts, but the lecture stresses that in practice they have more similarities than differences. Leadership includes management activities, and management includes leadership activities. A useful general distinction is that management provides order and consistency through activities such as planning, organising and controlling, while leadership provides direction and mobilises people through alignment, motivation and inspiration. These are overlapping emphases, not two completely separate sets of tasks.\n\nFor an exam answer, avoid claiming that managers never lead or that leaders never manage. Explain the conceptual distinction, then acknowledge that real organisational roles usually combine both."
         },
         {
-          "heading": "Universal Attributes (GLOBE)",
-          "body": "Leadership is culture-dependent, but some attributes are considered universal. GLOBE = Global Leadership and Organizational Behavior Effectiveness.\nPositive attributes include: trustworthy, just, honest, foresighted, plans ahead, encouraging, positive, dynamic, motivator, builds confidence, dependable, intelligent, decisive, effective bargainer, win-win problem solver, communicative, informed, administratively skilled, coordinator, team builder, excellence oriented.\nNegative attributes include: loner, asocial, noncooperative, irritable, nonexplicit, egocentric, ruthless, dictatorial."
+          "heading": "5. Universal leadership attributes and culture",
+          "body": "The lecture emphasises that leadership is influenced by culture. Expectations about effective leadership can differ between societies and organisational contexts. At the same time, research associated with the GLOBE Project (Global Leadership and Organizational Behavior Effectiveness) identified attributes that are widely viewed as positive or negative across cultures.\n\nExamples of POSITIVE attributes listed in the lecture include being trustworthy, just, honest, foresighted, encouraging, positive, dynamic, dependable, intelligent, decisive, communicative, informed, a team builder and an effective coordinator. These qualities support trust, direction and cooperation.\n\nExamples of NEGATIVE attributes include being a loner, asocial, non-cooperative, irritable, non-explicit, egocentric, ruthless or dictatorial. Such attributes can undermine cooperation and trust.\n\nThe key distinction is between universal tendencies and cultural variation. The course does not claim that every culture defines leadership in exactly the same way. Rather, it notes that some attributes are broadly valued or rejected while leadership expectations remain culturally influenced."
         }
       ],
       "keyPoints": [
-        "Position Power comes from the position; Personal Power comes from the person.",
-        "Coercive Leadership does not fit the course definition."
+        "Trait leadership focuses on relatively stable personal characteristics; process leadership focuses on interaction and influence.",
+        "Assigned leadership comes from a formal position; emergent leadership develops through perceived influence and communication.",
+        "Power is the potential to influence beliefs, attitudes or actions.",
+        "Personal Power: Referent and Expert. Position Power: Legitimate, Reward, Coercive and Information.",
+        "Coercion pushes people towards the leader's goals against their will; the course definition of leadership requires a common goal.",
+        "Leadership and management are formally distinct but overlap extensively in practice.",
+        "GLOBE identifies broadly valued positive and negative attributes while recognising cultural differences."
       ],
       "examples": [
-        "An experienced athlete without a captaincy who everyone listens to is an Emergent Leader with Personal Power."
+        "A club president is an assigned leader. A long-serving athlete who has no official role but is consistently asked for advice may be an emergent leader.",
+        "A team listens to its coach because of coaching qualifications (Expert Power), because the coach is respected (Referent Power), and because the coach holds the official role (Legitimate Power). These are different sources of influence that may exist together.",
+        "A manager sets a project plan and coordinates resources (management) while explaining the purpose, gaining commitment and helping people work towards the goal (leadership)."
       ],
       "misconceptions": [
-        "According to the lecture table, Information Power belongs to Position Power, not Personal Power.",
-        "Assigned Leaders are not automatically the most influential people in practice."
+        "An assigned leader is not automatically the most influential person in the group.",
+        "Referent Power is based on identification or respect; Expert Power is based on perceived competence.",
+        "Information Power belongs to Position Power in the lecture's classification.",
+        "Coercive Power is one power base; coercion itself is not equivalent to constructive leadership.",
+        "Leadership and management are not opposites. The activities overlap in real organisations.",
+        "The GLOBE material does not mean leadership is culturally identical everywhere."
       ],
       "objectiveIds": [
         "lo-t02-1",
@@ -611,11 +622,13 @@
       "sourceRefs": [
         "src-expl"
       ],
-      "summary": "Leadership can be explained through traits or interaction and can be formally assigned or emerge informally. French and Raven distinguish six bases of power; it is also important to distinguish constructive influence from coercion.",
+      "summary": "Leadership may be understood through personal traits or through a process of interaction. It can be assigned through a formal role or emerge through perceived influence. French and Raven's six power bases explain how influence is obtained: Referent and Expert Power are Personal Power; Legitimate, Reward, Coercive and Information Power are Position Power. The course distinguishes leadership from coercion and management, and notes that leadership attributes are influenced by culture even where some qualities are widely valued.",
       "takeaways": [
-        "Assigned Leadership is based on a position; Emergent Leadership is based on perceived influence.",
-        "Referent and Expert Power are Personal Power; Legitimate, Reward, Coercive and Information Power are Position Power.",
-        "Coercion serves the leader’s goals and contradicts the shared goal in the course definition."
+        "In case studies, identify both the formal leader and any emergent leader.",
+        "Learn all six power bases with a definition, example and correct Position/Personal classification.",
+        "Explain why coercion is different from leadership towards a common goal.",
+        "Compare leadership and management without treating them as mutually exclusive.",
+        "Use the GLOBE examples to distinguish broadly positive or negative attributes from culturally specific expectations."
       ],
       "learningObjectives": [
         {
