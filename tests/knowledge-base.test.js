@@ -78,7 +78,7 @@ test("all editorial knowledge cards and quiz questions work independently",()=>{
     assert.equal(new Set(row.a.map(value=>value.trim().toLocaleLowerCase("de"))).size,row.a.length,`question on card ${row.i} must not repeat answer options`);
   }
   const questionIssues=kb.validate().issues.filter(issue=>issue.code.startsWith("question-"));
-  assert.equal(questionIssues.length,0,"all editorial quiz questions must pass validation");
+  assert.equal(questionIssues.length,0,`all editorial quiz questions must pass validation: ${JSON.stringify(questionIssues)}`);
 });
 
 
