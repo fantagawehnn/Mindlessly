@@ -2556,7 +2556,9 @@ function homeStudyCardReleased(card){
  if(!card.learningGate)return true;
  const project=Y.projects.find(item=>String(item.id)===String(card.p));
  const progress=project?.chapterLearningProgress?.[String(card.learningContentId)];
- return !!progress?.completed?.[Number(card.learningChapterIndex)];
+ const chapterIndex=Math.max(0,Number(card.learningChapterIndex)||0),completed=progress?.completed;
+ for(let chapter=0;chapter<=chapterIndex;chapter++)if(!completed?.[chapter])return false;
+ return true;
 }
 function renderUnifiedHomeFeedLegacy(){
  const cards=order().filter(c=>!S.no[c.i]&&S.weight[c.t]!==0),initial=cards.slice(0,8);

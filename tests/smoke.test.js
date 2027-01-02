@@ -136,6 +136,7 @@ test("Leadership chapter checks use varied question formats and release SRS card
   assert.ok(seed.includes("learningChapterIndex: chapterAssignment.index"));
   assert.ok(seed.includes("if (!store.st[card.id]) store.st[card.id]"));
   assert.ok(app.includes("function homeStudyCardReleased(card)"));
+  assert.ok(app.includes("for(let chapter=0;chapter<=chapterIndex;chapter++)if(!completed?.[chapter])return false"));
   assert.ok(app.includes("Y.cards.filter(c=>c.ok&&homeStudyCardReleased(c))"));
   assert.ok(app.includes("chapterSequenceCompare(a,b)"));
   assert.ok(app.includes("if(!!a.learningGate!==!!b.learningGate)return a.learningGate?-1:1"));
