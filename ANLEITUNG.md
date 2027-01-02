@@ -30,12 +30,12 @@ Die lokale Python-Entwicklungsadresse ist nicht für die Installation auf andere
 
 ## Dokumente importieren und Texterkennung
 
-Im Bereich **Studium** lassen sich unterstützte PDF-, DOCX-, PPTX-, TXT- und Markdown-Dateien verarbeiten. Bei bildbasierten PDFs und Fotos wird Texterkennung benötigt.
+Im Bereich **Studium** lassen sich unterstützte PDF-, DOCX-, PPTX-, TXT- und Markdown-Dateien verarbeiten. Du kannst weiterhin viele Dateien in einer Auswahl markieren und gemeinsam importieren. Die App verarbeitet sie anschließend nacheinander über eine Warteschlange; es gibt kein niedriges Limit für die Anzahl je Auswahl. Bei bildbasierten PDFs und Fotos wird Texterkennung benötigt.
 
 - **Am Computer:** `start.py` stellt eine lokale OCR-Schnittstelle bereit, wenn Tesseract installiert und gefunden wird.
 - **Am Handy oder ohne lokalen Server:** Unter „Profil“ kann die browserbasierte Texterkennung geladen werden. Der erstmalige Download benötigt Internet; die Erkennung läuft danach im Browser.
 
-Texterkennung und automatische Extraktion können Fehler machen. Prüfe erkannte Inhalte, Seitenzuordnungen, Grafiken und daraus erzeugte Lernkarten immer anhand der Originalunterlagen.
+Texterkennung und automatische Extraktion können Fehler machen. Prüfe erkannte Inhalte, Seitenzuordnungen, Grafiken und daraus erzeugte Lernkarten immer anhand der Originalunterlagen. Die lokale OCR-Schnittstelle akzeptiert Bilddateien bis 20 MiB und verarbeitet höchstens zwei OCR-Aufträge gleichzeitig; ein OCR-Auftrag ist auf 90 Sekunden begrenzt.
 
 ## Lokale KI
 
@@ -47,7 +47,7 @@ Die lokale KI ist nicht mit Texterkennung gleichzusetzen: OCR extrahiert Text au
 
 Lernstände, persönliche Wörter, Notizen, Projekte und Bibliotheksinhalte werden im Browser gespeichert (IndexedDB und localStorage). Originaldokumente und extrahierte Dateien können ebenfalls lokal abgelegt werden.
 
-Unter **Profil** kann eine Sicherung exportiert und später wieder importiert werden. Sicherungen können persönliche Notizen, Lernstände und Originaldokumente enthalten:
+Unter **Profil** kann eine Sicherung exportiert und später wieder importiert werden. Sicherungen können persönliche Notizen, Lernstände und Originaldokumente enthalten. Beim Import gelten folgende Schutzgrenzen: maximal 140 MiB für die Backup-JSON-Datei, 1.000 eingebettete Originaldateien, 40 MiB je Originaldatei und 100 MiB Gesamtgröße der dekodierten Originaldateien. Die Dateien werden nacheinander vorbereitet.
 
 - Speichere sie nur an einem privaten, geschützten Ort.
 - Teile sie nicht öffentlich und committe sie nicht ins Repository.
@@ -65,8 +65,9 @@ Offline-Verfügbarkeit hängt außerdem davon ab, ob der Browser den lokalen Spe
 ## Sicherheit und bekannte Grenzen
 
 - Den lokalen Entwicklungsserver nicht im Netzwerk oder Internet freigeben.
-- Der lokale OCR-Endpunkt hat derzeit keine Obergrenze für die Größe eingehender Bilddaten. Verwende ihn nur mit vertrauenswürdigen Dateien.
-- Der Backup-Import prüft die Grundstruktur, begrenzt aber noch nicht streng die Dateigröße, Anzahl eingebetteter Dateien und Gesamtgröße.
+- Die lokale OCR-Schnittstelle begrenzt Bilddaten auf 20 MiB pro Anfrage, die parallele Verarbeitung auf zwei Prozesse und die Tesseract-Laufzeit auf 90 Sekunden. Der Body-Read hat noch keinen separaten Timeout gegen sehr langsame lokale Clients.
+- Der Backup-Import begrenzt die JSON-Datei auf 140 MiB, die Anzahl eingebetteter Originaldateien auf 1.000, jede Datei auf 40 MiB und die dekodierte Gesamtgröße auf 100 MiB.
+- Die Mehrfachauswahl im Studienimport bleibt erhalten; viele Dokumente können gemeinsam ausgewählt werden und werden sequenziell verarbeitet.
 - Eine Content Security Policy ist noch nicht eingerichtet. Die App verwendet derzeit Inline-JavaScript und Inline-CSS.
 - Externe Quellen, Bilder und Medien können beim Öffnen eine Verbindung zu Drittanbietern herstellen.
 - Die App ist nicht als Mehrbenutzersystem mit getrennten Konten und Berechtigungen ausgelegt.
