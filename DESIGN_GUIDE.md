@@ -110,6 +110,9 @@ Mindlessly verbindet die Dynamik einer persönlichen Social-App mit der visuelle
 ### Profil
 - Ruhige, klare Übersicht über persönlichen Lernfortschritt, Interessen und Einstellungen.
 - Keine öffentlichen Profile, Follower oder sozialen Vergleichsmetriken.
+- Die Profilansicht ist eine kompakte, einspaltige Oberfläche mit einer maximalen Inhaltsbreite von 900 px. Ihre inneren Bereiche verwenden natürliche Inhaltshöhen und dürfen nicht die globalen Vollbild-Regeln für Feed-Abschnitte übernehmen.
+- Auf Smartphones passen Kennzahlen, Wochenübersicht, Einstellungen und Backup-Aktionen vollständig in die verfügbare Breite. Grid-Spalten verwenden `minmax(0,1fr)`, verschachtelte Elemente `min-width:0`; lange Beschriftungen umbrechen statt den Viewport zu verbreitern.
+- Auf schmalen Displays werden Aktivitätswerte und Einstellungsfelder untereinander angeordnet. Die Profilansicht erzeugt keinen horizontalen Scrollbereich.
 
 ## 8. Responsive Design und Barrierefreiheit
 
