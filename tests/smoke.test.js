@@ -108,6 +108,23 @@ test("Czech dialogue trainer parses, is reachable from the learning hub and work
   assert.match(czechDialog, /dialogStats/);
 });
 
+test("Czech audio practice parses, is reachable from the hub and is cached offline", () => {
+  const moduleSource = readFileSync(join(root,"lib/czech-audio-practice-v2.js"),"utf8");
+  const hub = readFileSync(join(root,"lib/czech-learning-subpages-v1.js"),"utf8");
+  const app = readFileSync(join(root,"index.html"),"utf8");
+  const worker = readFileSync(join(root,"sw.js"),"utf8");
+  assert.doesNotThrow(() => new vm.Script(moduleSource,{filename:"lib/czech-audio-practice-v2.js"}));
+  assert.ok(hub.includes("['audio','Hören']"));
+  assert.ok(hub.includes("window.MindlesslyCzechAudio.render()"));
+  assert.ok(app.includes("lib/czech-audio-practice-v2.js"));
+  assert.ok(worker.includes("lib/czech-audio-practice-v2.js"));
+  assert.ok(worker.includes("lib/czech-reading-trainer-v1.js"));
+  assert.ok(worker.includes('mindlessly-v65-czech-audio'));
+  assert.ok(moduleSource.includes("bewertet weder Akzent noch Aussprachequalität"));
+  assert.ok(moduleSource.includes("SpeechRecognition"));
+});
+
+
 test("Czech course mastery engine parses and is available offline", () => {
   assert.doesNotThrow(() => new vm.Script(czechCourse, {filename:"lib/czech-course-mastery-v2.js"}));
   assert.ok(html.includes("lib/czech-course-mastery-v2.js"));
