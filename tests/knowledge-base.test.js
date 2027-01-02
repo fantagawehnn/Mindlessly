@@ -113,3 +113,21 @@ test("Leadership Skills has a distinct source question for every chapter checkpo
     assert.equal(new Set(pool.slice(0,chapterCount).map(question=>question.id)).size,chapterCount,`${unit.title} must not reuse a source question across chapter checkpoints`);
   }
 });
+
+
+test("chapter review selects source questions by chapter content rather than question order",()=>{
+  const course=JSON.parse(readFileSync(join(root,"learning-imports/leadership-skills-ws26-27-v2.json"),"utf8"));
+  const source=readFileSync(join(root,"lib/learning-process-redesign.js"),"utf8");
+  const start=source.indexOf("  function chapterQuestionForChapter");
+  const end=source.indexOf("\\n  function chapterQuizQuestions",start);
+  assert.ok(start>=0&&end>start,"chapter question selector must exist");
+  const sandbox={};
+  vm.runInNewContext(source.slice(start,end)+"\\nglobalThis.selectChapterQuestion=chapterQuestionForChapter;",sandbox);
+  const select=sandbox.selectChapterQuestion;
+  const project={learningSet:{questions:course.questions}};
+  const unit=(id)=>course.content.find(item=>item.topicId===id);
+  assert.equal(select(project,unit("t02"),0).id,"q-t02-02","Trait/process chapter should use its direct comparison question");
+  assert.equal(select(project,unit("t02"),2).id,"q-t02-05","Power chapter should use a question about the six power bases");
+  assert.equal(select(project,unit("t02"),4).id,"original-q1-24","Culture chapter should use a question about universal attributes");
+  assert.equal(select(project,unit("t05"),3).id,"q-t05-06","Mumford chapter should use a question about the Skills Model");
+});
