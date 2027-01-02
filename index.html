@@ -2489,13 +2489,17 @@ function homeKnowledgeStory(item){
  return '<section class="home-knowledge-story feed-format-deepdive"><img class="feed-photo" data-feed-image data-image-query="'+esc(query)+'" alt="" aria-hidden="true" loading="lazy"><small class="feed-image-credit" hidden></small><span class="home-deepdive-kicker">VERTIEFUNG · '+kind+'</span><div class="library-entry-list">'+kCard(item)+'</div></section>';
 }
 function homeStudyReview(card){
- const project=Y.projects.find(p=>p.id===card.p),free=card.format==='freitext';
+ const project=Y.projects.find(p=>p.id===card.p),free=card.format==='freitext'||['short_answer','open','case','ordering','matching','cloze','flashcard'].includes(String(card.importedType||card.kind||''));
  return '<section class="home-study-review" data-home-study-card="'+esc(card.id)+'"><small class="home-study-kicker">DEIN STUDIUM · '+(homeStudyTargetIds.has(card.id)?'GEZIELTE LERNLÜCKE':free?'TRANSFERFRAGE':'WIEDERHOLUNG')+'</small><p class="home-study-meta">'+esc(project?.name||'Klausurwissen')+(card.ch?' · '+esc(card.ch):'')+'</p><h2>'+esc(card.q)+'</h2>'+(free?'<textarea class="home-study-free-answer" data-home-study-free-answer placeholder="Formuliere deine eigene Antwort …"></textarea>':'')+'<button type="button" class="home-study-reveal" data-home-study-reveal>'+(free?'Antwort vergleichen':'Antwort aufdecken')+'</button><div class="home-study-answer" hidden>'+(free?'<p><strong>Deine Antwort</strong></p><p data-home-study-user-answer></p>':'')+'<p><strong>Musterlösung</strong></p><p>'+esc(card.a)+'</p>'+(card.why?'<p class="home-study-why">'+esc(card.why)+'</p>':'')+'<small>Wie sicher konntest du die Antwort abrufen?</small><div class="home-study-ratings"><button type="button" data-home-study-rate="0" data-card="'+esc(card.id)+'">Nicht gewusst</button><button type="button" data-home-study-rate="1" data-card="'+esc(card.id)+'">Schwer</button><button type="button" data-home-study-rate="2" data-card="'+esc(card.id)+'">Gut</button><button type="button" data-home-study-rate="3" data-card="'+esc(card.id)+'">Leicht</button></div></div><p class="fb" role="status"></p></section>';
 }
 function homeStudyQuiz(card){
- const project=Y.projects.find(p=>p.id===card.p);
- const options=(card.opts||[]).map((option,index)=>'<button type="button" class="home-study-option" data-home-study-choice="'+index+'" data-card="'+esc(card.id)+'">'+esc(option)+'</button>').join('');
- return '<section class="home-study-review home-study-quiz" data-home-study-card="'+esc(card.id)+'"><small class="home-study-kicker">DEIN STUDIUM · '+(homeStudyTargetIds.has(card.id)?'GEZIELTES MINI-QUIZ':'MINI-QUIZ')+'</small><p class="home-study-meta">'+esc(project?.name||'Klausurwissen')+(card.ch?' · '+esc(card.ch):'')+'</p><h2>'+esc(card.q)+'</h2><div class="home-study-options">'+options+'</div><div class="home-study-quiz-feedback" hidden><p>'+esc(card.a)+'</p>'+(card.why?'<small>'+esc(card.why)+'</small>':'')+'</div><p class="fb" role="status"></p></section>';
+  const project=Y.projects.find(p=>p.id===card.p),multi=String(card.importedType||card.kind)==='multi_select';
+  if(multi){
+   const options=(card.importedOptions||[]).map((option,index)=>'<label class="home-study-option"><input type="checkbox" data-home-study-multi="'+index+'" data-card="'+esc(card.id)+'"> '+esc(option)+'</label>').join('');
+   return '<section class="home-study-review home-study-quiz" data-home-study-card="'+esc(card.id)+'"><small class="home-study-kicker">DEIN STUDIUM · MINI-QUIZ · MEHRFACHAUSWAHL</small><p class="home-study-meta">'+esc(project?.name||'Klausurwissen')+(card.ch?' · '+esc(card.ch):'')+'</p><h2>'+esc(card.q)+'</h2><div class="home-study-options">'+options+'</div><button type="button" class="primary" data-home-study-multi-submit data-card="'+esc(card.id)+'">Antwort prüfen</button><div class="home-study-quiz-feedback" hidden><p>'+esc(card.a)+'</p>'+(card.why?'<small>'+esc(card.why)+'</small>':'')+'</div><p class="fb" role="status"></p></section>';
+  }
+  const options=(card.opts||[]).map((option,index)=>'<button type="button" class="home-study-option" data-home-study-choice="'+index+'" data-card="'+esc(card.id)+'">'+esc(option)+'</button>').join('');
+  return '<section class="home-study-review home-study-quiz" data-home-study-card="'+esc(card.id)+'"><small class="home-study-kicker">DEIN STUDIUM · '+(homeStudyTargetIds.has(card.id)?'GEZIELTES MINI-QUIZ':'MINI-QUIZ')+'</small><p class="home-study-meta">'+esc(project?.name||'Klausurwissen')+(card.ch?' · '+esc(card.ch):'')+'</p><h2>'+esc(card.q)+'</h2><div class="home-study-options">'+options+'</div><div class="home-study-quiz-feedback" hidden><p>'+esc(card.a)+'</p>'+(card.why?'<small>'+esc(card.why)+'</small>':'')+'</div><p class="fb" role="status"></p></section>';
 }
 function nextHomeStudyReview(){
  while(homeStudyInserted<homeStudyLimit&&homeStudyIndex<homeStudyQueue.length){
@@ -2539,10 +2543,16 @@ function appendHomeFeedContent(cards,quizPool,knowledge=[]){
  while(extraIndex<knowledge.length)blocks.push(homeKnowledgeStory(knowledge[extraIndex++]));
  return blocks.join('');
 }
+function homeStudyCardReleased(card){
+ if(!card.learningGate)return true;
+ const project=Y.projects.find(item=>String(item.id)===String(card.p));
+ const progress=project?.chapterLearningProgress?.[String(card.learningContentId)];
+ return !!progress?.completed?.[Number(card.learningChapterIndex)];
+}
 function renderUnifiedHomeFeedLegacy(){
  const cards=order().filter(c=>!S.no[c.i]&&S.weight[c.t]!==0),initial=cards.slice(0,8);
  homeFeedRecent=initial.map(c=>c.i);
- const approvedStudyCards=Y.cards.filter(c=>c.ok),cutoff=new Date(Date.now()-14*DAY).toLocaleDateString('sv');
+ const approvedStudyCards=Y.cards.filter(c=>c.ok&&homeStudyCardReleased(c)),cutoff=new Date(Date.now()-14*DAY).toLocaleDateString('sv');
  const activeStudyDays=new Set(approvedStudyCards.flatMap(card=>{const state=Y.st[card.id]||{};return(Array.isArray(state.activityDays)?state.activityDays:state.days||[]).filter(day=>day>=cutoff)}));
  homeStudyLimit=activeStudyDays.size>=6?3:activeStudyDays.size>=2?2:1;
  const score=(card,includeOverdue=true)=>{const project=Y.projects.find(p=>p.id===card.p),days=daysTo(project||{}),urgency=days==null||days<0?0:days===0?1:Math.max(0,60-days)/60,overdue=includeOverdue?Math.max(0,Date.now()-(Y.st[card.id]?.due||Date.now()))/DAY:0;return overdue*2+urgency*3+(4-status(card));};
@@ -2595,15 +2605,28 @@ document.addEventListener('click',e=>{
  }
  const rating=e.target.closest('[data-home-study-rate]');
  const choice=e.target.closest('[data-home-study-choice]');
- if(!rating&&!choice)return;
- const section=(rating||choice).closest('[data-home-study-card]');
- const card=Y.cards.find(c=>c.id===(rating||choice).dataset.card);
+ const multiSubmit=e.target.closest('[data-home-study-multi-submit]');
+ if(!rating&&!choice&&!multiSubmit)return;
+ const trigger=rating||choice||multiSubmit;
+ const section=trigger.closest('[data-home-study-card]');
+ const card=Y.cards.find(c=>c.id===trigger.dataset.card);
  if(!section||!card)return;
  const feedback=section.querySelector('.fb');
  if(choice){
   const selected=Number(choice.dataset.homeStudyChoice),correct=selected===0;
   rate(card,correct?2:0,false);
   section.querySelectorAll('[data-home-study-choice]').forEach((button,index)=>{button.disabled=true;if(index===0)button.classList.add('is-correct');if(index===selected&&!correct)button.classList.add('is-wrong');});
+  const explanation=section.querySelector('.home-study-quiz-feedback');if(explanation)explanation.hidden=false;
+  if(feedback)feedback.textContent=correct?'Richtig. Die nächste Wiederholung ist eingeplant.':'Noch nicht richtig. Die Frage kommt früher wieder.';
+  return;
+ }
+ if(multiSubmit){
+  const selected=[...section.querySelectorAll('[data-home-study-multi]:checked')].map(input=>Number(input.dataset.homeStudyMulti)).sort((a,b)=>a-b);
+  const expected=[...(card.importedCorrectIndices||[])].map(Number).sort((a,b)=>a-b);
+  const correct=selected.length===expected.length&&selected.every((value,index)=>value===expected[index]);
+  if(!selected.length)return;
+  rate(card,correct?2:0,false);
+  section.querySelectorAll('[data-home-study-multi], [data-home-study-multi-submit]').forEach(control=>control.disabled=true);
   const explanation=section.querySelector('.home-study-quiz-feedback');if(explanation)explanation.hidden=false;
   if(feedback)feedback.textContent=correct?'Richtig. Die nächste Wiederholung ist eingeplant.':'Noch nicht richtig. Die Frage kommt früher wieder.';
   return;
