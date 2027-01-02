@@ -53,7 +53,7 @@ Mindlessly also uses one short, curated excerpt from the Prague Database of Spok
 - Resource: [Prague Database of Spoken Czech 1.0 (PDTSC 1.0)](https://ufal.mff.cuni.cz/pdtsc1.0/)
 - Source transcript and recording metadata: [Dialog 001, part 1](https://ufal.mff.cuni.cz/pdtsc1.0/en/html_data/001/pdtsc_001_1_1.html)
 - Audio file: [pdtsc_001.ogg](https://ufal.mff.cuni.cz/pdtsc1.0/audio_data/pdtsc_001.ogg)
-- Authors: Jan Hajič, Petr Pajas, Pavel Ircing, Nino Peterek, Miroslav Spousta, Marie Mikulová, Martin Grůber and Milan Legát.
+- Authors: Jan Hajič, Petr Pajas, Pavel Ircing, Jan Romportl, Nino Peterek, Miroslav Spousta, Marie Mikulová, Martin Grůber and Milan Legát.
 - Recording credits: Anna Havlová and Pavel Češka.
 - License: [CC BY-NC-SA 4.0](https://ufal.mff.cuni.cz/pdtsc1.0/en/dist.html).
 - The German translation, excerpt selection and comprehension questions are adaptations of the source material and are provided under the same CC BY-NC-SA 4.0 license.
