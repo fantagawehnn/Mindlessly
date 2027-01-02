@@ -193,3 +193,6 @@ Wenn eine Grafik didaktisch sinnvoll wäre, aber keine echte Bilddatei vorliegt,
 - Gib das vollständige JSON aus und kürze keine Inhalte wegen der Ausgabelänge. Falls das Paket zu groß wird, teile es in mehrere vollständige JSON-Dateien mit identischer Themen-/Quellenstruktur und eindeutigen IDs auf; gib in diesem Fall an, dass die Teile vor dem Import zusammengeführt werden müssen.
 
 Erstelle jetzt das Lernpaket aus den bereitgestellten Kursunterlagen.
+
+
+Für `examPrep.openQuestions` muss jede offene Übungsfrage eine stabile eindeutige `id`, eine vollständige `answer`-Musterlösung und mindestens zwei konkrete `criteria` enthalten. Mindlessly stellt ein Freitextfeld bereit, speichert Antwort und Selbsteinschätzung pro Lernprojekt und zeigt Musterlösung sowie Kriterien erst nach aktivem Aufklappen an.
