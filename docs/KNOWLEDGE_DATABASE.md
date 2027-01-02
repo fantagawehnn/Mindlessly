@@ -101,3 +101,22 @@ Für sechs bestehende Karten wurden die Quellenangaben mit bibliografischen Date
 | 73 | Kellmann et al. (2018), Recovery and Performance in Sport: Consensus Statement | [10.1123/ijspp.2017-0759](https://doi.org/10.1123/ijspp.2017-0759) |
 
 Der Abgleich bestätigt bibliografische Identität und eine grundsätzliche thematische Passung der Abstracts zu den jeweiligen Karten. Er ersetzt keine vollständige Prüfung des Volltexts und der einzelnen Formulierungen. Deshalb bleiben alle sechs Quellenlinks im Produkt als unverified-link gekennzeichnet.
+
+
+## Weitere geprüfte Sportwissenschaftsquellen
+
+Zehn weitere Direktlinks wurden ergänzt. Bibliografische Identität und – soweit verfügbar – die thematische Passung der Abstracts wurden abgeglichen:
+
+| Karten | Quelle | DOI |
+|---|---|---|
+| 69 | Brooks (2018), Lactate Shuttle Theory | [10.1016/j.cmet.2018.03.008](https://doi.org/10.1016/j.cmet.2018.03.008) |
+| 70 | Joyner & Coyle (2008), Endurance Exercise Performance | [10.1113/jphysiol.2007.143834](https://doi.org/10.1113/jphysiol.2007.143834) |
+| 72 | Blagrove et al. (2017), Strength Training and Running Performance | [10.1007/s40279-017-0835-7](https://doi.org/10.1007/s40279-017-0835-7) |
+| 75 | Jäger et al. (2017), Protein and Exercise | [10.1186/s12970-017-0177-8](https://doi.org/10.1186/s12970-017-0177-8) |
+| 76 | Mountjoy et al. (2023), IOC REDs Consensus Statement | [10.1136/bjsports-2023-106994](https://doi.org/10.1136/bjsports-2023-106994) |
+| 77 und 78 | Thomas, Erdman & Burke (2016), Nutrition and Athletic Performance | [10.1016/j.jand.2015.12.006](https://doi.org/10.1016/j.jand.2015.12.006) |
+| 79 | Sawka et al. (2007), Exercise and Fluid Replacement | [10.1249/mss.0b013e31802ca597](https://doi.org/10.1249/mss.0b013e31802ca597) |
+| 80 | Maughan et al. (2018), IOC Dietary Supplements Consensus Statement | [10.1136/bjsports-2018-099027](https://doi.org/10.1136/bjsports-2018-099027) |
+| 82 | Kellmann et al. (2018), Recovery and Performance in Sport | [10.1123/ijspp.2017-0759](https://doi.org/10.1123/ijspp.2017-0759) |
+
+Die Jahresangabe der Quelle von Karte 72 wurde von 2018 auf 2017 korrigiert. Der Abgleich ist bibliografisch und abstractbasiert; eine vollständige Prüfung aller Kartenaussagen anhand der Volltexte ist nicht erfolgt. Die Statuswerte bleiben daher `unverified-link`.
