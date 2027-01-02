@@ -146,6 +146,8 @@ test("Czech listening uses verified Tatoeba audio with visible non-commercial at
   assert.ok(moduleSource.includes("pdtsc_001.ogg"));
   assert.ok(moduleSource.includes("CC BY-NC-SA 4.0"));
   assert.ok(moduleSource.includes("data-cza-dialogue-audio"));
+  assert.ok(moduleSource.includes("#t='+dialogue.start+','+dialogue.end"));
+  assert.ok(moduleSource.includes("dialogueCorrect>=4"));
   assert.ok(moduleSource.includes("dialogueMode"));
   assert.ok(attribution.includes("PDTSC 1.0"));
   assert.ok(attribution.includes("CC BY-NC-SA 4.0"));
